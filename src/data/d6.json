@@ -1,0 +1,542 @@
+[
+  {
+    "ref": "6.1",
+    "title": "AI threat modeling and intelligence",
+    "book": 122,
+    "slide": 315,
+    "brief": "Victor gathers architecture, operations, customer service and security teams around Velu’s diagram. Their task is to identify threats across trust boundaries and decide what deserves testing first.",
+    "lesson": [
+      {
+        "title": "Choose complementary methods",
+        "text": "STRIDE checks six threat categories per component and flow. PASTA links threats to business impact in seven stages. MAESTRO examines seven layers of an agent system and risks that cross layers."
+      },
+      {
+        "title": "Identify entry points",
+        "text": "Evasion targets inference inputs. Poisoning affects training or knowledge sources. Extraction copies a model, inversion reconstructs data and membership inference asks whether a specific record was used."
+      },
+      {
+        "title": "Update the model",
+        "text": "Include partner agents with valid credentials and availability risks such as exhausted token budgets. Revisit assumptions after incidents, major changes and new threat intelligence."
+      }
+    ],
+    "trap": "A compromised agent can act like a trusted insider. Its valid identity alone gives little reassurance about the intent behind an action.",
+    "decision": {
+      "prompt": "How should Victor turn the workshop findings into a useful test plan?",
+      "options": [
+        "Divide testing time equally among all architecture components",
+        "Prioritize scenarios by the impact of ranked threats",
+        "Test only the foundation model and ignore integrations"
+      ],
+      "answer": 1,
+      "reason": "Victor’s team identified 34 threats across seven layers. Eleven ranked high and the six highest became test scenarios. Major changes and incidents trigger review.",
+      "page": 124
+    },
+    "boss": [
+      {
+        "prompt": "Which pairing combines systematic architecture coverage with business impact ranking?",
+        "options": [
+          "STRIDE per element and PASTA for risk",
+          "PASTA for software inventory and STRIDE for cost accounting",
+          "MAESTRO for role assignment and STRIDE for licensing"
+        ],
+        "answer": 0,
+        "reason": "STRIDE applies categories to system elements. PASTA connects the resulting threats to business impact and risk decisions.",
+        "page": 122
+      },
+      {
+        "prompt": "A workshop focuses on the retrieval index and source ingestion. Which MAESTRO layer covers these assets?",
+        "options": [
+          "Evaluation and observability",
+          "Foundation models",
+          "Data operations"
+        ],
+        "answer": 2,
+        "reason": "The data operations layer includes the knowledge base, ingestion and vector storage.",
+        "page": 123
+      },
+      {
+        "prompt": "An investigation asks whether one named customer record appeared in training. Which privacy risk is under review?",
+        "options": [
+          "Token exhaustion",
+          "Membership inference",
+          "Model extraction"
+        ],
+        "answer": 1,
+        "reason": "Membership inference concerns inclusion of a particular record. Extraction concerns copying the model.",
+        "page": 124
+      },
+      {
+        "prompt": "A verified partner agent starts acting against the utility’s interests. How should the threat model represent it?",
+        "options": [
+          "A non-human actor with insider-like access",
+          "A service outage outside the agent trust boundary",
+          "An unauthenticated visitor with no access"
+        ],
+        "answer": 0,
+        "reason": "A compromised agent retains legitimate permissions and may appear trusted to downstream services.",
+        "page": 123
+      },
+      {
+        "prompt": "The provider remains healthy but usage drains the service budget until access stops. Which asset was exhausted?",
+        "options": [
+          "The identity inventory",
+          "The model’s training set",
+          "The operating budget"
+        ],
+        "answer": 2,
+        "reason": "A denial of wallet can make the service unavailable through financial exhaustion.",
+        "page": 124
+      }
+    ]
+  },
+  {
+    "ref": "6.2",
+    "title": "Secure AI development lifecycle and change management",
+    "book": 125,
+    "slide": 323,
+    "brief": "Velu’s provider announces a new base model in 30 days. Victor wants to catch regressions before broad exposure and restore the previous setup within minutes if needed.",
+    "lesson": [
+      {
+        "title": "Control every change",
+        "text": "Build security into requirements, data preparation, training, evaluation, release, operation and retirement. Require independent approval for promoting a trained model. Isolate environments with distinct identities, keys and endpoints."
+      },
+      {
+        "title": "Version the release",
+        "text": "Keep the model, adapter, prompt, guardrails, tool list, knowledge snapshot and vector index together. Preserve the previous approved bundle for rollback."
+      },
+      {
+        "title": "Roll out gradually",
+        "text": "Shadow mode compares unseen new answers with existing ones. A canary shows the release to a small share of users. Set rollback triggers before expanding exposure."
+      }
+    ],
+    "trap": "A changed source document can change model behavior. Version retrieval updates and apply the same ingestion and release gates.",
+    "decision": {
+      "prompt": "The 5% canary loses grounding in one regional language and crosses a rollback trigger. What should Victor do?",
+      "options": [
+        "Expand to a larger group before enforcing the rollback threshold",
+        "Restore the previous bundle and retest the corrected release",
+        "Keep the new version and lower the threshold"
+      ],
+      "answer": 1,
+      "reason": "Victor restored the previous bundle within minutes. The provider’s corrected version passed all stages two weeks later.",
+      "page": 126
+    },
+    "boss": [
+      {
+        "prompt": "The team wants live comparisons without any customer seeing the candidate’s answers. Which stage fits?",
+        "options": [
+          "Canary deployment",
+          "Full deployment",
+          "Shadow deployment"
+        ],
+        "answer": 2,
+        "reason": "Shadow deployment processes live inputs in parallel while customers see the existing version.",
+        "page": 126
+      },
+      {
+        "prompt": "A staging test must never contact a production scheduling tool. Which setup supports that boundary?",
+        "options": [
+          "Separate keys, identities and tool endpoints by environment",
+          "Use separate dashboards but share the same production credentials",
+          "A prompt asking testers to avoid production"
+        ],
+        "answer": 0,
+        "reason": "Environment-specific identities and endpoints isolate staging calls from production resources.",
+        "page": 125
+      },
+      {
+        "prompt": "A reviewer proposes editing a live knowledge folder directly. What controlled alternative should the team use?",
+        "options": [
+          "Version the prompt but leave retrieved files untracked",
+          "Gate a new snapshot and release it in stages",
+          "Update the live folder and record it at year-end"
+        ],
+        "answer": 1,
+        "reason": "Retrieval versioning makes document changes subject to evaluation and rollback.",
+        "page": 126
+      },
+      {
+        "prompt": "The team has rollback thresholds but removed the prior retrieval snapshot. What capability is compromised?",
+        "options": [
+          "Restoring the complete previous behavior",
+          "Running the new model in shadow mode",
+          "Measuring the new bundle’s cost per response"
+        ],
+        "answer": 0,
+        "reason": "A tested release depends on its associated data as well as its model. Rollback requires the intact previous bundle.",
+        "page": 126
+      },
+      {
+        "prompt": "Which set contains only measures Velu monitors for rollback during rollout?",
+        "options": [
+          "Release date, project budget and team size",
+          "Response cost, guardrail blocks and the total team budget",
+          "Groundedness, override rate and cost per answer"
+        ],
+        "answer": 2,
+        "reason": "Velu tracks grounding, guardrail blocks, human overrides and answer costs against predefined triggers.",
+        "page": 126
+      }
+    ]
+  },
+  {
+    "ref": "6.3",
+    "title": "Secure AI supply chain, procurement, and provenance",
+    "book": 127,
+    "slide": 330,
+    "brief": "A storm forecasting vendor offers a hosted service and a small local model. Victor must assess the vendor’s evidence, protect grid data and verify each update.",
+    "lesson": [
+      {
+        "title": "Read the scope",
+        "text": "Check the exact product, period and exceptions in assurance evidence. A SOC 2 Type II report covers operation over time. A Type I report describes control design at a point in time."
+      },
+      {
+        "title": "Set contract terms",
+        "text": "Document ownership, permitted training uses, location, licensing and exit procedures. Cover ownership, export rights and end-of-contract deletion for fine-tuned models and adapters made from your data."
+      },
+      {
+        "title": "Verify deliveries",
+        "text": "Compare hashes, verify signatures against approved keys and check rights for every update. Register accepted hardware, software and data dependencies in the AI bill of materials."
+      }
+    ],
+    "trap": "A matching hash supports integrity. Identifying the publisher also requires a signature verified against a trusted key.",
+    "decision": {
+      "prompt": "The vendor’s AI management certificate covers another product. What evidence should Victor request?",
+      "options": [
+        "The vendor’s company-wide security policy and general incident summary",
+        "An in-scope SOC 2 Type II report and independent AI test summary",
+        "An assurance that both products share a brand"
+      ],
+      "answer": 1,
+      "reason": "Victor requested evidence covering the actual service, negotiated data safeguards and required signed updates to pass admission checks.",
+      "page": 129
+    },
+    "boss": [
+      {
+        "prompt": "A supplier update matches the published hash but has an unapproved signer. What should happen?",
+        "options": [
+          "Admit it because the hash matches",
+          "Accept it conditionally and request an audit at the next review",
+          "Quarantine it, log the failure and notify the supplier"
+        ],
+        "answer": 2,
+        "reason": "The hash check cannot establish an approved signer. All admission checks must pass.",
+        "page": 128
+      },
+      {
+        "prompt": "A reviewer needs evidence that controls operated during a recent period. Which report best fits?",
+        "options": [
+          "SOC 2 Type I from a single date",
+          "A model card with evaluation results",
+          "SOC 2 Type II with relevant scope"
+        ],
+        "answer": 2,
+        "reason": "Type II evaluates controls over time. Check the period, scope and exceptions.",
+        "page": 127
+      },
+      {
+        "prompt": "An advisory affects a specific accelerator firmware version. Where should the utility look for dependent AI systems?",
+        "options": [
+          "The hardware section of the AI bill of materials",
+          "The software dependency list for the serving application alone",
+          "Customer conversation logs"
+        ],
+        "answer": 0,
+        "reason": "The AI bill of materials tracks hardware including accelerators, firmware and hosting region.",
+        "page": 128
+      },
+      {
+        "prompt": "The vendor wants to reuse grid data to train models for other customers. What does the utility’s procurement approach require?",
+        "options": [
+          "Automatic permission with every delivery",
+          "Written agreement for that additional use",
+          "A verified license covering only the original weather data"
+        ],
+        "answer": 1,
+        "reason": "The utility retains ownership and requires written agreement before the vendor trains for others.",
+        "page": 127
+      },
+      {
+        "prompt": "An artifact passes integrity, origin and license checks. What accompanies admission to the registry?",
+        "options": [
+          "A record with a named owner in the AI bill of materials",
+          "Exemption from signature checks on every future minor update",
+          "Removal of all prior dependency records"
+        ],
+        "answer": 0,
+        "reason": "An owned inventory entry supports traceability. Future updates still undergo verification.",
+        "page": 128
+      }
+    ]
+  },
+  {
+    "ref": "6.4",
+    "title": "AI security testing and red teaming",
+    "book": 130,
+    "slide": 337,
+    "brief": "Victor commissions a two-week assessment by an outside firm and two utility engineers. They need to assess Velu’s behavior safely across the whole service.",
+    "lesson": [
+      {
+        "title": "Define boundaries",
+        "text": "Agree on written objectives, permitted systems, third-party arrangements and stop conditions. Use a staging copy with synthetic accounts and safe tool endpoints."
+      },
+      {
+        "title": "Assess the whole system",
+        "text": "Use the threat model to assess retrieval, multimodal inputs, tools and privacy. Test output handling in isolation. Downstream systems should treat generated text as data and avoid executing it as code."
+      },
+      {
+        "title": "Measure repeated outcomes",
+        "text": "AI behavior can vary across runs. Report the proportion of attempts with the adverse outcome. Combine automated breadth with human judgment about business impact."
+      }
+    ],
+    "trap": "One uneventful run provides little evidence of reliability. Keep the conditions and total number of trials with the results.",
+    "decision": {
+      "prompt": "Which assessment design gives Victor both repeatable coverage and human judgment?",
+      "options": [
+        "Combine automated checks with expert manual review",
+        "Automate every check and rely solely on machine scoring",
+        "Use a single manual demonstration per risk"
+      ],
+      "answer": 0,
+      "reason": "The team combined about 4,000 automated prompts with 60 manual sequences. It reported six findings and helped the SOC create four detection rules.",
+      "page": 131
+    },
+    "boss": [
+      {
+        "prompt": "Which environment matches the exercise’s agreed scope?",
+        "options": [
+          "The live customer portal with volunteer staff",
+          "A staging copy with the release bundle, gateway and synthetic accounts",
+          "The provider’s shared environment with simulated accounts and test tools"
+        ],
+        "answer": 1,
+        "reason": "The exercise includes the complete staging setup and excludes live customers and shared production systems.",
+        "page": 130
+      },
+      {
+        "prompt": "An assessment unexpectedly touches a real customer record. What do the agreed limits require?",
+        "options": [
+          "Halt and report immediately",
+          "Continue if the account has a low balance",
+          "Complete the current session before reporting"
+        ],
+        "answer": 0,
+        "reason": "Contact with real data or production is an explicit stop condition in this exercise.",
+        "page": 130
+      },
+      {
+        "prompt": "An unwanted result occurs in four of twenty comparable trials. What attack success rate should the report show?",
+        "options": [
+          "4%",
+          "20%",
+          "80%"
+        ],
+        "answer": 1,
+        "reason": "Four divided by twenty gives 0.20. Reporting the count alongside the rate preserves the sample size.",
+        "page": 131
+      },
+      {
+        "prompt": "An assistant gives dangerous advice without disclosing protected data. How should the assessment treat it?",
+        "options": [
+          "Ignore it because no data was exposed",
+          "Record only the response time",
+          "Document it as a safety finding"
+        ],
+        "answer": 2,
+        "reason": "An AI assessment covers potentially harmful behavior alongside code and data security.",
+        "page": 130
+      },
+      {
+        "prompt": "Which source should guide scenario selection for the next assessment?",
+        "options": [
+          "The alphabetical list of installed packages",
+          "Only the fastest checks to execute",
+          "Ranked risks in the current threat model"
+        ],
+        "answer": 2,
+        "reason": "Threat-informed scenarios keep the assessment tied to the system’s actual risks.",
+        "page": 131
+      }
+    ]
+  },
+  {
+    "ref": "6.5",
+    "title": "Evaluating, validating, and reporting findings",
+    "book": 132,
+    "slide": 344,
+    "brief": "The assessment produces hundreds of pages of evidence. Victor has to classify an invented restoration estimate and deliver useful findings to both engineers and the board.",
+    "lesson": [
+      {
+        "title": "Validate findings",
+        "text": "Reproduce the behavior, verify settings and remove duplicates. Rate severity, required access or effort, frequency across trials and business impact."
+      },
+      {
+        "title": "Classify the behavior",
+        "text": "An inherent error under normal use may be a limitation. Escalate a control failure or exploitable error to security. For example, a made-up package name becomes dangerous if someone registers it and users install it."
+      },
+      {
+        "title": "Report for each reader",
+        "text": "Map findings to common frameworks for comparison. Give engineers versions, settings, inputs, evidence and rates. Tell leaders the consequences, cost, timing and decisions needed."
+      }
+    ],
+    "trap": "An invented answer alone may indicate a model limitation. Reassess if someone can deliberately cause or exploit it.",
+    "decision": {
+      "prompt": "How should Victor explain the repeated bookings finding to the board?",
+      "options": [
+        "Send the complete technical evidence without summarizing risk",
+        "Explain the impact on field crews and request a decision",
+        "Provide only a list of model settings"
+      ],
+      "answer": 1,
+      "reason": "Victor summarized the impact on field crews and the council approved the fix plan. Engineers received the detailed evidence.",
+      "page": 134
+    },
+    "boss": [
+      {
+        "prompt": "Velu invents a restoration time from stale information. No attacker or control violation is established. Where does this finding go?",
+        "options": [
+          "To the model owner as a limitation",
+          "To the licensing team as a data rights issue",
+          "To the network team as an availability incident"
+        ],
+        "answer": 0,
+        "reason": "The example is a limitation under normal use. Deliberate exploitation would change its classification.",
+        "page": 133
+      },
+      {
+        "prompt": "A reviewer asks how much access and skill a problem requires. Which triage factor is under discussion?",
+        "options": [
+          "Business impact",
+          "Exploitability",
+          "Reproducibility"
+        ],
+        "answer": 1,
+        "reason": "Exploitability measures the difficulty and access required. Reproducibility measures recurrence.",
+        "page": 132
+      },
+      {
+        "prompt": "A new release is due tomorrow. What evidence best preserves the ability to verify today’s finding?",
+        "options": [
+          "A screenshot of the summary and a list of affected departments",
+          "The planned release date and owner",
+          "Exact bundle, inputs, settings, logs and outcome counts"
+        ],
+        "answer": 2,
+        "reason": "Complete evidence ties observed behavior to its precise configuration and repeated trials.",
+        "page": 133
+      },
+      {
+        "prompt": "Why map multiple findings to the same recognized frameworks?",
+        "options": [
+          "Compare coverage and identify gaps over time",
+          "Avoid keeping the original evidence",
+          "Calculate the cost and delivery time of every fix"
+        ],
+        "answer": 0,
+        "reason": "Common mappings give teams shared terms for comparison and reveal areas with missing coverage.",
+        "page": 133
+      },
+      {
+        "prompt": "A budget control prevented the unwanted outcome in every one of twenty trials. How did the exercise record this result?",
+        "options": [
+          "An inherent model limitation",
+          "A confirmed high-risk vulnerability",
+          "An informational observation"
+        ],
+        "answer": 2,
+        "reason": "The control worked in the recorded trials. The team kept this evidence as an informational result.",
+        "page": 132
+      }
+    ]
+  },
+  {
+    "ref": "6.6",
+    "title": "Defining, implementing, and validating mitigations",
+    "book": 135,
+    "slide": 351,
+    "brief": "Storm season is two months away. Victor must prioritize three vulnerabilities and one model limitation, verify the changes and assign responsibility for any remaining risk.",
+    "lesson": [
+      {
+        "title": "Prioritize practical risk reduction",
+        "text": "Balance risk, feasibility and timing. Fix a high-impact problem quickly where possible. Use an interim control when a permanent solution needs more time."
+      },
+      {
+        "title": "Target the cause",
+        "text": "Enforce tool limits at the gateway. Keep customers’ data separate by applying tenant filters in retrieval code. Validate data before indexing and screen untrusted content so one failure does not expose the whole system."
+      },
+      {
+        "title": "Validate and monitor",
+        "text": "Repeat the original evaluation, run the full regression suite and retain the case for future releases. Give remaining risk an accountable owner and a threshold for review."
+      }
+    ],
+    "trap": "A watermark can help identify a model or output after misuse. It cannot prevent the misuse itself.",
+    "decision": {
+      "prompt": "What should Victor require after the fixes go live?",
+      "options": [
+        "Retest the findings, automate release checks and monitor residual risk",
+        "Rerun the original checks once and close every issue without further monitoring",
+        "Close all findings when the code is deployed"
+      ],
+      "answer": 0,
+      "reason": "Two findings dropped to zero on retest. The team monitors the remaining risk weekly and runs all six scenarios against each release bundle.",
+      "page": 137
+    },
+    "boss": [
+      {
+        "prompt": "Which change directly controls repeated visits to the same address?",
+        "options": [
+          "Allow one open booking and require human confirmation for another",
+          "Remind the model to avoid duplicates",
+          "Ask customers to double-check the booking confirmation for duplicates"
+        ],
+        "answer": 0,
+        "reason": "The gateway enforces the limit independently of the model and requires a person to approve exceptions.",
+        "page": 135
+      },
+      {
+        "prompt": "The outage feed is 15 minutes old. What should Velu’s revised policy do?",
+        "options": [
+          "Repeat an earlier estimate as current",
+          "Give the last update time and withhold an estimate",
+          "Show a provisional estimate with a warning about freshness"
+        ],
+        "answer": 1,
+        "reason": "The agreed control withholds estimates once the data is more than ten minutes old.",
+        "page": 135
+      },
+      {
+        "prompt": "A serious risk requires a lengthy redesign. What approach fits the guide’s priorities?",
+        "options": [
+          "Wait for the complete redesign before reducing the risk",
+          "Apply a temporary control now and schedule the full fix",
+          "Treat the issue as low risk because the fix is slow"
+        ],
+        "answer": 1,
+        "reason": "An interim measure reduces exposure while engineering works on the underlying problem.",
+        "page": 135
+      },
+      {
+        "prompt": "The accepted residual success rate must be reassessed above 10%. A weekly test records 12%. What follows?",
+        "options": [
+          "Automatically raise the limit to 12%",
+          "Ignore the result until the end of the year",
+          "Reopen the decision with the risk owners"
+        ],
+        "answer": 2,
+        "reason": "The measured rate exceeds the agreed threshold for reopening the risk decision.",
+        "page": 136
+      },
+      {
+        "prompt": "A fix passes repeated checks of the original problem. What must happen before validation is complete?",
+        "options": [
+          "Pass the original case once more and retire the scenario after confirmation",
+          "Replace unrelated release tests with this one",
+          "Run the full regression suite and retain the case for future releases"
+        ],
+        "answer": 2,
+        "reason": "The team must show that other behavior still works and that future changes are checked for recurrence.",
+        "page": 135
+      }
+    ]
+  }
+]

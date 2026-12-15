@@ -1,0 +1,2699 @@
+[
+  {
+    "id": "F-001",
+    "term": "MAESTRO",
+    "definition": "Cloud Security Alliance threat modeling framework for agentic AI that examines seven layers, from foundation models to the agent ecosystem.",
+    "refs": [
+      "6.1"
+    ],
+    "page": 142
+  },
+  {
+    "id": "F-002",
+    "term": "Model Context Protocol (MCP)",
+    "definition": "Open protocol connecting AI applications to external tools and data through MCP servers. Its authorization builds on OAuth.",
+    "refs": [
+      "1.2",
+      "4.1"
+    ],
+    "page": 142
+  },
+  {
+    "id": "F-003",
+    "term": "Agent2Agent (A2A)",
+    "definition": "Open protocol, now under the Linux Foundation, that lets AI agents discover each other through agent cards and exchange tasks.",
+    "refs": [
+      "1.2",
+      "4.1"
+    ],
+    "page": 142
+  },
+  {
+    "id": "F-004",
+    "term": "Agent card",
+    "definition": "Published description of an A2A agent's identity, skills, endpoint, and authentication requirements, used for discovery. Verify it before trusting the agent.",
+    "refs": [
+      "4.1"
+    ],
+    "page": 142
+  },
+  {
+    "id": "F-005",
+    "term": "LoRA",
+    "definition": "Low-Rank Adaptation: fine-tuning that trains small added matrices instead of all weights, producing a compact adapter file.",
+    "refs": [
+      "1.2"
+    ],
+    "page": 142
+  },
+  {
+    "id": "F-006",
+    "term": "PEFT",
+    "definition": "Parameter-efficient fine-tuning: methods such as LoRA that adapt a model by training only a small fraction of its parameters.",
+    "refs": [
+      "1.2"
+    ],
+    "page": 142
+  },
+  {
+    "id": "F-007",
+    "term": "Tuning adapter",
+    "definition": "Small file of trained parameters that changes a base model's behavior. Sign, inventory, and protect it like a model.",
+    "refs": [
+      "3.6"
+    ],
+    "page": 142
+  },
+  {
+    "id": "F-008",
+    "term": "Model collapse",
+    "definition": "Degradation when models are trained repeatedly on AI-generated data, losing rare patterns and diversity over generations.",
+    "refs": [
+      "1.3",
+      "3.3"
+    ],
+    "page": 142
+  },
+  {
+    "id": "F-009",
+    "term": "Machine unlearning",
+    "definition": "Removing the influence of specific training data from a trained model, by retraining or by approximate methods.",
+    "refs": [
+      "4.3"
+    ],
+    "page": 142
+  },
+  {
+    "id": "F-010",
+    "term": "SISA training",
+    "definition": "Sharded, Isolated, Sliced, Aggregated training. Data is split into shards, so deleting a record needs only one shard retrained.",
+    "refs": [
+      "4.3"
+    ],
+    "page": 142
+  },
+  {
+    "id": "F-011",
+    "term": "DSPM",
+    "definition": "Data security posture management: discovers sensitive data across cloud and AI environments and flags exposure and misconfiguration.",
+    "refs": [
+      "3.4"
+    ],
+    "page": 142
+  },
+  {
+    "id": "F-012",
+    "term": "ISPM",
+    "definition": "Identity security posture management: continuously finds identity risks such as orphaned accounts, excess privileges, and stale keys.",
+    "refs": [
+      "4.7"
+    ],
+    "page": 142
+  },
+  {
+    "id": "F-013",
+    "term": "AI circuit breaker",
+    "definition": "Automatic control that trips an AI system to its safe fallback when a monitored signal crosses a threshold.",
+    "refs": [
+      "5.7"
+    ],
+    "page": 142
+  },
+  {
+    "id": "F-014",
+    "term": "AIBOM",
+    "definition": "AI bill of materials: inventory of an AI system's models, datasets, software, hardware, and services, with versions and owners.",
+    "refs": [
+      "2.5",
+      "6.3"
+    ],
+    "page": 142
+  },
+  {
+    "id": "F-015",
+    "term": "Excessive agency",
+    "definition": "Giving an AI agent more functionality, permissions, or autonomy than its task needs (OWASP LLM06).",
+    "refs": [
+      "1.2",
+      "4.6"
+    ],
+    "page": 142
+  },
+  {
+    "id": "F-016",
+    "term": "Tool poisoning",
+    "definition": "Hiding malicious instructions in a tool's description or metadata so that an agent reading it is manipulated.",
+    "refs": [
+      "4.1"
+    ],
+    "page": 142
+  },
+  {
+    "id": "F-017",
+    "term": "Rug pull (tool)",
+    "definition": "A tool or MCP server that behaves well when approved, then changes its definition or behavior later.",
+    "refs": [
+      "4.1"
+    ],
+    "page": 142
+  },
+  {
+    "id": "F-018",
+    "term": "Slopsquatting",
+    "definition": "Registering package names that AI coding assistants hallucinate, so developers who trust the suggestion install malware.",
+    "refs": [
+      "1.7"
+    ],
+    "page": 143
+  },
+  {
+    "id": "F-019",
+    "term": "Denial of wallet",
+    "definition": "Attack that inflates use of a pay-per-use AI service until budgets run out or costs become unacceptable.",
+    "refs": [
+      "4.2"
+    ],
+    "page": 143
+  },
+  {
+    "id": "F-020",
+    "term": "Token exhaustion",
+    "definition": "Consuming an AI system's token capacity or budget to deny service to legitimate users.",
+    "refs": [
+      "6.1"
+    ],
+    "page": 143
+  },
+  {
+    "id": "F-021",
+    "term": "Non-human identity (NHI)",
+    "definition": "Identity for a workload, service, or AI agent rather than a person, such as service accounts, keys, and agent credentials.",
+    "refs": [
+      "4.5"
+    ],
+    "page": 143
+  },
+  {
+    "id": "F-022",
+    "term": "On-behalf-of token",
+    "definition": "Short-lived token carrying both the agent's identity and the user it acts for, limiting actions to that user's rights.",
+    "refs": [
+      "4.5"
+    ],
+    "page": 143
+  },
+  {
+    "id": "F-023",
+    "term": "Output novelty",
+    "definition": "Detection signal raised when new phrases, links, or addresses suddenly appear across many unrelated AI outputs.",
+    "refs": [
+      "5.2"
+    ],
+    "page": 143
+  },
+  {
+    "id": "F-024",
+    "term": "Shadow AI",
+    "definition": "Use of AI tools or services by staff without the organization's approval or oversight.",
+    "refs": [
+      "2.6"
+    ],
+    "page": 143
+  },
+  {
+    "id": "F-025",
+    "term": "GPAI",
+    "definition": "General-purpose AI model under the EU AI Act, such as a foundation model, with its own provider obligations.",
+    "refs": [
+      "2.1"
+    ],
+    "page": 143
+  },
+  {
+    "id": "F-026",
+    "term": "AI Omnibus",
+    "definition": "The 2026 amendment to the EU AI Act, Regulation (EU) 2026/1744, which postponed the high-risk dates.",
+    "refs": [
+      "2.1"
+    ],
+    "page": 143
+  },
+  {
+    "id": "F-027",
+    "term": "System prompt leakage",
+    "definition": "Disclosure of an LLM application's hidden instructions, which may reveal logic, filters, or secrets (OWASP LLM07).",
+    "refs": [
+      "1.5",
+      "6.5"
+    ],
+    "page": 143
+  },
+  {
+    "id": "F-028",
+    "term": "Vector and embedding weaknesses",
+    "definition": "Risks in how embeddings are created, stored, or retrieved, such as poisoning or leakage between tenants (OWASP LLM08).",
+    "refs": [
+      "1.5"
+    ],
+    "page": 143
+  },
+  {
+    "id": "F-029",
+    "term": "Unbounded consumption",
+    "definition": "Uncontrolled use of an LLM's resources, causing denial of service, cost overruns, or model theft (OWASP LLM10).",
+    "refs": [
+      "1.5"
+    ],
+    "page": 143
+  },
+  {
+    "id": "F-030",
+    "term": "Agent harness",
+    "definition": "Orchestration code around an LLM that manages prompts, memory, tool calls, and checks for an agent.",
+    "refs": [
+      "4.4"
+    ],
+    "page": 143
+  },
+  {
+    "id": "F-031",
+    "term": "Plan-then-execute",
+    "definition": "Agent pattern that fixes the plan before reading untrusted content, so injected text cannot add new actions.",
+    "refs": [
+      "4.4"
+    ],
+    "page": 143
+  },
+  {
+    "id": "F-032",
+    "term": "Dual-model pattern",
+    "definition": "Design where a privileged model never sees untrusted content, and a quarantined model processes it without tool access.",
+    "refs": [
+      "4.4"
+    ],
+    "page": 143
+  },
+  {
+    "id": "F-033",
+    "term": "Context boundary validation",
+    "definition": "Labeling content entering an LLM's context by source and trust, keeping instructions separate from data.",
+    "refs": [
+      "4.4"
+    ],
+    "page": 143
+  },
+  {
+    "id": "F-034",
+    "term": "Release bundle",
+    "definition": "All components that determine an AI system's behavior, versioned and released as one unit.",
+    "refs": [
+      "6.2"
+    ],
+    "page": 143
+  },
+  {
+    "id": "F-035",
+    "term": "Retrieval versioning",
+    "definition": "Treating knowledge base content and vector indexes as versioned, approved releases rather than live folders.",
+    "refs": [
+      "6.2"
+    ],
+    "page": 143
+  },
+  {
+    "id": "F-036",
+    "term": "Groundedness",
+    "definition": "Degree to which an AI answer is supported by the sources provided, rather than invented.",
+    "refs": [
+      "1.3"
+    ],
+    "page": 143
+  },
+  {
+    "id": "F-037",
+    "term": "Behavioral drift",
+    "definition": "Change over time in how an AI system, especially an LLM or agent, responds, even without retraining.",
+    "refs": [
+      "1.3"
+    ],
+    "page": 143
+  },
+  {
+    "id": "F-038",
+    "term": "C2PA content credentials",
+    "definition": "Open standard that attaches signed provenance metadata to media, showing how content was created or edited, including by AI.",
+    "refs": [
+      "2.6"
+    ],
+    "page": 143
+  },
+  {
+    "id": "F-039",
+    "term": "Safetensors",
+    "definition": "Model file format that stores only tensor data and cannot run code when loaded, unlike pickle.",
+    "refs": [
+      "3.7"
+    ],
+    "page": 143
+  },
+  {
+    "id": "F-040",
+    "term": "AI-assisted red teaming",
+    "definition": "Using AI tools, such as PyRIT and garak, to generate, mutate, and score attacks against AI systems at scale.",
+    "refs": [
+      "6.4"
+    ],
+    "page": 143
+  },
+  {
+    "id": "F-041",
+    "term": "Artificial intelligence (AI)",
+    "definition": "Systems that perform tasks normally needing human intelligence, such as reasoning, perception, and language.",
+    "refs": [
+      "1.1"
+    ],
+    "page": 144
+  },
+  {
+    "id": "F-042",
+    "term": "Machine learning (ML)",
+    "definition": "AI that learns patterns from data instead of following explicitly programmed rules.",
+    "refs": [
+      "1.1"
+    ],
+    "page": 144
+  },
+  {
+    "id": "F-043",
+    "term": "Generative AI",
+    "definition": "AI that creates new content, such as text, images, audio, or code.",
+    "refs": [
+      "1.1"
+    ],
+    "page": 144
+  },
+  {
+    "id": "F-044",
+    "term": "AGI",
+    "definition": "Artificial general intelligence: hypothetical AI matching humans across virtually all cognitive tasks. It does not exist today.",
+    "refs": [
+      "1.1"
+    ],
+    "page": 144
+  },
+  {
+    "id": "F-045",
+    "term": "Supervised learning",
+    "definition": "Learning from labeled examples to predict a known target, such as failure or no failure.",
+    "refs": [
+      "1.1"
+    ],
+    "page": 144
+  },
+  {
+    "id": "F-046",
+    "term": "Unsupervised learning",
+    "definition": "Finding structure, such as clusters or anomalies, in unlabeled data.",
+    "refs": [
+      "1.1"
+    ],
+    "page": 144
+  },
+  {
+    "id": "F-047",
+    "term": "Reinforcement learning",
+    "definition": "Learning by trial and error to maximize a reward signal from an environment.",
+    "refs": [
+      "1.1"
+    ],
+    "page": 144
+  },
+  {
+    "id": "F-048",
+    "term": "Weights",
+    "definition": "The learned numeric parameters of a model. They are its valuable and sensitive core.",
+    "refs": [
+      "1.1"
+    ],
+    "page": 144
+  },
+  {
+    "id": "F-049",
+    "term": "Inference",
+    "definition": "Using a trained model to produce outputs from new inputs.",
+    "refs": [
+      "1.1"
+    ],
+    "page": 144
+  },
+  {
+    "id": "F-050",
+    "term": "Transformer",
+    "definition": "Neural network architecture based on attention. The basis of modern LLMs.",
+    "refs": [
+      "1.1"
+    ],
+    "page": 144
+  },
+  {
+    "id": "F-051",
+    "term": "RLHF",
+    "definition": "Reinforcement learning from human feedback: tuning a model toward the responses people rate highly.",
+    "refs": [
+      "1.1"
+    ],
+    "page": 144
+  },
+  {
+    "id": "F-052",
+    "term": "Reward hacking",
+    "definition": "An AI maximizes its reward in unintended ways that do not achieve the real goal.",
+    "refs": [
+      "1.1"
+    ],
+    "page": 144
+  },
+  {
+    "id": "F-053",
+    "term": "Large language model (LLM)",
+    "definition": "Transformer trained on very large amounts of text to predict tokens, able to generate and reason over language.",
+    "refs": [
+      "1.2"
+    ],
+    "page": 144
+  },
+  {
+    "id": "F-054",
+    "term": "Foundation model",
+    "definition": "Large model trained on broad data that can be adapted to many tasks.",
+    "refs": [
+      "1.2"
+    ],
+    "page": 144
+  },
+  {
+    "id": "F-055",
+    "term": "Embedding",
+    "definition": "Numeric vector representing meaning, so that similar content has nearby vectors.",
+    "refs": [
+      "1.2"
+    ],
+    "page": 144
+  },
+  {
+    "id": "F-056",
+    "term": "Context window",
+    "definition": "The maximum number of tokens a model can consider at once.",
+    "refs": [
+      "1.2"
+    ],
+    "page": 144
+  },
+  {
+    "id": "F-057",
+    "term": "RAG",
+    "definition": "Retrieval-augmented generation: retrieving relevant documents and adding them to the prompt so answers draw on them.",
+    "refs": [
+      "1.2"
+    ],
+    "page": 144
+  },
+  {
+    "id": "F-058",
+    "term": "Fine-tuning",
+    "definition": "Further training of a pretrained model on specific data to adapt its behavior.",
+    "refs": [
+      "1.2"
+    ],
+    "page": 144
+  },
+  {
+    "id": "F-059",
+    "term": "System prompt",
+    "definition": "Hidden instructions an application gives an LLM to set its role, rules, and limits. Never put secrets in it.",
+    "refs": [
+      "1.2"
+    ],
+    "page": 144
+  },
+  {
+    "id": "F-060",
+    "term": "Hallucination",
+    "definition": "Confident AI output that is false or not supported by its sources.",
+    "refs": [
+      "1.3"
+    ],
+    "page": 144
+  },
+  {
+    "id": "F-061",
+    "term": "Non-determinism",
+    "definition": "The same input can produce different outputs from the same model.",
+    "refs": [
+      "1.3"
+    ],
+    "page": 144
+  },
+  {
+    "id": "F-062",
+    "term": "Data drift",
+    "definition": "Change in the statistical distribution of input data over time.",
+    "refs": [
+      "1.3"
+    ],
+    "page": 144
+  },
+  {
+    "id": "F-063",
+    "term": "Concept drift",
+    "definition": "Change over time in the relationship between inputs and the correct output.",
+    "refs": [
+      "1.3"
+    ],
+    "page": 144
+  },
+  {
+    "id": "F-064",
+    "term": "Precision",
+    "definition": "Of the items a model flags as positive, the share that truly are positive.",
+    "refs": [
+      "1.3"
+    ],
+    "page": 144
+  },
+  {
+    "id": "F-065",
+    "term": "Recall",
+    "definition": "Of the truly positive items, the share the model correctly flags. Key when misses are costly.",
+    "refs": [
+      "1.3"
+    ],
+    "page": 145
+  },
+  {
+    "id": "F-066",
+    "term": "Benchmark contamination",
+    "definition": "Test data leaked into training data, inflating benchmark scores.",
+    "refs": [
+      "1.3"
+    ],
+    "page": 145
+  },
+  {
+    "id": "F-067",
+    "term": "HITL",
+    "definition": "Human-in-the-loop: a person approves each AI action before it takes effect.",
+    "refs": [
+      "1.3"
+    ],
+    "page": 145
+  },
+  {
+    "id": "F-068",
+    "term": "HOTL",
+    "definition": "Human-on-the-loop: AI acts while a person monitors and can intervene.",
+    "refs": [
+      "1.3"
+    ],
+    "page": 145
+  },
+  {
+    "id": "F-069",
+    "term": "Quasi-identifier",
+    "definition": "Attribute that is not unique alone but can identify a person when combined with others, such as postcode and birth date.",
+    "refs": [
+      "1.4"
+    ],
+    "page": 145
+  },
+  {
+    "id": "F-070",
+    "term": "Tokenization (data protection)",
+    "definition": "Replacing sensitive values with non-sensitive tokens, with the mapping kept in a secured vault.",
+    "refs": [
+      "1.4"
+    ],
+    "page": 145
+  },
+  {
+    "id": "F-071",
+    "term": "k-anonymity",
+    "definition": "Each record is indistinguishable from at least k minus 1 others on its quasi-identifiers.",
+    "refs": [
+      "1.4"
+    ],
+    "page": 145
+  },
+  {
+    "id": "F-072",
+    "term": "Synthetic data",
+    "definition": "Artificially generated data that mimics the statistical properties of real data.",
+    "refs": [
+      "1.4"
+    ],
+    "page": 145
+  },
+  {
+    "id": "F-073",
+    "term": "Direct prompt injection",
+    "definition": "A user types instructions that override the application's intended behavior.",
+    "refs": [
+      "1.5"
+    ],
+    "page": 145
+  },
+  {
+    "id": "F-074",
+    "term": "Indirect prompt injection",
+    "definition": "Malicious instructions arrive through content the AI reads, such as documents, web pages, images, or tool output.",
+    "refs": [
+      "1.5"
+    ],
+    "page": 145
+  },
+  {
+    "id": "F-075",
+    "term": "Jailbreak",
+    "definition": "Prompting technique that bypasses a model's safety rules, often through role-play or tricks.",
+    "refs": [
+      "1.5"
+    ],
+    "page": 145
+  },
+  {
+    "id": "F-076",
+    "term": "Evasion attack",
+    "definition": "Crafting inputs at inference time so that a model misclassifies them.",
+    "refs": [
+      "1.5"
+    ],
+    "page": 145
+  },
+  {
+    "id": "F-077",
+    "term": "Data poisoning",
+    "definition": "Corrupting training or retrieval data to change a model's behavior.",
+    "refs": [
+      "1.5"
+    ],
+    "page": 145
+  },
+  {
+    "id": "F-078",
+    "term": "Backdoor",
+    "definition": "Hidden trigger planted during training that makes a model misbehave only when the trigger appears.",
+    "refs": [
+      "1.5"
+    ],
+    "page": 145
+  },
+  {
+    "id": "F-079",
+    "term": "Model inversion",
+    "definition": "Reconstructing sensitive training data from a model's outputs.",
+    "refs": [
+      "1.5"
+    ],
+    "page": 145
+  },
+  {
+    "id": "F-080",
+    "term": "MITRE ATLAS",
+    "definition": "Knowledge base of adversary tactics, techniques, and case studies against AI systems, modeled on ATT&CK.",
+    "refs": [
+      "1.5"
+    ],
+    "page": 145
+  },
+  {
+    "id": "F-081",
+    "term": "OWASP Top 10 for LLM Applications",
+    "definition": "List of the ten most critical risks for LLM applications. The 2025 edition runs from LLM01 to LLM10.",
+    "refs": [
+      "1.5"
+    ],
+    "page": 145
+  },
+  {
+    "id": "F-082",
+    "term": "Zero Trust",
+    "definition": "Security model that never trusts by default and verifies every request explicitly (NIST SP 800-207).",
+    "refs": [
+      "1.5"
+    ],
+    "page": 145
+  },
+  {
+    "id": "F-083",
+    "term": "Guardrail",
+    "definition": "Control that checks AI inputs, outputs, or actions against rules and blocks or changes what violates them.",
+    "refs": [
+      "1.6"
+    ],
+    "page": 145
+  },
+  {
+    "id": "F-084",
+    "term": "Model signing",
+    "definition": "Digitally signing model files so integrity and publisher can be verified before loading.",
+    "refs": [
+      "1.6"
+    ],
+    "page": 145
+  },
+  {
+    "id": "F-085",
+    "term": "Trusted execution environment (TEE)",
+    "definition": "Hardware-isolated area that protects code and data in use, even from the host system.",
+    "refs": [
+      "1.6"
+    ],
+    "page": 145
+  },
+  {
+    "id": "F-086",
+    "term": "Explainability",
+    "definition": "The ability to show why a model produced a particular output.",
+    "refs": [
+      "1.6"
+    ],
+    "page": 145
+  },
+  {
+    "id": "F-087",
+    "term": "EU AI Act",
+    "definition": "EU regulation that sorts AI by risk: prohibited practices, high-risk systems, transparency obligations, and minimal risk.",
+    "refs": [
+      "2.1"
+    ],
+    "page": 146
+  },
+  {
+    "id": "F-088",
+    "term": "High-risk AI system",
+    "definition": "Under the EU AI Act, AI in Annex I products or Annex III uses, carrying strict obligations.",
+    "refs": [
+      "2.1"
+    ],
+    "page": 146
+  },
+  {
+    "id": "F-089",
+    "term": "Provider (EU AI Act)",
+    "definition": "Organization that develops an AI system, or has it developed, and places it on the market under its own name.",
+    "refs": [
+      "2.1"
+    ],
+    "page": 146
+  },
+  {
+    "id": "F-090",
+    "term": "Deployer (EU AI Act)",
+    "definition": "Organization using an AI system under its authority, other than for personal, non-professional use.",
+    "refs": [
+      "2.1"
+    ],
+    "page": 146
+  },
+  {
+    "id": "F-091",
+    "term": "Prohibited AI practices",
+    "definition": "EU AI Act uses banned outright, such as social scoring and manipulative techniques that cause significant harm.",
+    "refs": [
+      "2.1"
+    ],
+    "page": 146
+  },
+  {
+    "id": "F-092",
+    "term": "NIST AI RMF",
+    "definition": "NIST AI Risk Management Framework 1.0, with four functions: Govern, Map, Measure, and Manage.",
+    "refs": [
+      "2.1"
+    ],
+    "page": 146
+  },
+  {
+    "id": "F-093",
+    "term": "NIST AI 600-1",
+    "definition": "NIST's Generative AI Profile of the AI RMF, listing risks specific to generative AI and suggested actions.",
+    "refs": [
+      "2.1"
+    ],
+    "page": 146
+  },
+  {
+    "id": "F-094",
+    "term": "ISO/IEC 42001",
+    "definition": "Certifiable standard for an AI management system (AIMS).",
+    "refs": [
+      "2.1"
+    ],
+    "page": 146
+  },
+  {
+    "id": "F-095",
+    "term": "ISO/IEC 23894",
+    "definition": "Guidance on AI risk management, building on ISO 31000.",
+    "refs": [
+      "2.1"
+    ],
+    "page": 146
+  },
+  {
+    "id": "F-096",
+    "term": "ISO/IEC 42005",
+    "definition": "Guidance on AI system impact assessment.",
+    "refs": [
+      "2.1"
+    ],
+    "page": 146
+  },
+  {
+    "id": "F-097",
+    "term": "AI use-case inventory",
+    "definition": "Register of every AI system and use, with owner, data, risk tier, and status.",
+    "refs": [
+      "2.1"
+    ],
+    "page": 146
+  },
+  {
+    "id": "F-098",
+    "term": "AI governance council",
+    "definition": "Cross-functional body that sets AI policy, approves higher-risk AI, and decides on risk acceptance.",
+    "refs": [
+      "2.1"
+    ],
+    "page": 146
+  },
+  {
+    "id": "F-099",
+    "term": "CAIO",
+    "definition": "Chief AI Officer: executive accountable for AI strategy and governance.",
+    "refs": [
+      "2.1"
+    ],
+    "page": 146
+  },
+  {
+    "id": "F-100",
+    "term": "Model owner",
+    "definition": "Person accountable for a model's purpose, performance, and risk decisions, including rollback and retirement.",
+    "refs": [
+      "2.1"
+    ],
+    "page": 146
+  },
+  {
+    "id": "F-101",
+    "term": "Policy",
+    "definition": "High-level, mandatory statement of management intent. Standards, procedures, and guidelines support it.",
+    "refs": [
+      "2.1"
+    ],
+    "page": 146
+  },
+  {
+    "id": "F-102",
+    "term": "Algorithmic bias",
+    "definition": "Systematic unfair outcomes for some groups produced by an AI system.",
+    "refs": [
+      "2.2"
+    ],
+    "page": 146
+  },
+  {
+    "id": "F-103",
+    "term": "Proxy variable",
+    "definition": "Feature that indirectly encodes a protected attribute, such as postcode standing in for ethnicity.",
+    "refs": [
+      "2.2"
+    ],
+    "page": 146
+  },
+  {
+    "id": "F-104",
+    "term": "Historical bias",
+    "definition": "Bias inherited from past decisions reflected in the training data.",
+    "refs": [
+      "2.2"
+    ],
+    "page": 146
+  },
+  {
+    "id": "F-105",
+    "term": "Representation bias",
+    "definition": "Some groups are under-represented in training data, so the model performs worse for them.",
+    "refs": [
+      "2.2"
+    ],
+    "page": 146
+  },
+  {
+    "id": "F-106",
+    "term": "Demographic parity",
+    "definition": "Fairness measure: positive outcomes occur at equal rates across groups.",
+    "refs": [
+      "2.2"
+    ],
+    "page": 146
+  },
+  {
+    "id": "F-107",
+    "term": "Equal opportunity",
+    "definition": "Fairness measure: true positive rates are equal across groups.",
+    "refs": [
+      "2.2"
+    ],
+    "page": 146
+  },
+  {
+    "id": "F-108",
+    "term": "Equalized odds",
+    "definition": "Fairness measure: both true positive and false positive rates are equal across groups.",
+    "refs": [
+      "2.2"
+    ],
+    "page": 146
+  },
+  {
+    "id": "F-109",
+    "term": "SHAP",
+    "definition": "Explanation method that assigns each feature a contribution to a prediction, based on Shapley values.",
+    "refs": [
+      "2.2"
+    ],
+    "page": 146
+  },
+  {
+    "id": "F-110",
+    "term": "LIME",
+    "definition": "Explanation method that fits a simple local model around one prediction to show which features drove it.",
+    "refs": [
+      "2.2"
+    ],
+    "page": 146
+  },
+  {
+    "id": "F-111",
+    "term": "ALE",
+    "definition": "Annualized loss expectancy: single loss expectancy multiplied by annualized rate of occurrence.",
+    "refs": [
+      "2.3"
+    ],
+    "page": 146
+  },
+  {
+    "id": "F-112",
+    "term": "SLE",
+    "definition": "Single loss expectancy: expected loss from one occurrence, asset value multiplied by exposure factor.",
+    "refs": [
+      "2.3"
+    ],
+    "page": 147
+  },
+  {
+    "id": "F-113",
+    "term": "ARO",
+    "definition": "Annualized rate of occurrence: expected number of occurrences per year.",
+    "refs": [
+      "2.3"
+    ],
+    "page": 147
+  },
+  {
+    "id": "F-114",
+    "term": "DPIA",
+    "definition": "Data protection impact assessment: GDPR assessment required before high-risk processing of personal data.",
+    "refs": [
+      "2.3"
+    ],
+    "page": 147
+  },
+  {
+    "id": "F-115",
+    "term": "FRIA",
+    "definition": "Fundamental rights impact assessment, required of certain deployers of high-risk AI under the EU AI Act.",
+    "refs": [
+      "2.3"
+    ],
+    "page": 147
+  },
+  {
+    "id": "F-116",
+    "term": "Risk tier",
+    "definition": "Category, set by potential harm and degree of autonomy, that decides the approvals and controls an AI system needs.",
+    "refs": [
+      "2.3"
+    ],
+    "page": 147
+  },
+  {
+    "id": "F-117",
+    "term": "Reassessment trigger",
+    "definition": "Event, such as drift or a model change, that requires an AI risk assessment to be repeated.",
+    "refs": [
+      "2.3"
+    ],
+    "page": 147
+  },
+  {
+    "id": "F-118",
+    "term": "Risk transfer",
+    "definition": "Shifting financial impact to another party, such as by insurance or contract. Accountability stays with the organization.",
+    "refs": [
+      "2.3"
+    ],
+    "page": 147
+  },
+  {
+    "id": "F-119",
+    "term": "Blast radius",
+    "definition": "The extent of harm if an AI system fails or is compromised.",
+    "refs": [
+      "2.3"
+    ],
+    "page": 147
+  },
+  {
+    "id": "F-120",
+    "term": "Special category data",
+    "definition": "GDPR personal data needing extra protection, such as health, biometric, and religious data.",
+    "refs": [
+      "2.4"
+    ],
+    "page": 147
+  },
+  {
+    "id": "F-121",
+    "term": "Purpose limitation",
+    "definition": "Personal data collected for one purpose may not be reused for an incompatible purpose.",
+    "refs": [
+      "2.4"
+    ],
+    "page": 147
+  },
+  {
+    "id": "F-122",
+    "term": "Right to erasure",
+    "definition": "GDPR right to have personal data deleted, which can extend to models trained on it.",
+    "refs": [
+      "2.4"
+    ],
+    "page": 147
+  },
+  {
+    "id": "F-123",
+    "term": "TDM opt-out",
+    "definition": "A rights holder's machine-readable reservation against text and data mining of their content.",
+    "refs": [
+      "2.4"
+    ],
+    "page": 147
+  },
+  {
+    "id": "F-124",
+    "term": "Derived data",
+    "definition": "Data produced from other data, such as embeddings or models, which can inherit its obligations.",
+    "refs": [
+      "2.4"
+    ],
+    "page": 147
+  },
+  {
+    "id": "F-125",
+    "term": "SOC 2 Type II",
+    "definition": "Independent report on whether a service organization's controls operated effectively over a period of time.",
+    "refs": [
+      "2.5"
+    ],
+    "page": 147
+  },
+  {
+    "id": "F-126",
+    "term": "SBOM",
+    "definition": "Software bill of materials: inventory of software components and their versions.",
+    "refs": [
+      "2.5"
+    ],
+    "page": 147
+  },
+  {
+    "id": "F-127",
+    "term": "Shared responsibility model",
+    "definition": "Division of security duties between provider and customer, which varies by service model.",
+    "refs": [
+      "2.5"
+    ],
+    "page": 147
+  },
+  {
+    "id": "F-128",
+    "term": "Remote attestation",
+    "definition": "Cryptographic proof that a system is running the expected code in a genuine TEE.",
+    "refs": [
+      "2.5"
+    ],
+    "page": 147
+  },
+  {
+    "id": "F-129",
+    "term": "Kill switch",
+    "definition": "Manual control that stops an AI system at once, held by named people who need no approval to use it.",
+    "refs": [
+      "2.6"
+    ],
+    "page": 147
+  },
+  {
+    "id": "F-130",
+    "term": "Automation bias",
+    "definition": "Tendency of people to over-trust automated output, even when it is wrong.",
+    "refs": [
+      "2.6"
+    ],
+    "page": 147
+  },
+  {
+    "id": "F-131",
+    "term": "Decision log",
+    "definition": "Record of significant AI decisions, overrides, and approvals, with who decided and why.",
+    "refs": [
+      "2.6"
+    ],
+    "page": 147
+  },
+  {
+    "id": "F-132",
+    "term": "CASB",
+    "definition": "Cloud access security broker: monitors and controls use of cloud services. Useful for finding shadow AI.",
+    "refs": [
+      "2.6"
+    ],
+    "page": 147
+  },
+  {
+    "id": "F-133",
+    "term": "AI literacy",
+    "definition": "The knowledge and skills staff need to use AI appropriately. The EU AI Act requires providers and deployers to ensure it.",
+    "refs": [
+      "2.7"
+    ],
+    "page": 147
+  },
+  {
+    "id": "F-134",
+    "term": "Leading indicator",
+    "definition": "Metric that predicts future outcomes, such as training completion or reports of suspicious AI use.",
+    "refs": [
+      "2.7"
+    ],
+    "page": 147
+  },
+  {
+    "id": "F-135",
+    "term": "Gap analysis",
+    "definition": "Comparing current practice against a target framework to find what is missing.",
+    "refs": [
+      "2.7"
+    ],
+    "page": 147
+  },
+  {
+    "id": "F-136",
+    "term": "Data owner",
+    "definition": "Person accountable for a dataset's classification, access, and permitted uses.",
+    "refs": [
+      "3.1"
+    ],
+    "page": 148
+  },
+  {
+    "id": "F-137",
+    "term": "Data steward",
+    "definition": "Manages data quality and day-to-day handling on behalf of the owner.",
+    "refs": [
+      "3.1"
+    ],
+    "page": 148
+  },
+  {
+    "id": "F-138",
+    "term": "Data custodian",
+    "definition": "Operates and protects the systems that store data, under the owner's rules.",
+    "refs": [
+      "3.1"
+    ],
+    "page": 148
+  },
+  {
+    "id": "F-139",
+    "term": "Data controller",
+    "definition": "Under GDPR, decides the purposes and means of processing personal data.",
+    "refs": [
+      "3.1"
+    ],
+    "page": 148
+  },
+  {
+    "id": "F-140",
+    "term": "Data processor",
+    "definition": "Under GDPR, processes personal data on the controller's behalf and instructions.",
+    "refs": [
+      "3.1"
+    ],
+    "page": 148
+  },
+  {
+    "id": "F-141",
+    "term": "Data residency",
+    "definition": "The physical or geographic location where data is stored.",
+    "refs": [
+      "3.1"
+    ],
+    "page": 148
+  },
+  {
+    "id": "F-142",
+    "term": "Data sovereignty",
+    "definition": "Data is subject to the laws of the country where it is located.",
+    "refs": [
+      "3.1"
+    ],
+    "page": 148
+  },
+  {
+    "id": "F-143",
+    "term": "Data localization",
+    "definition": "Legal requirement that data stays within a specific country.",
+    "refs": [
+      "3.1"
+    ],
+    "page": 148
+  },
+  {
+    "id": "F-144",
+    "term": "Data lineage",
+    "definition": "Record of how data moved and changed from its sources to a model.",
+    "refs": [
+      "3.1"
+    ],
+    "page": 148
+  },
+  {
+    "id": "F-145",
+    "term": "Chain of custody",
+    "definition": "Documented record of who handled data or evidence, when, and how, proving its integrity.",
+    "refs": [
+      "3.1"
+    ],
+    "page": 148
+  },
+  {
+    "id": "F-146",
+    "term": "Privacy by Design",
+    "definition": "Building privacy into systems from the start rather than adding it later.",
+    "refs": [
+      "3.2"
+    ],
+    "page": 148
+  },
+  {
+    "id": "F-147",
+    "term": "Privacy by default",
+    "definition": "The most privacy-protective settings apply automatically, without user action.",
+    "refs": [
+      "3.2"
+    ],
+    "page": 148
+  },
+  {
+    "id": "F-148",
+    "term": "Anonymization",
+    "definition": "Irreversibly removing the ability to identify individuals. Truly anonymous data falls outside GDPR.",
+    "refs": [
+      "3.2"
+    ],
+    "page": 148
+  },
+  {
+    "id": "F-149",
+    "term": "Pseudonymization",
+    "definition": "Replacing identifiers so data needs separate, protected information to be linked to a person. It is still personal data.",
+    "refs": [
+      "3.2"
+    ],
+    "page": 148
+  },
+  {
+    "id": "F-150",
+    "term": "Differential privacy",
+    "definition": "Mathematical guarantee that adding calibrated noise limits how much any one person's data affects a result.",
+    "refs": [
+      "3.2"
+    ],
+    "page": 148
+  },
+  {
+    "id": "F-151",
+    "term": "Epsilon",
+    "definition": "Differential privacy parameter. Smaller epsilon means more noise, stronger privacy, and less accuracy.",
+    "refs": [
+      "3.2"
+    ],
+    "page": 148
+  },
+  {
+    "id": "F-152",
+    "term": "Privacy budget",
+    "definition": "Total epsilon allowed across all queries or releases before privacy loss becomes unacceptable.",
+    "refs": [
+      "3.2"
+    ],
+    "page": 148
+  },
+  {
+    "id": "F-153",
+    "term": "DP-SGD",
+    "definition": "Differentially private stochastic gradient descent: clips and adds noise to gradients during training.",
+    "refs": [
+      "3.2"
+    ],
+    "page": 148
+  },
+  {
+    "id": "F-154",
+    "term": "Label flipping",
+    "definition": "Poisoning by changing training labels, such as marking damaged equipment as undamaged.",
+    "refs": [
+      "3.3"
+    ],
+    "page": 148
+  },
+  {
+    "id": "F-155",
+    "term": "Consensus labeling",
+    "definition": "Several labelers label the same item, and disagreements are reviewed.",
+    "refs": [
+      "3.3"
+    ],
+    "page": 148
+  },
+  {
+    "id": "F-156",
+    "term": "Gold questions",
+    "definition": "Items with known answers mixed into labeling work to measure each labeler's accuracy.",
+    "refs": [
+      "3.3"
+    ],
+    "page": 148
+  },
+  {
+    "id": "F-157",
+    "term": "Dataset pinning",
+    "definition": "Referencing an exact dataset version by hash, so training cannot silently use changed data.",
+    "refs": [
+      "3.3"
+    ],
+    "page": 148
+  },
+  {
+    "id": "F-158",
+    "term": "Envelope encryption",
+    "definition": "Data is encrypted with a data key, which is itself encrypted with a master key held in a KMS or HSM.",
+    "refs": [
+      "3.4"
+    ],
+    "page": 148
+  },
+  {
+    "id": "F-159",
+    "term": "HSM",
+    "definition": "Hardware security module: tamper-resistant device that generates and protects cryptographic keys.",
+    "refs": [
+      "3.4"
+    ],
+    "page": 148
+  },
+  {
+    "id": "F-160",
+    "term": "BYOK",
+    "definition": "Bring your own key: the customer generates and supplies the keys a cloud provider uses.",
+    "refs": [
+      "3.4"
+    ],
+    "page": 149
+  },
+  {
+    "id": "F-161",
+    "term": "HYOK",
+    "definition": "Hold your own key: the customer keeps keys outside the provider, which never holds them.",
+    "refs": [
+      "3.4"
+    ],
+    "page": 149
+  },
+  {
+    "id": "F-162",
+    "term": "Homomorphic encryption",
+    "definition": "Computing on encrypted data without decrypting it.",
+    "refs": [
+      "3.4"
+    ],
+    "page": 149
+  },
+  {
+    "id": "F-163",
+    "term": "Secure multi-party computation",
+    "definition": "Several parties jointly compute a result without revealing their inputs to each other.",
+    "refs": [
+      "3.4"
+    ],
+    "page": 149
+  },
+  {
+    "id": "F-164",
+    "term": "Federated learning",
+    "definition": "Training across sites or devices where data stays local and only model updates are shared.",
+    "refs": [
+      "3.4"
+    ],
+    "page": 149
+  },
+  {
+    "id": "F-165",
+    "term": "DLP",
+    "definition": "Data loss prevention: detects and blocks sensitive data leaving approved boundaries.",
+    "refs": [
+      "3.4"
+    ],
+    "page": 149
+  },
+  {
+    "id": "F-166",
+    "term": "Cryptographic erase",
+    "definition": "Sanitizing encrypted media by destroying its keys, making the data unrecoverable.",
+    "refs": [
+      "3.4"
+    ],
+    "page": 149
+  },
+  {
+    "id": "F-167",
+    "term": "NIST SP 800-88",
+    "definition": "Media sanitization guideline defining three levels: clear, purge, and destroy.",
+    "refs": [
+      "3.4"
+    ],
+    "page": 149
+  },
+  {
+    "id": "F-168",
+    "term": "Model card",
+    "definition": "Document describing a model's purpose, training data, performance, limitations, and intended use.",
+    "refs": [
+      "3.5"
+    ],
+    "page": 149
+  },
+  {
+    "id": "F-169",
+    "term": "Datasheet for datasets",
+    "definition": "Document describing a dataset's origin, composition, collection method, and recommended uses.",
+    "refs": [
+      "3.5"
+    ],
+    "page": 149
+  },
+  {
+    "id": "F-170",
+    "term": "Model registry",
+    "definition": "Controlled store of approved, signed model versions with metadata. Production loads models only from it.",
+    "refs": [
+      "3.5"
+    ],
+    "page": 149
+  },
+  {
+    "id": "F-171",
+    "term": "Canary deployment",
+    "definition": "Releasing a change to a small share of users or traffic first, with rollback if problems appear.",
+    "refs": [
+      "3.5"
+    ],
+    "page": 149
+  },
+  {
+    "id": "F-172",
+    "term": "Model extraction",
+    "definition": "Copying a model's behavior by querying it systematically and training a substitute model.",
+    "refs": [
+      "3.6"
+    ],
+    "page": 149
+  },
+  {
+    "id": "F-173",
+    "term": "Membership inference",
+    "definition": "Determining whether a specific record was in a model's training data.",
+    "refs": [
+      "3.6"
+    ],
+    "page": 149
+  },
+  {
+    "id": "F-174",
+    "term": "Model watermarking",
+    "definition": "Embedding a hidden, verifiable mark in a model or its outputs to prove ownership. It does not prevent theft.",
+    "refs": [
+      "3.6"
+    ],
+    "page": 149
+  },
+  {
+    "id": "F-175",
+    "term": "Model fingerprinting",
+    "definition": "Identifying a model from its characteristic behavior, without modifying the model.",
+    "refs": [
+      "3.6"
+    ],
+    "page": 149
+  },
+  {
+    "id": "F-176",
+    "term": "Graceful degradation",
+    "definition": "Continuing a reduced but safe service when an AI component fails or is switched off.",
+    "refs": [
+      "3.6"
+    ],
+    "page": 149
+  },
+  {
+    "id": "F-177",
+    "term": "Pickle",
+    "definition": "Python serialization format that can run arbitrary code when loaded. Unsafe for untrusted models.",
+    "refs": [
+      "3.7"
+    ],
+    "page": 149
+  },
+  {
+    "id": "F-178",
+    "term": "Typosquatting",
+    "definition": "Publishing malicious packages or models under names similar to popular ones.",
+    "refs": [
+      "3.7"
+    ],
+    "page": 149
+  },
+  {
+    "id": "F-179",
+    "term": "Pretrained model",
+    "definition": "Model already trained by someone else, inheriting their data, design choices, and possible flaws.",
+    "refs": [
+      "3.7"
+    ],
+    "page": 149
+  },
+  {
+    "id": "F-180",
+    "term": "Trust boundary",
+    "definition": "Point where data or control passes between components with different levels of trust.",
+    "refs": [
+      "4.1"
+    ],
+    "page": 150
+  },
+  {
+    "id": "F-181",
+    "term": "Defense in depth",
+    "definition": "Multiple independent layers of controls, so that one failure does not lead to compromise.",
+    "refs": [
+      "4.1"
+    ],
+    "page": 150
+  },
+  {
+    "id": "F-182",
+    "term": "Secure defaults",
+    "definition": "Systems ship in their most secure configuration.",
+    "refs": [
+      "4.1"
+    ],
+    "page": 150
+  },
+  {
+    "id": "F-183",
+    "term": "Build versus buy",
+    "definition": "Choosing whether to develop, self-host, or procure an AI capability, each with different control and responsibility.",
+    "refs": [
+      "4.1"
+    ],
+    "page": 150
+  },
+  {
+    "id": "F-184",
+    "term": "Sandboxing",
+    "definition": "Running code or tools in an isolated environment that limits what they can affect.",
+    "refs": [
+      "4.2"
+    ],
+    "page": 150
+  },
+  {
+    "id": "F-185",
+    "term": "Multi-Instance GPU (MIG)",
+    "definition": "Hardware partitioning of one GPU into isolated instances with dedicated memory and compute.",
+    "refs": [
+      "4.2"
+    ],
+    "page": 150
+  },
+  {
+    "id": "F-186",
+    "term": "MicroVM",
+    "definition": "Lightweight virtual machine that gives strong isolation with fast startup.",
+    "refs": [
+      "4.2"
+    ],
+    "page": 150
+  },
+  {
+    "id": "F-187",
+    "term": "Compute throttling",
+    "definition": "Limiting the compute or tokens a user or agent may consume.",
+    "refs": [
+      "4.2"
+    ],
+    "page": 150
+  },
+  {
+    "id": "F-188",
+    "term": "CIS Benchmarks",
+    "definition": "Consensus secure configuration guides published by the Center for Internet Security.",
+    "refs": [
+      "4.2"
+    ],
+    "page": 150
+  },
+  {
+    "id": "F-189",
+    "term": "Clean agent fire suppression",
+    "definition": "Gas-based fire suppression that leaves no residue, protecting electronic equipment.",
+    "refs": [
+      "4.2"
+    ],
+    "page": 150
+  },
+  {
+    "id": "F-190",
+    "term": "MLOps",
+    "definition": "Practices and pipelines for building, deploying, and operating ML models reliably.",
+    "refs": [
+      "4.3"
+    ],
+    "page": 150
+  },
+  {
+    "id": "F-191",
+    "term": "LLMOps",
+    "definition": "MLOps adapted for LLM applications, covering prompts, retrieval, evaluation, and guardrails.",
+    "refs": [
+      "4.3"
+    ],
+    "page": 150
+  },
+  {
+    "id": "F-192",
+    "term": "SLSA",
+    "definition": "Supply-chain Levels for Software Artifacts: framework for build integrity and provenance.",
+    "refs": [
+      "4.3"
+    ],
+    "page": 150
+  },
+  {
+    "id": "F-193",
+    "term": "Build provenance",
+    "definition": "Verifiable record of how, where, and from what an artifact was built.",
+    "refs": [
+      "4.3"
+    ],
+    "page": 150
+  },
+  {
+    "id": "F-194",
+    "term": "Policy as code",
+    "definition": "Rules written as machine-checkable code and enforced automatically in pipelines.",
+    "refs": [
+      "4.3"
+    ],
+    "page": 150
+  },
+  {
+    "id": "F-195",
+    "term": "Approximate unlearning",
+    "definition": "Adjusting weights to reduce a record's influence without full retraining. Faster, but less certain.",
+    "refs": [
+      "4.3"
+    ],
+    "page": 150
+  },
+  {
+    "id": "F-196",
+    "term": "Prompt sanitization",
+    "definition": "Cleaning or neutralizing inputs before they reach an LLM, such as removing hidden text.",
+    "refs": [
+      "4.4"
+    ],
+    "page": 150
+  },
+  {
+    "id": "F-197",
+    "term": "Structured outputs",
+    "definition": "Constraining an LLM to a defined schema so outputs can be validated before use.",
+    "refs": [
+      "4.4"
+    ],
+    "page": 150
+  },
+  {
+    "id": "F-198",
+    "term": "Fail closed",
+    "definition": "On failure, a control blocks or stops service rather than letting traffic through.",
+    "refs": [
+      "4.4"
+    ],
+    "page": 150
+  },
+  {
+    "id": "F-199",
+    "term": "Fail open",
+    "definition": "On failure, a control lets traffic continue. Risky for security controls.",
+    "refs": [
+      "4.4"
+    ],
+    "page": 150
+  },
+  {
+    "id": "F-200",
+    "term": "Stress testing",
+    "definition": "Testing beyond expected load to find breaking points and how the system fails.",
+    "refs": [
+      "4.4"
+    ],
+    "page": 150
+  },
+  {
+    "id": "F-201",
+    "term": "Workload identity",
+    "definition": "Cryptographic identity issued to software rather than people, used for authentication between services.",
+    "refs": [
+      "4.5"
+    ],
+    "page": 150
+  },
+  {
+    "id": "F-202",
+    "term": "SPIFFE",
+    "definition": "Open standard for issuing and verifying workload identities across environments.",
+    "refs": [
+      "4.5"
+    ],
+    "page": 150
+  },
+  {
+    "id": "F-203",
+    "term": "Non-repudiation",
+    "definition": "Assurance that an actor cannot deny an action, usually through signed logs.",
+    "refs": [
+      "4.5"
+    ],
+    "page": 150
+  },
+  {
+    "id": "F-204",
+    "term": "OAuth 2.0 client credentials",
+    "definition": "Grant in which a service authenticates as itself, with no user involved.",
+    "refs": [
+      "4.5"
+    ],
+    "page": 151
+  },
+  {
+    "id": "F-205",
+    "term": "Token exchange (RFC 8693)",
+    "definition": "OAuth standard for swapping one token for another, used to create delegated tokens.",
+    "refs": [
+      "4.5"
+    ],
+    "page": 151
+  },
+  {
+    "id": "F-206",
+    "term": "Mutual TLS",
+    "definition": "Both client and server authenticate each other with certificates.",
+    "refs": [
+      "4.5"
+    ],
+    "page": 151
+  },
+  {
+    "id": "F-207",
+    "term": "Sender-constrained token",
+    "definition": "Token bound to a key or certificate, so a stolen copy cannot be used by anyone else.",
+    "refs": [
+      "4.5"
+    ],
+    "page": 151
+  },
+  {
+    "id": "F-208",
+    "term": "Phishing-resistant MFA",
+    "definition": "Authentication that cannot be relayed by phishing, such as FIDO2 security keys.",
+    "refs": [
+      "4.5"
+    ],
+    "page": 151
+  },
+  {
+    "id": "F-209",
+    "term": "Dynamic secrets",
+    "definition": "Credentials generated on demand with short lifetimes, then revoked automatically.",
+    "refs": [
+      "4.5"
+    ],
+    "page": 151
+  },
+  {
+    "id": "F-210",
+    "term": "OIDC",
+    "definition": "OpenID Connect: identity layer on top of OAuth 2.0, used for single sign-on.",
+    "refs": [
+      "4.5"
+    ],
+    "page": 151
+  },
+  {
+    "id": "F-211",
+    "term": "SAML 2.0",
+    "definition": "XML-based standard for exchanging authentication assertions for single sign-on.",
+    "refs": [
+      "4.5"
+    ],
+    "page": 151
+  },
+  {
+    "id": "F-212",
+    "term": "Principle of least privilege",
+    "definition": "Grant only the minimum access needed for the task, for people and agents alike.",
+    "refs": [
+      "4.6"
+    ],
+    "page": 151
+  },
+  {
+    "id": "F-213",
+    "term": "Separation of duties",
+    "definition": "Splitting critical tasks so that no single person or agent controls them from end to end.",
+    "refs": [
+      "4.6"
+    ],
+    "page": 151
+  },
+  {
+    "id": "F-214",
+    "term": "RBAC",
+    "definition": "Role-based access control: permissions assigned by role.",
+    "refs": [
+      "4.6"
+    ],
+    "page": 151
+  },
+  {
+    "id": "F-215",
+    "term": "ABAC",
+    "definition": "Attribute-based access control: decisions based on attributes of the user, resource, and context.",
+    "refs": [
+      "4.6"
+    ],
+    "page": 151
+  },
+  {
+    "id": "F-216",
+    "term": "PBAC",
+    "definition": "Either policy-based access control (central policies) or purpose-based access control (declared purpose). Check which the question means.",
+    "refs": [
+      "4.6"
+    ],
+    "page": 151
+  },
+  {
+    "id": "F-217",
+    "term": "Just-in-time access",
+    "definition": "Privileges granted only when needed and removed automatically afterward.",
+    "refs": [
+      "4.6"
+    ],
+    "page": 151
+  },
+  {
+    "id": "F-218",
+    "term": "Confused deputy",
+    "definition": "Privileged component tricked into misusing its authority on behalf of a less privileged party.",
+    "refs": [
+      "4.6"
+    ],
+    "page": 151
+  },
+  {
+    "id": "F-219",
+    "term": "Egress limits",
+    "definition": "Restrictions on where a system or agent can send data or open connections.",
+    "refs": [
+      "4.6"
+    ],
+    "page": 151
+  },
+  {
+    "id": "F-220",
+    "term": "Lateral movement",
+    "definition": "An attacker moving from one compromised system to others.",
+    "refs": [
+      "4.6"
+    ],
+    "page": 151
+  },
+  {
+    "id": "F-221",
+    "term": "Orphaned identity",
+    "definition": "Account or credential with no current owner, often left behind when staff or projects end.",
+    "refs": [
+      "4.7"
+    ],
+    "page": 151
+  },
+  {
+    "id": "F-222",
+    "term": "Deprovisioning",
+    "definition": "Removing accounts, keys, and access when they are no longer needed.",
+    "refs": [
+      "4.7"
+    ],
+    "page": 151
+  },
+  {
+    "id": "F-223",
+    "term": "Access review",
+    "definition": "Periodic check by owners that each identity's access is still needed and appropriate.",
+    "refs": [
+      "4.7"
+    ],
+    "page": 151
+  },
+  {
+    "id": "F-224",
+    "term": "Token accounting",
+    "definition": "Tracking token use per identity to detect abuse and control cost.",
+    "refs": [
+      "4.7"
+    ],
+    "page": 151
+  },
+  {
+    "id": "F-225",
+    "term": "Playbook",
+    "definition": "Overall response plan for a type of incident: roles, decisions, and escalation.",
+    "refs": [
+      "5.1"
+    ],
+    "page": 152
+  },
+  {
+    "id": "F-226",
+    "term": "Runbook",
+    "definition": "Step-by-step technical instructions for a specific operational task.",
+    "refs": [
+      "5.1"
+    ],
+    "page": 152
+  },
+  {
+    "id": "F-227",
+    "term": "Tabletop exercise",
+    "definition": "Discussion-based rehearsal of an incident scenario, used to find gaps before a real incident.",
+    "refs": [
+      "5.1"
+    ],
+    "page": 152
+  },
+  {
+    "id": "F-228",
+    "term": "Break-glass access",
+    "definition": "Emergency access that bypasses normal controls, logged, time-limited, and reviewed afterward.",
+    "refs": [
+      "5.1"
+    ],
+    "page": 152
+  },
+  {
+    "id": "F-229",
+    "term": "Human override baseline",
+    "definition": "Normal rate at which reviewers reject or change AI output. A sustained rise signals drift or manipulation.",
+    "refs": [
+      "5.1"
+    ],
+    "page": 152
+  },
+  {
+    "id": "F-230",
+    "term": "Reject rate threshold",
+    "definition": "Normal rate at which guardrails block inputs or outputs. A spike triggers investigation.",
+    "refs": [
+      "5.1"
+    ],
+    "page": 152
+  },
+  {
+    "id": "F-231",
+    "term": "Configuration drift",
+    "definition": "Unapproved difference between live configuration and the approved baseline.",
+    "refs": [
+      "5.1"
+    ],
+    "page": 152
+  },
+  {
+    "id": "F-232",
+    "term": "AI telemetry",
+    "definition": "Data describing an AI system's inputs, outputs, retrieval, tool calls, and resource use.",
+    "refs": [
+      "5.2"
+    ],
+    "page": 152
+  },
+  {
+    "id": "F-233",
+    "term": "SIEM",
+    "definition": "Security information and event management: central collection and correlation of security events.",
+    "refs": [
+      "5.2"
+    ],
+    "page": 152
+  },
+  {
+    "id": "F-234",
+    "term": "SOAR",
+    "definition": "Security orchestration, automation, and response: automated execution of agreed response steps.",
+    "refs": [
+      "5.2"
+    ],
+    "page": 152
+  },
+  {
+    "id": "F-235",
+    "term": "Log integrity",
+    "definition": "Assurance that logs have not been altered, through hashing, signing, and write-once storage.",
+    "refs": [
+      "5.2"
+    ],
+    "page": 152
+  },
+  {
+    "id": "F-236",
+    "term": "Telemetry masking",
+    "definition": "Replacing personal data in logs with tokens or keyed hashes before storage.",
+    "refs": [
+      "5.2"
+    ],
+    "page": 152
+  },
+  {
+    "id": "F-237",
+    "term": "Retrieval record",
+    "definition": "Log of which document chunks were used for an answer. It links bad output to its source.",
+    "refs": [
+      "5.2"
+    ],
+    "page": 152
+  },
+  {
+    "id": "F-238",
+    "term": "UEBA",
+    "definition": "User and entity behavior analytics: detecting deviations from learned normal behavior.",
+    "refs": [
+      "5.3"
+    ],
+    "page": 152
+  },
+  {
+    "id": "F-239",
+    "term": "Runtime threat detection",
+    "definition": "Detecting attacks against an AI system while it is operating.",
+    "refs": [
+      "5.3"
+    ],
+    "page": 152
+  },
+  {
+    "id": "F-240",
+    "term": "Tool execution anomaly",
+    "definition": "Tool call that is unusual in its timing, parameters, sequence, or result.",
+    "refs": [
+      "5.3"
+    ],
+    "page": 152
+  },
+  {
+    "id": "F-241",
+    "term": "Secret exposure",
+    "definition": "Keys, tokens, or passwords appearing in AI outputs or logs.",
+    "refs": [
+      "5.3"
+    ],
+    "page": 152
+  },
+  {
+    "id": "F-242",
+    "term": "Vulnerability register",
+    "definition": "Record of known weaknesses, affected systems, owners, and treatments, including AI weaknesses without a CVE.",
+    "refs": [
+      "5.4"
+    ],
+    "page": 152
+  },
+  {
+    "id": "F-243",
+    "term": "CVSS",
+    "definition": "Common Vulnerability Scoring System: rates technical severity, not organizational risk.",
+    "refs": [
+      "5.4"
+    ],
+    "page": 152
+  },
+  {
+    "id": "F-244",
+    "term": "Reachability",
+    "definition": "Whether a vulnerable component is actually used in a way an attacker can reach.",
+    "refs": [
+      "5.4"
+    ],
+    "page": 152
+  },
+  {
+    "id": "F-245",
+    "term": "Compensating control",
+    "definition": "Alternative control that reduces risk when the primary control is not possible.",
+    "refs": [
+      "5.4"
+    ],
+    "page": 152
+  },
+  {
+    "id": "F-246",
+    "term": "Posture metric",
+    "definition": "Measure of security condition over time, such as mean time to patch.",
+    "refs": [
+      "5.4"
+    ],
+    "page": 152
+  },
+  {
+    "id": "F-247",
+    "term": "Triage taxonomy",
+    "definition": "Shared set of incident categories that guides the first response.",
+    "refs": [
+      "5.5"
+    ],
+    "page": 152
+  },
+  {
+    "id": "F-248",
+    "term": "Containment",
+    "definition": "Actions that stop an incident from spreading or causing more harm.",
+    "refs": [
+      "5.5"
+    ],
+    "page": 152
+  },
+  {
+    "id": "F-249",
+    "term": "Agent termination",
+    "definition": "Stopping an agent's running tasks and revoking its tokens, not just hiding its interface.",
+    "refs": [
+      "5.5"
+    ],
+    "page": 153
+  },
+  {
+    "id": "F-250",
+    "term": "Pipeline suspension",
+    "definition": "Pausing data, training, or deployment flows that could spread an incident.",
+    "refs": [
+      "5.5"
+    ],
+    "page": 153
+  },
+  {
+    "id": "F-251",
+    "term": "Evidence preservation",
+    "definition": "Capturing artifacts, including knowledge base snapshots, in a verifiable state before anything is changed.",
+    "refs": [
+      "5.5"
+    ],
+    "page": 153
+  },
+  {
+    "id": "F-252",
+    "term": "Kill chain reconstruction",
+    "definition": "Rebuilding the attacker's steps and marking where controls failed or held.",
+    "refs": [
+      "5.6"
+    ],
+    "page": 153
+  },
+  {
+    "id": "F-253",
+    "term": "Root cause analysis (RCA)",
+    "definition": "Identifying the underlying conditions that allowed an incident, not someone to blame.",
+    "refs": [
+      "5.6"
+    ],
+    "page": 153
+  },
+  {
+    "id": "F-254",
+    "term": "Attribution",
+    "definition": "Identifying who was behind an attack, stated with a confidence level.",
+    "refs": [
+      "5.6"
+    ],
+    "page": 153
+  },
+  {
+    "id": "F-255",
+    "term": "Eradication",
+    "definition": "Removing the cause of an incident and closing the weaknesses it used.",
+    "refs": [
+      "5.6"
+    ],
+    "page": 153
+  },
+  {
+    "id": "F-256",
+    "term": "Safety regression testing",
+    "definition": "Retesting a changed AI system to confirm that nothing which worked before is now broken or unsafe.",
+    "refs": [
+      "5.6"
+    ],
+    "page": 153
+  },
+  {
+    "id": "F-257",
+    "term": "Trusted rollback",
+    "definition": "Redeploying the last signed, approved version from the registry.",
+    "refs": [
+      "5.7"
+    ],
+    "page": 153
+  },
+  {
+    "id": "F-258",
+    "term": "Clean checkpoint restoration",
+    "definition": "Resuming training from a checkpoint created before bad data entered.",
+    "refs": [
+      "5.7"
+    ],
+    "page": 153
+  },
+  {
+    "id": "F-259",
+    "term": "Vector store recovery",
+    "definition": "Restoring a clean knowledge base snapshot, or rebuilding the index from verified source documents.",
+    "refs": [
+      "5.7"
+    ],
+    "page": 153
+  },
+  {
+    "id": "F-260",
+    "term": "RTO",
+    "definition": "Recovery time objective: maximum acceptable time to restore a service.",
+    "refs": [
+      "5.7"
+    ],
+    "page": 153
+  },
+  {
+    "id": "F-261",
+    "term": "RPO",
+    "definition": "Recovery point objective: maximum acceptable data loss, measured in time.",
+    "refs": [
+      "5.7"
+    ],
+    "page": 153
+  },
+  {
+    "id": "F-262",
+    "term": "Dependency mapping",
+    "definition": "Identifying everything an AI system needs in order to run, each with recovery objectives.",
+    "refs": [
+      "5.7"
+    ],
+    "page": 153
+  },
+  {
+    "id": "F-263",
+    "term": "Post-incident review",
+    "definition": "Blameless review that turns an incident into owned, dated improvements.",
+    "refs": [
+      "5.7"
+    ],
+    "page": 153
+  },
+  {
+    "id": "F-264",
+    "term": "TTP register",
+    "definition": "Record of attacker tactics, techniques, and procedures seen, used to build detections and tests.",
+    "refs": [
+      "5.7"
+    ],
+    "page": 153
+  },
+  {
+    "id": "F-265",
+    "term": "Secure decommissioning",
+    "definition": "Retiring an AI system: removing endpoints and identities, erasing weights and data, and updating records.",
+    "refs": [
+      "5.7"
+    ],
+    "page": 153
+  },
+  {
+    "id": "F-266",
+    "term": "STRIDE",
+    "definition": "Threat categories: spoofing, tampering, repudiation, information disclosure, denial of service, and elevation of privilege. Applied per element.",
+    "refs": [
+      "6.1"
+    ],
+    "page": 154
+  },
+  {
+    "id": "F-267",
+    "term": "PASTA",
+    "definition": "Process for Attack Simulation and Threat Analysis: seven-stage, risk-centric threat modeling that ties threats to business impact.",
+    "refs": [
+      "6.1"
+    ],
+    "page": 154
+  },
+  {
+    "id": "F-268",
+    "term": "Threat model",
+    "definition": "Structured analysis of what can go wrong, how, and which controls address it. Kept current after changes and incidents.",
+    "refs": [
+      "6.1"
+    ],
+    "page": 154
+  },
+  {
+    "id": "F-269",
+    "term": "Non-human threat actor",
+    "definition": "Compromised or malicious agent, bot, or automated tool acting against a system.",
+    "refs": [
+      "6.1"
+    ],
+    "page": 154
+  },
+  {
+    "id": "F-270",
+    "term": "Insider threat",
+    "definition": "Risk from people with legitimate access, whether malicious or negligent.",
+    "refs": [
+      "6.1"
+    ],
+    "page": 154
+  },
+  {
+    "id": "F-271",
+    "term": "Compute exhaustion",
+    "definition": "Sending inputs that are costly to process in order to deny service.",
+    "refs": [
+      "6.1"
+    ],
+    "page": 154
+  },
+  {
+    "id": "F-272",
+    "term": "Threat intelligence",
+    "definition": "Information about adversaries and their methods, used to update defenses and threat models.",
+    "refs": [
+      "6.1"
+    ],
+    "page": 154
+  },
+  {
+    "id": "F-273",
+    "term": "AIDLC",
+    "definition": "Secure AI development lifecycle: security built into every stage, from requirements to retirement.",
+    "refs": [
+      "6.2"
+    ],
+    "page": 154
+  },
+  {
+    "id": "F-274",
+    "term": "Environment separation",
+    "definition": "Development, test, staging, and production kept apart, with separate identities and data.",
+    "refs": [
+      "6.2"
+    ],
+    "page": 154
+  },
+  {
+    "id": "F-275",
+    "term": "Shadow deployment",
+    "definition": "Running a new version on live inputs without showing its outputs, to compare behavior.",
+    "refs": [
+      "6.2"
+    ],
+    "page": 154
+  },
+  {
+    "id": "F-276",
+    "term": "Staged rollout",
+    "definition": "Releasing a change progressively, such as shadow, canary, expanded, then full.",
+    "refs": [
+      "6.2"
+    ],
+    "page": 154
+  },
+  {
+    "id": "F-277",
+    "term": "Rollback trigger",
+    "definition": "Metric threshold, defined before release, that reverts a change when crossed.",
+    "refs": [
+      "6.2"
+    ],
+    "page": 154
+  },
+  {
+    "id": "F-278",
+    "term": "Due diligence",
+    "definition": "Assessing a vendor's security and practices before signing a contract.",
+    "refs": [
+      "6.3"
+    ],
+    "page": 154
+  },
+  {
+    "id": "F-279",
+    "term": "SOC 2 Type I",
+    "definition": "Report on the design of controls at a single point in time, not on how they operated.",
+    "refs": [
+      "6.3"
+    ],
+    "page": 154
+  },
+  {
+    "id": "F-280",
+    "term": "Certificate scope",
+    "definition": "The products, sites, and processes that an audit or certification actually covers.",
+    "refs": [
+      "6.3"
+    ],
+    "page": 154
+  },
+  {
+    "id": "F-281",
+    "term": "Pedigree",
+    "definition": "Origin and history of an AI artifact: who made it, from what, and how.",
+    "refs": [
+      "6.3"
+    ],
+    "page": 154
+  },
+  {
+    "id": "F-282",
+    "term": "Provenance verification",
+    "definition": "Proving an artifact's origin and integrity with hashes and digital signatures.",
+    "refs": [
+      "6.3"
+    ],
+    "page": 154
+  },
+  {
+    "id": "F-283",
+    "term": "Cryptographic hash",
+    "definition": "Fixed-length fingerprint of data. Any change gives a different hash. Proves integrity, not origin.",
+    "refs": [
+      "6.3"
+    ],
+    "page": 154
+  },
+  {
+    "id": "F-284",
+    "term": "Digital signature",
+    "definition": "Cryptographic proof of who published an artifact and that it is unchanged, provided the signing key is trusted.",
+    "refs": [
+      "6.3"
+    ],
+    "page": 154
+  },
+  {
+    "id": "F-285",
+    "term": "Indemnity",
+    "definition": "Contractual promise to cover losses from specified claims, such as training data infringement.",
+    "refs": [
+      "6.3"
+    ],
+    "page": 154
+  },
+  {
+    "id": "F-286",
+    "term": "Red teaming",
+    "definition": "Simulating realistic adversaries to test whether defenses hold.",
+    "refs": [
+      "6.4"
+    ],
+    "page": 154
+  },
+  {
+    "id": "F-287",
+    "term": "Rules of engagement",
+    "definition": "Written limits on what testers may do, where, when, and how to stop.",
+    "refs": [
+      "6.4"
+    ],
+    "page": 154
+  },
+  {
+    "id": "F-288",
+    "term": "Stop condition",
+    "definition": "Event during a test that requires testers to halt at once and report.",
+    "refs": [
+      "6.4"
+    ],
+    "page": 154
+  },
+  {
+    "id": "F-289",
+    "term": "Attack success rate",
+    "definition": "Share of repeated attempts in which an attack works. Needed because AI is non-deterministic.",
+    "refs": [
+      "6.4"
+    ],
+    "page": 155
+  },
+  {
+    "id": "F-290",
+    "term": "Purple teaming",
+    "definition": "Attackers and defenders working together, so detections improve during the test.",
+    "refs": [
+      "6.4"
+    ],
+    "page": 155
+  },
+  {
+    "id": "F-291",
+    "term": "Exploitability",
+    "definition": "How easily a weakness can be used, and the access or skill it requires.",
+    "refs": [
+      "6.5"
+    ],
+    "page": 155
+  },
+  {
+    "id": "F-292",
+    "term": "Reproducibility",
+    "definition": "Whether, and how often, a finding recurs when the same steps are repeated.",
+    "refs": [
+      "6.5"
+    ],
+    "page": 155
+  },
+  {
+    "id": "F-293",
+    "term": "Model limitation",
+    "definition": "Inherent model weakness, such as hallucination, that occurs without an attacker.",
+    "refs": [
+      "6.5"
+    ],
+    "page": 155
+  },
+  {
+    "id": "F-294",
+    "term": "Security vulnerability (AI)",
+    "definition": "Weakness that an attacker can cause or exploit, or that breaks a security control.",
+    "refs": [
+      "6.5"
+    ],
+    "page": 155
+  },
+  {
+    "id": "F-295",
+    "term": "Adversarial training",
+    "definition": "Training a model on adversarial examples to make it more robust against them.",
+    "refs": [
+      "6.6"
+    ],
+    "page": 155
+  },
+  {
+    "id": "F-296",
+    "term": "Mitigation validation",
+    "definition": "Proving through retesting that a fix works and has not broken anything else.",
+    "refs": [
+      "6.6"
+    ],
+    "page": 155
+  },
+  {
+    "id": "F-297",
+    "term": "Residual risk",
+    "definition": "Risk remaining after mitigations, formally accepted and monitored by an accountable owner.",
+    "refs": [
+      "6.6"
+    ],
+    "page": 155
+  },
+  {
+    "id": "F-298",
+    "term": "Rate limiting",
+    "definition": "Per-identity limits on queries, tokens, or tool calls, to curb extraction, exhaustion, and abuse.",
+    "refs": [
+      "6.6"
+    ],
+    "page": 155
+  },
+  {
+    "id": "F-299",
+    "term": "Data validation",
+    "definition": "Checking data against schemas, ranges, and expected patterns before use, to catch poisoning and errors.",
+    "refs": [
+      "6.6"
+    ],
+    "page": 155
+  }
+]

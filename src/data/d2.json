@@ -1,0 +1,632 @@
+[
+  {
+    "ref": "2.1",
+    "title": "Governance, frameworks, and policies",
+    "book": 30,
+    "slide": 72,
+    "brief": "The CEO wants to know which rules apply to Velu, who owns its risk and what every AI team must do. Victor has an inventory but needs authority to act on it.",
+    "lesson": [
+      {
+        "title": "Match the goal",
+        "text": "The guide associates the EU AI Act with risk tiers and GDPR with personal data. Its timeline places Annex III high-risk duties on 2 December 2027. NIST AI RMF guides voluntary risk work. ISO/IEC 42001 supports AI management system certification."
+      },
+      {
+        "title": "Make rules usable",
+        "text": "A policy sets intent. A standard specifies measurable requirements. A procedure gives repeatable steps. A guideline offers advice. In the NIST framework, Govern runs through Map, Measure and Manage."
+      },
+      {
+        "title": "Record each use",
+        "text": "Track purpose, owner, version, data, tier, oversight and status. Include AI features inside purchased software. A charter states who sits on the governance body and what it can decide."
+      }
+    ],
+    "trap": "The guide distinguishes a provider that develops or markets a system from a deployer that uses it. Read which role the question assigns.",
+    "decision": {
+      "prompt": "Which proposal gives the company both a common AI policy and a body empowered to oversee it?",
+      "options": [
+        "Ask data science to publish suggested practices without delegated authority",
+        "Have the board approve the policy and give a council authority through a charter",
+        "Have each vendor supply its own internal policy to the business units"
+      ],
+      "answer": 1,
+      "reason": "The board approved Victor’s policy and charter. The COO chaired the council and took executive accountability, with Victor serving as AI security lead.",
+      "page": 33
+    },
+    "boss": [
+      {
+        "prompt": "A customer wants independent certification of the company’s AI management system. Which instrument fits?",
+        "options": [
+          "ISO/IEC 23894",
+          "ISO/IEC 42001",
+          "NIST AI RMF 1.0"
+        ],
+        "answer": 1,
+        "reason": "ISO/IEC 42001 is the certifiable management system standard. The alternatives provide risk management guidance.",
+        "page": 34
+      },
+      {
+        "prompt": "A team needs the mandatory sequence for registering, assessing and approving a new use. Which document should it open?",
+        "options": [
+          "Intake procedure",
+          "Prompting guideline",
+          "AI policy"
+        ],
+        "answer": 0,
+        "reason": "A procedure gives the steps for a repeatable task. Policy states intent and a guideline gives advice.",
+        "page": 31
+      },
+      {
+        "prompt": "A purchased reporting tool quietly enables an AI summary feature. What should the inventory owner do?",
+        "options": [
+          "Record the feature’s purpose, owner, data and oversight",
+          "Keep it off the register until the company trains its own model",
+          "Add only the software vendor to a supplier list"
+        ],
+        "answer": 0,
+        "reason": "The inventory covers AI uses in purchased products as well as those built internally.",
+        "page": 31
+      },
+      {
+        "prompt": "The team maps a use case, measures its risks and chooses controls. Where should governance apply under the NIST AI RMF?",
+        "options": [
+          "Only after controls are selected",
+          "Throughout all three activities",
+          "Only before the use case is mapped"
+        ],
+        "answer": 1,
+        "reason": "Govern is a continuing function across Map, Measure and Manage.",
+        "page": 30
+      },
+      {
+        "prompt": "A proposal needs someone to decide whether a dataset may be used. Who has that authority in Victor’s governance model?",
+        "options": [
+          "The internal auditor",
+          "The data owner",
+          "The AI champion"
+        ],
+        "answer": 1,
+        "reason": "The data owner controls classification and approved use. Champions promote good practice and auditors independently assess it.",
+        "page": 32
+      }
+    ]
+  },
+  {
+    "ref": "2.2",
+    "title": "Responsible AI and ethics in practice",
+    "book": 35,
+    "slide": 83,
+    "brief": "During the pilot, customer service notices that Velu gives shorter, less accurate answers in languages other than English. Victor must turn a fairness promise into a release test.",
+    "lesson": [
+      {
+        "title": "Look beyond intent",
+        "text": "Biased labels or missing groups can distort results. A neutral rule can still cause disparate impact, an unjustified disadvantage for one group. Removing a protected field may leave proxies such as postcode."
+      },
+      {
+        "title": "Choose a measure",
+        "text": "Demographic parity compares positive outcome rates. Equal opportunity compares recall. Equalized odds compares both true and false positive rates. Document which measure fits the harm being examined."
+      },
+      {
+        "title": "Explain a decision",
+        "text": "Global explanations describe patterns across a model. Local explanations address one outcome. For generated text, source citations help readers check the answer independently."
+      }
+    ],
+    "trap": "A model can describe plausible reasons for its own answer without revealing how it actually produced it.",
+    "decision": {
+      "prompt": "Which release condition directly addresses Velu’s uneven service?",
+      "options": [
+        "Require a minimum accuracy in each main regional language",
+        "Require one high average across all language groups",
+        "Require the same number of words in every translated answer"
+      ],
+      "answer": 0,
+      "reason": "Victor set a separate accuracy floor for each main language. He also checked that grid conditions alone drove restoration advice.",
+      "page": 37
+    },
+    "boss": [
+      {
+        "prompt": "The team announces a fairness commitment. What evidence would demonstrate that it tested the commitment before release?",
+        "options": [
+          "A single accuracy figure across the whole population",
+          "A list of sensitive fields removed from the inputs",
+          "Results broken down by relevant user groups"
+        ],
+        "answer": 2,
+        "reason": "Separate performance measurements reveal gaps that aggregate scores or field removal can hide.",
+        "page": 35
+      },
+      {
+        "prompt": "An aid model must identify the same share of genuinely eligible applicants in each group. Which measure fits?",
+        "options": [
+          "Overall accuracy",
+          "Equal opportunity",
+          "Demographic parity"
+        ],
+        "answer": 1,
+        "reason": "The denominator is the number of truly eligible people in each group. This compares true positive rates, or recall.",
+        "page": 36
+      },
+      {
+        "prompt": "An audit compares both false alarm rates and correct detection rates across regions. Which criterion is it testing?",
+        "options": [
+          "Demographic parity",
+          "Equalized odds",
+          "Equal opportunity alone"
+        ],
+        "answer": 1,
+        "reason": "Equalized odds considers both true positives and false positives. Equal opportunity covers the true positive rate alone.",
+        "page": 36
+      },
+      {
+        "prompt": "A dataset contains too few examples in a regional language. Which mitigation can the team apply before training?",
+        "options": [
+          "Rebalance or reweight the training examples",
+          "Change the production decision threshold",
+          "Add a fairness constraint to the training objective"
+        ],
+        "answer": 0,
+        "reason": "Rebalancing changes the input set before training. Constraints operate during learning and thresholds after it.",
+        "page": 35
+      },
+      {
+        "prompt": "A resident disputes one individual service decision. Which evidence answers their immediate question?",
+        "options": [
+          "A chart showing total requests processed",
+          "A global ranking of features across all residents",
+          "A local explanation of the factors behind the decision"
+        ],
+        "answer": 2,
+        "reason": "A local explanation focuses on why that specific result occurred. A model-wide pattern may miss the relevant factors.",
+        "page": 36
+      }
+    ]
+  },
+  {
+    "ref": "2.3",
+    "title": "AI risk management and assessments",
+    "book": 38,
+    "slide": 93,
+    "brief": "The council wants a consistent way to rank AI uses. Velu sends medium-impact customer replies while a human monitors. The transformer model alerts the team if recall drops below 0.85.",
+    "lesson": [
+      {
+        "title": "Estimate the harm",
+        "text": "Start with likelihood and impact. Consider autonomy, scale, exposure, reversibility and how easily mistakes can be seen. Multiply volume by error rate and cost per error to estimate loss. Avoid the activity, mitigate or transfer exposure, or have an owner accept the remaining risk."
+      },
+      {
+        "title": "Ask the right question",
+        "text": "A data protection impact assessment examines personal data risks. A fundamental rights assessment considers effects on rights. Blast radius measures how far harm spreads. An autonomy review identifies the worst action possible without a person."
+      },
+      {
+        "title": "Match controls to risk",
+        "text": "Victor’s tiers combine harm and autonomy. A medium-impact action with prior approval is Tier 2. With monitoring alone it rises to Tier 3, requiring council review and named oversight. A model change, drift alert or incident triggers reassessment."
+      }
+    ],
+    "trap": "An authorized owner must document and time-limit risk acceptance. A control team cannot silently accept business risk.",
+    "decision": {
+      "prompt": "How should the council handle customer replies and a future fall in transformer recall below 0.85?",
+      "options": [
+        "Require Tier 3 oversight and use a recall alert to reopen the risk assessment",
+        "Treat replies as low risk and assign any recall drop only to data science",
+        "Classify replies by model size and wait for the next annual review"
+      ],
+      "answer": 0,
+      "reason": "The council adopted four tiers. Velu’s replies required an impact assessment and named oversight, and a recall drop became a formal reassessment trigger.",
+      "page": 40
+    },
+    "boss": [
+      {
+        "prompt": "A medium-harm service moves from acting only after approval to acting while a person monitors. How does Victor’s matrix classify the change?",
+        "options": [
+          "Tier 2 in both modes",
+          "Tier 3 to Tier 2",
+          "Tier 2 to Tier 3"
+        ],
+        "answer": 2,
+        "reason": "The harm stays the same, but the service gains authority to act before a reviewer intervenes.",
+        "page": 39
+      },
+      {
+        "prompt": "Which assessment specifically maps the number of departments and customers affected if an AI service fails?",
+        "options": [
+          "Autonomous action review",
+          "Blast radius analysis",
+          "Data protection impact assessment"
+        ],
+        "answer": 1,
+        "reason": "Blast radius describes the reach of harm. An autonomy review instead asks what the service can do by itself.",
+        "page": 38
+      },
+      {
+        "prompt": "The company rules out AI operation of its equipment altogether. Which risk treatment is this?",
+        "options": [
+          "Mitigation",
+          "Transfer",
+          "Avoidance"
+        ],
+        "answer": 2,
+        "reason": "The company removes the risky activity entirely. Mitigation would retain it with controls.",
+        "page": 39
+      },
+      {
+        "prompt": "A model provider agrees to cover some of the cost of an intellectual property claim. How did the exposure change?",
+        "options": [
+          "The chance of a disputed output was eliminated",
+          "Part of the financial impact was transferred",
+          "The remaining risk was automatically accepted"
+        ],
+        "answer": 1,
+        "reason": "Contractual indemnity can share an impact with another party. It cannot prevent the event or authorize acceptance.",
+        "page": 39
+      },
+      {
+        "prompt": "A vendor replaces a model version between scheduled reviews. What should happen to its prior approval?",
+        "options": [
+          "Reassess risk and retest the changed version",
+          "Wait until an incident confirms a change in behavior",
+          "Carry it forward because the provider is unchanged"
+        ],
+        "answer": 0,
+        "reason": "A new model version is a reassessment trigger even if the service name remains unchanged.",
+        "page": 40
+      }
+    ]
+  },
+  {
+    "ref": "2.4",
+    "title": "Privacy, data protection, and intellectual property",
+    "book": 41,
+    "slide": 102,
+    "brief": "The original privacy notice covered resolving customer issues and improving service. It never mentioned training Velu. Victor’s team has already masked the proposed chat extract, but it is still inside the company.",
+    "lesson": [
+      {
+        "title": "Check the purpose",
+        "text": "A new use needs a compatible purpose and appropriate basis. Consent is one possible basis in the guide. Public access to data alone tells you little about reuse rights, opt-outs or license restrictions. The slides use Illinois BIPA as an example of written consent requirements for biometric identifiers."
+      },
+      {
+        "title": "Trace the copies",
+        "text": "Restrictions can follow data into embeddings, adapters, evaluation sets, logs, backups and provider copies. Mixing regulated records into a broader asset can extend the strictest conditions to the whole asset."
+      },
+      {
+        "title": "Plan for removal",
+        "text": "A document can be removed from retrieval. Data learned into weights may require retraining or machine unlearning. Set retention periods across all artifacts and include the provider’s copies."
+      }
+    ],
+    "trap": "A free download may still carry noncommercial terms. Verify the license against the intended use before training.",
+    "decision": {
+      "prompt": "Which choice addresses the gap between the privacy notice and the vendor’s tuning request?",
+      "options": [
+        "Send the masked extract because account numbers were tokenized",
+        "Treat prior service chats as general training consent",
+        "Hold the old chat extract and use a controlled knowledge base for retrieval"
+      ],
+      "answer": 2,
+      "reason": "Victor stopped the extract and switched to retrieval. The vendor received synthetic conversations and new opt-in chats after the notice changed. Health mentions were excluded.",
+      "page": 43
+    },
+    "boss": [
+      {
+        "prompt": "A customer record has been deleted from the original chat archive. What should a reviewer inspect next?",
+        "options": [
+          "Only the latest human-readable export",
+          "All derived copies, including logs, vectors and vendor artifacts",
+          "The archive’s row count and no other systems"
+        ],
+        "answer": 1,
+        "reason": "The source record can leave traces in multiple artifacts. Deletion planning must account for those downstream uses.",
+        "page": 42
+      },
+      {
+        "prompt": "A restricted collection is merged into a general-purpose training set that can no longer leave its region. Which issue explains this?",
+        "options": [
+          "Regulatory contamination",
+          "Loss of model availability",
+          "Model drift"
+        ],
+        "answer": 0,
+        "reason": "The restricted data brought its conditions into the larger asset, affecting how the whole collection can be handled.",
+        "page": 41
+      },
+      {
+        "prompt": "Customer information changes often and must be easy to remove. Which architecture keeps those facts easiest to withdraw?",
+        "options": [
+          "Train a shared adapter on all customer histories",
+          "Embed the facts in full model weights",
+          "Retrieve controlled records at request time"
+        ],
+        "answer": 2,
+        "reason": "Retrieval lets the team remove documents from the searchable collection. Learned facts can require costly model changes.",
+        "page": 42
+      },
+      {
+        "prompt": "A team finds a free model with terms restricting use to noncommercial research. What should govern its proposed business deployment?",
+        "options": [
+          "Whether the file was downloaded without payment",
+          "Whether another company has published a benchmark",
+          "Whether the license permits that purpose"
+        ],
+        "answer": 2,
+        "reason": "Access and reuse rights are separate. The intended deployment must fit the permitted uses.",
+        "page": 41
+      },
+      {
+        "prompt": "An analyst proposes using public posts containing names to train a model. What assumption needs correction?",
+        "options": [
+          "Site terms and opt-outs can affect use",
+          "A separate purpose review may be needed",
+          "Public access grants full reuse rights"
+        ],
+        "answer": 2,
+        "reason": "The guide treats public personal data as still subject to privacy and reuse constraints.",
+        "page": 42
+      }
+    ]
+  },
+  {
+    "ref": "2.5",
+    "title": "Third-party and supply chain risk",
+    "book": 44,
+    "slide": 110,
+    "brief": "Procurement is ready to sign the model provider’s standard terms. Victor asks for two weeks to examine how the provider will handle company data and what happens when the model changes.",
+    "lesson": [
+      {
+        "title": "Review the provider",
+        "text": "Request independent assurance, model documentation, test results, retention details and the list of subprocessors. Silent updates and automatic training on customer data deserve particular attention."
+      },
+      {
+        "title": "Negotiate the lifecycle",
+        "text": "Specify data use and location, incident and change notices, audit rights, service levels, and confirmed deletion on exit. A contract can assign work while the customer remains accountable for its use."
+      },
+      {
+        "title": "Inventory dependencies",
+        "text": "An AI bill of materials extends a software inventory with model versions, adapters, datasets, licenses and key services. These links help identify which deployments depend on a flawed component."
+      }
+    ],
+    "trap": "Disk and network encryption leave processing as a separate exposure. A trusted execution environment protects data in use, and remote attestation lets a customer verify that environment.",
+    "decision": {
+      "prompt": "Which package should Victor secure before procurement signs?",
+      "options": [
+        "No provider training on company data, retention limits, notice rights and an AIBOM",
+        "A software library list with no model version or data commitments",
+        "A general uptime target and the provider’s standard data reuse rights"
+      ],
+      "answer": 0,
+      "reason": "Victor secured a training ban, 30-day regional retention for abuse monitoring, 24-hour incident reporting, 30 days’ change notice and annual assurance. He also produced Velu’s first AIBOM.",
+      "page": 46
+    },
+    "boss": [
+      {
+        "prompt": "A dataset license changes. Which record helps identify the affected models and services?",
+        "options": [
+          "The service’s historical uptime report",
+          "A traditional SBOM limited to software libraries",
+          "An AIBOM linking source licenses to model versions"
+        ],
+        "answer": 2,
+        "reason": "The AI inventory extends component tracking to training sources and model dependencies.",
+        "page": 44
+      },
+      {
+        "prompt": "The team needs time to rerun safety checks before a vendor replaces the active model. Which provision should it negotiate?",
+        "options": [
+          "Incident reporting after a breach",
+          "Intellectual property indemnity",
+          "Advance model change notice"
+        ],
+        "answer": 2,
+        "reason": "Advance notice creates time to evaluate the new version before it changes production behavior.",
+        "page": 44
+      },
+      {
+        "prompt": "A managed model API serves the weights while the company builds its own application. Who controls the application’s integrations and prompts?",
+        "options": [
+          "The data center operator",
+          "The customer organization",
+          "The model API provider alone"
+        ],
+        "answer": 1,
+        "reason": "In the guide’s managed API split, the provider serves the model while the customer secures its data, prompts and application.",
+        "page": 45
+      },
+      {
+        "prompt": "A customer wants proof of a hardware-isolated environment before releasing a key. What should it request?",
+        "options": [
+          "Remote attestation",
+          "A data retention report",
+          "A storage encryption setting"
+        ],
+        "answer": 0,
+        "reason": "Remote attestation provides evidence about the running environment before sensitive material is sent.",
+        "page": 46
+      },
+      {
+        "prompt": "A service contract ends next quarter. Which term supplies evidence that the provider handled the remaining customer data?",
+        "options": [
+          "A clause about availability during peak load",
+          "An exit clause requiring return or confirmed deletion",
+          "A model performance reporting clause"
+        ],
+        "answer": 1,
+        "reason": "Exit terms specify how customer data will be returned or deleted and what confirmation the provider must supply.",
+        "page": 44
+      }
+    ]
+  },
+  {
+    "ref": "2.6",
+    "title": "Accountability, human oversight, and audit",
+    "book": 47,
+    "slide": 118,
+    "brief": "Two weeks before the pilot, the CISO asks who can stop dangerous advice at 2 a.m. Meanwhile, more than 40 employees have used public chatbots for work, including outage reports.",
+    "lesson": [
+      {
+        "title": "Make review meaningful",
+        "text": "Reviewers need competence, authority, time and information. Counter automation bias with sampled reviews, recorded reasons and occasional cases containing known mistakes. Name on-duty staff who can pause unsafe operations without waiting for further permission."
+      },
+      {
+        "title": "Bring hidden use into view",
+        "text": "Look for shadow AI in proxy records, expenses and browser extensions. Review OAuth grants in identity or SaaS tools to spot connected agents. Offer an approved alternative and a way to disclose current use."
+      },
+      {
+        "title": "Preserve evidence",
+        "text": "A decision log records who made a choice and why. An exception records an owner and expiry. Independent audits examine compliance, fairness, performance and continued business value."
+      }
+    ],
+    "trap": "The person who signs off on a release and the person who can stop a live service can have different responsibilities.",
+    "decision": {
+      "prompt": "Which overnight arrangement gives Victor an immediate way to halt harmful advice?",
+      "options": [
+        "Allow the duty team to flag outputs but reserve shutdown for the next release",
+        "Require the governance council to convene before any pause",
+        "Let the SOC lead or control room supervisor stop Velu on duty"
+      ],
+      "answer": 2,
+      "reason": "Victor gave both on-duty roles immediate stop authority. He also launched an enterprise assistant with no retention, offered two weeks of amnesty and then blocked unapproved tools.",
+      "page": 49
+    },
+    "boss": [
+      {
+        "prompt": "Reviewers approve hundreds of work orders per shift without seeing source details. What would most improve oversight?",
+        "options": [
+          "Give them sufficient time, evidence and the authority to reject",
+          "Add a second approval click to the existing screen",
+          "Track how quickly each reviewer clears the queue"
+        ],
+        "answer": 0,
+        "reason": "Meaningful oversight requires enough context and time to exercise independent judgment, plus the authority to act.",
+        "page": 47
+      },
+      {
+        "prompt": "An expense report reveals paid AI subscriptions missing from the register. Which response encourages employees to disclose similar use?",
+        "options": [
+          "Block the named subscriptions without offering a replacement",
+          "Offer an approved tool, clear rules and an amnesty period",
+          "Register the expense alone and leave usage unexplored"
+        ],
+        "answer": 1,
+        "reason": "An approved alternative addresses staff needs while amnesty helps uncover other unregistered services.",
+        "page": 47
+      },
+      {
+        "prompt": "An auditor asks who authorized a temporary departure from a standard and when it ends. Which record should the team retrieve?",
+        "options": [
+          "Approved exception record",
+          "Model card",
+          "List of software dependencies"
+        ],
+        "answer": 0,
+        "reason": "An exception records the approved departure, responsible owner and expiration so the departure can be reviewed.",
+        "page": 48
+      },
+      {
+        "prompt": "The team that operates Velu offers to perform the formal audit of its own controls. What would strengthen the audit?",
+        "options": [
+          "Assign reviewers independent of the operating team",
+          "Ask the operators to sign each other’s audit reports",
+          "Replace controls testing with the deployment approval"
+        ],
+        "answer": 0,
+        "reason": "Independence lets auditors assess how controls actually operate without judging their own work.",
+        "page": 48
+      },
+      {
+        "prompt": "An engineer disagrees with one generated recommendation but the service can remain online. Which action fits the authority table?",
+        "options": [
+          "Begin retiring the whole model",
+          "Request a six-month exception from the policy",
+          "Override that output and log the reason"
+        ],
+        "answer": 2,
+        "reason": "An authorized reviewer can override an individual result at any time, recording why the decision changed.",
+        "page": 47
+      }
+    ]
+  },
+  {
+    "ref": "2.7",
+    "title": "Security education and awareness",
+    "book": 50,
+    "slide": 127,
+    "brief": "Staff have used unapproved chatbots without recognizing the risk. Control room engineers worry that repeated correct answers will teach operators to trust Velu too readily. Victor needs evidence that staff can respond well.",
+    "lesson": [
+      {
+        "title": "Start with the job",
+        "text": "Define what a person in each role must be able to do. Compare that target with an observed exercise or assessment. Use the gap to plan training and repeat the assessment as work changes."
+      },
+      {
+        "title": "Practice by role",
+        "text": "Executives review accountability. Developers practice secure handling. Operators rehearse intervention. Finance staff verify urgent payment changes through an independent channel, even when the caller’s voice sounds familiar."
+      },
+      {
+        "title": "Measure what changed",
+        "text": "Attendance measures activity. Test scores measure knowledge. Tool usage and issue reporting measure behavior. Incidents and time to report show operational outcomes."
+      }
+    ],
+    "trap": "More reports after training can mean people recognize problems and feel safe raising them. Read reports alongside other evidence.",
+    "decision": {
+      "prompt": "A familiar voice claiming to be the CFO requests a supplier bank change during Victor’s finance drill. What should the employee do?",
+      "options": [
+        "Call back using an independently known number",
+        "Approve the change if the voice sounds familiar",
+        "Use the number supplied in the request"
+      ],
+      "answer": 0,
+      "reason": "Victor’s role-based drill required a callback on a known number. He reported behavior measures to the council each quarter.",
+      "page": 51
+    },
+    "boss": [
+      {
+        "prompt": "Which result best shows that staff applied the approved-tool policy at work?",
+        "options": [
+          "Employees score higher on a terminology test",
+          "Staff switch from public tools to the approved one",
+          "More employees finish the online module"
+        ],
+        "answer": 1,
+        "reason": "Observed tool choices show behavior. Completion measures activity and quiz results measure knowledge.",
+        "page": 50
+      },
+      {
+        "prompt": "A new control room team needs training. What should the trainer define before choosing course material?",
+        "options": [
+          "The actions each operator must perform safely",
+          "The target completion percentage for all staff",
+          "The number of hours available for lectures"
+        ],
+        "answer": 0,
+        "reason": "A gap analysis compares required skills with demonstrated ability. The target skills come first.",
+        "page": 50
+      },
+      {
+        "prompt": "Which exercise best prepares an operator to resist excessive trust in a usually accurate assistant?",
+        "options": [
+          "A drill in recognizing and overriding unsafe advice",
+          "A briefing on corporate risk appetite",
+          "A walkthrough of developer training libraries"
+        ],
+        "answer": 0,
+        "reason": "Operators need practice recognizing errors, intervening and reporting concerns under realistic conditions.",
+        "page": 50
+      },
+      {
+        "prompt": "After training, shadow AI detections fall while staff reports of suspicious behavior rise. Which reading fits the guide’s example?",
+        "options": [
+          "The program failed because reports should always fall",
+          "The increase proves more harmful incidents occurred",
+          "Awareness and willingness to report may have improved"
+        ],
+        "answer": 2,
+        "reason": "More people may now recognize and report concerns. The decline in unapproved activity supplies useful context.",
+        "page": 51
+      },
+      {
+        "prompt": "A council asks for an operational outcome rather than a measure of knowledge. Which metric fits?",
+        "options": [
+          "Time between noticing an issue and reporting it",
+          "Average score on a post-course quiz",
+          "Number of employees who opened a module"
+        ],
+        "answer": 0,
+        "reason": "Reporting delay measures how the organization responds in practice. A quiz and attendance measure earlier stages.",
+        "page": 50
+      }
+    ]
+  }
+]

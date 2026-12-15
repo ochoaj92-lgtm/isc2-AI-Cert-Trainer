@@ -1,0 +1,632 @@
+[
+  {
+    "ref": "4.1",
+    "title": "Architecture and secure design principles",
+    "book": 76,
+    "slide": 199,
+    "brief": "The vendor’s diagram shows Velu as a single box connected to every service. Victor needs a design that stays safe even if someone tricks the model.",
+    "lesson": [
+      {
+        "title": "Draw the boundaries",
+        "text": "The NCSC and CISA guidelines group work into secure design, development, deployment, and operation and maintenance. Start by marking trust boundaries wherever data moves between components with different levels of trust."
+      },
+      {
+        "title": "Verify each request",
+        "text": "Check the user’s permissions on each document search. Route tool calls through a gateway that checks authorization, holds credentials and logs each call."
+      },
+      {
+        "title": "Review integrations",
+        "text": "Model Context Protocol (MCP) connects tools. Agent2Agent (A2A) enables delegation between agents. Pin approved tool versions and verify partner identities and agent cards."
+      }
+    ],
+    "trap": "A managed model leaves your team responsible for the surrounding components. A tool description can itself contain hidden instructions.",
+    "decision": {
+      "prompt": "How should Victor connect Velu to the utility’s tools?",
+      "options": [
+        "Require calls through one internal gateway",
+        "Allow any public MCP server with a valid connection",
+        "Let the model choose which calls need authorization"
+      ],
+      "answer": 0,
+      "reason": "Victor kept the hosted model but routed all tools through the utility’s internal gateway and verified the partner agent before enabling its link.",
+      "page": 78
+    },
+    "boss": [
+      {
+        "prompt": "Assume Velu can be persuaded to request a forbidden action. Which component should enforce the final authorization check?",
+        "options": [
+          "The language model during planning",
+          "The tool gateway on every call",
+          "The portal at initial login"
+        ],
+        "answer": 1,
+        "reason": "The gateway can enforce permissions for each specific action even when the model makes a bad decision.",
+        "page": 77
+      },
+      {
+        "prompt": "A previously approved scheduling tool changes its definition overnight. How can the team address this risk?",
+        "options": [
+          "Pin the approved version and review changes",
+          "Trust changes from the same server",
+          "Rotate the agent’s password after each change"
+        ],
+        "answer": 0,
+        "reason": "A change after approval is a rug pull risk. Pinning and alerts keep new definitions subject to review.",
+        "page": 78
+      },
+      {
+        "prompt": "A customer searches manuals through Velu. The same index also holds employee notes. Where should the customer’s access rights apply?",
+        "options": [
+          "Only when Velu displays its final answer",
+          "During periodic index rebuilding only",
+          "On every retrieval query"
+        ],
+        "answer": 2,
+        "reason": "Checking each retrieval prevents restricted material from entering the customer’s context.",
+        "page": 77
+      },
+      {
+        "prompt": "The operations team registers a new work order tool. Which initial setting demonstrates secure defaults?",
+        "options": [
+          "Enable it only for first-time users",
+          "Enable it with logging until a review",
+          "Keep it disabled pending approval"
+        ],
+        "answer": 2,
+        "reason": "Secure defaults start with approved capabilities only. Unknown requests are denied.",
+        "page": 76
+      },
+      {
+        "prompt": "Management wants control over where model data resides and has staff to operate the service. Which trade-off suits that priority?",
+        "options": [
+          "Hosted service with unrestricted location control",
+          "Self-management with more security work",
+          "Hosted service with no remaining security duties"
+        ],
+        "answer": 1,
+        "reason": "Self-management provides more control over location and increases the operator’s security responsibilities.",
+        "page": 77
+      }
+    ]
+  },
+  {
+    "ref": "4.2",
+    "title": "Secure infrastructure and platforms",
+    "book": 79,
+    "slide": 206,
+    "brief": "A training job slows live transformer health predictions for an hour. Facilities also needs Victor’s advice on two new high-density GPU racks.",
+    "lesson": [
+      {
+        "title": "Separate workloads",
+        "text": "Reserve dedicated accelerators for critical inference. Keep notebooks away from production credentials and use hardware partitions when appropriate for shared GPUs."
+      },
+      {
+        "title": "Bound resource use",
+        "text": "Use token quotas, cost budgets and scaling caps. A token bucket refills at a steady rate. A full bucket permits a burst up to its capacity while the refill rate controls sustained demand."
+      },
+      {
+        "title": "Protect the platform",
+        "text": "Patch accelerator drivers and frameworks. Plan dedicated power, cooling and leak alarms for dense racks. Use isolated microVMs for untrusted generated code."
+      }
+    ],
+    "trap": "A plain container is a weak boundary for untrusted workloads. Accelerator memory may retain data after a job ends.",
+    "decision": {
+      "prompt": "How should Victor prevent another training experiment from slowing critical predictions?",
+      "options": [
+        "Reserve production GPU nodes and cap a separate training pool",
+        "Move both jobs into separate plain containers on the same GPU",
+        "Share all GPUs and set a daily spending alert"
+      ],
+      "answer": 0,
+      "reason": "Victor dedicated production nodes to inference and gave training its own pool and quota. Facilities added dedicated circuits, cooling and leak detection.",
+      "page": 80
+    },
+    "boss": [
+      {
+        "prompt": "Which design offers the strongest isolation for critical production inference?",
+        "options": [
+          "Separate containers on a shared host",
+          "Hardware partitions on a shared GPU",
+          "Separate physical nodes"
+        ],
+        "answer": 2,
+        "reason": "Physical separation dedicates the compute to critical work and removes competition from experiments on the same hardware.",
+        "page": 79
+      },
+      {
+        "prompt": "An endpoint stays online while a burst of expensive requests drives rapid cloud spending. What directly limits the loss?",
+        "options": [
+          "More automatic scaling without a ceiling",
+          "Per-user budgets and autoscaling caps",
+          "A longer timeout for expensive requests"
+        ],
+        "answer": 1,
+        "reason": "A denial of wallet targets cost. Budgets and scaling caps constrain consumption.",
+        "page": 79
+      },
+      {
+        "prompt": "One tenant’s GPU job has finished. What should happen before the next tenant starts?",
+        "options": [
+          "Clear the accelerator memory",
+          "Archive the prior job’s cost report",
+          "Reset the prior tenant’s token quota"
+        ],
+        "answer": 0,
+        "reason": "Residual data may remain on the accelerator after a job ends.",
+        "page": 79
+      },
+      {
+        "prompt": "A new GPU rack repeatedly shuts down as room temperature climbs. What should facilities prioritize?",
+        "options": [
+          "Locked racks and access logs",
+          "A generator and dedicated electrical circuits",
+          "Enhanced cooling and temperature alarms"
+        ],
+        "answer": 2,
+        "reason": "High heat density creates a thermal shutdown risk. Cooling and alarms address that specific failure.",
+        "page": 80
+      },
+      {
+        "prompt": "A notebook needs experimental libraries for development. Which environment minimizes production exposure?",
+        "options": [
+          "A public notebook endpoint on the serving network",
+          "A separate environment without production credentials",
+          "A production host with read-only production credentials"
+        ],
+        "answer": 1,
+        "reason": "Separating notebooks and removing production credentials limits the reach of a compromised experiment.",
+        "page": 79
+      }
+    ]
+  },
+  {
+    "ref": "4.3",
+    "title": "Securing data and model pipelines",
+    "book": 81,
+    "slide": 214,
+    "brief": "A customer withdraws consent after their chats have already been used to tune Velu. Victor needs to identify the affected adapter and remove the chats’ influence.",
+    "lesson": [
+      {
+        "title": "Trace the build",
+        "text": "Record the base model version, tuning dataset version, training settings and evaluation results. Preserve signed evidence of how each artifact was built."
+      },
+      {
+        "title": "Gate each stage",
+        "text": "Give training, packaging and deployment separate identities. Start build jobs on fresh, isolated runners so one job cannot contaminate the next. Stop releases that fail required checks."
+      },
+      {
+        "title": "Plan for deletion",
+        "text": "Remove documents from retrieval and re-index. For trained data, rebuild a small adapter or an affected shard without the records. Full retraining is costly but offers strong assurance."
+      }
+    ],
+    "trap": "Approximate unlearning is difficult to verify. Removing a source document alone leaves its influence in trained weights.",
+    "decision": {
+      "prompt": "The chats affected only Velu’s tuning adapter. What should Victor request?",
+      "options": [
+        "Mask the chats in future conversations only",
+        "Remove the chats from retrieval and retain the adapter",
+        "Trace the dataset, rebuild the adapter without the chats and retest"
+      ],
+      "answer": 2,
+      "reason": "Victor used lineage to locate the chats. The provider rebuilt the adapter and passed it through every gate. Scheduled rebuilds now apply a deletion list.",
+      "page": 83
+    },
+    "boss": [
+      {
+        "prompt": "Which design prevents a training job from publishing an unevaluated model?",
+        "options": [
+          "Reuse a privileged identity at every stage",
+          "Let training publish and ask packaging to review later",
+          "Allow only the packaging identity to publish after evaluation"
+        ],
+        "answer": 2,
+        "reason": "Separate identities and gated publication prevent a training job from bypassing evaluation.",
+        "page": 81
+      },
+      {
+        "prompt": "A withdrawn document was indexed for retrieval but never used for training. What removal method fits?",
+        "options": [
+          "Retrain the base model",
+          "Delete it and re-index the store",
+          "Rebuild every tuning adapter"
+        ],
+        "answer": 1,
+        "reason": "Retrieval stores can be updated directly when no training artifact contains the material.",
+        "page": 82
+      },
+      {
+        "prompt": "A dataset marked “no training” enters an automated pipeline. Which gate should reject it?",
+        "options": [
+          "Fairness gate",
+          "Policy gate",
+          "Performance gate"
+        ],
+        "answer": 1,
+        "reason": "Policy as code enforces permitted use. Fairness and performance gates measure outcomes.",
+        "page": 82
+      },
+      {
+        "prompt": "Two adapters use the same base model. Which record reveals which one learned from a particular batch of customer chats?",
+        "options": [
+          "Tuning dataset version for each adapter",
+          "Registry access log for the release",
+          "Base image vulnerability report"
+        ],
+        "answer": 0,
+        "reason": "Lineage links each adapter to the specific version of its training data.",
+        "page": 81
+      },
+      {
+        "prompt": "A failed security check sends a warning and the deployment continues. What correction gives the check enforcement power?",
+        "options": [
+          "Halt the pipeline on failure",
+          "Retain the warning longer",
+          "Send the same warning to more reviewers"
+        ],
+        "answer": 0,
+        "reason": "A gate must stop a failed artifact from advancing.",
+        "page": 83
+      }
+    ]
+  },
+  {
+    "ref": "4.4",
+    "title": "Guardrails and controls by design",
+    "book": 84,
+    "slide": 222,
+    "brief": "During a simulated storm, demand surges and Velu’s guardrail service times out. Victor discovers that the orchestrator then skips the security check.",
+    "lesson": [
+      {
+        "title": "Separate data and instructions",
+        "text": "Normalize inputs and strip hidden text. Delimit retrieved documents and tool outputs as untrusted data. Require structured responses and validate them in code."
+      },
+      {
+        "title": "Control the agent",
+        "text": "The harness checks plans and parameters, limits tools and budgets, and requires approval for irreversible changes. Favor drafts and dry runs so people can review or undo a proposed action."
+      },
+      {
+        "title": "Test failure paths",
+        "text": "Load tests exercise the expected peak. Stress tests go beyond it. Exception tests simulate unavailable dependencies. When a security check fails, deny the unchecked request and offer a safe fallback."
+      }
+    ],
+    "trap": "Moving a limit into a prompt weakens its enforcement. Put it in the harness so it applies regardless of the model’s response.",
+    "decision": {
+      "prompt": "What should Victor change before approving the storm-day release?",
+      "options": [
+        "Skip the guardrail for short messages",
+        "Ask the model to screen itself during timeouts",
+        "Route unchecked requests to the status page or human agents"
+      ],
+      "answer": 2,
+      "reason": "Victor removed the bypass, scaled the guardrail service and made stress testing a release gate. The retest stayed under four seconds at 160 conversations per minute.",
+      "page": 86
+    },
+    "boss": [
+      {
+        "prompt": "Velu proposes a five-step plan with a restricted final action. Where should the full plan be checked before tools run?",
+        "options": [
+          "In the model’s own explanation of its plan",
+          "In the end-of-day log review",
+          "In the harness against policy"
+        ],
+        "answer": 2,
+        "reason": "The harness checks a plan before execution and can block calls or require approval.",
+        "page": 84
+      },
+      {
+        "prompt": "The expected peak is 40 conversations per minute. A test deliberately reaches 160 to see how the service breaks. What type is it?",
+        "options": [
+          "Normal-load performance testing",
+          "Stress testing",
+          "Functional accuracy testing"
+        ],
+        "answer": 1,
+        "reason": "A stress test exceeds the expected peak to expose limits and failure behavior.",
+        "page": 85
+      },
+      {
+        "prompt": "An imported manual contains text that resembles a command to Velu. How should the application represent the manual?",
+        "options": [
+          "Clearly delimited untrusted data",
+          "A temporary tool permission",
+          "Additional system instructions"
+        ],
+        "answer": 0,
+        "reason": "A context boundary separates document content from instructions and prevents documents from defining permissions.",
+        "page": 84
+      },
+      {
+        "prompt": "A model reads untrusted reports and also decides which tools to call. Which design separates these roles?",
+        "options": [
+          "Use a separate model for tool decisions",
+          "Increase the prompt’s context window",
+          "Have the same model review its decisions twice"
+        ],
+        "answer": 0,
+        "reason": "The dual-model pattern separates reading untrusted content from deciding which tools to use.",
+        "page": 84
+      },
+      {
+        "prompt": "A downstream service needs a work order with a predictable set of fields. What should the integration require?",
+        "options": [
+          "A natural-language promise that all fields are present",
+          "A fixed output format validated by code",
+          "Free text accompanied by a confidence score"
+        ],
+        "answer": 1,
+        "reason": "A structured response lets code verify the required fields before forwarding the output.",
+        "page": 84
+      }
+    ]
+  },
+  {
+    "ref": "4.5",
+    "title": "Identification and authentication",
+    "book": 87,
+    "slide": 230,
+    "brief": "Every outage ticket lists “svc-velu” as the actor. Victor cannot tell which customer requested a ticket or prove who actually submitted it.",
+    "lesson": [
+      {
+        "title": "Identify both parties",
+        "text": "Give each agent a unique identity and owner. In OAuth token exchange, the subject is the user and the “act” claim names the agent acting for them. Sign each action log."
+      },
+      {
+        "title": "Constrain credentials",
+        "text": "Limit each token to a short lifetime, a specific service and narrow permissions. Bind it to a certificate or key so a copied token alone is insufficient."
+      },
+      {
+        "title": "Keep secrets separate",
+        "text": "Store secrets in a vault. The gateway adds them to approved calls outside the model’s context. Use phishing-resistant security keys for privileged human actions."
+      }
+    ],
+    "trap": "A shared account makes attribution unreliable. Strong authentication and tamper-evident records work together to support non-repudiation.",
+    "decision": {
+      "prompt": "Which change gives Victor an auditable chain from customer to ticket?",
+      "options": [
+        "Log the ticket text under the existing service account",
+        "Give Velu its own identity and sign records of delegated actions",
+        "Rotate the shared account password for each shift"
+      ],
+      "answer": 1,
+      "reason": "Victor retired the shared account, gave Velu a workload identity and used signed gateway logs with on-behalf-of tokens.",
+      "page": 89
+    },
+    "boss": [
+      {
+        "prompt": "An audit must distinguish two agents acting for the same engineer. What must each action preserve?",
+        "options": [
+          "The shared team identity and API name",
+          "The specific agent and the engineer who delegated to it",
+          "The engineer and the time of login only"
+        ],
+        "answer": 1,
+        "reason": "A verifiable delegation chain connects a distinct agent to the person on whose behalf it acted.",
+        "page": 87
+      },
+      {
+        "prompt": "The model needs a partner service to complete a task. Where should its secret be attached?",
+        "options": [
+          "In the retrieved instructions for that service",
+          "In a hidden part of the system prompt",
+          "At the gateway after the model chooses an action"
+        ],
+        "answer": 2,
+        "reason": "The gateway can supply a credential without ever placing it in the model’s context.",
+        "page": 88
+      },
+      {
+        "prompt": "Which token property prevents someone using a copied token from a different machine without the original key?",
+        "options": [
+          "Binding to the sender’s key",
+          "A single permitted audience alone",
+          "A short lifetime alone"
+        ],
+        "answer": 0,
+        "reason": "A sender-constrained token requires proof of the bound key. Time and audience restrictions address different risks.",
+        "page": 88
+      },
+      {
+        "prompt": "A background service needs an OAuth token solely for itself. Which flow fits?",
+        "options": [
+          "Client credentials",
+          "Delegated user token exchange",
+          "Interactive staff single sign-on"
+        ],
+        "answer": 0,
+        "reason": "Client credentials let a service act as itself. Token exchange preserves user delegation.",
+        "page": 88
+      },
+      {
+        "prompt": "Two internal services must each authenticate the other with certificates. What meets this requirement?",
+        "options": [
+          "A shared provider API key",
+          "Customer single sign-on",
+          "Mutual TLS"
+        ],
+        "answer": 2,
+        "reason": "Mutual TLS verifies certificates on both ends of the connection.",
+        "page": 88
+      }
+    ]
+  },
+  {
+    "ref": "4.6",
+    "title": "Authorization and access control",
+    "book": 90,
+    "slide": 238,
+    "brief": "A scheduling partner asks to borrow Velu’s billing permissions to check a customer before booking. Victor must decide how much authority the partner actually needs.",
+    "lesson": [
+      {
+        "title": "Limit access and autonomy",
+        "text": "Give a task only the tools, permissions and time it requires. Separate proposing a consequential action from approving it. Velu may draft a work order while an engineer approves it."
+      },
+      {
+        "title": "Choose the access model",
+        "text": "Roles grant broad capabilities. Attribute checks compare user, resource and context. Purpose restrictions constrain data use. Just-in-time grants expire after a task."
+      },
+      {
+        "title": "Enforce each call",
+        "text": "The gateway checks the agent, user delegation, policy and parameters before obtaining any approvals and logging the decision. For code execution, use a sandbox that restricts commands, paths, network access, time and resources."
+      }
+    ],
+    "trap": "Excessive functionality means extra tools. Excessive permissions mean too much access within a tool. Excessive autonomy means acting without required oversight.",
+    "decision": {
+      "prompt": "What should Victor give the partner’s scheduling agent?",
+      "options": [
+        "A booking-only grant that expires when the visit is booked",
+        "A permanent read-only billing grant",
+        "Velu’s billing token for the duration of the booking"
+      ],
+      "answer": 0,
+      "reason": "Victor declined to share billing access. The partner received only the address, contact window and visit type for that booking.",
+      "page": 92
+    },
+    "boss": [
+      {
+        "prompt": "Velu can draft and approve the same work order. What change directly restores separation of duties?",
+        "options": [
+          "Have Velu review its own draft twice",
+          "Make the approval token expire in five minutes",
+          "Require an engineer to approve the draft"
+        ],
+        "answer": 2,
+        "reason": "A separate approver prevents one identity from completing both sensitive steps.",
+        "page": 90
+      },
+      {
+        "prompt": "A gateway compares the logged-in customer’s ID with a bill’s owner before returning it. What determines access?",
+        "options": [
+          "Only the age of the session",
+          "Only the agent’s assigned role",
+          "Attributes of the user and resource"
+        ],
+        "answer": 2,
+        "reason": "Attribute-based access control evaluates properties such as a record’s owner and the requesting identity.",
+        "page": 90
+      },
+      {
+        "prompt": "An approved tool can read and change bills, but Velu only needs to read. Which cause of excessive agency applies?",
+        "options": [
+          "Excessive autonomy from missing approval",
+          "Excessive permissions",
+          "Excessive functionality from additional tools"
+        ],
+        "answer": 1,
+        "reason": "The tool is needed but its write capability exceeds the required scope.",
+        "page": 91
+      },
+      {
+        "prompt": "A user asks Velu to use its privileges to obtain another customer’s record. Which check addresses the confused deputy risk?",
+        "options": [
+          "Confirm that billing is an approved tool",
+          "Verify the user’s delegation on every call",
+          "Verify only the agent’s identity"
+        ],
+        "answer": 1,
+        "reason": "An authenticated agent may have more access than its requester. The gateway must enforce the requesting user’s authority.",
+        "page": 91
+      },
+      {
+        "prompt": "An engineer needs registry write access for one approved release. Which grant best fits?",
+        "options": [
+          "Temporary access removed when the release ends",
+          "Continuous access reviewed each quarter",
+          "Permanent access restricted to office hours"
+        ],
+        "answer": 0,
+        "reason": "Just-in-time access limits the privilege to the approved task’s lifetime.",
+        "page": 90
+      }
+    ]
+  },
+  {
+    "ref": "4.7",
+    "title": "Identity lifecycle and auditing",
+    "book": 93,
+    "slide": 245,
+    "brief": "Victor finds old provider keys, pilot accounts with write access and three keys created by departed staff. Some active identities have no owner at all.",
+    "lesson": [
+      {
+        "title": "Inventory every identity",
+        "text": "Record the owner, systems, permissions, last use and review date for people, agents, service accounts and keys. Tie each to a registered use case."
+      },
+      {
+        "title": "Review transitions",
+        "text": "When roles change, remove old tool grants and agent delegations before approving new access. This prevents privilege creep. Retire credentials when staff leave, pilots end or agents are replaced."
+      },
+      {
+        "title": "Audit consumption",
+        "text": "Track tokens, cost, rate-limit events and tool usage by identity. A sudden change can reveal a runaway task, exposed key or misuse."
+      }
+    ],
+    "trap": "An account can outlive its project. Disable ownerless identities promptly and investigate their purpose.",
+    "decision": {
+      "prompt": "Which immediate action should Victor take on the ownerless accounts and departed staff keys?",
+      "options": [
+        "Rotate the keys but leave them assigned to former staff",
+        "Disable them and investigate their use",
+        "Keep them active until the next annual review"
+      ],
+      "answer": 1,
+      "reason": "Victor disabled the 11 orphaned identities and three departed staff keys that day. He also removed the pilot service accounts.",
+      "page": 94
+    },
+    "boss": [
+      {
+        "prompt": "A pilot ends while its developers remain employed. What needs a lifecycle review?",
+        "options": [
+          "Only accounts with failed sign-ins",
+          "Only staff accounts awaiting departure",
+          "The pilot’s non-human identities and grants"
+        ],
+        "answer": 2,
+        "reason": "Ending a pilot can leave unnecessary service accounts even when the people who created them remain.",
+        "page": 93
+      },
+      {
+        "prompt": "A security team wants to catch stale credentials between scheduled owner reviews. What complements the reviews?",
+        "options": [
+          "Continuous identity security posture management",
+          "More frequent financial reporting",
+          "Annual policy acknowledgements"
+        ],
+        "answer": 0,
+        "reason": "Identity security posture management continuously flags risks including stale credentials and excessive access.",
+        "page": 93
+      },
+      {
+        "prompt": "Costs rise while the number of users stays constant. What would help identify a single runaway agent?",
+        "options": [
+          "The department’s total monthly bill alone",
+          "The count of registered user accounts",
+          "Token usage by identity and cost per task"
+        ],
+        "answer": 2,
+        "reason": "Per-identity accounting can isolate a spike to a specific agent and task.",
+        "page": 94
+      },
+      {
+        "prompt": "Which omission makes a newly created service identity an accountability finding even if it was used today?",
+        "options": [
+          "No full year of usage history",
+          "No named owner",
+          "No interactive staff session"
+        ],
+        "answer": 1,
+        "reason": "Every identity needs an accountable owner, including actively used software identities.",
+        "page": 93
+      },
+      {
+        "prompt": "An agent suddenly uses a tool outside its normal pattern. Which audit record would reveal the deviation?",
+        "options": [
+          "Tool calls grouped by identity",
+          "Aggregate model accuracy",
+          "The list of approved GPU drivers"
+        ],
+        "answer": 0,
+        "reason": "Identity-linked tool records let reviewers compare current actions with prior behavior.",
+        "page": 94
+      }
+    ]
+  }
+]

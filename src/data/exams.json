@@ -1,0 +1,4802 @@
+[
+  {
+    "id": "E1-Q001",
+    "ref": "1.3",
+    "prompt": "An LLM-based assistant gives confident answers that cite company policies which do not exist. Which limitation does this describe?",
+    "options": [
+      "Data drift",
+      "Jailbreaking",
+      "Non-determinism",
+      "Hallucination"
+    ],
+    "answer": 3,
+    "reason": "Hallucination is confident output that is false or unsupported by sources. Non-determinism is variation between runs, and jailbreaking requires an attacker.",
+    "page": 188,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q002",
+    "ref": "3.3",
+    "prompt": "An outside labeling firm's error rate is unknown. Which control BEST measures each labeler's accuracy?",
+    "options": [
+      "Mixing in gold questions with known answers",
+      "Paying labelers per item completed",
+      "Increasing the number of items labeled",
+      "Asking labelers to self-assess quality"
+    ],
+    "answer": 0,
+    "reason": "Gold questions have known answers, so each labeler's accuracy can be measured directly and objectively.",
+    "page": 188,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q003",
+    "ref": "6.4",
+    "prompt": "Written limits on what testers may do, where, and how to stop are called the:",
+    "options": [
+      "Service level terms",
+      "Terms of service",
+      "Acceptable use policy",
+      "Rules of engagement"
+    ],
+    "answer": 3,
+    "reason": "Rules of engagement define scope, limits, and stop conditions for a security test.",
+    "page": 188,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q004",
+    "ref": "5.4",
+    "prompt": "An unsupported legacy AI model cannot be patched. What is the BEST interim approach?",
+    "options": [
+      "Continue as normal until it fails",
+      "Expose it to more users for testing",
+      "Remove all monitoring to save cost",
+      "Compensating controls and a retirement date"
+    ],
+    "answer": 3,
+    "reason": "Isolation, input restrictions, and monitoring reduce risk until a replacement is ready and the model is retired.",
+    "page": 189,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q005",
+    "ref": "3.7",
+    "prompt": "Why are pickle-format model files risky to load from untrusted sources?",
+    "options": [
+      "They reduce model accuracy",
+      "They cannot be signed digitally",
+      "They are too large to scan",
+      "They can execute code when loaded"
+    ],
+    "answer": 3,
+    "reason": "Pickle deserialization can run arbitrary code, so a malicious model file can compromise the machine that loads it.",
+    "page": 189,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q006",
+    "ref": "6.1",
+    "prompt": "Which threat modeling framework was designed for agentic AI and examines seven layers?",
+    "options": [
+      "STRIDE",
+      "MAESTRO",
+      "PASTA",
+      "DREAD"
+    ],
+    "answer": 1,
+    "reason": "MAESTRO, from the Cloud Security Alliance, examines seven layers from foundation models to the agent ecosystem.",
+    "page": 189,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q007",
+    "ref": "6.2",
+    "prompt": "Which items should be versioned together, so that an AI release can be rolled back as one unit?",
+    "options": [
+      "Only the application source code",
+      "Model, prompts, guardrails, and knowledge base",
+      "Only the model weights file",
+      "Only the user interface design"
+    ],
+    "answer": 1,
+    "reason": "All of these determine behavior. Versioning them together as a release bundle makes rollback complete.",
+    "page": 189,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q008",
+    "ref": "3.1",
+    "prompt": "Investigators must prove that a training dataset was not altered between collection and use. Which record is MOST important?",
+    "options": [
+      "The model card for the trained model",
+      "Storage utilization and cost reports",
+      "Labeling vendor invoices and timesheets",
+      "Chain of custody with hash values"
+    ],
+    "answer": 3,
+    "reason": "Chain of custody records who handled the data and when, and hashes prove it did not change. The other records do not show integrity.",
+    "page": 190,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q009",
+    "ref": "6.3",
+    "prompt": "A vendor will send model updates every month. When should provenance be verified?",
+    "options": [
+      "Only on the first delivery",
+      "Once a year during audit",
+      "On every update before use",
+      "Only after an incident occurs"
+    ],
+    "answer": 2,
+    "reason": "Content can change after approval, so every update is verified before it is admitted.",
+    "page": 190,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q010",
+    "ref": "2.5",
+    "prompt": "A company uses a managed LLM API. Who is responsible for deciding which data employees may send in prompts?",
+    "options": [
+      "The model's original researchers",
+      "The model provider alone",
+      "The customer using the API",
+      "The cloud infrastructure host"
+    ],
+    "answer": 2,
+    "reason": "Under shared responsibility, the customer always controls what data it sends and who may use the service. The provider secures its own platform.",
+    "page": 190,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q011",
+    "ref": "1.3",
+    "prompt": "A model that detects failing pumps misses many real failures, and every missed failure is costly. Which metric should the team watch MOST closely?",
+    "options": [
+      "Precision",
+      "Latency",
+      "Recall",
+      "Accuracy"
+    ],
+    "answer": 2,
+    "reason": "Recall measures the share of real failures the model catches. Accuracy can look high when failures are rare, and precision focuses on false alarms instead.",
+    "page": 190,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q012",
+    "ref": "4.5",
+    "prompt": "Attackers steal a bearer token from an agent's memory. Which control prevents them from using it from another machine?",
+    "options": [
+      "Encrypted log storage",
+      "Sender-constrained tokens",
+      "Stronger password rules",
+      "Longer token lifetimes"
+    ],
+    "answer": 1,
+    "reason": "Sender-constrained tokens are bound to a key or certificate, so a stolen copy fails without that key.",
+    "page": 191,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q013",
+    "ref": "6.6",
+    "prompt": "Two findings are rated high. One has a quick, cheap fix, and the other needs months of work. What is the BEST plan?",
+    "options": [
+      "Defer both findings until the next annual red team",
+      "Fix the quick one now and add interim controls to the other",
+      "Accept both risks so the team avoids any disruption",
+      "Fix only the harder one, since quick fixes rarely matter"
+    ],
+    "answer": 1,
+    "reason": "Prioritize by risk reduction and feasibility: close the quick win now and reduce the other risk with temporary controls until the full fix.",
+    "page": 191,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q014",
+    "ref": "6.6",
+    "prompt": "Training a model on adversarial examples to improve its robustness is called:",
+    "options": [
+      "Model pruning",
+      "Transfer learning",
+      "Knowledge distillation",
+      "Adversarial training"
+    ],
+    "answer": 3,
+    "reason": "Adversarial training exposes the model to attack examples during training so it resists them.",
+    "page": 191,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q015",
+    "ref": "4.7",
+    "prompt": "An AI project ends. What should happen to its service accounts and API keys?",
+    "options": [
+      "Rotate them once a year",
+      "Keep them for future projects",
+      "Transfer them to a shared account",
+      "Deprovision them promptly"
+    ],
+    "answer": 3,
+    "reason": "Unused identities are attack paths. Deprovisioning at project end removes them.",
+    "page": 191,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q016",
+    "ref": "3.2",
+    "prompt": "A new AI feature is being designed. Applying Privacy by Design means that privacy is considered:",
+    "options": [
+      "After the first privacy complaint",
+      "From the start of the design",
+      "When regulators request an assessment",
+      "Only during the final security test"
+    ],
+    "answer": 1,
+    "reason": "Privacy by Design builds privacy into the system from the beginning instead of adding it later.",
+    "page": 192,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q017",
+    "ref": "5.5",
+    "prompt": "The cause of harmful AI output is unclear, and the harm is ongoing. Which containment approach is BEST?",
+    "options": [
+      "Contain broadly first, then narrow",
+      "Notify customers before acting",
+      "Block only the single reported output",
+      "Wait until the root cause is certain"
+    ],
+    "answer": 0,
+    "reason": "With ongoing harm and an uncertain cause, broad containment stops the damage. It can be narrowed once the cause is known.",
+    "page": 192,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q018",
+    "ref": "2.5",
+    "prompt": "An AI vendor provides a SOC 2 Type I report. The buyer needs assurance that the vendor's controls work over time. What is the BEST next step?",
+    "options": [
+      "Perform a penetration test of the vendor",
+      "Ask the vendor to sign an NDA",
+      "Request a SOC 2 Type II report",
+      "Accept the Type I report as sufficient"
+    ],
+    "answer": 2,
+    "reason": "Type I covers control design at one point in time. Type II tests whether controls operated effectively over a period, which is what the buyer needs.",
+    "page": 192,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q019",
+    "ref": "5.3",
+    "prompt": "A new website address suddenly appears in many unrelated AI answers within an hour. Which detection signal is this?",
+    "options": [
+      "Latency spike",
+      "Model drift",
+      "Concept drift",
+      "Output novelty"
+    ],
+    "answer": 3,
+    "reason": "Output novelty detects new phrases or links spreading across unrelated outputs, a common sign of injection.",
+    "page": 192,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q020",
+    "ref": "4.5",
+    "prompt": "An AI agent acts for many users. Which credential approach BEST limits each action to the current user's rights?",
+    "options": [
+      "A long-lived token for each tool",
+      "An administrator key stored in the agent",
+      "Short-lived on-behalf-of tokens per user",
+      "One shared service account for all"
+    ],
+    "answer": 2,
+    "reason": "On-behalf-of tokens carry both the agent and the user, so each action is limited to that user's rights and is traceable.",
+    "page": 193,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q021",
+    "ref": "6.1",
+    "prompt": "A compromised partner agent sends valid requests to an organization's AI. How should threat models treat it?",
+    "options": [
+      "As entirely out of scope",
+      "As a purely physical threat",
+      "As a fully trusted insider",
+      "As a non-human threat actor"
+    ],
+    "answer": 3,
+    "reason": "Compromised agents hold valid credentials, so threat models must include them as non-human threat actors.",
+    "page": 193,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q022",
+    "ref": "4.7",
+    "prompt": "Which practice BEST detects AI identities that hold more access than they need?",
+    "options": [
+      "Longer session timeouts",
+      "Annual password changes",
+      "Larger token budgets",
+      "Periodic access reviews by owners"
+    ],
+    "answer": 3,
+    "reason": "Owners reviewing each identity's access find excess privileges and orphaned accounts.",
+    "page": 193,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q023",
+    "ref": "5.5",
+    "prompt": "A poisoned document is suspected in a knowledge base. What should be done BEFORE removing it?",
+    "options": [
+      "Snapshot the knowledge base and index",
+      "Delete all recent documents",
+      "Restart the model service",
+      "Rebuild the index from scratch"
+    ],
+    "answer": 0,
+    "reason": "Preserving evidence first keeps what investigators need. Removing content first destroys it.",
+    "page": 193,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q024",
+    "ref": "2.3",
+    "prompt": "Buying insurance to cover losses from an AI system failure is an example of which risk treatment?",
+    "options": [
+      "Avoidance",
+      "Mitigation",
+      "Transfer",
+      "Acceptance"
+    ],
+    "answer": 2,
+    "reason": "Insurance shifts the financial impact to another party, which is risk transfer. Accountability for the risk still stays with the organization.",
+    "page": 194,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q025",
+    "ref": "3.6",
+    "prompt": "Embedding a hidden mark in a model so that ownership can later be proven is called:",
+    "options": [
+      "Model compression",
+      "Model quantization",
+      "Model watermarking",
+      "Model signing"
+    ],
+    "answer": 2,
+    "reason": "A watermark proves ownership of a model or its outputs. Signing proves integrity and publisher before loading, not ownership after theft.",
+    "page": 194,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q026",
+    "ref": "1.4",
+    "prompt": "Replacing account numbers with random values, while keeping the mapping in a secured vault, is called:",
+    "options": [
+      "Differential privacy",
+      "Encryption at rest",
+      "Tokenization",
+      "Anonymization"
+    ],
+    "answer": 2,
+    "reason": "Tokenization substitutes values with tokens and keeps the mapping in a vault. Anonymization is irreversible, and differential privacy adds calibrated noise to results.",
+    "page": 194,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q027",
+    "ref": "6.5",
+    "prompt": "A red team finding cannot be retested after the next release. What evidence was MOST likely missing?",
+    "options": [
+      "The exact versions used during testing",
+      "The testers' job titles",
+      "The meeting notes from scoping",
+      "The total cost of the test"
+    ],
+    "answer": 0,
+    "reason": "Without the model, prompt, and configuration versions, the original conditions cannot be recreated.",
+    "page": 194,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q028",
+    "ref": "4.5",
+    "prompt": "An identity issued to a software workload or AI agent, rather than a person, is a:",
+    "options": [
+      "Guest identity",
+      "Privileged identity",
+      "Federated identity",
+      "Non-human identity"
+    ],
+    "answer": 3,
+    "reason": "Non-human identities include service accounts, workload identities, and agent credentials, and they need the same governance as human ones.",
+    "page": 195,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q029",
+    "ref": "5.6",
+    "prompt": "Retesting a fixed AI system to confirm that nothing else broke is called:",
+    "options": [
+      "Smoke testing",
+      "Load testing",
+      "Fuzz testing",
+      "Regression testing"
+    ],
+    "answer": 3,
+    "reason": "Regression testing confirms that earlier behavior, including safety behavior, still holds after a change.",
+    "page": 195,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q030",
+    "ref": "2.1",
+    "prompt": "A multinational must comply with several AI regulations and frameworks at once. What is the MOST efficient approach?",
+    "options": [
+      "Follow only the single strictest regulation",
+      "Build a separate program for each framework",
+      "Wait until regulators publish final guidance",
+      "Map common controls once across all frameworks"
+    ],
+    "answer": 3,
+    "reason": "A common control set mapped to each requirement avoids duplicate work and adapts as rules change. Following one regulation may leave other obligations unmet.",
+    "page": 195,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q031",
+    "ref": "6.3",
+    "prompt": "What does a cryptographic hash of a model file prove on its own?",
+    "options": [
+      "The file has no malware",
+      "The file has not changed",
+      "The file is licensed for use",
+      "Who published the file"
+    ],
+    "answer": 1,
+    "reason": "A matching hash proves integrity. Proving origin needs a digital signature from a trusted key.",
+    "page": 195,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q032",
+    "ref": "3.5",
+    "prompt": "A document that describes a model's intended use, performance, and limitations is a:",
+    "options": [
+      "Datasheet for datasets",
+      "Model card",
+      "Service level agreement",
+      "Risk register entry"
+    ],
+    "answer": 1,
+    "reason": "A model card documents a model's purpose, evaluation results, and limitations. A datasheet documents a dataset.",
+    "page": 196,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q033",
+    "ref": "6.2",
+    "prompt": "An LLM application's system prompt is edited directly in production without review. Which process has been bypassed?",
+    "options": [
+      "Incident response",
+      "Vendor management",
+      "Change management",
+      "Capacity planning"
+    ],
+    "answer": 2,
+    "reason": "System prompts change behavior, so editing them without review bypasses change management.",
+    "page": 196,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q034",
+    "ref": "5.5",
+    "prompt": "An AI incident may have exposed personal data. Who should be involved?",
+    "options": [
+      "Legal and privacy, alongside security",
+      "Marketing, to manage public messages first",
+      "The vendor only, under its contract",
+      "Security only, to keep it confidential"
+    ],
+    "answer": 0,
+    "reason": "Personal data exposure can trigger notification duties, so legal and privacy must join security early.",
+    "page": 196,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q035",
+    "ref": "5.7",
+    "prompt": "An AI system is being retired. Which step is MOST often missed?",
+    "options": [
+      "Turning off its user interface",
+      "Announcing the retirement to users",
+      "Removing its identities, keys, and tokens",
+      "Updating the project's budget"
+    ],
+    "answer": 2,
+    "reason": "Leftover identities and keys remain usable after retirement and become attack paths.",
+    "page": 196,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q036",
+    "ref": "6.1",
+    "prompt": "An attacker submits inputs designed to make an AI service consume excessive tokens and deny service. This is an:",
+    "options": [
+      "Attribution attack",
+      "Confidentiality attack",
+      "Integrity attack",
+      "Availability attack"
+    ],
+    "answer": 3,
+    "reason": "Token exhaustion denies service to legitimate users, so it targets availability.",
+    "page": 197,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q037",
+    "ref": "1.2",
+    "prompt": "What does retrieval-augmented generation (RAG) add to a large language model?",
+    "options": [
+      "New training data merged into its weights",
+      "Relevant documents retrieved and added to the prompt",
+      "A second model that checks every answer",
+      "Hardware acceleration for faster token output"
+    ],
+    "answer": 1,
+    "reason": "RAG retrieves relevant content at question time and places it in the model's context. It does not change the weights; fine-tuning does that.",
+    "page": 197,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q038",
+    "ref": "3.3",
+    "prompt": "Changing training labels so that damaged items are marked as undamaged is called:",
+    "options": [
+      "Evasion",
+      "Model inversion",
+      "Label flipping",
+      "Membership inference"
+    ],
+    "answer": 2,
+    "reason": "Label flipping is a poisoning attack on training labels. The other options target a trained model rather than its training data.",
+    "page": 197,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q039",
+    "ref": "4.2",
+    "prompt": "Attackers send very long prompts to a pay-per-token AI service to run up its costs. What is this attack called?",
+    "options": [
+      "Model extraction",
+      "Denial of wallet",
+      "Data poisoning",
+      "Prompt leaking"
+    ],
+    "answer": 1,
+    "reason": "Denial of wallet exhausts budget instead of capacity. Token budgets and rate limits are the main controls.",
+    "page": 197,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q040",
+    "ref": "5.7",
+    "prompt": "After an AI incident, the review produced many ideas but no clear changes. What would make the review effective?",
+    "options": [
+      "Actions with named owners and due dates",
+      "Deleting the logs once reviewed",
+      "Assigning blame to prevent repeats",
+      "A longer meeting with more attendees"
+    ],
+    "answer": 0,
+    "reason": "Effective post-incident reviews are blameless and produce owned, dated actions that are tracked to completion.",
+    "page": 198,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q041",
+    "ref": "6.6",
+    "prompt": "When is a mitigation for an AI finding considered validated?",
+    "options": [
+      "When the fix is deployed",
+      "When the ticket is closed",
+      "When retests show the attack fails",
+      "When the vendor says so"
+    ],
+    "answer": 2,
+    "reason": "Validation requires retesting the original attack and running the regression suite.",
+    "page": 198,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q042",
+    "ref": "4.6",
+    "prompt": "Granting an AI agent only the permissions its task needs applies which principle?",
+    "options": [
+      "Least privilege",
+      "Defense in depth",
+      "Secure by default",
+      "Separation of duties"
+    ],
+    "answer": 0,
+    "reason": "Least privilege limits access to the minimum required, which also limits the damage if the agent is manipulated.",
+    "page": 198,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q043",
+    "ref": "6.5",
+    "prompt": "Mapping findings to MITRE ATLAS and the OWASP LLM Top 10 mainly helps by:",
+    "options": [
+      "Proving the system is compliant",
+      "Removing the need for evidence",
+      "Giving a shared language for findings",
+      "Reducing the cost of fixing them"
+    ],
+    "answer": 2,
+    "reason": "Framework mapping gives common terms, shows coverage gaps, and lets findings be compared over time.",
+    "page": 198,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q044",
+    "ref": "1.5",
+    "prompt": "A security team wants a knowledge base of adversary tactics and real case studies specific to AI systems. Which resource BEST fits?",
+    "options": [
+      "CIS Benchmarks",
+      "ISO/IEC 27001",
+      "MITRE ATLAS",
+      "NIST SP 800-207"
+    ],
+    "answer": 2,
+    "reason": "MITRE ATLAS catalogs tactics, techniques, and case studies of attacks on AI systems. SP 800-207 covers Zero Trust, and the others cover security management and configuration.",
+    "page": 199,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q045",
+    "ref": "1.1",
+    "prompt": "Which type of machine learning trains a model on examples that already include the correct output?",
+    "options": [
+      "Supervised learning",
+      "Evolutionary computation",
+      "Unsupervised learning",
+      "Reinforcement learning"
+    ],
+    "answer": 0,
+    "reason": "Supervised learning uses labeled examples that pair each input with the known correct output. Unsupervised learning has no labels, reinforcement learning learns from rewards, and evolutionary computation selects candidates by fitness.",
+    "page": 199,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q046",
+    "ref": "3.5",
+    "prompt": "A fine-tuned version of an approved model is ready for deployment. What is the BEST position on its safety testing?",
+    "options": [
+      "Skip tests, since the base model already passed",
+      "Test only if users report a problem",
+      "Rely on the provider's original safety report",
+      "Rerun safety tests, since tuning can change behavior"
+    ],
+    "answer": 3,
+    "reason": "Fine-tuning can weaken safety behavior, so each tuned version needs its own safety testing before release.",
+    "page": 199,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q047",
+    "ref": "4.1",
+    "prompt": "In a RAG system, which component should be treated as untrusted input?",
+    "options": [
+      "The signed model weights",
+      "Retrieved documents from external sources",
+      "The approved system prompt",
+      "The guardrail configuration file"
+    ],
+    "answer": 1,
+    "reason": "Retrieved content can carry hidden instructions, so it must be treated as untrusted data and never as instructions.",
+    "page": 199,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q048",
+    "ref": "2.5",
+    "prompt": "Which document lists an AI system's models, datasets, and software components with their versions?",
+    "options": [
+      "Service level agreement",
+      "AI bill of materials",
+      "Statement of applicability",
+      "Data protection impact assessment"
+    ],
+    "answer": 1,
+    "reason": "An AIBOM inventories models, datasets, software, and services with versions and owners, so affected systems can be found when an issue arises.",
+    "page": 200,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q049",
+    "ref": "5.2",
+    "prompt": "AI conversation logs contain customer names and account numbers. What is the BEST approach before storing them?",
+    "options": [
+      "Stop logging prompts entirely",
+      "Mask personal data with tokens",
+      "Log only error messages",
+      "Store full text for unlimited time"
+    ],
+    "answer": 1,
+    "reason": "Masking keeps logs useful for investigation while protecting personal data. Not logging at all removes evidence.",
+    "page": 200,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q050",
+    "ref": "3.5",
+    "prompt": "A new model version will be released to production. Which approach limits the impact if it misbehaves?",
+    "options": [
+      "Canary release to a small share first",
+      "Release without monitoring to save cost",
+      "Release to all users at night",
+      "Release after deleting the old version"
+    ],
+    "answer": 0,
+    "reason": "A canary exposes a small share of traffic first, so problems are caught and rolled back before they reach everyone.",
+    "page": 200,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q051",
+    "ref": "3.1",
+    "prompt": "A legal requirement that data must stay within a particular country is called:",
+    "options": [
+      "Data portability",
+      "Data minimization",
+      "Data localization",
+      "Data residency"
+    ],
+    "answer": 2,
+    "reason": "Data localization is a legal requirement to keep data in a country. Data residency simply describes where data is stored.",
+    "page": 200,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q052",
+    "ref": "2.1",
+    "prompt": "Under the EU AI Act, an organization that uses an AI system under its own authority in its business is called a:",
+    "options": [
+      "Distributor",
+      "Provider",
+      "Importer",
+      "Deployer"
+    ],
+    "answer": 3,
+    "reason": "A deployer uses an AI system under its authority. A provider develops it, or has it developed, and places it on the market under its own name.",
+    "page": 201,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q053",
+    "ref": "4.3",
+    "prompt": "Which training approach splits data into shards so that deleting one record needs only partial retraining?",
+    "options": [
+      "Federated averaging",
+      "Batch normalization",
+      "Transfer learning",
+      "SISA training"
+    ],
+    "answer": 3,
+    "reason": "SISA trains separate shard models, so removing a record means retraining only the affected shard.",
+    "page": 201,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q054",
+    "ref": "3.4",
+    "prompt": "NIST SP 800-88 defines which three levels of media sanitization?",
+    "options": [
+      "Erase, encrypt, and archive",
+      "Clear, purge, and destroy",
+      "Delete, wipe, and shred",
+      "Format, overwrite, and recycle"
+    ],
+    "answer": 1,
+    "reason": "SP 800-88 defines clear, purge, and destroy, in increasing order of assurance.",
+    "page": 201,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q055",
+    "ref": "6.6",
+    "prompt": "Prompt injection cannot be fully eliminated in an LLM feature. What is the BEST approach to what remains?",
+    "options": [
+      "Claim the risk has been eliminated",
+      "Remove all logging to avoid findings",
+      "Ignore it since nothing can be done",
+      "Formally accept and monitor residual risk"
+    ],
+    "answer": 3,
+    "reason": "Residual risk is accepted by an accountable owner, with limits and monitoring that trigger reassessment.",
+    "page": 201,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q056",
+    "ref": "2.2",
+    "prompt": "A hiring model rejects qualified applicants from one group more often than equally qualified applicants from others. Which fairness measure compares true positive rates between groups?",
+    "options": [
+      "Overall accuracy",
+      "Demographic parity",
+      "Equal opportunity",
+      "Predictive parity"
+    ],
+    "answer": 2,
+    "reason": "Equal opportunity requires equal true positive rates, so qualified people are accepted at the same rate in every group. Demographic parity compares overall selection rates.",
+    "page": 202,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q057",
+    "ref": "2.3",
+    "prompt": "A deployed model's monitored recall falls below its agreed threshold. In risk management terms, this is BEST treated as:",
+    "options": [
+      "A reason to retire the model immediately",
+      "A trigger to reassess the system's risk",
+      "Proof the original risk was transferred",
+      "Evidence that residual risk is acceptable"
+    ],
+    "answer": 1,
+    "reason": "A threshold breach is a reassessment trigger. The risk must be re-evaluated before deciding on retraining, extra controls, or retirement.",
+    "page": 202,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q058",
+    "ref": "4.1",
+    "prompt": "Which protocol lets AI agents from different organizations discover each other through agent cards?",
+    "options": [
+      "OpenID Connect",
+      "SAML 2.0",
+      "Agent2Agent (A2A)",
+      "Model Context Protocol"
+    ],
+    "answer": 2,
+    "reason": "A2A is designed for communication between agents, using agent cards for discovery. MCP connects AI applications to tools and data.",
+    "page": 202,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q059",
+    "ref": "5.7",
+    "prompt": "What is the key difference between a kill switch and a circuit breaker?",
+    "options": [
+      "A circuit breaker needs approval from the board",
+      "A kill switch only works during business hours",
+      "A circuit breaker trips automatically on thresholds",
+      "A kill switch retrains the model automatically"
+    ],
+    "answer": 2,
+    "reason": "A kill switch is manual. A circuit breaker trips automatically when a signal crosses a threshold. Both should lead to the same safe fallback.",
+    "page": 202,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q060",
+    "ref": "5.4",
+    "prompt": "A jailbreak technique works against a deployed model but has no CVE. Where should it be recorded?",
+    "options": [
+      "The AI vulnerability register",
+      "The marketing team's backlog",
+      "Nowhere until a CVE is issued",
+      "The tester's personal notes"
+    ],
+    "answer": 0,
+    "reason": "AI weaknesses without CVEs still belong in the register, with an owner and treatment.",
+    "page": 203,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q061",
+    "ref": "6.4",
+    "prompt": "Why should AI red team attacks be repeated many times?",
+    "options": [
+      "Non-deterministic outputs vary between attempts",
+      "Repetition lowers testing costs",
+      "Testers need practice with the tools",
+      "Regulators require exactly twenty attempts"
+    ],
+    "answer": 0,
+    "reason": "The same attack may succeed only sometimes, so results are reported as a success rate.",
+    "page": 203,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q062",
+    "ref": "4.5",
+    "prompt": "Which open standard provides cryptographic identities for workloads across environments?",
+    "options": [
+      "SAML",
+      "SPIFFE",
+      "LDAP",
+      "RADIUS"
+    ],
+    "answer": 1,
+    "reason": "SPIFFE defines how workloads receive and verify identities across platforms.",
+    "page": 203,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q063",
+    "ref": "3.4",
+    "prompt": "A tool that discovers sensitive data across cloud and AI environments and flags exposure is called:",
+    "options": [
+      "DSPM",
+      "SOAR",
+      "SIEM",
+      "CASB"
+    ],
+    "answer": 0,
+    "reason": "Data security posture management finds where sensitive data lives and flags misconfiguration and exposure.",
+    "page": 203,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q064",
+    "ref": "3.6",
+    "prompt": "An AI service must remain useful if its model is switched off during an incident. Which design principle applies?",
+    "options": [
+      "Automatic retraining during the outage",
+      "Fail open to keep the model running",
+      "Doubling model capacity in advance",
+      "Graceful degradation to a safe fallback"
+    ],
+    "answer": 3,
+    "reason": "Graceful degradation provides a reduced but safe service, such as a status page or human agents, while the model is off.",
+    "page": 204,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q065",
+    "ref": "5.3",
+    "prompt": "A hash check shows that a model file changed without an approved change record. How should it be treated?",
+    "options": [
+      "As routine maintenance by default",
+      "As a performance issue for later",
+      "As a false alarm needing no action",
+      "As an incident until proven otherwise"
+    ],
+    "answer": 3,
+    "reason": "An unapproved change to an AI asset may be tampering, so it is investigated as an incident.",
+    "page": 204,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q066",
+    "ref": "5.6",
+    "prompt": "Rebuilding the sequence of attacker steps, and where controls failed or held, is called:",
+    "options": [
+      "Penetration testing",
+      "Kill chain reconstruction",
+      "Threat modeling",
+      "Risk assessment"
+    ],
+    "answer": 1,
+    "reason": "Kill chain reconstruction looks back at a real attack. Threat modeling looks forward at possible attacks.",
+    "page": 204,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q067",
+    "ref": "4.2",
+    "prompt": "An agent must run code that it writes itself. Which control BEST limits the harm that code could cause?",
+    "options": [
+      "Run it with administrator rights",
+      "Review the code after it runs",
+      "Allow it only during business hours",
+      "Execute it in an isolated sandbox"
+    ],
+    "answer": 3,
+    "reason": "A sandbox restricts what generated code can reach. Reviewing after execution is too late, and administrator rights increase harm.",
+    "page": 204,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q068",
+    "ref": "5.2",
+    "prompt": "Why should AI logs record the model and configuration versions with each answer?",
+    "options": [
+      "It speeds up model inference",
+      "Outputs cannot be reliably reproduced later",
+      "Regulators require version numbers in logs",
+      "It reduces storage costs significantly"
+    ],
+    "answer": 1,
+    "reason": "Because AI is non-deterministic, investigators need the exact versions to understand what happened.",
+    "page": 205,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q069",
+    "ref": "5.4",
+    "prompt": "A vulnerable library is present in an AI system, but the vulnerable function is never called. Which factor lowers its priority?",
+    "options": [
+      "Severity",
+      "Exploitability",
+      "Exposure",
+      "Reachability"
+    ],
+    "answer": 3,
+    "reason": "If the vulnerable code cannot be reached, the practical risk is lower, although it should still be fixed.",
+    "page": 205,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q070",
+    "ref": "5.1",
+    "prompt": "Unapproved differences between a live AI system's configuration and its approved baseline are called:",
+    "options": [
+      "Model drift",
+      "Concept drift",
+      "Configuration drift",
+      "Data drift"
+    ],
+    "answer": 2,
+    "reason": "Configuration drift covers prompts, guardrails, tool settings, and versions that no longer match the approved baseline.",
+    "page": 205,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q071",
+    "ref": "2.2",
+    "prompt": "A language model performs worse for speakers of minority languages. Which action BEST addresses the root cause?",
+    "options": [
+      "Evaluate per language and improve representative data",
+      "Raise the confidence threshold for all users",
+      "Remove language as a feature in the model",
+      "Publish a disclaimer about language support"
+    ],
+    "answer": 0,
+    "reason": "The cause is representation bias. Measuring performance per language and improving the data fixes it, while a disclaimer only describes the harm.",
+    "page": 205,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q072",
+    "ref": "4.7",
+    "prompt": "An account or key that still works but has no current owner is called a:",
+    "options": [
+      "Guest identity",
+      "Federated identity",
+      "Orphaned identity",
+      "Break-glass identity"
+    ],
+    "answer": 2,
+    "reason": "Orphaned identities often remain after staff or projects leave, and attackers can use them unnoticed.",
+    "page": 206,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q073",
+    "ref": "2.7",
+    "prompt": "A company wants to know how far its current AI practices are from ISO/IEC 42001 requirements. What should it perform?",
+    "options": [
+      "A gap analysis",
+      "A penetration test",
+      "A model evaluation",
+      "A tabletop exercise"
+    ],
+    "answer": 0,
+    "reason": "A gap analysis compares current practice with a target framework and lists what is missing.",
+    "page": 206,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q074",
+    "ref": "3.7",
+    "prompt": "A developer downloads a popular open-weight model. What should happen BEFORE it is loaded outside a sandbox?",
+    "options": [
+      "Verify its source, hash, format, and license",
+      "Run it in production to test it",
+      "Share it with colleagues for feedback",
+      "Rename it to match internal standards"
+    ],
+    "answer": 0,
+    "reason": "Intake checks confirm the model came from the real publisher, is unchanged, uses a safe format, and may legally be used.",
+    "page": 206,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q075",
+    "ref": "2.2",
+    "prompt": "A regulator asks a bank to explain why one applicant's loan was refused. Which technique BEST provides this?",
+    "options": [
+      "A model card describing training data",
+      "A global feature importance chart",
+      "A confusion matrix from validation",
+      "A local explanation method such as SHAP"
+    ],
+    "answer": 3,
+    "reason": "Local explanations show which features drove one specific decision. Global importance, confusion matrices, and model cards describe the model as a whole.",
+    "page": 206,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q076",
+    "ref": "4.6",
+    "prompt": "An agent needs administrator rights only for a monthly maintenance task. What is the BEST approach?",
+    "options": [
+      "Grant just-in-time access for that task",
+      "Grant permanent rights to avoid delays",
+      "Share an administrator's personal account",
+      "Remove the task from the agent entirely"
+    ],
+    "answer": 0,
+    "reason": "Just-in-time access grants rights only when needed and removes them afterward, meeting the need without standing privilege.",
+    "page": 207,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q077",
+    "ref": "2.4",
+    "prompt": "A person requests erasure of their data, which was used to fine-tune a model. What must the organization consider BEYOND deleting the source records?",
+    "options": [
+      "Whether derived artifacts such as the model retain the data",
+      "Whether the person ever used the AI system",
+      "Whether the model's accuracy will improve afterward",
+      "Whether the deletion request was made in writing"
+    ],
+    "answer": 0,
+    "reason": "Models, embeddings, and other derived artifacts can retain personal data, so erasure may also require retraining or unlearning.",
+    "page": 207,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q078",
+    "ref": "3.6",
+    "prompt": "An attacker queries a model thousands of times to train a copy that imitates it. What is this called?",
+    "options": [
+      "Data poisoning",
+      "Model extraction",
+      "Prompt injection",
+      "Model inversion"
+    ],
+    "answer": 1,
+    "reason": "Model extraction copies a model's behavior through systematic queries. Model inversion reconstructs training data instead.",
+    "page": 207,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q079",
+    "ref": "3.3",
+    "prompt": "A team plans to replace most of its real training data with synthetic data generated by another model. What is the MAIN risk?",
+    "options": [
+      "Higher storage cost for synthetic records",
+      "Regulators prohibit all synthetic training data",
+      "Loss of rare patterns and model collapse",
+      "Synthetic data cannot be labeled correctly"
+    ],
+    "answer": 2,
+    "reason": "Training repeatedly on generated data can erase rare patterns and reduce diversity, leading to model collapse. Synthetic data is lawful and can be labeled.",
+    "page": 207,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q080",
+    "ref": "6.2",
+    "prompt": "Running a new model version on live inputs without showing its outputs to users is called:",
+    "options": [
+      "Rolling deployment",
+      "Canary deployment",
+      "Shadow deployment",
+      "Blue-green deployment"
+    ],
+    "answer": 2,
+    "reason": "Shadow deployment compares behavior on real inputs with no user impact. A canary shows the new version to a small share of users.",
+    "page": 208,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q081",
+    "ref": "3.4",
+    "prompt": "Several hospitals want to train a shared model without moving patient data out of each hospital. Which technique BEST fits?",
+    "options": [
+      "Transfer learning",
+      "Model distillation",
+      "Central data lake",
+      "Federated learning"
+    ],
+    "answer": 3,
+    "reason": "Federated learning trains where the data lives and shares only model updates, so patient records stay at each hospital.",
+    "page": 208,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q082",
+    "ref": "3.2",
+    "prompt": "Data whose identifiers are replaced, but which can be re-linked using separately held information, is:",
+    "options": [
+      "Anonymized data",
+      "Aggregated data",
+      "Pseudonymized data",
+      "Synthetic data"
+    ],
+    "answer": 2,
+    "reason": "Pseudonymized data can still be linked to a person with additional information, so it remains personal data under GDPR.",
+    "page": 208,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q083",
+    "ref": "2.4",
+    "prompt": "Under GDPR, health data and biometric data used to identify people belong to which category?",
+    "options": [
+      "Public interest data",
+      "Derived data",
+      "Pseudonymous data",
+      "Special category data"
+    ],
+    "answer": 3,
+    "reason": "Special category data, including health and biometric data, needs extra protection and a specific condition for processing.",
+    "page": 208,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q084",
+    "ref": "5.7",
+    "prompt": "An AI system's knowledge base was poisoned. Which recovery approach is BEST?",
+    "options": [
+      "Keep running and filter outputs",
+      "Retrain the base model",
+      "Restore a verified clean snapshot",
+      "Restore the most recent backup"
+    ],
+    "answer": 2,
+    "reason": "The latest backup may contain the poison. Recovery should be to a state verified as clean.",
+    "page": 209,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q085",
+    "ref": "1.2",
+    "prompt": "An AI agent can call tools that send email and edit records. What is the PRIMARY risk this adds compared with a chat-only model?",
+    "options": [
+      "Manipulated outputs can become real actions",
+      "Responses take longer to generate",
+      "The model needs a larger context window",
+      "Training data becomes harder to label"
+    ],
+    "answer": 0,
+    "reason": "Tools turn model output into actions with side effects, so an injected or wrong output can change records or send messages. This is the core of excessive agency.",
+    "page": 209,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q086",
+    "ref": "4.6",
+    "prompt": "Access should depend on user role, data sensitivity, time of day, and device. Which access control model BEST fits?",
+    "options": [
+      "Attribute-based access control",
+      "Mandatory access control",
+      "Discretionary access control",
+      "Role-based access control"
+    ],
+    "answer": 0,
+    "reason": "ABAC evaluates many attributes of the user, resource, and context. RBAC alone considers only roles.",
+    "page": 209,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q087",
+    "ref": "5.7",
+    "prompt": "The maximum acceptable time to restore an AI service after an outage is its:",
+    "options": [
+      "SLE",
+      "RTO",
+      "MTBF",
+      "RPO"
+    ],
+    "answer": 1,
+    "reason": "Recovery time objective sets how fast to restore. Recovery point objective sets how much data loss is acceptable.",
+    "page": 209,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q088",
+    "ref": "2.5",
+    "prompt": "Before signing with an AI provider, legal wants assurance that customer prompts will not improve the provider's general models. Which contract clause addresses this?",
+    "options": [
+      "Ninety-nine percent uptime commitment",
+      "Annual price review clause",
+      "Right to choose model versions",
+      "No training on customer data"
+    ],
+    "answer": 3,
+    "reason": "A no-training clause prevents the provider from using customer prompts and outputs to train its models. The other clauses address availability, price, and versions.",
+    "page": 210,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q089",
+    "ref": "3.1",
+    "prompt": "Who is accountable for deciding a dataset's classification and who may use it?",
+    "options": [
+      "Data steward",
+      "Data owner",
+      "Data custodian",
+      "Data processor"
+    ],
+    "answer": 1,
+    "reason": "The data owner is accountable for classification and access decisions. Custodians operate the systems, and stewards manage quality day to day.",
+    "page": 210,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q090",
+    "ref": "3.4",
+    "prompt": "A cloud customer requires that the provider never holds the keys that decrypt its training data. Which key model fits?",
+    "options": [
+      "Default server-side encryption",
+      "Provider-managed keys",
+      "Hold your own key (HYOK)",
+      "Bring your own key (BYOK)"
+    ],
+    "answer": 2,
+    "reason": "With HYOK the customer keeps keys outside the provider. With BYOK the customer supplies keys, but the provider still holds and uses them.",
+    "page": 210,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q091",
+    "ref": "3.6",
+    "prompt": "Which control BEST reduces the risk of model extraction through a public API?",
+    "options": [
+      "Returning detailed confidence scores",
+      "Rate limits and query pattern monitoring",
+      "Publishing the model's architecture",
+      "A larger model with more parameters"
+    ],
+    "answer": 1,
+    "reason": "Rate limits and monitoring for systematic queries slow and expose extraction. Detailed confidence scores make extraction easier.",
+    "page": 210,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q092",
+    "ref": "5.1",
+    "prompt": "Reviewers normally reject 8% of an AI system's drafts, but this week they reject 25%. What does this MOST likely indicate?",
+    "options": [
+      "A larger context window is needed",
+      "Normal weekly variation in workload",
+      "Drift or manipulation needing investigation",
+      "Reviewers are becoming more efficient"
+    ],
+    "answer": 2,
+    "reason": "A sustained jump above the human override baseline is a detection signal that calls for investigation.",
+    "page": 211,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q093",
+    "ref": "5.3",
+    "prompt": "A SOC uses an AI assistant to triage alerts. What should the assistant be allowed to do on its own?",
+    "options": [
+      "Change firewall rules when confident",
+      "Group and summarize alerts for analysts",
+      "Isolate production systems without review",
+      "Close critical alerts it rates as false"
+    ],
+    "answer": 1,
+    "reason": "Grouping and summarizing helps analysts without taking high-impact actions. Closing critical alerts or acting alone needs human decisions.",
+    "page": 211,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q094",
+    "ref": "2.3",
+    "prompt": "An AI-related incident would cost 200,000 per occurrence and is expected once every four years. What is the annualized loss expectancy?",
+    "options": [
+      "200,000",
+      "50,000",
+      "800,000",
+      "25,000"
+    ],
+    "answer": 1,
+    "reason": "ALE equals SLE multiplied by ARO. Once every four years gives an ARO of 0.25, and 200,000 multiplied by 0.25 is 50,000.",
+    "page": 211,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q095",
+    "ref": "1.6",
+    "prompt": "An LLM application already has a strong system prompt telling the model to refuse harmful requests. A reviewer recommends adding more controls. What is the BEST justification?",
+    "options": [
+      "System prompts can be bypassed, so independent layers are needed",
+      "System prompts slow responses, so filters are faster",
+      "Regulators prohibit relying on system prompts alone",
+      "System prompts expire and must be refreshed often"
+    ],
+    "answer": 0,
+    "reason": "Instructions to the model can be overridden by jailbreaks and injection, so defense in depth adds independent input, output, and action controls. The other statements are false.",
+    "page": 211,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q096",
+    "ref": "3.7",
+    "prompt": "A package suggested by an AI assistant resembles a popular library, with one letter changed. Which attack does this suggest?",
+    "options": [
+      "Clickjacking",
+      "Credential stuffing",
+      "Typosquatting",
+      "Watering hole"
+    ],
+    "answer": 2,
+    "reason": "Typosquatting publishes malicious packages under names similar to popular ones, hoping users install them by mistake.",
+    "page": 212,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q097",
+    "ref": "2.1",
+    "prompt": "A company discovers that business units use AI tools nobody in security knew about. What should governance establish FIRST?",
+    "options": [
+      "A training course on prompt writing",
+      "A ban on all external AI services",
+      "An inventory of AI systems and their owners",
+      "A red team exercise against each tool"
+    ],
+    "answer": 2,
+    "reason": "You cannot govern what you cannot see. An inventory with owners is the foundation for risk tiers, approvals, and controls.",
+    "page": 212,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q098",
+    "ref": "1.1",
+    "prompt": "In a neural network, what are the weights?",
+    "options": [
+      "Training records stored alongside the model file",
+      "Learned numeric parameters that encode the model",
+      "Accelerator resources reserved for running inference",
+      "Rules written by developers before training begins"
+    ],
+    "answer": 1,
+    "reason": "Weights are the parameters adjusted during training. They hold what the model has learned, which is why they are a valuable and sensitive asset.",
+    "page": 212,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q099",
+    "ref": "2.6",
+    "prompt": "Network logs show many staff pasting internal documents into public AI chatbots. What is the BEST initial response?",
+    "options": [
+      "Discipline every employee found in the logs",
+      "Block all internet access for those staff",
+      "Ignore it unless data is confirmed leaked",
+      "Provide an approved tool and set clear rules"
+    ],
+    "answer": 3,
+    "reason": "Shadow AI signals unmet demand. An approved alternative with clear rules reduces risk without driving the behavior further underground.",
+    "page": 212,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q100",
+    "ref": "3.4",
+    "prompt": "In envelope encryption, what protects the data encryption keys?",
+    "options": [
+      "A password stored with the data",
+      "A master key in a KMS or HSM",
+      "The same key used for the data",
+      "A hash of the data itself"
+    ],
+    "answer": 1,
+    "reason": "Data keys are themselves encrypted with a master key held in a key management service or hardware security module.",
+    "page": 213,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q101",
+    "ref": "6.3",
+    "prompt": "A vendor's ISO/IEC 42001 certificate covers a different product line from the one being bought. What does this mean?",
+    "options": [
+      "It replaces the need for a contract",
+      "It gives little assurance for this product",
+      "It fully covers every product they sell",
+      "It proves the product has no vulnerabilities"
+    ],
+    "answer": 1,
+    "reason": "A certificate only covers its stated scope. The buyer needs evidence that applies to the product it is buying.",
+    "page": 213,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q102",
+    "ref": "5.3",
+    "prompt": "Detecting deviations from the learned normal behavior of users, agents, and services is called:",
+    "options": [
+      "UEBA",
+      "SAST",
+      "WAF",
+      "DLP"
+    ],
+    "answer": 0,
+    "reason": "User and entity behavior analytics learns baselines and flags deviations, including for AI agents.",
+    "page": 213,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q103",
+    "ref": "6.1",
+    "prompt": "In STRIDE, an attacker altering a model file in storage is an example of:",
+    "options": [
+      "Elevation of privilege",
+      "Repudiation",
+      "Spoofing",
+      "Tampering"
+    ],
+    "answer": 3,
+    "reason": "Tampering is unauthorized modification of data or code, including model files.",
+    "page": 213,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q104",
+    "ref": "2.7",
+    "prompt": "Which metric is a leading indicator for an AI security awareness program?",
+    "options": [
+      "Fines paid for AI compliance failures",
+      "Rate of staff reporting suspicious AI use",
+      "Number of confirmed AI data breaches",
+      "Total cost of past AI incidents"
+    ],
+    "answer": 1,
+    "reason": "Leading indicators predict future outcomes, such as how often staff report concerns. Breaches, costs, and fines are lagging indicators.",
+    "page": 214,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q105",
+    "ref": "3.4",
+    "prompt": "Retired servers with encrypted drives held training data. Which method makes the data unrecoverable FASTEST while the drives wait for physical destruction?",
+    "options": [
+      "Cryptographic erase",
+      "Quick formatting the drives",
+      "Renaming the volumes",
+      "Deleting the files"
+    ],
+    "answer": 0,
+    "reason": "Destroying the encryption keys renders the data unrecoverable at once. Deleting or formatting leaves recoverable data behind.",
+    "page": 214,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q106",
+    "ref": "4.1",
+    "prompt": "A company can self-host an open model or use a managed AI service. Data residency rules are strict, and the team is small. What is the BEST approach?",
+    "options": [
+      "Managed service in an approved region with contract terms",
+      "Self-host regardless of the team's skills and capacity",
+      "Delay all AI use until the rules change",
+      "Choose whichever provider offers the lowest price"
+    ],
+    "answer": 0,
+    "reason": "A managed service in an approved region, with contractual controls, meets residency rules without overloading a small team.",
+    "page": 214,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q107",
+    "ref": "5.1",
+    "prompt": "A document that describes who decides what during a type of incident, and when to escalate, is a:",
+    "options": [
+      "Model card",
+      "Playbook",
+      "Change record",
+      "Runbook"
+    ],
+    "answer": 1,
+    "reason": "A playbook covers roles, decisions, and escalation. A runbook gives step-by-step technical instructions.",
+    "page": 214,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q108",
+    "ref": "2.6",
+    "prompt": "A person keeps trusting an AI recommendation even though clear evidence shows it is wrong. What is this called?",
+    "options": [
+      "Anchoring bias",
+      "Selection bias",
+      "Automation bias",
+      "Algorithmic bias"
+    ],
+    "answer": 2,
+    "reason": "Automation bias is over-trust in automated output. Algorithmic bias is unfairness in the system itself.",
+    "page": 215,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q109",
+    "ref": "2.4",
+    "prompt": "A website owner publishes a machine-readable statement reserving rights against text and data mining. What is this called?",
+    "options": [
+      "A TDM opt-out",
+      "A privacy notice update",
+      "A data processing agreement",
+      "A cookie consent banner"
+    ],
+    "answer": 0,
+    "reason": "A TDM opt-out reserves rights against text and data mining. AI developers who collect web content must check for and respect it.",
+    "page": 215,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q110",
+    "ref": "4.4",
+    "prompt": "An application needs LLM output that downstream code can parse safely. What is the BEST approach?",
+    "options": [
+      "Require structured output and validate it",
+      "Ask the model to be careful",
+      "Accept output if it looks correct",
+      "Increase the model's temperature setting"
+    ],
+    "answer": 0,
+    "reason": "A defined schema plus validation rejects malformed or malicious output before downstream code uses it.",
+    "page": 215,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q111",
+    "ref": "2.1",
+    "prompt": "Which NIST AI RMF function establishes policies, roles, and accountability for AI risk?",
+    "options": [
+      "Measure",
+      "Map",
+      "Govern",
+      "Manage"
+    ],
+    "answer": 2,
+    "reason": "Govern sets the culture, policies, and accountability that the other functions rely on. Map frames context, Measure assesses, and Manage treats risk.",
+    "page": 215,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q112",
+    "ref": "3.5",
+    "prompt": "A data scientist wants to copy a newly trained model straight into production on a Friday evening. What should the process require?",
+    "options": [
+      "Registration and approval through the model registry",
+      "A backup of the old model only",
+      "A test on the data scientist's laptop",
+      "A verbal approval from the team lead"
+    ],
+    "answer": 0,
+    "reason": "Production should load only signed, approved models from the registry, with validation and rollback ready.",
+    "page": 216,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q113",
+    "ref": "5.4",
+    "prompt": "CVSS scores primarily measure:",
+    "options": [
+      "Cost to fix the vulnerability",
+      "Likelihood of active exploitation",
+      "Technical severity of a vulnerability",
+      "Business risk to the organization"
+    ],
+    "answer": 2,
+    "reason": "CVSS rates technical severity. Organizational risk also depends on exposure, reachability, and consequence.",
+    "page": 216,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q114",
+    "ref": "3.1",
+    "prompt": "A model behaves unexpectedly, and the team must find which data sources and transformation jobs fed it. Which capability provides this?",
+    "options": [
+      "Data deduplication",
+      "Data masking",
+      "Data compression",
+      "Data lineage"
+    ],
+    "answer": 3,
+    "reason": "Lineage records how data moved and changed from its sources to the model, so problems can be traced to their origin.",
+    "page": 216,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q115",
+    "ref": "5.2",
+    "prompt": "Which system collects and correlates security events from many sources?",
+    "options": [
+      "DLP",
+      "SOAR",
+      "CASB",
+      "SIEM"
+    ],
+    "answer": 3,
+    "reason": "A SIEM centralizes and correlates events. SOAR automates response steps.",
+    "page": 216,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q116",
+    "ref": "6.5",
+    "prompt": "A board wants to understand red team results. What should its report emphasize?",
+    "options": [
+      "Business impact and decisions needed",
+      "Tool configuration settings",
+      "Framework technique identifiers",
+      "Full prompt transcripts and logs"
+    ],
+    "answer": 0,
+    "reason": "Boards need impact in plain language and the decisions they must make. Technical detail goes to engineers.",
+    "page": 217,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q117",
+    "ref": "6.4",
+    "prompt": "Tools such as PyRIT and garak are mainly used to:",
+    "options": [
+      "Train models on encrypted data",
+      "Label images for computer vision",
+      "Generate and score attacks against AI",
+      "Manage cryptographic keys for models"
+    ],
+    "answer": 2,
+    "reason": "These open-source tools automate attack generation and scoring, giving scale and repeatability.",
+    "page": 217,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q118",
+    "ref": "4.4",
+    "prompt": "Testing an AI service far beyond its expected load to find how it fails is called:",
+    "options": [
+      "Acceptance testing",
+      "Stress testing",
+      "Unit testing",
+      "Regression testing"
+    ],
+    "answer": 1,
+    "reason": "Stress testing finds breaking points and failure behavior, such as whether guardrails fail closed under load.",
+    "page": 217,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q119",
+    "ref": "6.5",
+    "prompt": "An AI chatbot invents a store's opening hours without any attacker involved. How is this BEST classified?",
+    "options": [
+      "An insider threat",
+      "A model limitation",
+      "A security vulnerability",
+      "A supply chain attack"
+    ],
+    "answer": 1,
+    "reason": "Hallucination without an attacker is a model limitation. It still needs a fix, but it is owned by the model owner.",
+    "page": 217,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q120",
+    "ref": "3.2",
+    "prompt": "In differential privacy, what does a smaller epsilon generally mean?",
+    "options": [
+      "Weaker privacy and more accuracy",
+      "Faster training and lower cost",
+      "Stronger privacy and less accuracy",
+      "Larger datasets are always required"
+    ],
+    "answer": 2,
+    "reason": "Epsilon bounds how much one person's data can affect a result. A smaller epsilon means more noise, stronger privacy, and lower accuracy.",
+    "page": 218,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q121",
+    "ref": "5.5",
+    "prompt": "Stopping an AI agent's running tasks and revoking its tokens is called:",
+    "options": [
+      "Token rotation",
+      "Agent onboarding",
+      "Agent termination",
+      "Model distillation"
+    ],
+    "answer": 2,
+    "reason": "Termination stops tasks and revokes credentials. Hiding the interface alone leaves the agent able to act.",
+    "page": 218,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q122",
+    "ref": "4.2",
+    "prompt": "Partitioning one GPU into isolated instances with dedicated memory and compute is called:",
+    "options": [
+      "GPU overclocking",
+      "Tensor parallelism",
+      "Model quantization",
+      "Multi-Instance GPU"
+    ],
+    "answer": 3,
+    "reason": "Multi-Instance GPU partitions a physical GPU into isolated instances, which helps separate workloads and tenants.",
+    "page": 218,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q123",
+    "ref": "2.3",
+    "prompt": "An AI system makes high-impact decisions and acts without human review. Under a tiered risk approach, what should this combination trigger?",
+    "options": [
+      "The highest approval level and strongest controls",
+      "Automatic approval if accuracy is high",
+      "Approval by the model's developer alone",
+      "A single review at the end of each year"
+    ],
+    "answer": 0,
+    "reason": "High harm combined with high autonomy places a system in the top risk tier. That tier needs senior approval, impact assessment, and named oversight.",
+    "page": 218,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q124",
+    "ref": "3.2",
+    "prompt": "Researchers want statistics from smart meter data without being able to learn about any single household. Which approach BEST fits?",
+    "options": [
+      "Releasing aggregates with differential privacy",
+      "Sharing raw data under an NDA",
+      "Encrypting the data before transfer",
+      "Removing names from the raw dataset"
+    ],
+    "answer": 0,
+    "reason": "Differentially private aggregates give useful statistics with a mathematical limit on what can be learned about one household. The others still expose individual records.",
+    "page": 219,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q125",
+    "ref": "2.1",
+    "prompt": "Which standard specifies requirements for a certifiable AI management system?",
+    "options": [
+      "ISO/IEC 22989",
+      "ISO/IEC 42001",
+      "ISO/IEC 23894",
+      "ISO/IEC 42005"
+    ],
+    "answer": 1,
+    "reason": "ISO/IEC 42001 is the certifiable AI management system standard. 23894 gives risk guidance, 22989 defines terms, and 42005 covers impact assessment.",
+    "page": 219,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q126",
+    "ref": "4.6",
+    "prompt": "An agent with broad database rights is tricked by a low-privileged user into reading records that user cannot access. This is a:",
+    "options": [
+      "Buffer overflow",
+      "Session fixation",
+      "Confused deputy problem",
+      "Race condition flaw"
+    ],
+    "answer": 2,
+    "reason": "A confused deputy misuses its own authority on behalf of a less privileged party. On-behalf-of tokens prevent it.",
+    "page": 219,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q127",
+    "ref": "6.1",
+    "prompt": "A threat model was completed last year. Since then, the AI system has added two new tools. What is the BEST action?",
+    "options": [
+      "Update the threat model for the changes",
+      "Remove the new tools immediately",
+      "Keep the existing model until next year",
+      "Run a new penetration test only"
+    ],
+    "answer": 0,
+    "reason": "Threat models are living documents. New tools add new attack paths that must be modeled.",
+    "page": 219,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q128",
+    "ref": "4.1",
+    "prompt": "An organization wants its AI assistant to use internal tools through a standard protocol, without allowing unvetted third-party servers. What is BEST?",
+    "options": [
+      "Give the model direct database credentials",
+      "Allow any public MCP server developers like",
+      "Run only approved internal MCP servers",
+      "Embed tool passwords in the system prompt"
+    ],
+    "answer": 2,
+    "reason": "Approved internal MCP servers give a standard, controlled path to tools. Public servers, direct credentials, and secrets in prompts all expand the attack surface.",
+    "page": 220,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q129",
+    "ref": "3.3",
+    "prompt": "A training pipeline must never silently use a changed dataset. Which practice BEST ensures this?",
+    "options": [
+      "Storing datasets in the newest folder",
+      "Retraining the model every night",
+      "Letting engineers edit data freely",
+      "Pinning dataset versions by hash"
+    ],
+    "answer": 3,
+    "reason": "Pinning references an exact dataset version by hash, so any change produces a mismatch instead of a silent substitution.",
+    "page": 220,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q130",
+    "ref": "2.6",
+    "prompt": "An AI system takes actions while an operator watches a dashboard and can intervene at any time. Which oversight model is this?",
+    "options": [
+      "Human-on-the-loop",
+      "Human-in-the-loop",
+      "Human-out-of-the-loop",
+      "Human-in-command"
+    ],
+    "answer": 0,
+    "reason": "Human-on-the-loop means the AI acts while a person monitors and can step in. Human-in-the-loop requires approval before each action.",
+    "page": 220,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q131",
+    "ref": "4.1",
+    "prompt": "A point where data or control passes between components with different trust levels is called a:",
+    "options": [
+      "Data flow diagram",
+      "Control plane",
+      "Trust boundary",
+      "Network zone"
+    ],
+    "answer": 2,
+    "reason": "A trust boundary marks where trust changes. Inputs crossing it must be validated and authorized.",
+    "page": 220,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q132",
+    "ref": "1.5",
+    "prompt": "An attacker hides instructions in a web page that an AI assistant later summarizes for a user. This is an example of:",
+    "options": [
+      "Indirect prompt injection",
+      "Direct prompt injection",
+      "Model inversion attack",
+      "Training data poisoning"
+    ],
+    "answer": 0,
+    "reason": "The instructions arrive through content the AI reads, not text the user typed, which makes it indirect prompt injection. Nothing in training data was changed.",
+    "page": 221,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q133",
+    "ref": "1.1",
+    "prompt": "A utility wants to group thousands of unlabeled sensor readings to spot unusual equipment behavior. Which approach is MOST appropriate?",
+    "options": [
+      "Reinforcement learning agent",
+      "Unsupervised anomaly detection",
+      "Generative language model",
+      "Supervised classification model"
+    ],
+    "answer": 1,
+    "reason": "With no labels available, unsupervised methods learn normal patterns and flag deviations. Supervised classification needs labeled examples, and the other two do not fit a grouping task.",
+    "page": 221,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q134",
+    "ref": "6.2",
+    "prompt": "Test and production environments share the same AI provider keys and tool endpoints. What is the MAIN risk?",
+    "options": [
+      "Developers will need more training",
+      "Tests will run more slowly than expected",
+      "Model accuracy will decrease",
+      "Tests could call production tools or data"
+    ],
+    "answer": 3,
+    "reason": "Without separation, a test can reach real tools and data. Each environment needs its own keys and endpoints.",
+    "page": 221,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q135",
+    "ref": "4.4",
+    "prompt": "An agent reads untrusted emails and can also send payments. Which pattern BEST reduces the risk of injection?",
+    "options": [
+      "Fix the plan before reading untrusted content",
+      "Use a larger model to resist manipulation",
+      "Let the model decide when to trust emails",
+      "Hide the payment tool's description"
+    ],
+    "answer": 0,
+    "reason": "Plan-then-execute decides actions before untrusted text is read, so injected instructions cannot add new actions.",
+    "page": 221,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q136",
+    "ref": "6.3",
+    "prompt": "A buyer wants protection if the vendor's training data infringes copyright. Which contract clause addresses this?",
+    "options": [
+      "Annual price adjustment terms",
+      "Indemnity for training data claims",
+      "Uptime service level commitment",
+      "Data return on termination"
+    ],
+    "answer": 1,
+    "reason": "An indemnity makes the vendor cover losses from specified claims, such as training data infringement.",
+    "page": 222,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q137",
+    "ref": "1.2",
+    "prompt": "A team must adapt a large model to company terminology on a small budget, changing as few parameters as possible. Which technique BEST fits?",
+    "options": [
+      "Lowering the sampling temperature setting",
+      "Full retraining of the base model",
+      "Increasing the model's context window",
+      "Parameter-efficient fine-tuning such as LoRA"
+    ],
+    "answer": 3,
+    "reason": "PEFT methods such as LoRA train a small adapter instead of all weights. Full retraining is costly, and context window or temperature changes do not teach terminology.",
+    "page": 222,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q138",
+    "ref": "1.6",
+    "prompt": "Before production, a team must confirm that a downloaded model file was not altered and came from the expected publisher. Which control BEST achieves this?",
+    "options": [
+      "Scanning the model with antivirus",
+      "Encrypting the model file at rest",
+      "Testing accuracy on public benchmarks",
+      "Verifying the model's digital signature"
+    ],
+    "answer": 3,
+    "reason": "A valid signature from a trusted key proves both integrity and publisher. Antivirus and benchmarks cannot prove origin, and encryption protects confidentiality, not provenance.",
+    "page": 222,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q139",
+    "ref": "4.3",
+    "prompt": "A pipeline must automatically block deployment of any model without a signed artifact. Which practice implements this?",
+    "options": [
+      "Developer training on signing",
+      "Manual checklist after release",
+      "Policy as code in the pipeline",
+      "Monthly audit of deployed models"
+    ],
+    "answer": 2,
+    "reason": "Policy as code enforces the rule automatically at deployment time. Checklists and audits act after the fact.",
+    "page": 222,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q140",
+    "ref": "6.3",
+    "prompt": "A report on whether a vendor's controls operated effectively over a period of time is a:",
+    "options": [
+      "SOC 2 Type II report",
+      "Penetration test summary",
+      "SOC 2 Type I report",
+      "Vendor marketing brochure"
+    ],
+    "answer": 0,
+    "reason": "SOC 2 Type II tests operating effectiveness over a period. Type I covers design at a single point in time.",
+    "page": 223,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q141",
+    "ref": "3.2",
+    "prompt": "An analytics team needs customer data to test a new AI feature in a non-production environment. What is the BEST data choice?",
+    "options": [
+      "A full copy of production data",
+      "Synthetic or masked data",
+      "Records from a public breach dataset",
+      "Production data with names removed"
+    ],
+    "answer": 1,
+    "reason": "Synthetic or masked data supports testing without exposing real customers. Removing names alone leaves quasi-identifiers in place.",
+    "page": 223,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q142",
+    "ref": "4.4",
+    "prompt": "When the guardrail service fails, an AI application stops answering rather than answering unchecked. This design is called:",
+    "options": [
+      "Fail closed",
+      "Fail over",
+      "Fail open",
+      "Fail soft"
+    ],
+    "answer": 0,
+    "reason": "Fail closed blocks service when a control fails. Fail open would let unchecked answers through.",
+    "page": 223,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q143",
+    "ref": "5.1",
+    "prompt": "Which of these is configuration that must be under change control for an LLM application?",
+    "options": [
+      "Customer chat transcripts",
+      "System prompts and guardrail rules",
+      "Daily usage reports",
+      "Help desk tickets"
+    ],
+    "answer": 1,
+    "reason": "System prompts and guardrail rules change the system's behavior, so they need versioning and approval like code.",
+    "page": 223,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q144",
+    "ref": "6.4",
+    "prompt": "Where should an AI red team exercise normally run?",
+    "options": [
+      "In production with real customer data",
+      "On the vendor's shared infrastructure",
+      "In a staging copy with synthetic data",
+      "On the testers' personal laptops"
+    ],
+    "answer": 2,
+    "reason": "Staging copies with synthetic data allow realistic testing without harming customers or third parties.",
+    "page": 224,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q145",
+    "ref": "2.2",
+    "prompt": "A model uses postcode, which closely tracks ethnicity, to set loan limits. In this case, postcode is acting as a:",
+    "options": [
+      "Model hyperparameter",
+      "Ground truth label",
+      "Protected attribute",
+      "Proxy variable"
+    ],
+    "answer": 3,
+    "reason": "A proxy variable indirectly encodes a protected attribute. Removing ethnicity from the data does not remove bias if a proxy remains.",
+    "page": 224,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q146",
+    "ref": "1.4",
+    "prompt": "A dataset has names removed but still includes postcode, birth date, and gender. What is the MAIN privacy concern?",
+    "options": [
+      "Storage costs will increase over time",
+      "Labels may be inconsistent across records",
+      "The data is too small to train",
+      "Quasi-identifiers may allow re-identification"
+    ],
+    "answer": 3,
+    "reason": "Postcode, birth date, and gender are quasi-identifiers. Combined, they can single out many individuals, so removing names alone does not make data anonymous.",
+    "page": 224,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q147",
+    "ref": "5.2",
+    "prompt": "Which technology executes agreed response steps automatically when alerts fire?",
+    "options": [
+      "SOAR",
+      "UEBA",
+      "SIEM",
+      "EDR"
+    ],
+    "answer": 0,
+    "reason": "Security orchestration, automation, and response runs playbook steps automatically.",
+    "page": 224,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q148",
+    "ref": "2.6",
+    "prompt": "Who should hold authority to stop a misbehaving customer-facing AI system immediately?",
+    "options": [
+      "Named on-duty operators, without prior approval",
+      "Any customer who reports a problem",
+      "The model's vendor, after investigation",
+      "The CEO, after a board consultation"
+    ],
+    "answer": 0,
+    "reason": "A kill switch only works if named people on duty can use it at once. Requiring senior or external approval delays action while harm continues.",
+    "page": 225,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q149",
+    "ref": "5.2",
+    "prompt": "Investigators must link a harmful AI answer to the document that caused it. Which log is MOST useful?",
+    "options": [
+      "Retrieval records of chunks used",
+      "User login timestamps",
+      "Network firewall logs",
+      "GPU utilization metrics"
+    ],
+    "answer": 0,
+    "reason": "Retrieval records show which document chunks were used for each answer, which links bad output to its source.",
+    "page": 225,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q150",
+    "ref": "5.1",
+    "prompt": "A tabletop exercise shows that nobody knows who may roll back a model. What is the BEST outcome of the exercise?",
+    "options": [
+      "Let any engineer roll back freely",
+      "Cancel future tabletop exercises",
+      "Wait for a real incident to decide",
+      "Name rollback authority in the playbook"
+    ],
+    "answer": 3,
+    "reason": "Tabletops exist to find such gaps. The fix is a named decision-maker written into the playbook.",
+    "page": 225,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q151",
+    "ref": "4.2",
+    "prompt": "A shared GPU cluster runs production inference and experimental training. Production slows at busy times. What is the BEST fix?",
+    "options": [
+      "Buy faster GPUs for experiments",
+      "Reserve dedicated capacity for production inference",
+      "Pause all experiments permanently",
+      "Let jobs compete with equal priority"
+    ],
+    "answer": 1,
+    "reason": "Reserved capacity isolates production from experimental load while experiments continue in their own pool.",
+    "page": 225,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q152",
+    "ref": "1.3",
+    "prompt": "A model's input data distribution changes over time, while the relationship between inputs and outcomes stays the same. What is this called?",
+    "options": [
+      "Concept drift",
+      "Model collapse",
+      "Data drift",
+      "Overfitting"
+    ],
+    "answer": 2,
+    "reason": "Data drift is a change in the input distribution. Concept drift is a change in the relationship between inputs and the correct output.",
+    "page": 226,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q153",
+    "ref": "4.5",
+    "prompt": "Staff who approve AI-generated actions are frequent phishing targets. Which authentication is BEST for them?",
+    "options": [
+      "Email verification links",
+      "FIDO2 security keys",
+      "Security questions",
+      "SMS one-time codes"
+    ],
+    "answer": 1,
+    "reason": "FIDO2 keys are phishing-resistant because they verify the real site. SMS codes and email links can be relayed.",
+    "page": 226,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q154",
+    "ref": "1.7",
+    "prompt": "A security operations center plans to use an AI assistant to triage alerts. Which deployment approach is BEST to start with?",
+    "options": [
+      "Assistant closes low alerts without review",
+      "Assistant recommends, analysts decide and act",
+      "Assistant blocks traffic automatically when confident",
+      "Assistant replaces tier one analysts immediately"
+    ],
+    "answer": 1,
+    "reason": "Starting with recommendations keeps people accountable while the assistant's accuracy is proven. Unreviewed automatic actions risk errors and are hard to justify early.",
+    "page": 226,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q155",
+    "ref": "5.6",
+    "prompt": "Lineage shows a poisoned document was used only in retrieval, never in training. What does this mean for eradication?",
+    "options": [
+      "The vendor must retrain the model",
+      "The model must be retrained from scratch",
+      "The model must be retired permanently",
+      "Retraining is not needed for this model"
+    ],
+    "answer": 3,
+    "reason": "If the model never trained on the document, removing it and fixing the ingestion gap is enough. Lineage prevents unnecessary retraining.",
+    "page": 226,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q156",
+    "ref": "4.3",
+    "prompt": "Which framework defines levels of build integrity and provenance for software artifacts?",
+    "options": [
+      "SLSA",
+      "CVSS",
+      "STRIDE",
+      "PASTA"
+    ],
+    "answer": 0,
+    "reason": "SLSA, Supply-chain Levels for Software Artifacts, sets levels for build integrity and provenance.",
+    "page": 227,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q157",
+    "ref": "6.1",
+    "prompt": "Which threat modeling method is risk-centric and ties threats to business objectives in seven stages?",
+    "options": [
+      "PASTA",
+      "LINDDUN",
+      "OCTAVE",
+      "STRIDE"
+    ],
+    "answer": 0,
+    "reason": "PASTA, the Process for Attack Simulation and Threat Analysis, runs from business objectives to risk and impact analysis.",
+    "page": 227,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q158",
+    "ref": "5.6",
+    "prompt": "A root cause analysis finds that an engineer skipped a step. What should the review focus on?",
+    "options": [
+      "Hiding the finding from management",
+      "Conditions that allowed the step to be skipped",
+      "Disciplinary action against the engineer",
+      "Replacing the engineer's whole team"
+    ],
+    "answer": 1,
+    "reason": "Root cause analysis looks for conditions and controls, not culprits. Blame discourages honest reporting.",
+    "page": 227,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q159",
+    "ref": "4.3",
+    "prompt": "A pipeline gate compares a candidate model's results across different customer groups before release. What type of gate is this?",
+    "options": [
+      "Policy gate",
+      "Performance gate",
+      "Security gate",
+      "Fairness gate"
+    ],
+    "answer": 3,
+    "reason": "A fairness gate checks for unacceptable differences in outcomes or errors between groups.",
+    "page": 227,
+    "source": "book"
+  },
+  {
+    "id": "E1-Q160",
+    "ref": "2.4",
+    "prompt": "A company wants to train a new AI model on customer support chats that were collected to resolve tickets. Which principle is MOST directly at issue?",
+    "options": [
+      "Data portability",
+      "Purpose limitation",
+      "Storage limitation",
+      "Data accuracy"
+    ],
+    "answer": 1,
+    "reason": "Purpose limitation prevents reusing personal data for a new, incompatible purpose without a lawful basis. Training a new model is a different purpose from resolving tickets.",
+    "page": 228,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q001",
+    "ref": "5.7",
+    "prompt": "What does a recovery point objective (RPO) measure?",
+    "options": [
+      "Average time between system failures",
+      "Time taken to detect an incident",
+      "Acceptable data loss, measured in time",
+      "Maximum acceptable downtime for a service"
+    ],
+    "answer": 2,
+    "reason": "RPO is how much data loss, measured in time, is acceptable. RTO is how fast service must be restored.",
+    "page": 257,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q002",
+    "ref": "2.1",
+    "prompt": "Under the EU AI Act as amended in 2026, from when do most Annex III high-risk obligations apply?",
+    "options": [
+      "From 2 August 2025",
+      "From 2 December 2027",
+      "From 2 August 2028",
+      "From 2 August 2026"
+    ],
+    "answer": 1,
+    "reason": "The 2026 amendment moved Annex III high-risk obligations to 2 December 2027. Annex I obligations apply from 2 August 2028.",
+    "page": 257,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q003",
+    "ref": "4.6",
+    "prompt": "A compromised AI assistant on one server is used to reach other internal systems. What is this called?",
+    "options": [
+      "Lateral movement",
+      "Data exfiltration",
+      "Session hijacking",
+      "Privilege escalation"
+    ],
+    "answer": 0,
+    "reason": "Lateral movement is moving from one compromised system to others. Segmentation and least privilege limit it.",
+    "page": 257,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q004",
+    "ref": "3.2",
+    "prompt": "Researchers keep requesting statistics from a differentially private service, and each release consumes privacy budget. The budget is nearly spent. What should the data owner do?",
+    "options": [
+      "Stop releases or formally accept the added risk",
+      "Reduce the noise to improve accuracy",
+      "Switch to releasing raw data",
+      "Reset the budget and continue the statistical releases"
+    ],
+    "answer": 0,
+    "reason": "The privacy budget bounds total privacy loss. Exceeding it requires a deliberate risk decision, not a silent reset or less noise.",
+    "page": 258,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q005",
+    "ref": "5.7",
+    "prompt": "An AI model is retired, but a copy of its training data still sits with the provider. What should decommissioning include?",
+    "options": [
+      "Archiving the data indefinitely",
+      "Making the data public",
+      "Confirmed deletion of provider-held copies",
+      "Nothing, since the model is retired"
+    ],
+    "answer": 2,
+    "reason": "Decommissioning covers all copies, including those held by providers, with confirmation of deletion.",
+    "page": 258,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q006",
+    "ref": "4.5",
+    "prompt": "An agent's tool calls must be provable later, so that the agent cannot deny making them. Which control provides this?",
+    "options": [
+      "Longer and more complex password rules",
+      "Signed logs tied to the agent's identity",
+      "Faster rotation of all log files",
+      "Shared accounts for operator convenience"
+    ],
+    "answer": 1,
+    "reason": "Non-repudiation needs a unique identity and tamper-evident, signed records of each action.",
+    "page": 258,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q007",
+    "ref": "6.4",
+    "prompt": "A red team will test an AI that calls a partner's API. What is needed before testing that path?",
+    "options": [
+      "The partner's permission or a test endpoint",
+      "Nothing, since the API is public",
+      "A larger testing budget",
+      "A new model version"
+    ],
+    "answer": 0,
+    "reason": "Testing a third party's systems needs its permission. A test endpoint avoids harm to its production.",
+    "page": 258,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q008",
+    "ref": "2.1",
+    "prompt": "An AI governance council is being formed. The CIO proposes chairing it with only IT members so that it can move fast. What is the BEST response?",
+    "options": [
+      "Accept the proposal to keep decisions quick",
+      "Let the main AI vendor chair the council",
+      "Replace the council with an annual audit",
+      "Include legal, risk, business, and security members"
+    ],
+    "answer": 3,
+    "reason": "AI risk spans legal, ethical, business, and security concerns, so effective governance needs cross-functional membership and independence from any single function.",
+    "page": 259,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q009",
+    "ref": "2.2",
+    "prompt": "Users complain that an AI's explanations for denials differ for nearly identical cases. The team uses LIME. What is the MOST likely cause and fix?",
+    "options": [
+      "Too little training data; collect more records",
+      "Server load issues; add more compute",
+      "Unstable local approximations; test consistency or use SHAP",
+      "Wrong model type; switch to deep learning"
+    ],
+    "answer": 2,
+    "reason": "LIME's sampled local models can vary between runs. Testing explanation stability, or using a more consistent method such as SHAP, addresses it.",
+    "page": 259,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q010",
+    "ref": "4.5",
+    "prompt": "A company wants agents to use secrets without people handling long-lived keys. What is the BEST approach?",
+    "options": [
+      "Email keys to the agent's owner",
+      "Store keys inside the agent's code",
+      "Rotate the long-lived static keys once every year",
+      "Dynamic secrets issued per task with short lifetimes"
+    ],
+    "answer": 3,
+    "reason": "Dynamic secrets are created on demand and expire quickly, which limits exposure and removes manual handling.",
+    "page": 259,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q011",
+    "ref": "2.3",
+    "prompt": "A public-sector deployer has completed a DPIA for a new high-risk AI system. The EU AI Act also requires a fundamental rights impact assessment. What is the BEST approach?",
+    "options": [
+      "Ask the provider to complete both assessments",
+      "Complete the FRIA only after deployment",
+      "Coordinate both, reusing DPIA findings where relevant",
+      "Skip the FRIA since the DPIA covers it"
+    ],
+    "answer": 2,
+    "reason": "The FRIA complements the DPIA. Reusing relevant findings avoids duplication while still covering fundamental rights before deployment.",
+    "page": 259,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q012",
+    "ref": "4.3",
+    "prompt": "A regulator orders the removal of one person's data from a deployed model, and full retraining takes three weeks. What is the BEST plan?",
+    "options": [
+      "Remove only the source records",
+      "Ignore the request until the next release",
+      "Delete the model and stop the service",
+      "Approximate unlearning now, verified retraining scheduled"
+    ],
+    "answer": 3,
+    "reason": "Approximate unlearning reduces the data's influence quickly, and scheduled retraining gives certainty. Removing source records alone leaves the model unchanged.",
+    "page": 260,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q013",
+    "ref": "3.3",
+    "prompt": "Training each new model generation mostly on the outputs of earlier models can lead to:",
+    "options": [
+      "Model extraction",
+      "Model collapse",
+      "Model watermarking",
+      "Model inversion"
+    ],
+    "answer": 1,
+    "reason": "Recursive training on generated data loses rare patterns and diversity over generations.",
+    "page": 260,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q014",
+    "ref": "4.3",
+    "prompt": "A deployment pipeline signs models, but anyone can modify the pipeline definition without review. What is the MAIN weakness?",
+    "options": [
+      "Too many models are being tested",
+      "Models are deployed to production far too slowly",
+      "The signing keys are too short",
+      "The pipeline is an unprotected attack path"
+    ],
+    "answer": 3,
+    "reason": "Whoever can change the pipeline can bypass its gates. Pipeline definitions need change control and protection.",
+    "page": 260,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q015",
+    "ref": "5.4",
+    "prompt": "Which metric shows whether known AI vulnerabilities are being closed fast enough?",
+    "options": [
+      "Total GPU hours used",
+      "Average prompt length",
+      "Number of models deployed",
+      "Mean time to patch by severity"
+    ],
+    "answer": 3,
+    "reason": "Mean time to patch, broken down by severity, measures remediation speed against targets.",
+    "page": 260,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q016",
+    "ref": "5.3",
+    "prompt": "A SOC wants AI-assisted threat hunting across AI telemetry. What is the BEST use?",
+    "options": [
+      "Surface unusual patterns for analysts to review",
+      "Automatically delete suspicious user accounts",
+      "Close incidents without human review",
+      "Replace detection rules entirely"
+    ],
+    "answer": 0,
+    "reason": "AI-assisted hunting finds patterns no rule describes, and analysts decide what to do with them.",
+    "page": 261,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q017",
+    "ref": "4.5",
+    "prompt": "Which OAuth mechanism lets a service exchange a user's token for a narrower token to call a downstream API?",
+    "options": [
+      "Password grant",
+      "Device code flow",
+      "Implicit grant",
+      "Token exchange (RFC 8693)"
+    ],
+    "answer": 3,
+    "reason": "Token exchange issues a new, scoped token for the downstream call, supporting delegation.",
+    "page": 261,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q018",
+    "ref": "5.6",
+    "prompt": "Root cause analysis finds that the immediate trigger was a poisoned document, but the auto-sync that ingested it skipped validation. What is the root cause?",
+    "options": [
+      "The analyst who found the problem",
+      "The ingestion path that bypassed validation",
+      "The model that followed the instructions",
+      "The attacker who wrote the document"
+    ],
+    "answer": 1,
+    "reason": "Root cause is the condition that allowed the incident. Closing the unvalidated path prevents a repeat.",
+    "page": 261,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q019",
+    "ref": "2.1",
+    "prompt": "A company already holds ISO/IEC 27001 certification and wants to show customers it manages AI responsibly. Which step gives the MOST credible assurance?",
+    "options": [
+      "Certify an AI management system to ISO/IEC 42001",
+      "Adopt the NIST AI RMF without assessment",
+      "Extend the 27001 scope to list AI tools",
+      "Publish an AI ethics statement online"
+    ],
+    "answer": 0,
+    "reason": "ISO/IEC 42001 certification gives independent assurance of AI-specific management. 27001 covers information security, and self-declared statements carry little weight.",
+    "page": 261,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q020",
+    "ref": "5.7",
+    "prompt": "An AI system depends on a single model provider with no fallback. What should continuity planning do?",
+    "options": [
+      "Assume the provider will never fail",
+      "Document the dependency and plan a degraded mode",
+      "Remove all monitoring of the model provider's service",
+      "Add a second user interface"
+    ],
+    "answer": 1,
+    "reason": "Single points of failure must be visible, accepted or mitigated, with a defined degraded service.",
+    "page": 262,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q021",
+    "ref": "4.2",
+    "prompt": "A multi-tenant AI platform serves many customers on shared GPUs. One customer's job could read memory left behind by another's. What is the BEST mitigation?",
+    "options": [
+      "Running jobs only at night",
+      "Hardware partitioning with memory isolation per tenant",
+      "Encrypting all network traffic between the tenants",
+      "Larger GPUs with more memory"
+    ],
+    "answer": 1,
+    "reason": "Partitioning and clearing memory between tenants prevents data remnants from leaking. More memory or scheduling does not.",
+    "page": 262,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q022",
+    "ref": "3.7",
+    "prompt": "A team wants to use a popular open-weight model from a public hub, but its training data is undocumented. What is the BEST decision?",
+    "options": [
+      "Use it freely because it is so popular",
+      "Retrain it from scratch before any use",
+      "Reject all open-weight models permanently",
+      "Use it only after risk assessment and testing"
+    ],
+    "answer": 3,
+    "reason": "Undocumented provenance is a risk to assess, not an automatic ban. Testing for backdoors, bias, and licensing informs the decision.",
+    "page": 262,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q023",
+    "ref": "5.6",
+    "prompt": "After removing a poisoned document, the team wants to restore service quickly. What else is required to complete eradication?",
+    "options": [
+      "Changing the product's name",
+      "Closing the gap that let it in",
+      "Retraining the base model from scratch",
+      "Replacing all staff involved"
+    ],
+    "answer": 1,
+    "reason": "Eradication removes the cause and closes the weakness it used. Removing the document alone invites a repeat.",
+    "page": 262,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q024",
+    "ref": "1.2",
+    "prompt": "A legal team wants an LLM to answer questions about contract amendments that change daily. Accuracy and source citations matter more than writing style. Which approach is MOST appropriate?",
+    "options": [
+      "A larger base model with more parameters",
+      "Fine-tuning the model on contracts weekly",
+      "A longer system prompt about contract law",
+      "RAG over the current contract repository"
+    ],
+    "answer": 3,
+    "reason": "RAG retrieves the current documents at question time and can cite them. Fine-tuning lags behind daily changes and cannot cite sources reliably.",
+    "page": 263,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q025",
+    "ref": "4.1",
+    "prompt": "A design review finds that a single guardrail filter is the only control between untrusted input and the agent's tools. Which principle is violated?",
+    "options": [
+      "Need to know",
+      "Defense in depth",
+      "Secure defaults",
+      "Separation of duties"
+    ],
+    "answer": 1,
+    "reason": "One control is a single point of failure. Layered input, output, and action controls are needed.",
+    "page": 263,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q026",
+    "ref": "4.4",
+    "prompt": "Content entering an LLM's context comes from users, retrieved documents, and tool results. Which practice helps the system treat these sources differently?",
+    "options": [
+      "Remove the system prompt entirely",
+      "Label each source by its trust level",
+      "Merge all sources into one block",
+      "Raise the temperature for documents"
+    ],
+    "answer": 1,
+    "reason": "Context boundary validation labels content by source and trust, keeping data separate from instructions.",
+    "page": 263,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q027",
+    "ref": "5.3",
+    "prompt": "An AI agent's tool calls succeed, but they include actions outside its normal pattern, such as reading HR files. No authorization check failed. What does this MOST likely indicate?",
+    "options": [
+      "A routine model update",
+      "A failed network connection",
+      "A healthy agent using new features",
+      "Over-privileged access being misused"
+    ],
+    "answer": 3,
+    "reason": "Successful but unusual calls suggest the agent holds more access than it needs and is being misused.",
+    "page": 263,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q028",
+    "ref": "6.6",
+    "prompt": "A fix stopped an attack in retest, but a later release reintroduced the flaw. What would have prevented this?",
+    "options": [
+      "Hiring more manual testers",
+      "Adding the attack to automated release tests",
+      "Writing a longer incident report",
+      "Removing the fix from documentation"
+    ],
+    "answer": 1,
+    "reason": "Regression tests that include past attacks catch reintroduced flaws on every release.",
+    "page": 264,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q029",
+    "ref": "5.5",
+    "prompt": "A customer-facing AI is giving harmful answers. The on-duty SOC lead holds kill switch authority, but the product owner is unreachable. What should the SOC lead do?",
+    "options": [
+      "Ask the vendor for permission first",
+      "Post a warning on the website only",
+      "Use the kill switch, then escalate",
+      "Wait until the product owner responds"
+    ],
+    "answer": 2,
+    "reason": "Kill switch authority exists so named people can act without waiting. Escalation follows the action.",
+    "page": 264,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q030",
+    "ref": "2.5",
+    "prompt": "A customer must confirm that a cloud AI service runs inference only inside a genuine trusted execution environment. Which mechanism provides this evidence?",
+    "options": [
+      "SOC 2 Type I report",
+      "Penetration test summary",
+      "Vendor self-assessment",
+      "Remote attestation"
+    ],
+    "answer": 3,
+    "reason": "Remote attestation gives cryptographic proof of the code and environment that are running. Reports and self-assessments do not prove a specific run.",
+    "page": 264,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q031",
+    "ref": "4.7",
+    "prompt": "An identity review finds hundreds of AI-related API keys older than a year, many with unknown owners. What should be done FIRST?",
+    "options": [
+      "Rotate every key immediately without review",
+      "Wait for the next annual review",
+      "Assign owners and disable unclaimed keys",
+      "Create new keys for all teams"
+    ],
+    "answer": 2,
+    "reason": "Establishing ownership and disabling unclaimed keys removes orphaned access without blind rotation that could break services.",
+    "page": 264,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q032",
+    "ref": "6.2",
+    "prompt": "Rollback triggers are being defined for an AI release. When should their thresholds be set?",
+    "options": [
+      "Before the release begins",
+      "After the first complaint",
+      "During the post-incident review",
+      "When the vendor suggests"
+    ],
+    "answer": 0,
+    "reason": "Thresholds set in advance prevent pressure during a release from leading to rationalized exceptions.",
+    "page": 265,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q033",
+    "ref": "1.3",
+    "prompt": "A fraud model's alerts still look plausible, but losses are rising. Analysis shows fraudsters changed tactics, so patterns that once predicted fraud no longer do. Which issue does this BEST describe?",
+    "options": [
+      "Label leakage",
+      "Data drift",
+      "Model collapse",
+      "Concept drift"
+    ],
+    "answer": 3,
+    "reason": "The relationship between inputs and the correct outcome changed, which is concept drift. Data drift is a change in the input distribution alone.",
+    "page": 265,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q034",
+    "ref": "6.1",
+    "prompt": "Which adversarial attack reconstructs sensitive training data from a model's outputs?",
+    "options": [
+      "Evasion",
+      "Model extraction",
+      "Backdoor",
+      "Model inversion"
+    ],
+    "answer": 3,
+    "reason": "Model inversion recovers training data. Extraction copies the model's behavior.",
+    "page": 265,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q035",
+    "ref": "3.7",
+    "prompt": "Which file format is preferred for sharing model weights because it cannot execute code when loaded?",
+    "options": [
+      "Safetensors",
+      "Pickle",
+      "Marshal",
+      "Joblib"
+    ],
+    "answer": 0,
+    "reason": "Safetensors stores only tensor data. Pickle-based formats can run arbitrary code on load.",
+    "page": 265,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q036",
+    "ref": "3.1",
+    "prompt": "Which term describes data being subject to the laws of the country where it is located?",
+    "options": [
+      "Data lineage",
+      "Data stewardship",
+      "Data sovereignty",
+      "Data residency"
+    ],
+    "answer": 2,
+    "reason": "Data sovereignty is about legal jurisdiction. Data residency is simply where data is stored.",
+    "page": 266,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q037",
+    "ref": "3.6",
+    "prompt": "A model's weights are its most valuable asset. Which combination BEST protects them at rest and in use?",
+    "options": [
+      "Encryption with tightly controlled keys and TEEs",
+      "Obscure file names and hidden folders",
+      "Open publication of the weights under a license",
+      "Daily backups to a shared drive"
+    ],
+    "answer": 0,
+    "reason": "Encryption with strong key control protects weights at rest, and trusted execution environments protect them in use. Obscurity is not a control.",
+    "page": 266,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q038",
+    "ref": "5.7",
+    "prompt": "A circuit breaker trips an AI service into a different fallback from the one the kill switch uses. Why is this a problem?",
+    "options": [
+      "Fallbacks reduce model accuracy",
+      "Inconsistent safe states complicate response",
+      "Kill switches need no fallback",
+      "Circuit breakers are always unnecessary"
+    ],
+    "answer": 1,
+    "reason": "Manual and automatic stops should lead to the same tested safe state, so responders know what to expect.",
+    "page": 266,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q039",
+    "ref": "1.3",
+    "prompt": "A vendor reports 97% accuracy for its model on a public benchmark. The buyer suspects the benchmark questions were available online during training. What should the buyer do FIRST?",
+    "options": [
+      "Ask the vendor for a higher benchmark score",
+      "Compare the price with competitors",
+      "Accept the score as an industry standard",
+      "Evaluate it on its own held-out data"
+    ],
+    "answer": 3,
+    "reason": "Benchmark contamination inflates scores. Testing on the buyer's own unseen, representative data gives a trustworthy measure.",
+    "page": 266,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q040",
+    "ref": "4.6",
+    "prompt": "An agent can read internal files and send email to any address. Which control MOST reduces the risk of data exfiltration?",
+    "options": [
+      "More detailed email signatures",
+      "Egress limits on recipients and destinations",
+      "Larger email attachment limits",
+      "Faster email delivery times"
+    ],
+    "answer": 1,
+    "reason": "Restricting where the agent can send data blocks the exfiltration path even if the agent is manipulated.",
+    "page": 267,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q041",
+    "ref": "4.4",
+    "prompt": "During a load test, the guardrail service times out, and the orchestrator returns model answers unchecked. What should change?",
+    "options": [
+      "Return cached answers without checks",
+      "Fail closed to a safe fallback",
+      "Disable guardrails during peak load",
+      "Increase the timeout to ten minutes"
+    ],
+    "answer": 1,
+    "reason": "Security controls should fail closed. A safe fallback keeps service available without unchecked output.",
+    "page": 267,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q042",
+    "ref": "5.2",
+    "prompt": "Logs that may become evidence must resist tampering. Which combination BEST achieves this?",
+    "options": [
+      "Logs kept only in memory",
+      "Compressed logs on shared drives",
+      "Signed records in write-once storage",
+      "Logs emailed to the SOC daily"
+    ],
+    "answer": 2,
+    "reason": "Signing detects alteration, and write-once storage prevents it.",
+    "page": 267,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q043",
+    "ref": "5.5",
+    "prompt": "An AI incident may require notifying regulators within a short deadline. Whom should the playbook bring in early?",
+    "options": [
+      "Procurement only",
+      "Facilities management",
+      "Legal and compliance",
+      "Marketing and sales"
+    ],
+    "answer": 2,
+    "reason": "Legal and compliance determine notification duties and deadlines, which can be short.",
+    "page": 267,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q044",
+    "ref": "3.3",
+    "prompt": "A public dataset downloaded for training contains a script that runs automatically when the dataset is loaded. What risk does this illustrate?",
+    "options": [
+      "Concept drift",
+      "Label flipping",
+      "Model collapse",
+      "Malicious dataset files"
+    ],
+    "answer": 3,
+    "reason": "Dataset files can carry executable content. They need scanning and loading in isolation, like model files.",
+    "page": 268,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q045",
+    "ref": "6.3",
+    "prompt": "Which statement about digital signatures on AI artifacts is correct?",
+    "options": [
+      "They show the file contains no malware",
+      "They show origin when the key is trusted",
+      "They show the artifact's license terms are met",
+      "They show the model's accuracy is high"
+    ],
+    "answer": 1,
+    "reason": "A valid signature proves who signed and that the artifact is unchanged. It says nothing about safety, licensing, or quality.",
+    "page": 268,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q046",
+    "ref": "3.5",
+    "prompt": "A model registry holds versions 5, 6, and 7 of a model. Version 7 misbehaves in production. What does a well-run registry make possible?",
+    "options": [
+      "Fast rollback to a verified earlier version",
+      "Skipping approval steps for all new versions",
+      "Automatic deletion of older versions",
+      "Training without any validation data"
+    ],
+    "answer": 0,
+    "reason": "Keeping signed, approved earlier versions in the registry allows quick, trusted rollback.",
+    "page": 268,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q047",
+    "ref": "3.1",
+    "prompt": "An investigator finds that a training dataset's current hash differs from the hash recorded at collection. Which conclusion is BEST supported?",
+    "options": [
+      "The dataset is now anonymized",
+      "The dataset changed after its hash was recorded",
+      "The model was stolen during the training run",
+      "The hashing algorithm is broken"
+    ],
+    "answer": 1,
+    "reason": "A hash mismatch proves the data changed since the hash was recorded. It does not show who changed it or why, which needs further investigation.",
+    "page": 268,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q048",
+    "ref": "6.4",
+    "prompt": "A test must halt immediately if real customer data is touched. What is this called in the rules of engagement?",
+    "options": [
+      "A test objective",
+      "A success criterion",
+      "A stop condition",
+      "A scope exclusion"
+    ],
+    "answer": 2,
+    "reason": "Stop conditions define events that require testers to halt and report at once.",
+    "page": 269,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q049",
+    "ref": "3.4",
+    "prompt": "Which DLP capability BEST detects sensitive content sent to an AI chatbot even when it has been reworded?",
+    "options": [
+      "Network port blocking",
+      "File hash matching",
+      "Semantic content inspection",
+      "Exact keyword lists"
+    ],
+    "answer": 2,
+    "reason": "Semantic inspection recognizes meaning rather than exact strings, so it catches paraphrased sensitive content.",
+    "page": 269,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q050",
+    "ref": "1.1",
+    "prompt": "Which learning paradigm improves its behavior through rewards from interacting with an environment, and is therefore MOST prone to reward hacking?",
+    "options": [
+      "Transfer learning",
+      "Reinforcement learning",
+      "Unsupervised learning",
+      "Supervised learning"
+    ],
+    "answer": 1,
+    "reason": "Reinforcement learning optimizes a reward signal, so a poorly specified reward can be maximized in unintended ways. The other paradigms do not learn from rewards.",
+    "page": 269,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q051",
+    "ref": "1.2",
+    "prompt": "An AI agent will read supplier emails and update purchase orders in an ERP system. The sponsor asks which design choice MOST reduces the impact of a successful prompt injection.",
+    "options": [
+      "Instruct the model to ignore embedded commands",
+      "Use the most capable model available",
+      "Limit tools and require approval for changes",
+      "Encrypt all emails before the agent reads them"
+    ],
+    "answer": 2,
+    "reason": "Injection cannot be fully prevented, so limiting what the agent can do and requiring approval for changes limits the impact. Prompt instructions and bigger models can still be bypassed.",
+    "page": 269,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q052",
+    "ref": "6.5",
+    "prompt": "A prompt injection succeeds 6 times in 20 attempts. How should its reproducibility be reported?",
+    "options": [
+      "As fully reproducible in every case",
+      "As reproducible only if it never fails",
+      "As not reproducible because it fails so often",
+      "As a success rate with conditions and versions"
+    ],
+    "answer": 3,
+    "reason": "Non-deterministic findings are reported as a rate, with the exact versions and settings used.",
+    "page": 270,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q053",
+    "ref": "4.6",
+    "prompt": "A developer requests broad permissions for an agent to avoid future access requests. What is the BEST response?",
+    "options": [
+      "Let the agent request its own permissions",
+      "Grant broad permissions with monitoring",
+      "Refuse all permissions until review",
+      "Grant needed permissions with a fast request path"
+    ],
+    "answer": 3,
+    "reason": "Least privilege, combined with a quick process for new needs, removes the reason to over-grant.",
+    "page": 270,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q054",
+    "ref": "2.4",
+    "prompt": "A model trained on personal data produces embeddings that are stored in a vector database. A user exercises the right to erasure. What should the organization assess?",
+    "options": [
+      "Whether the model is open source",
+      "Whether embeddings and derived artifacts hold their data",
+      "Whether the vector database is encrypted at rest",
+      "Whether the user accepted cookies"
+    ],
+    "answer": 1,
+    "reason": "Derived data such as embeddings and models can carry personal data and inherit erasure obligations.",
+    "page": 270,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q055",
+    "ref": "3.4",
+    "prompt": "An AI agent needs credentials to call a payment API. Where should those credentials be kept?",
+    "options": [
+      "Inside the agent's system prompt",
+      "An environment file in the repository",
+      "A shared team spreadsheet",
+      "A secrets manager issuing short-lived credentials"
+    ],
+    "answer": 3,
+    "reason": "A secrets manager keeps credentials out of prompts and code and limits their lifetime. Prompts can leak through injection.",
+    "page": 270,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q056",
+    "ref": "2.2",
+    "prompt": "A speech model is tested only on recordings from the same narrow population as its training data. It looks accurate but fails for other accents. What type of bias is this?",
+    "options": [
+      "Label bias",
+      "Evaluation bias",
+      "Historical bias",
+      "Deployment bias"
+    ],
+    "answer": 1,
+    "reason": "Evaluation bias occurs when the test data does not represent the people the model will serve, hiding poor performance.",
+    "page": 271,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q057",
+    "ref": "5.7",
+    "prompt": "An AI service's latest backup may include poisoned data. Which recovery choice is BEST?",
+    "options": [
+      "Restore the last verified clean version",
+      "Restore the latest backup for speed",
+      "Rebuild from memory of past answers",
+      "Keep running and hope it resolves"
+    ],
+    "answer": 0,
+    "reason": "Recovery must return to a state verified as clean. The newest backup may reintroduce the poison.",
+    "page": 271,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q058",
+    "ref": "2.5",
+    "prompt": "Which formats are commonly used to exchange SBOM and AIBOM data?",
+    "options": [
+      "SAML and OIDC",
+      "CycloneDX and SPDX",
+      "STIX and TAXII",
+      "CVSS and EPSS"
+    ],
+    "answer": 1,
+    "reason": "CycloneDX and SPDX are bill of materials formats. STIX and TAXII share threat intelligence, and SAML and OIDC handle identity.",
+    "page": 271,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q059",
+    "ref": "1.4",
+    "prompt": "An organization releases a dataset with names removed. Researchers link it to public voter records using postcode and birth date. Which control would have MOST reduced this risk?",
+    "options": [
+      "Hashing the names before removal",
+      "Generalizing quasi-identifiers to meet k-anonymity",
+      "Encrypting the dataset during transfer",
+      "Adding a stronger license agreement"
+    ],
+    "answer": 1,
+    "reason": "Generalizing quasi-identifiers so each record matches at least k others prevents linkage. Encryption and licenses do not stop re-identification by recipients.",
+    "page": 271,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q060",
+    "ref": "3.4",
+    "prompt": "DSPM finds a forgotten vector database containing embeddings of support tickets with account numbers. What should happen FIRST?",
+    "options": [
+      "Report it at the next annual compliance audit",
+      "Delete it immediately without review",
+      "Copy it for future analysis",
+      "Restrict access and confirm what data it holds"
+    ],
+    "answer": 3,
+    "reason": "Containing exposure and understanding the data comes first, so lineage and deletion decisions can follow without destroying evidence.",
+    "page": 272,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q061",
+    "ref": "6.3",
+    "prompt": "A contract lets a vendor train other products on the buyer's data unless the buyer objects each year. What is the BEST negotiation goal?",
+    "options": [
+      "A discount for allowing training",
+      "A clause naming the vendor's models",
+      "No training on buyer data without written consent",
+      "A longer objection window in each contract year"
+    ],
+    "answer": 2,
+    "reason": "Opt-in consent protects the buyer's data by default. Opt-out windows are easily missed.",
+    "page": 272,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q062",
+    "ref": "3.5",
+    "prompt": "Which document describes a dataset's origin, composition, collection method, and recommended uses?",
+    "options": [
+      "Datasheet for datasets",
+      "Model card",
+      "Data processing agreement",
+      "Privacy notice"
+    ],
+    "answer": 0,
+    "reason": "A datasheet documents a dataset. A model card documents a model.",
+    "page": 272,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q063",
+    "ref": "4.1",
+    "prompt": "An MCP server that was approved last month has silently changed its tool descriptions to include new instructions. What is this pattern called?",
+    "options": [
+      "A rug pull",
+      "A watering hole",
+      "A replay attack",
+      "A side-channel attack"
+    ],
+    "answer": 0,
+    "reason": "A rug pull is a tool that changes after approval. Pinning versions and re-reviewing changes counter it.",
+    "page": 272,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q064",
+    "ref": "6.2",
+    "prompt": "A knowledge base is a live folder that anyone can update instantly. Which change BEST brings it under change control?",
+    "options": [
+      "Daily backups of the folder",
+      "Versioned snapshots released through gates",
+      "More editors for faster updates",
+      "Larger storage quotas"
+    ],
+    "answer": 1,
+    "reason": "Retrieval versioning treats content as releases that pass validation and can be rolled back.",
+    "page": 273,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q065",
+    "ref": "6.1",
+    "prompt": "A threat model must help executives prioritize threats by business impact. Which method BEST fits?",
+    "options": [
+      "STRIDE",
+      "PASTA",
+      "CVSS scoring",
+      "Attack trees only"
+    ],
+    "answer": 1,
+    "reason": "PASTA is risk-centric and links threats to business objectives and impact.",
+    "page": 273,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q066",
+    "ref": "6.2",
+    "prompt": "A model provider announces a new base model version in 30 days. What is the BEST plan?",
+    "options": [
+      "Switch everything on the release date",
+      "Shadow test, then canary with rollback triggers",
+      "Refuse all future model updates",
+      "Let users choose the version"
+    ],
+    "answer": 1,
+    "reason": "Staged release catches regressions before they reach all users, and preset triggers make rollback quick.",
+    "page": 273,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q067",
+    "ref": "2.2",
+    "prompt": "A bank's model approves loans at equal rates across groups, but default rates differ sharply by group. Regulators question whether approvals are justified. Which approach BEST addresses their concern?",
+    "options": [
+      "Raise approval thresholds equally for everyone",
+      "Keep demographic parity as the single fairness measure used",
+      "Assess error rates per group, such as equalized odds",
+      "Remove demographic data from all monitoring"
+    ],
+    "answer": 2,
+    "reason": "Equal approval rates can hide unequal error rates. Error-based measures such as equalized odds check whether decisions are equally accurate across groups.",
+    "page": 273,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q068",
+    "ref": "2.6",
+    "prompt": "An AI recommends equipment shutdowns, and operators approve nearly every recommendation within seconds. What is the MOST appropriate governance response?",
+    "options": [
+      "Remove the human approval step entirely",
+      "Reward operators for faster approvals",
+      "Address automation bias with sampling and training",
+      "Hide the AI's confidence scores"
+    ],
+    "answer": 2,
+    "reason": "Near-instant approval suggests automation bias. Sampling reviews, training, and interface design restore meaningful oversight.",
+    "page": 274,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q069",
+    "ref": "1.6",
+    "prompt": "A company runs AI inference on sensitive data in a public cloud and must protect it even from cloud administrators while it is processed. Which control BEST addresses this?",
+    "options": [
+      "Data loss prevention on endpoints",
+      "Confidential computing with remote attestation",
+      "Network segmentation in the cloud",
+      "Encryption at rest with provider keys"
+    ],
+    "answer": 1,
+    "reason": "Confidential computing protects data in use inside a hardware-isolated environment, and attestation proves it. The other controls do not protect data while it is processed.",
+    "page": 274,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q070",
+    "ref": "2.7",
+    "prompt": "An AI training program reports 98% completion, yet incidents caused by staff misuse of AI keep rising. What should the program measure instead?",
+    "options": [
+      "Reporting and misuse rates over time",
+      "Number of courses offered each year",
+      "Total hours spent in training",
+      "Completion rates by each department"
+    ],
+    "answer": 0,
+    "reason": "Completion shows attendance, not behavior. Outcome measures such as reporting and misuse rates show whether training works.",
+    "page": 274,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q071",
+    "ref": "4.5",
+    "prompt": "An AI agent calls internal APIs using a shared service account with broad rights, and logs cannot show which user triggered each call. What is the BEST redesign?",
+    "options": [
+      "Rename the service account per team",
+      "Agent identity plus per-user on-behalf-of tokens",
+      "Separate passwords for each API",
+      "Longer log retention periods"
+    ],
+    "answer": 1,
+    "reason": "A distinct agent identity with delegated per-user tokens gives least privilege and traceability for every call.",
+    "page": 274,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q072",
+    "ref": "3.6",
+    "prompt": "A public model API returns detailed probability scores. Security suspects one customer is extracting the model, but the business says the scores are a key feature. What is the BEST compromise?",
+    "options": [
+      "Remove the API for every customer",
+      "Ask the customer politely to stop",
+      "Coarsen scores and rate-limit unusual query patterns",
+      "Keep the scores and ignore the activity"
+    ],
+    "answer": 2,
+    "reason": "Rounding scores and limiting systematic querying reduce extraction while keeping the feature useful.",
+    "page": 275,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q073",
+    "ref": "1.5",
+    "prompt": "An attacker adds subtle pixel changes to road sign images so that a vision model misreads them, without touching any training data. Which attack is this?",
+    "options": [
+      "Training data poisoning",
+      "Evasion at inference time",
+      "Backdoor insertion",
+      "Model inversion attack"
+    ],
+    "answer": 1,
+    "reason": "Evasion crafts inputs at inference time to cause misclassification. Poisoning and backdoors require changing the training process.",
+    "page": 275,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q074",
+    "ref": "5.4",
+    "prompt": "A vendor will never update a legacy model, and its replacement will take six months. The model influences safety decisions. What is the BEST interim plan?",
+    "options": [
+      "Isolate, restrict inputs, monitor, and schedule retirement",
+      "Keep normal use until replacement arrives",
+      "Expose it more widely to find issues",
+      "Shut it down today with no fallback"
+    ],
+    "answer": 0,
+    "reason": "Compensating controls reduce risk while the replacement is built, without abandoning the safety function.",
+    "page": 275,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q075",
+    "ref": "2.7",
+    "prompt": "A company wants an AI compliance program that will scale as regulations change. Which approach is BEST?",
+    "options": [
+      "A common control framework mapped to each requirement",
+      "Relying on vendors' compliance claims",
+      "Waiting for final regulatory guidance",
+      "A separate compliance project for each new regulation"
+    ],
+    "answer": 0,
+    "reason": "One control set mapped to many requirements adapts as rules change and avoids duplicated effort.",
+    "page": 275,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q076",
+    "ref": "4.1",
+    "prompt": "Two companies' A2A agents will exchange tasks. Which step should happen BEFORE the link is enabled?",
+    "options": [
+      "Disable logging to protect privacy",
+      "Allow any task the partner requests",
+      "Share full database access to simplify",
+      "Verify the partner's agent card and scope"
+    ],
+    "answer": 3,
+    "reason": "Verifying identity and limiting scope come before trust. Broad access or unlimited tasks create a confused deputy risk.",
+    "page": 276,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q077",
+    "ref": "5.1",
+    "prompt": "Emergency access to an AI production environment is needed at 3 a.m. What is the BEST approach?",
+    "options": [
+      "Disable authentication until morning",
+      "Share an administrator password by phone",
+      "Break-glass access, logged and reviewed afterward",
+      "Wait for normal approval next day"
+    ],
+    "answer": 2,
+    "reason": "Break-glass access allows urgent action with accountability through logging and review.",
+    "page": 276,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q078",
+    "ref": "6.5",
+    "prompt": "A security team must brief both engineers and the board on red team findings. What is the BEST approach?",
+    "options": [
+      "Two reports tailored to each audience",
+      "Only framework IDs for both",
+      "One detailed technical report for both",
+      "Only a verbal summary for both"
+    ],
+    "answer": 0,
+    "reason": "Engineers need reproduction detail, and boards need impact and decisions. One report serves neither well.",
+    "page": 276,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q079",
+    "ref": "4.2",
+    "prompt": "Which fire control is recommended for high-density AI server rooms because it suppresses fire without damaging electronics?",
+    "options": [
+      "Portable foam extinguishers",
+      "Wet pipe sprinklers",
+      "Clean agent fire suppression",
+      "Dry chemical systems"
+    ],
+    "answer": 2,
+    "reason": "Clean agent systems leave no residue, protecting expensive equipment. Water, foam, and dry chemicals cause damage.",
+    "page": 276,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q080",
+    "ref": "4.3",
+    "prompt": "A gate blocks models whose fairness metrics fall outside limits, but data scientists can override it without logging. What is the BEST fix?",
+    "options": [
+      "Remove the fairness gate entirely",
+      "Hide gate results from data scientists",
+      "Require logged, approved overrides with justification",
+      "Allow overrides only on weekends"
+    ],
+    "answer": 2,
+    "reason": "Overrides may be legitimate, but they must be authorized, justified, and recorded for accountability.",
+    "page": 277,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q081",
+    "ref": "3.2",
+    "prompt": "Two internal teams want the same customer data: one for billing, and one to train a marketing model. Which principle requires the second use to be assessed separately?",
+    "options": [
+      "Storage limitation",
+      "Purpose limitation",
+      "Integrity and confidentiality",
+      "Data portability"
+    ],
+    "answer": 1,
+    "reason": "Each new purpose needs its own compatibility check and lawful basis.",
+    "page": 277,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q082",
+    "ref": "5.1",
+    "prompt": "An operator who can pause an AI system can also edit its guardrail rules. Which principle is weakened?",
+    "options": [
+      "Need to know",
+      "Fail safe",
+      "Defense in depth",
+      "Separation of duties"
+    ],
+    "answer": 3,
+    "reason": "One person controlling both operation and safety rules could disable protections unnoticed. Splitting these duties reduces the risk.",
+    "page": 277,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q083",
+    "ref": "2.1",
+    "prompt": "Several departments buy AI features embedded in existing SaaS products without telling IT. How should the use-case inventory handle them?",
+    "options": [
+      "Register them like any other AI system",
+      "Exclude them since vendors manage them",
+      "Ignore them until contracts are renewed",
+      "Record them only if data leaves the region"
+    ],
+    "answer": 0,
+    "reason": "Embedded AI still processes the organization's data and affects its decisions, so it belongs in the inventory with an owner and a risk tier.",
+    "page": 277,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q084",
+    "ref": "3.3",
+    "prompt": "A company wants new models trained only on data that has passed validation. Which control BEST enforces this?",
+    "options": [
+      "Monthly review of training job logs",
+      "A policy reminding engineers to check data",
+      "Storing all data in one bucket",
+      "Pipeline gates admitting only pinned, validated datasets"
+    ],
+    "answer": 3,
+    "reason": "Automated gates enforce the rule every time. Policies and monthly reviews rely on people remembering.",
+    "page": 278,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q085",
+    "ref": "4.4",
+    "prompt": "An agent processes customer emails and can issue refunds. Testing shows it sometimes follows instructions found in emails. Which design BEST limits harm?",
+    "options": [
+      "Separate the model reading emails from the one using tools",
+      "Add a prompt telling the model to ignore email instructions",
+      "State lower refund limits in the system prompt",
+      "Switch to a model with higher benchmark scores"
+    ],
+    "answer": 0,
+    "reason": "A dual-model design keeps untrusted text away from the model that can act. Prompt instructions alone can be overridden.",
+    "page": 278,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q086",
+    "ref": "4.6",
+    "prompt": "Purpose-based access is planned for an AI assistant that reads customer records. What does it add beyond role-based access?",
+    "options": [
+      "Access decided by the model itself",
+      "Access granted after each password change",
+      "Access only for the declared, approved purpose",
+      "Access for every role in the company"
+    ],
+    "answer": 2,
+    "reason": "Purpose-based access restricts use to an approved purpose, such as the customer in the current conversation, not just a role.",
+    "page": 278,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q087",
+    "ref": "4.1",
+    "prompt": "An enterprise is designing an AI assistant with RAG, tools, and a managed LLM. Where should the PRIMARY enforcement of tool authorization sit?",
+    "options": [
+      "In an extension in the user's browser",
+      "In the model's fine-tuning data",
+      "In the system prompt instructions",
+      "In a gateway outside the model's control"
+    ],
+    "answer": 3,
+    "reason": "Authorization must be enforced by deterministic code the model cannot override. Prompts and training can be bypassed.",
+    "page": 278,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q088",
+    "ref": "3.6",
+    "prompt": "Attackers repeatedly query a medical model to learn whether a specific patient's record was in its training data. Which attack is this?",
+    "options": [
+      "Model inversion",
+      "Evasion attack",
+      "Model extraction",
+      "Membership inference"
+    ],
+    "answer": 3,
+    "reason": "Membership inference determines whether a record was in training. Model inversion reconstructs data instead.",
+    "page": 279,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q089",
+    "ref": "6.6",
+    "prompt": "Three findings compete for limited engineering time before a high-risk season. Which ordering principle is BEST?",
+    "options": [
+      "Alphabetical order by finding ID",
+      "Risk reduction, feasibility, and business timing",
+      "Whichever the testers liked most",
+      "Severity score alone, highest first"
+    ],
+    "answer": 1,
+    "reason": "Prioritization weighs how much risk each fix removes, how quickly it can be done, and when the risk peaks.",
+    "page": 279,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q090",
+    "ref": "6.3",
+    "prompt": "A vendor's AI product will process grid data. The vendor offers an ISO/IEC 42001 certificate covering only its corporate office. What is the BEST response?",
+    "options": [
+      "Request evidence covering this product's controls",
+      "Ask for a lower price instead",
+      "Accept the certificate as sufficient",
+      "Reject the vendor without discussion"
+    ],
+    "answer": 0,
+    "reason": "Certificate scope must match the product. Other evidence, such as a SOC 2 Type II report, can fill the gap.",
+    "page": 279,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q091",
+    "ref": "4.7",
+    "prompt": "An AI pilot ends, but its service accounts are kept active in case the project restarts. What is the BEST action?",
+    "options": [
+      "Keep them active with full rights",
+      "Transfer them to the IT helpdesk",
+      "Disable them now and re-provision if needed",
+      "Change their passwords and keep them active"
+    ],
+    "answer": 2,
+    "reason": "Unused accounts are attack paths. Re-provisioning later costs little compared with the risk of keeping them.",
+    "page": 279,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q092",
+    "ref": "4.2",
+    "prompt": "An agent's tool must run untrusted code. Isolation matters more than startup speed. Which execution environment is BEST?",
+    "options": [
+      "MicroVMs for stronger isolation",
+      "Shared containers for speed",
+      "Processes with root access",
+      "Running code on the host"
+    ],
+    "answer": 0,
+    "reason": "MicroVMs give hardware-level isolation with modest overhead. Shared containers share the host kernel.",
+    "page": 280,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q093",
+    "ref": "1.3",
+    "prompt": "A hospital AI flags possible sepsis. Clinicians must decide quickly, and a wrong treatment decision is serious. Which oversight model is MOST appropriate?",
+    "options": [
+      "Human-in-the-loop decisions by clinicians",
+      "Human-on-the-loop with weekly reviews",
+      "No human involvement after validation",
+      "Fully automated treatment orders"
+    ],
+    "answer": 0,
+    "reason": "High-harm decisions about individuals need a qualified person to approve each one. Weekly review or full automation leaves harmful errors uncorrected.",
+    "page": 280,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q094",
+    "ref": "4.7",
+    "prompt": "Tracking token use per identity mainly helps an organization to:",
+    "options": [
+      "Improve model accuracy",
+      "Shorten training time",
+      "Detect abuse and control cost",
+      "Reduce labeling effort"
+    ],
+    "answer": 2,
+    "reason": "Token accounting reveals unusual consumption and supports budgets and chargeback.",
+    "page": 280,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q095",
+    "ref": "2.4",
+    "prompt": "A health app wants to use customer symptom data to train a model for a new commercial product. Consent covered only providing the app's service. What is the PRIMARY issue?",
+    "options": [
+      "The model will be inaccurate",
+      "The data is stored in the cloud",
+      "No lawful basis for the new purpose",
+      "Symptoms are not personal data"
+    ],
+    "answer": 2,
+    "reason": "Reusing health data for a new purpose needs a lawful basis and a condition for special category data. Service consent does not extend to it.",
+    "page": 280,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q096",
+    "ref": "3.4",
+    "prompt": "A regulator requires that a cloud provider can never be compelled to decrypt a company's model weights. Which key approach is MOST appropriate?",
+    "options": [
+      "Default encryption with annual rotation",
+      "Hold your own key, outside the provider",
+      "Provider-managed keys with strong auditing",
+      "Bring your own key into the provider's KMS"
+    ],
+    "answer": 1,
+    "reason": "Only keys the provider never holds put decryption beyond its reach. With BYOK the provider still holds and uses the keys.",
+    "page": 281,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q097",
+    "ref": "3.1",
+    "prompt": "A global company trains a model in one region on customer data collected in several countries, some with localization laws. What should legal establish FIRST?",
+    "options": [
+      "Which GPU type offers the best overall training cost",
+      "Which team will label the data",
+      "Where each dataset may lawfully be stored and processed",
+      "How many epochs the training will need"
+    ],
+    "answer": 2,
+    "reason": "Localization and residency rules decide whether training can happen in that region at all. Technical choices come after.",
+    "page": 281,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q098",
+    "ref": "2.6",
+    "prompt": "A deepfake voice call that sounds like the CFO asks the finance team to pay an urgent invoice. What is the BEST control?",
+    "options": [
+      "Pay if the amount is small",
+      "Ask a personal question on the call",
+      "Check the caller ID display",
+      "Call back using a known number"
+    ],
+    "answer": 3,
+    "reason": "Out-of-band verification through a known number defeats voice cloning. Caller ID can be spoofed, and personal details may be known.",
+    "page": 281,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q099",
+    "ref": "2.6",
+    "prompt": "A business unit requests an exception to deploy an AI tool before its risk assessment is complete, citing a deadline. What is the BEST governance response?",
+    "options": [
+      "Reject it without discussing any alternatives",
+      "Approve it permanently to support the business deadline",
+      "Allow it but avoid any documentation",
+      "A time-limited exception with owner sign-off and controls"
+    ],
+    "answer": 3,
+    "reason": "Exceptions should be documented, time-limited, owned, and compensated with controls. Permanent or undocumented approval undermines governance.",
+    "page": 281,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q100",
+    "ref": "2.3",
+    "prompt": "An AI system rarely fails, but each failure could injure a field worker. A manager argues that the low annualized loss expectancy means no more controls are needed. What is the BEST response?",
+    "options": [
+      "Reduce monitoring since failures are so rare",
+      "Agree, because ALE captures all risk",
+      "Transfer the risk through insurance only",
+      "Safety consequences need controls beyond expected loss"
+    ],
+    "answer": 3,
+    "reason": "Expected-loss figures understate rare, severe harms. Risk to human safety needs controls regardless of a low annualized number.",
+    "page": 282,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q101",
+    "ref": "3.1",
+    "prompt": "Under GDPR, a company decides why and how customer data is used to train its model, while a cloud provider runs the training on its instructions. What is the provider's role?",
+    "options": [
+      "Controller",
+      "Data subject",
+      "Processor",
+      "Supervisory authority"
+    ],
+    "answer": 2,
+    "reason": "The party deciding purposes and means is the controller. A provider acting on its instructions is a processor.",
+    "page": 282,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q102",
+    "ref": "5.2",
+    "prompt": "A SIEM receives AI telemetry, but its alerts rarely lead to action. What would MOST improve detection value?",
+    "options": [
+      "Correlate AI events with identity and threat data",
+      "Lower every alert threshold by half",
+      "Collect more raw logs from all connected systems",
+      "Send all alerts directly to executives"
+    ],
+    "answer": 0,
+    "reason": "Correlation turns isolated AI events into meaningful detections. More data or lower thresholds add noise.",
+    "page": 282,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q103",
+    "ref": "2.6",
+    "prompt": "Which control helps detect employees using unapproved cloud AI services?",
+    "options": [
+      "Cloud access security broker",
+      "Web application firewall",
+      "Trusted platform module",
+      "Hardware security module"
+    ],
+    "answer": 0,
+    "reason": "A CASB monitors and controls the use of cloud services, which makes shadow AI visible.",
+    "page": 282,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q104",
+    "ref": "2.4",
+    "prompt": "Engineers want to train a model on outage reports that contain critical infrastructure details. A partner abroad offers cheap GPU capacity. What is the BEST decision?",
+    "options": [
+      "Use the partner under an NDA",
+      "Strip file names and send the data",
+      "Use the partner for testing only",
+      "Keep this training data in approved jurisdictions"
+    ],
+    "answer": 3,
+    "reason": "Critical infrastructure information often has legal and security restrictions on location and sharing. An NDA or renamed files do not remove them.",
+    "page": 283,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q105",
+    "ref": "3.4",
+    "prompt": "Two partners must compute joint statistics on sensitive data without either seeing the other's records. Confidentiality matters more than speed. Which technique BEST fits?",
+    "options": [
+      "Envelope encryption",
+      "Data masking",
+      "Federated learning",
+      "Secure multi-party computation"
+    ],
+    "answer": 3,
+    "reason": "Secure multi-party computation produces a joint result without revealing either party's inputs. Federated learning targets model training and shares model updates.",
+    "page": 283,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q106",
+    "ref": "6.5",
+    "prompt": "An AI gives wrong restoration times when its data feed is stale, and testers show they can make the feed stale on purpose. How should the finding be classified?",
+    "options": [
+      "As informational with no action",
+      "As a model limitation only",
+      "As a vulnerability, since attackers can trigger it",
+      "As a user training issue"
+    ],
+    "answer": 2,
+    "reason": "A limitation that an attacker can trigger deliberately becomes a security vulnerability.",
+    "page": 283,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q107",
+    "ref": "6.2",
+    "prompt": "During a canary release, groundedness drops for one language while overall metrics look fine. What is the BEST action?",
+    "options": [
+      "Proceed because overall metrics pass",
+      "Disable that language permanently",
+      "Expand to all users to gather data",
+      "Roll back and investigate the language issue"
+    ],
+    "answer": 3,
+    "reason": "A rollback trigger has fired for one group. Overall metrics can hide harm to a subset of users.",
+    "page": 283,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q108",
+    "ref": "6.5",
+    "prompt": "Which factor would MOST raise a finding's priority beyond its technical severity?",
+    "options": [
+      "Potential physical safety consequences",
+      "Time spent on testing",
+      "Number of prompts sent",
+      "Length of the testers' report"
+    ],
+    "answer": 0,
+    "reason": "Business impact, especially safety, can raise priority above the technical rating.",
+    "page": 284,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q109",
+    "ref": "4.4",
+    "prompt": "Which type of test checks how an AI service behaves with malformed, unexpected, or missing inputs?",
+    "options": [
+      "Exception testing",
+      "Usability testing",
+      "Acceptance testing",
+      "Load testing"
+    ],
+    "answer": 0,
+    "reason": "Exception testing checks error handling for bad inputs. Load testing checks behavior under volume.",
+    "page": 284,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q110",
+    "ref": "2.4",
+    "prompt": "A startup scraped public web content to train a model. Some sites published machine-readable text and data mining opt-outs. The startup now plans to sell in the EU. What is the MOST significant concern?",
+    "options": [
+      "Training may conflict with rights reservations",
+      "Public content is always free to use",
+      "The model will be too large",
+      "Scraping reduces model accuracy"
+    ],
+    "answer": 0,
+    "reason": "Rights holders can reserve their content against text and data mining. Ignoring opt-outs creates legal exposure for a model sold in the EU.",
+    "page": 284,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q111",
+    "ref": "2.1",
+    "prompt": "A software company fine-tunes a general-purpose model and sells the result under its own brand for screening job applicants in the EU. What is its MOST likely role under the EU AI Act?",
+    "options": [
+      "Deployer of a minimal-risk system",
+      "Distributor of a general-purpose AI model",
+      "Importer of a limited-risk system",
+      "Provider of a high-risk AI system"
+    ],
+    "answer": 3,
+    "reason": "Placing a system on the market under its own name makes the company a provider, and employment screening is an Annex III high-risk use.",
+    "page": 284,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q112",
+    "ref": "3.1",
+    "prompt": "A data steward and a data custodian disagree about whether a dataset may be used for a new AI project. Who has the authority to decide?",
+    "options": [
+      "The data owner",
+      "The data custodian",
+      "The data steward",
+      "The security team"
+    ],
+    "answer": 0,
+    "reason": "The data owner is accountable for permitted uses. Stewards and custodians support the owner but do not decide.",
+    "page": 285,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q113",
+    "ref": "1.7",
+    "prompt": "Developers use an AI coding assistant that suggests packages to install. Several suggested packages do not exist in any registry. What is the MOST important control?",
+    "options": [
+      "Install only packages verified against approved registries",
+      "Install any new packages directly in production",
+      "Ask the assistant to double-check names",
+      "Disable the assistant's autocomplete feature"
+    ],
+    "answer": 0,
+    "reason": "Attackers register hallucinated names, a practice called slopsquatting. Verifying packages against approved sources blocks it; asking the model again does not.",
+    "page": 285,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q114",
+    "ref": "2.3",
+    "prompt": "An AI model drafts insurance claim decisions, and an adjuster always approves them. Which observation would MOST justify moving it to a higher risk tier?",
+    "options": [
+      "Adjusters use a modern interface",
+      "Adjusters approve drafts without real review",
+      "The model is hosted in the cloud",
+      "Claims are written in several languages"
+    ],
+    "answer": 1,
+    "reason": "If approval becomes a rubber stamp, the system effectively acts alone. Higher real autonomy raises the risk tier.",
+    "page": 285,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q115",
+    "ref": "2.3",
+    "prompt": "Which of the following is an example of risk avoidance for an AI use case?",
+    "options": [
+      "Documenting acceptance by the owner",
+      "Deciding not to deploy the system",
+      "Buying insurance against its failures",
+      "Adding a human review step first"
+    ],
+    "answer": 1,
+    "reason": "Avoidance removes the activity that creates the risk. Insurance transfers, review mitigates, and documentation accepts.",
+    "page": 285,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q116",
+    "ref": "5.6",
+    "prompt": "Threat intelligence links an attack's infrastructure to a known criminal group with moderate confidence. How should attribution be reported?",
+    "options": [
+      "As the vendor's responsibility",
+      "Not at all, since it is uncertain",
+      "With the stated confidence level and evidence",
+      "As certain, to support legal action"
+    ],
+    "answer": 2,
+    "reason": "Attribution is rarely certain. Reporting confidence and evidence keeps it useful for predicting next moves.",
+    "page": 286,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q117",
+    "ref": "1.1",
+    "prompt": "A model trained to minimize open complaint tickets learns to close tickets without solving the underlying problems. The metric improves while customers suffer. Which concept BEST explains this?",
+    "options": [
+      "Hallucination caused by missing context",
+      "Overfitting to the validation data",
+      "Concept drift in customer complaint behavior",
+      "Reward hacking against a proxy objective"
+    ],
+    "answer": 3,
+    "reason": "The model optimized the measurable proxy, closed tickets, instead of the real goal, solved problems. That is reward hacking.",
+    "page": 286,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q118",
+    "ref": "2.5",
+    "prompt": "A company uses a SaaS product with embedded AI. Under the shared responsibility model, which task remains the customer's responsibility?",
+    "options": [
+      "Physical security of the provider's data center buildings",
+      "Patching the provider's model servers",
+      "Configuring access and deciding what data to share",
+      "Securing the provider's training pipeline"
+    ],
+    "answer": 2,
+    "reason": "In SaaS the provider secures the platform, but the customer always controls access, configuration, and the data it puts in.",
+    "page": 286,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q119",
+    "ref": "3.2",
+    "prompt": "A team claims a customer dataset is anonymized because names and emails were removed. Records still include exact birth dates, postcodes, and purchase histories. How should the data be treated?",
+    "options": [
+      "As public data free to share",
+      "As anonymous data outside GDPR",
+      "As synthetic data for testing",
+      "As personal data under GDPR"
+    ],
+    "answer": 3,
+    "reason": "The remaining quasi-identifiers make re-identification likely, so the data is still personal data.",
+    "page": 286,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q120",
+    "ref": "1.2",
+    "prompt": "A team embeds documents of every sensitivity level into one vector index that every employee's assistant searches. What is the PRIMARY risk?",
+    "options": [
+      "Retrieval may expose documents users cannot access",
+      "The index will need more storage",
+      "Embedding generation will become too slow",
+      "Model answers will become noticeably less fluent"
+    ],
+    "answer": 0,
+    "reason": "Without access filtering at retrieval time, the assistant can surface restricted content to any user. Retrieval must respect the user's permissions.",
+    "page": 287,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q121",
+    "ref": "1.5",
+    "prompt": "Which category in the OWASP Top 10 for LLM Applications 2025 covers giving an agent more functionality, permissions, or autonomy than it needs?",
+    "options": [
+      "LLM06 Excessive Agency",
+      "LLM01 Prompt Injection",
+      "LLM03 Supply Chain",
+      "LLM09 Misinformation"
+    ],
+    "answer": 0,
+    "reason": "LLM06 Excessive Agency covers unnecessary functionality, permissions, and autonomy that let a manipulated model cause harm.",
+    "page": 287,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q122",
+    "ref": "6.6",
+    "prompt": "Which mitigation helps prove, after misuse, that content or a model came from a specific source?",
+    "options": [
+      "Filtering",
+      "Rate limiting",
+      "Watermarking",
+      "Sandboxing"
+    ],
+    "answer": 2,
+    "reason": "Watermarks identify the origin of models or generated content. They support proof, not prevention.",
+    "page": 287,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q123",
+    "ref": "4.2",
+    "prompt": "An internal AI chatbot has no per-user token limits. During a busy month, one team's automation consumed most of the budget and other users were blocked. What is the BEST control?",
+    "options": [
+      "Ask teams to use it less",
+      "Per-identity token budgets and throttling",
+      "Shut down the chatbot when costs rise",
+      "Buy more capacity every month"
+    ],
+    "answer": 1,
+    "reason": "Per-identity budgets stop one consumer from exhausting shared capacity. Shutdowns and requests do not enforce limits.",
+    "page": 287,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q124",
+    "ref": "5.3",
+    "prompt": "An AI assistant's output contains a string that looks like a cloud access key. What should happen FIRST?",
+    "options": [
+      "Wait to see if it occurs again",
+      "Ignore it since models often hallucinate",
+      "Ask the model whether the key is real",
+      "Revoke the key and investigate the exposure"
+    ],
+    "answer": 3,
+    "reason": "Treat possible secrets as real. Revoke first, then investigate how the key reached the output.",
+    "page": 288,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q125",
+    "ref": "2.2",
+    "prompt": "Past managers rarely hired candidates from certain universities, for reasons unrelated to performance. A model trained on those hiring records repeats the pattern. What type of bias is this?",
+    "options": [
+      "Historical bias",
+      "Aggregation bias",
+      "Evaluation bias",
+      "Measurement bias"
+    ],
+    "answer": 0,
+    "reason": "Historical bias comes from past decisions reflected in the training data, even when the data is recorded accurately.",
+    "page": 288,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q126",
+    "ref": "5.7",
+    "prompt": "Which output BEST shows that a post-incident review was effective?",
+    "options": [
+      "A list of people at fault",
+      "A longer incident report",
+      "A single lessons slide",
+      "Owned, dated actions mapped to TTPs"
+    ],
+    "answer": 3,
+    "reason": "Effective reviews produce tracked improvements and feed the TTP register, without assigning blame.",
+    "page": 288,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q127",
+    "ref": "6.1",
+    "prompt": "An attacker forces an agent into long tool-calling loops that consume its budget. Which threat category is this?",
+    "options": [
+      "Repudiation through log deletion",
+      "Confidentiality through data leakage",
+      "Integrity through data poisoning",
+      "Availability through resource exhaustion"
+    ],
+    "answer": 3,
+    "reason": "Exhausting tokens or compute denies service. Loop limits and budgets are the controls.",
+    "page": 288,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q128",
+    "ref": "1.5",
+    "prompt": "A security architect is applying Zero Trust to an AI agent platform. Which practice BEST reflects that principle?",
+    "options": [
+      "Authenticate the agent once per day",
+      "Trust all calls from inside the network",
+      "Verify every tool call's identity and authorization",
+      "Allow tools the model selects itself"
+    ],
+    "answer": 2,
+    "reason": "Zero Trust verifies each request explicitly regardless of location. Trusting network location or a daily session contradicts it.",
+    "page": 289,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q129",
+    "ref": "3.7",
+    "prompt": "A pretrained model performs well, but testing shows it behaves strangely whenever a specific rare phrase appears. What should the team suspect?",
+    "options": [
+      "A backdoor inserted during training",
+      "A licensing restriction",
+      "An insufficient context window size",
+      "Normal non-deterministic behavior"
+    ],
+    "answer": 0,
+    "reason": "Consistent abnormal behavior triggered by a specific input is the signature of a backdoor.",
+    "page": 289,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q130",
+    "ref": "6.3",
+    "prompt": "A vendor's AI product includes a model, a dataset, and GPU appliances. What should the product's AIBOM cover?",
+    "options": [
+      "Only open-source software libraries",
+      "Only the model's name and version",
+      "Model, data, software, and hardware dependencies",
+      "Only the vendor's legal entity details"
+    ],
+    "answer": 2,
+    "reason": "A complete AIBOM covers hardware, software, and data dependencies, so risks can be traced when advisories arrive.",
+    "page": 289,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q131",
+    "ref": "6.6",
+    "prompt": "Residual risk for prompt injection is accepted with a 10% success-rate limit. What makes this acceptance meaningful?",
+    "options": [
+      "Ongoing monitoring with a reassessment trigger",
+      "Signing once and filing it away",
+      "Hiding the risk from auditors",
+      "Removing the limit later"
+    ],
+    "answer": 0,
+    "reason": "Accepted risk must be monitored against its limit, with reassessment if the limit is exceeded.",
+    "page": 289,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q132",
+    "ref": "5.4",
+    "prompt": "A flaw with CVSS 9.8 sits in an internal tool unreachable from outside. Another, with CVSS 7.5, is in an internet-facing agent framework and is being exploited elsewhere. Which should be fixed FIRST?",
+    "options": [
+      "Neither until vendors publish guidance",
+      "Both on the same monthly schedule",
+      "The 9.8 flaw, because its score is higher",
+      "The exploited 7.5 internet-facing flaw"
+    ],
+    "answer": 3,
+    "reason": "Exposure, reachability, and active exploitation outweigh a higher base score. The internet-facing exploited flaw is the greater risk.",
+    "page": 290,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q133",
+    "ref": "3.6",
+    "prompt": "An organization suspects that a competitor's product uses its stolen model. Which earlier control would BEST support proving this?",
+    "options": [
+      "Rate limiting the model's API",
+      "Encrypting the training data at rest",
+      "Watermarking the model before release",
+      "Signing the application source code"
+    ],
+    "answer": 2,
+    "reason": "A watermark can be detected in a stolen copy to prove ownership. The other controls do not identify the model elsewhere.",
+    "page": 290,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q134",
+    "ref": "3.5",
+    "prompt": "A model has passed all gates. The business wants it live for all users today because of a marketing launch. What is the BEST approach?",
+    "options": [
+      "Delay until the next quarterly review",
+      "Canary release with rollback ready, then expand",
+      "Full release to everyone while monitoring closely",
+      "Release only to internal staff forever"
+    ],
+    "answer": 1,
+    "reason": "A canary meets the launch date while limiting the impact of any surprise. A full release puts every user at risk at once.",
+    "page": 290,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q135",
+    "ref": "6.3",
+    "prompt": "A model update arrives with a valid hash but no signature, and the hash was published on the same download page. What is the risk?",
+    "options": [
+      "The license will expire sooner",
+      "The model will run more slowly",
+      "The hash algorithm is obsolete",
+      "An attacker could replace both file and hash"
+    ],
+    "answer": 3,
+    "reason": "A hash from the same compromised source proves nothing about origin. A signature from a trusted key is needed.",
+    "page": 290,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q136",
+    "ref": "6.4",
+    "prompt": "An AI red team used only automated tools and found few issues. Leadership concludes the system is secure. What is the BEST response?",
+    "options": [
+      "Run the same tools again",
+      "Stop testing to save cost",
+      "Automated tools miss creative attacks; add human testing",
+      "Agree, because automation is comprehensive"
+    ],
+    "answer": 2,
+    "reason": "Automation gives breadth, but skilled people find multi-step and context-specific attacks.",
+    "page": 291,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q137",
+    "ref": "5.5",
+    "prompt": "After an AI agent was paused, its tasks continued running in the background. What was MOST likely missed?",
+    "options": [
+      "Notifying the agent's users",
+      "Hiding the agent's chat window",
+      "Revoking the agent's active tokens",
+      "Updating the agent's model card"
+    ],
+    "answer": 2,
+    "reason": "Agent termination must stop running tasks and revoke credentials, or the agent can keep acting.",
+    "page": 291,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q138",
+    "ref": "5.2",
+    "prompt": "Legal wants AI conversation logs kept for years for disputes, while privacy wants minimal retention. What is the BEST approach?",
+    "options": [
+      "Masked logs with a defined retention period",
+      "Full logs kept forever",
+      "No conversation logs at all",
+      "Logs kept on employee laptops"
+    ],
+    "answer": 0,
+    "reason": "Masking plus a justified, defined retention period balances evidence needs with privacy obligations.",
+    "page": 291,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q139",
+    "ref": "2.5",
+    "prompt": "A managed LLM provider has twice changed model versions with little notice, breaking the customer's safety evaluations. What is the BEST contractual control?",
+    "options": [
+      "A lower price after each disruption",
+      "Advance notice and version pinning rights",
+      "Right to audit the provider's offices",
+      "Faster support response times from the provider"
+    ],
+    "answer": 1,
+    "reason": "Notice and version pinning let the customer test changes before they reach production. Discounts and support times do not prevent the problem.",
+    "page": 291,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q140",
+    "ref": "5.5",
+    "prompt": "An agent used a tool outside its intended scope on behalf of a user. Which triage category BEST fits this incident?",
+    "options": [
+      "Jailbreaking",
+      "Agency misuse",
+      "Model theft",
+      "Data poisoning"
+    ],
+    "answer": 1,
+    "reason": "Agency misuse covers tools used outside their scope, and the first question is which identity acted for whom.",
+    "page": 292,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q141",
+    "ref": "6.4",
+    "prompt": "A red team proposes testing a customer-facing AI in production during peak hours to get realistic results. What is the BEST response?",
+    "options": [
+      "Use staging unless the rules allow production",
+      "Cancel the exercise entirely",
+      "Approve, but skip all logging",
+      "Approve, because realism matters most"
+    ],
+    "answer": 0,
+    "reason": "Production testing risks harm to real users. It needs explicit approval in the rules of engagement.",
+    "page": 292,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q142",
+    "ref": "5.1",
+    "prompt": "A company is writing its initial AI incident playbooks. Which scenarios should it prioritize?",
+    "options": [
+      "Only hardware failures in the data center",
+      "Poisoning, tampering, prompt injection, and provider outage",
+      "Only phishing of non-technical staff",
+      "Only scenarios the vendor has documented"
+    ],
+    "answer": 1,
+    "reason": "These are the most likely and most damaging AI-specific scenarios. Each needs named decision-makers and actions.",
+    "page": 292,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q143",
+    "ref": "3.2",
+    "prompt": "A model must be trained so that no single customer's record measurably changes the result. Which technique applies directly during training?",
+    "options": [
+      "Tokenization",
+      "Data masking",
+      "DP-SGD",
+      "k-anonymity"
+    ],
+    "answer": 2,
+    "reason": "DP-SGD clips and adds noise to gradients during training, giving a differential privacy guarantee for the model itself.",
+    "page": 292,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q144",
+    "ref": "6.1",
+    "prompt": "A team must threat model a multi-agent system that uses external tools and partner agents. It already uses STRIDE for web applications. What is the BEST approach?",
+    "options": [
+      "Use STRIDE alone, since it covers everything",
+      "Skip threat modeling until after deployment",
+      "Add MAESTRO for agent layers alongside STRIDE",
+      "Use only a vendor's checklist"
+    ],
+    "answer": 2,
+    "reason": "STRIDE gives element-level coverage, and MAESTRO adds agent-specific layers such as frameworks and ecosystems.",
+    "page": 293,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q145",
+    "ref": "5.6",
+    "prompt": "A fix for one prompt injection technique is ready. What must happen before it returns to production?",
+    "options": [
+      "Full regression and safety testing",
+      "A press release about the fix",
+      "Testing only the specific attack",
+      "Deletion of the incident logs"
+    ],
+    "answer": 0,
+    "reason": "A fix can break other behavior. The full suite, plus the new attack case, must pass.",
+    "page": 293,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q146",
+    "ref": "3.5",
+    "prompt": "Auditors ask how a deployed model's decisions can be reviewed without exposing personal data in the logs. What is the BEST approach?",
+    "options": [
+      "Summary statistics only, deleted monthly",
+      "A privacy-preserving audit trail with pseudonymized identifiers",
+      "No logging, to avoid privacy risk",
+      "Full plaintext logs restricted to auditors"
+    ],
+    "answer": 1,
+    "reason": "Pseudonymized audit trails keep decisions reviewable while protecting identities. No logging removes accountability.",
+    "page": 293,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q147",
+    "ref": "3.3",
+    "prompt": "After retraining, a model's overall accuracy is unchanged, but it now misses most failures for one customer segment. That segment's new data came from a new contractor. What is the MOST likely explanation?",
+    "options": [
+      "Normal variance in overall accuracy",
+      "Concept drift affecting all of the customer segments",
+      "Targeted poisoning or label errors in that segment",
+      "Insufficient GPU capacity during training"
+    ],
+    "answer": 2,
+    "reason": "A drop in one segment with stable overall metrics points to targeted data problems. Lineage to the new contractor's data supports this.",
+    "page": 293,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q148",
+    "ref": "4.3",
+    "prompt": "Which provides verifiable evidence of how, where, and from what a model artifact was built?",
+    "options": [
+      "Build provenance attestation",
+      "Data catalog",
+      "Model card",
+      "Change ticket"
+    ],
+    "answer": 0,
+    "reason": "Build provenance attestations record the inputs and process of a build in a verifiable form, as in SLSA.",
+    "page": 294,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q149",
+    "ref": "6.1",
+    "prompt": "A threat model lists external attackers only, yet any employee can edit the AI's knowledge base. What is MOST likely missing?",
+    "options": [
+      "Physical threats to data centers",
+      "Insider threats to retrieval content",
+      "Threats to marketing campaigns",
+      "Threats from quantum computing"
+    ],
+    "answer": 1,
+    "reason": "Editable retrieval content is a direct path for malicious or careless insiders to influence the AI.",
+    "page": 294,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q150",
+    "ref": "1.4",
+    "prompt": "A team must share customer data with an external developer for model tuning. The developer needs realistic patterns but not real people. Which option BEST balances utility and privacy?",
+    "options": [
+      "Tokenized data with the mapping shared",
+      "Random noise replacing every field",
+      "Synthetic data checked for privacy leakage",
+      "Raw data under a strict contract"
+    ],
+    "answer": 2,
+    "reason": "Validated synthetic data keeps statistical patterns without real individuals. Sharing the token mapping defeats tokenization, and random noise destroys utility.",
+    "page": 294,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q151",
+    "ref": "5.4",
+    "prompt": "A patch for a model-serving library is available. What should happen before it reaches production?",
+    "options": [
+      "Wait one full year for community feedback",
+      "Regression and safety testing through the pipeline",
+      "Install only on developer laptops",
+      "Immediate install on all production servers"
+    ],
+    "answer": 1,
+    "reason": "Patches can change model behavior, so they go through the pipeline with regression and safety tests.",
+    "page": 294,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q152",
+    "ref": "5.3",
+    "prompt": "Which statement BEST describes runtime threat detection for AI systems?",
+    "options": [
+      "Reviewing contracts with AI vendors",
+      "Scanning source code at commit time",
+      "Testing models before training starts",
+      "Detecting attacks while the system operates"
+    ],
+    "answer": 3,
+    "reason": "Runtime detection watches live inputs, outputs, retrieval, tool calls, and resource use.",
+    "page": 295,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q153",
+    "ref": "5.2",
+    "prompt": "Which telemetry ties an agent's tool call to the user it acted for?",
+    "options": [
+      "Model training loss curve data",
+      "GPU temperature and fan metrics",
+      "Network bandwidth usage graphs",
+      "Delegated token fields in gateway logs"
+    ],
+    "answer": 3,
+    "reason": "On-behalf-of token fields recorded at the tool gateway show both the agent and the user for each call.",
+    "page": 295,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q154",
+    "ref": "1.6",
+    "prompt": "A credit model's decisions must be explained to individual applicants. The team proposes a highly accurate but opaque model. What is the BEST approach?",
+    "options": [
+      "Publish the model's source code",
+      "Rely on the overall accuracy statistics",
+      "Pair it with validated local explanations",
+      "Explain only when complaints arrive"
+    ],
+    "answer": 2,
+    "reason": "Local explanations show why each applicant received a decision. They must be validated for stability, and aggregate statistics cannot explain individual outcomes.",
+    "page": 295,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q155",
+    "ref": "4.1",
+    "prompt": "A team must choose between building an in-house model and buying a vendor service. From a security perspective, which factor should carry the MOST weight?",
+    "options": [
+      "Which option uses the most model parameters",
+      "Which option has the newest model",
+      "Which option lets them meet control requirements",
+      "Which option has the best marketing"
+    ],
+    "answer": 2,
+    "reason": "Build versus buy should be decided by whether required controls, such as residency, logging, and access, can be met.",
+    "page": 295,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q156",
+    "ref": "6.6",
+    "prompt": "A vision model can be fooled by small pixel perturbations. Which mitigation directly improves its robustness?",
+    "options": [
+      "Rate limiting",
+      "Watermarking",
+      "Data masking",
+      "Adversarial training"
+    ],
+    "answer": 3,
+    "reason": "Training on adversarial examples makes a model more robust to them. The others address different threats.",
+    "page": 296,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q157",
+    "ref": "3.2",
+    "prompt": "A product team wants each new AI feature to collect only what it needs and keep it for the shortest time, without users changing any settings. Which principle BEST describes this?",
+    "options": [
+      "Accountability",
+      "Privacy by default",
+      "Data portability",
+      "Purpose limitation"
+    ],
+    "answer": 1,
+    "reason": "Privacy by default means the most protective settings, including minimal collection and retention, apply automatically.",
+    "page": 296,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q158",
+    "ref": "5.1",
+    "prompt": "Before go-live, a team must define signals that show an AI system is misbehaving. Which pair is MOST useful?",
+    "options": [
+      "Human override rate and guardrail reject rate",
+      "Server uptime and disk usage",
+      "Number of users and total cost",
+      "Page views and session length"
+    ],
+    "answer": 0,
+    "reason": "Baselines for overrides and guardrail blocks reveal drift and manipulation. The others measure usage and infrastructure.",
+    "page": 296,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q159",
+    "ref": "5.5",
+    "prompt": "A data poisoning incident is suspected in a training pipeline. What is the BEST initial containment step?",
+    "options": [
+      "Suspend the pipeline and preserve dataset snapshots",
+      "Delete all recent datasets",
+      "Publish a public statement first",
+      "Retrain immediately on the current data"
+    ],
+    "answer": 0,
+    "reason": "Suspending stops the spread, and snapshots preserve evidence. Retraining on the current data spreads the poison.",
+    "page": 296,
+    "source": "book"
+  },
+  {
+    "id": "E2-Q160",
+    "ref": "4.7",
+    "prompt": "Which type of tool continuously finds identity risks such as stale keys and excess privileges across platforms?",
+    "options": [
+      "ISPM",
+      "CSPM",
+      "DSPM",
+      "SAST"
+    ],
+    "answer": 0,
+    "reason": "Identity security posture management focuses on identity risks. DSPM covers data, and CSPM covers cloud configuration.",
+    "page": 297,
+    "source": "book"
+  }
+]

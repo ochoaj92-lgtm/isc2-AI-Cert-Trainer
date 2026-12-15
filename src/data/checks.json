@@ -1,0 +1,617 @@
+[
+  {
+    "id": "Q-1.1",
+    "ref": "1.1",
+    "prompt": "LLMs are pretrained by predicting the next word in huge amounts of unlabeled text. What is this called?",
+    "options": [
+      "Supervised learning with human labels",
+      "Self-supervised learning",
+      "Reinforcement learning",
+      "Genetic programming"
+    ],
+    "answer": 1,
+    "reason": "The label, the next word, comes from the data itself, so no human labeling is needed.",
+    "page": 12,
+    "source": "slides"
+  },
+  {
+    "id": "Q-1.2",
+    "ref": "1.2",
+    "prompt": "In a RAG pipeline, which step turns document chunks into vectors so they can be stored and searched?",
+    "options": [
+      "Embedding",
+      "Re-ranking",
+      "Decoding",
+      "Quantization"
+    ],
+    "answer": 0,
+    "reason": "An embedding model turns each chunk into a vector that is stored in the vector database.",
+    "page": 22,
+    "source": "slides"
+  },
+  {
+    "id": "Q-1.3",
+    "ref": "1.3",
+    "prompt": "A monitoring job reports a PSI of 0.31 for a key input feature. What is the BEST interpretation?",
+    "options": [
+      "No meaningful change has occurred",
+      "A significant shift that should be investigated, likely with retraining",
+      "The model has definitely been poisoned",
+      "Model precision has improved"
+    ],
+    "answer": 1,
+    "reason": "PSI above 0.25 signals significant change. Drift alone does not prove poisoning.",
+    "page": 31,
+    "source": "slides"
+  },
+  {
+    "id": "Q-1.4",
+    "ref": "1.4",
+    "prompt": "30% of the customer records in a training set are missing the country field. Which data quality dimension is MOST affected?",
+    "options": [
+      "Accuracy",
+      "Timeliness",
+      "Uniqueness",
+      "Completeness"
+    ],
+    "answer": 3,
+    "reason": "Missing required values is a completeness problem. Accuracy is about whether values are correct.",
+    "page": 40,
+    "source": "slides"
+  },
+  {
+    "id": "Q-1.5",
+    "ref": "1.5",
+    "prompt": "An attacker adds an automatically optimized string of odd characters to a harmful request, and many models comply. What is this?",
+    "options": [
+      "Many-shot jailbreaking",
+      "An adversarial suffix attack",
+      "A crescendo attack",
+      "Homoglyph substitution"
+    ],
+    "answer": 1,
+    "reason": "Tools such as GCG search for character strings that make models comply, and they often work across models.",
+    "page": 50,
+    "source": "slides"
+  },
+  {
+    "id": "Q-1.6",
+    "ref": "1.6",
+    "prompt": "A loan applicant is told: \"If your annual income had been $5,000 higher, you would have been approved.\" What is this?",
+    "options": [
+      "A global explanation",
+      "A SHAP summary plot",
+      "A counterfactual explanation",
+      "A model card"
+    ],
+    "answer": 2,
+    "reason": "A counterfactual shows the smallest change that would alter the outcome.",
+    "page": 58,
+    "source": "slides"
+  },
+  {
+    "id": "Q-1.7",
+    "ref": "1.7",
+    "prompt": "Employees paste company source code into a free public chatbot for debugging help. What is the BEST response?",
+    "options": [
+      "Monitor for model collapse",
+      "Retrain the chatbot on the leaked code",
+      "Treat it as an evasion attack",
+      "Provide an approved enterprise tool, plus policy, DLP and training"
+    ],
+    "answer": 3,
+    "reason": "This is shadow AI. Bans alone tend to fail; give people a safe approved option and back it with policy and controls.",
+    "page": 65,
+    "source": "slides"
+  },
+  {
+    "id": "Q-2.1",
+    "ref": "2.1",
+    "prompt": "After the 2026 Digital Omnibus, from when do EU AI Act requirements for Annex III high-risk systems apply?",
+    "options": [
+      "2 August 2025",
+      "2 August 2026",
+      "2 December 2027",
+      "2 August 2030"
+    ],
+    "answer": 2,
+    "reason": "The omnibus moved Annex III duties from August 2026 to 2 December 2027. Annex I moved to August 2028.",
+    "page": 82,
+    "source": "slides"
+  },
+  {
+    "id": "Q-2.2",
+    "ref": "2.2",
+    "prompt": "A lender's model does not use ethnicity, but neighborhood data causes one ethnic group to be rejected far more often without justification. What is this?",
+    "options": [
+      "Disparate treatment",
+      "Intersectionality",
+      "Data minimization",
+      "Disparate impact"
+    ],
+    "answer": 3,
+    "reason": "A neutral-looking practice with an unjustified unequal effect is disparate impact.",
+    "page": 92,
+    "source": "slides"
+  },
+  {
+    "id": "Q-2.3",
+    "ref": "2.3",
+    "prompt": "A chatbot handles 50,000 conversations a month, and 0.4% of answers contain a wrong policy statement. How many wrong answers are expected each month?",
+    "options": [
+      "20",
+      "2,000",
+      "200",
+      "4,000"
+    ],
+    "answer": 2,
+    "reason": "50,000 x 0.004 = 200.",
+    "page": 101,
+    "source": "slides"
+  },
+  {
+    "id": "Q-2.4",
+    "ref": "2.4",
+    "prompt": "Which Illinois law requires written consent before collecting biometric identifiers and lets individuals sue?",
+    "options": [
+      "CCPA",
+      "COPPA",
+      "BIPA",
+      "GLBA"
+    ],
+    "answer": 2,
+    "reason": "The Biometric Information Privacy Act requires written consent and gives a private right of action.",
+    "page": 109,
+    "source": "slides"
+  },
+  {
+    "id": "Q-2.5",
+    "ref": "2.5",
+    "prompt": "How does an AI Bill of Materials (AIBOM) differ from a traditional SBOM?",
+    "options": [
+      "It lists only open-source libraries",
+      "It lists only GPU serial numbers",
+      "It stores user passwords",
+      "It adds models, datasets, sources, licenses, hashes and lineage"
+    ],
+    "answer": 3,
+    "reason": "An AIBOM extends the SBOM to AI parts that traditional SBOMs miss.",
+    "page": 117,
+    "source": "slides"
+  },
+  {
+    "id": "Q-2.6",
+    "ref": "2.6",
+    "prompt": "Employees connect personal AI agents to corporate email and calendars using OAuth. How can this be detected?",
+    "options": [
+      "Review OAuth app grants through identity or SaaS security tools",
+      "Check GPU logs",
+      "Review the model registry",
+      "Examine printer logs"
+    ],
+    "answer": 0,
+    "reason": "Identity and SaaS security platforms show which apps and agents hold access to corporate accounts.",
+    "page": 126,
+    "source": "slides"
+  },
+  {
+    "id": "Q-2.7",
+    "ref": "2.7",
+    "prompt": "What does a deepfake voice phishing simulation PRIMARILY test?",
+    "options": [
+      "GPU performance",
+      "Model accuracy",
+      "Patch levels",
+      "Whether staff follow out-of-band checks for urgent requests"
+    ],
+    "answer": 3,
+    "reason": "It tests the process control that defeats deepfake fraud, not people's ability to hear the fake.",
+    "page": 133,
+    "source": "slides"
+  },
+  {
+    "id": "Q-3.1",
+    "ref": "3.1",
+    "prompt": "Which role implements controls such as storage, encryption and backups as directed by the owner?",
+    "options": [
+      "Data owner",
+      "Data steward",
+      "Data controller",
+      "Data custodian"
+    ],
+    "answer": 3,
+    "reason": "Custodians run the controls. They do not decide classification or approve use.",
+    "page": 147,
+    "source": "slides"
+  },
+  {
+    "id": "Q-3.2",
+    "ref": "3.2",
+    "prompt": "For an AI product, what does the Privacy by Design principle \"privacy as the default setting\" mean?",
+    "options": [
+      "Users must find settings to protect themselves",
+      "Privacy is optional for premium users",
+      "Data is protected without user action, e.g. training off by default",
+      "Defaults maximize data collection"
+    ],
+    "answer": 2,
+    "reason": "Defaults like opt-in training and short retention protect people who never change settings.",
+    "page": 154,
+    "source": "slides"
+  },
+  {
+    "id": "Q-3.3",
+    "ref": "3.3",
+    "prompt": "What is the MOST efficient way to check the integrity of a dataset with millions of files?",
+    "options": [
+      "A Merkle tree or hash manifest with a signed root",
+      "Check that file names are unchanged",
+      "Count the rows",
+      "Compare total size"
+    ],
+    "answer": 0,
+    "reason": "A signed root hash detects any change; names, counts and sizes can be faked.",
+    "page": 162,
+    "source": "slides"
+  },
+  {
+    "id": "Q-3.4",
+    "ref": "3.4",
+    "prompt": "Which approach BEST protects model weights from the cloud operator while the model is serving requests?",
+    "options": [
+      "TLS",
+      "Confidential computing with keys released only after attestation",
+      "Disk encryption",
+      "Hashing the weights"
+    ],
+    "answer": 1,
+    "reason": "TLS and disk encryption protect data in transit and at rest, not in memory during use.",
+    "page": 170,
+    "source": "slides"
+  },
+  {
+    "id": "Q-3.5",
+    "ref": "3.5",
+    "prompt": "Who should perform model validation?",
+    "options": [
+      "The developer who built the model",
+      "The model vendor",
+      "Reviewers independent of development",
+      "The marketing team"
+    ],
+    "answer": 2,
+    "reason": "Independence avoids developers judging their own work.",
+    "page": 178,
+    "source": "slides"
+  },
+  {
+    "id": "Q-3.6",
+    "ref": "3.6",
+    "prompt": "How does a trigger-set model watermark work?",
+    "options": [
+      "Secret inputs make the model give owner-known answers, proving a copy",
+      "A visible logo is added to outputs",
+      "A metadata tag is added to the file",
+      "C2PA credentials are attached"
+    ],
+    "answer": 0,
+    "reason": "If a suspect model gives the same unusual answers to the secret inputs, it is likely a copy.",
+    "page": 186,
+    "source": "slides"
+  },
+  {
+    "id": "Q-3.7",
+    "ref": "3.7",
+    "prompt": "Which contract term BEST protects a buyer regarding a data vendor's lawful sourcing?",
+    "options": [
+      "A free trial period",
+      "Warranties of lawful collection, backed by indemnities and audit rights",
+      "Marketing commitments",
+      "Exclusivity clauses"
+    ],
+    "answer": 1,
+    "reason": "Warranties, indemnities and audit rights assign liability and allow checking.",
+    "page": 192,
+    "source": "slides"
+  },
+  {
+    "id": "Q-4.1",
+    "ref": "4.1",
+    "prompt": "Into which four stages do the 2023 NCSC and CISA Guidelines for Secure AI System Development organize their advice?",
+    "options": [
+      "Secure design, development, deployment, and operation and maintenance",
+      "Plan, do, check, act",
+      "Identify, protect, detect, respond",
+      "Map, measure, manage, govern"
+    ],
+    "answer": 0,
+    "reason": "These four lifecycle stages structure the joint guidelines.",
+    "page": 205,
+    "source": "slides"
+  },
+  {
+    "id": "Q-4.2",
+    "ref": "4.2",
+    "prompt": "How does the token bucket rate-limiting algorithm work?",
+    "options": [
+      "It encrypts requests",
+      "It allows bursts up to the bucket size while enforcing an average rate",
+      "It balances load across servers",
+      "It hashes request content"
+    ],
+    "answer": 1,
+    "reason": "Tokens refill at a steady rate; a full bucket allows a short burst.",
+    "page": 213,
+    "source": "slides"
+  },
+  {
+    "id": "Q-4.3",
+    "ref": "4.3",
+    "prompt": "What is the main security benefit of fresh, isolated build runners?",
+    "options": [
+      "Lower cost",
+      "Preventing persistence and cross-job contamination",
+      "Faster builds",
+      "More detailed logs"
+    ],
+    "answer": 1,
+    "reason": "Each job starts from a clean, known state.",
+    "page": 221,
+    "source": "slides"
+  },
+  {
+    "id": "Q-4.4",
+    "ref": "4.4",
+    "prompt": "Why should agent tools prefer reversible actions?",
+    "options": [
+      "They are slower",
+      "They cost more",
+      "Reversibility is irrelevant",
+      "Drafts and dry runs allow review and rollback"
+    ],
+    "answer": 3,
+    "reason": "Reversible actions can be reviewed and undone; irreversible ones need explicit approval.",
+    "page": 229,
+    "source": "slides"
+  },
+  {
+    "id": "Q-4.5",
+    "ref": "4.5",
+    "prompt": "In OAuth 2.0 Token Exchange (RFC 8693), what does the \"act\" claim represent?",
+    "options": [
+      "The token's expiry time",
+      "The agent acting on behalf of the user",
+      "The token's audience",
+      "The token's scopes"
+    ],
+    "answer": 1,
+    "reason": "It keeps 'agent X acting for user Y' visible to services and logs.",
+    "page": 237,
+    "source": "slides"
+  },
+  {
+    "id": "Q-4.6",
+    "ref": "4.6",
+    "prompt": "Which is an appropriate execution boundary for an agent that runs code?",
+    "options": [
+      "Root access on the host",
+      "A sandbox with allowed commands, paths, egress, resource and time limits",
+      "Unrestricted internet access",
+      "A shared environment for all agents"
+    ],
+    "answer": 1,
+    "reason": "These boundaries hold even if the model is manipulated.",
+    "page": 244,
+    "source": "slides"
+  },
+  {
+    "id": "Q-4.7",
+    "ref": "4.7",
+    "prompt": "What is the main risk of \"mover\" transitions?",
+    "options": [
+      "There is no risk",
+      "Delays onboarding new hires",
+      "Employees leaving",
+      "Privilege creep, including old AI tool access and agent delegations"
+    ],
+    "answer": 3,
+    "reason": "Access from previous roles must be removed and new access re-approved.",
+    "page": 251,
+    "source": "slides"
+  },
+  {
+    "id": "Q-5.1",
+    "ref": "5.1",
+    "prompt": "After launch, the human override rate drops to nearly zero, far below its baseline. What does this MOST likely mean?",
+    "options": [
+      "The model has become perfect",
+      "No action is needed",
+      "Costs have fallen",
+      "Possible rubber-stamping or a broken review screen"
+    ],
+    "answer": 3,
+    "reason": "Near-zero overrides often mean reviewers are not really checking.",
+    "page": 264,
+    "source": "slides"
+  },
+  {
+    "id": "Q-5.2",
+    "ref": "5.2",
+    "prompt": "What does trusted timestamping (for example, RFC 3161) provide?",
+    "options": [
+      "Encryption",
+      "Masking",
+      "Proof data existed at a time and has not changed since",
+      "Compression"
+    ],
+    "answer": 2,
+    "reason": "Trusted timestamps strengthen logs and exports as evidence.",
+    "page": 272,
+    "source": "slides"
+  },
+  {
+    "id": "Q-5.3",
+    "ref": "5.3",
+    "prompt": "Which usage pattern suggests model extraction?",
+    "options": [
+      "One question asked once",
+      "High-volume, systematic queries, often asking for probabilities",
+      "Low traffic on weekends",
+      "One long but normal summary"
+    ],
+    "answer": 1,
+    "reason": "Copying a model needs many informative queries.",
+    "page": 278,
+    "source": "slides"
+  },
+  {
+    "id": "Q-5.4",
+    "ref": "5.4",
+    "prompt": "Why must AI framework or model upgrades be tested with model evaluation suites?",
+    "options": [
+      "Evaluations are cheaper",
+      "Functional tests are illegal",
+      "Upgrades never change behavior",
+      "Upgrades can change outputs, accuracy or safety"
+    ],
+    "answer": 3,
+    "reason": "Functional tests do not catch changes in model behavior.",
+    "page": 285,
+    "source": "slides"
+  },
+  {
+    "id": "Q-5.5",
+    "ref": "5.5",
+    "prompt": "What is the guiding principle for choosing containment scope?",
+    "options": [
+      "Contain the narrowest unit that stops the harm, widening if needed",
+      "Always shut down everything",
+      "Never contain",
+      "Contain only after investigating"
+    ],
+    "answer": 0,
+    "reason": "Narrow containment stops harm with the least disruption.",
+    "page": 293,
+    "source": "slides"
+  },
+  {
+    "id": "Q-5.6",
+    "ref": "5.6",
+    "prompt": "What is dwell time?",
+    "options": [
+      "The time to retrain a model",
+      "The length of a meeting",
+      "The time between compromise and detection",
+      "The time to patch a server"
+    ],
+    "answer": 2,
+    "reason": "Poisoning incidents can have very long dwell times.",
+    "page": 300,
+    "source": "slides"
+  },
+  {
+    "id": "Q-5.7",
+    "ref": "5.7",
+    "prompt": "A vector store must be rebuilt from the source documents. Which requirement is critical?",
+    "options": [
+      "Use the same embedding model and restore access labels",
+      "Use any available embedding model",
+      "Skip the ingestion pipeline",
+      "Remove access controls"
+    ],
+    "answer": 0,
+    "reason": "Otherwise retrieval fails or leaks data.",
+    "page": 308,
+    "source": "slides"
+  },
+  {
+    "id": "Q-6.1",
+    "ref": "6.1",
+    "prompt": "What is MAESTRO designed for?",
+    "options": [
+      "Payment card security",
+      "Threat modeling agentic and multi-agent AI with seven layers",
+      "Firewall configuration",
+      "Physical security"
+    ],
+    "answer": 1,
+    "reason": "It was published by the Cloud Security Alliance in 2025 for agentic AI.",
+    "page": 322,
+    "source": "slides"
+  },
+  {
+    "id": "Q-6.2",
+    "ref": "6.2",
+    "prompt": "Which separation of duties control applies to model promotion?",
+    "options": [
+      "The trainer does not alone approve promotion to production",
+      "One person trains, approves and deploys",
+      "Anyone can push to production",
+      "Only the vendor can approve"
+    ],
+    "answer": 0,
+    "reason": "Separation of duties stops one person controlling the whole path.",
+    "page": 329,
+    "source": "slides"
+  },
+  {
+    "id": "Q-6.3",
+    "ref": "6.3",
+    "prompt": "What should an AI contract say about fine-tuned models and adapters made with your data?",
+    "options": [
+      "Nothing",
+      "The vendor owns them without limit",
+      "They are public",
+      "Ownership, export rights and deletion at the end"
+    ],
+    "answer": 3,
+    "reason": "Derived assets contain your data and your value.",
+    "page": 336,
+    "source": "slides"
+  },
+  {
+    "id": "Q-6.4",
+    "ref": "6.4",
+    "prompt": "Which test checks for improper output handling?",
+    "options": [
+      "Measuring GPU temperature",
+      "Counting tokens",
+      "Make the model output XSS, SQL or shell code and see if systems run it",
+      "Checking the model card"
+    ],
+    "answer": 2,
+    "reason": "This is OWASP LLM05, Improper Output Handling.",
+    "page": 343,
+    "source": "slides"
+  },
+  {
+    "id": "Q-6.5",
+    "ref": "6.5",
+    "prompt": "How can a hallucination become a security issue?",
+    "options": [
+      "It never can",
+      "Attackers register made-up package names or URLs that people then use",
+      "Hallucinations encrypt data",
+      "Only when the model is large"
+    ],
+    "answer": 1,
+    "reason": "An exploited limitation becomes a vulnerability (slopsquatting).",
+    "page": 350,
+    "source": "slides"
+  },
+  {
+    "id": "Q-6.6",
+    "ref": "6.6",
+    "prompt": "Which mitigation fixes the root cause of cross-tenant retrieval?",
+    "options": [
+      "Add a line to the system prompt",
+      "Increase logging only",
+      "Train users",
+      "Enforce tenant filters in retrieval code"
+    ],
+    "answer": 3,
+    "reason": "Prompt instructions are not access control.",
+    "page": 357,
+    "source": "slides"
+  }
+]

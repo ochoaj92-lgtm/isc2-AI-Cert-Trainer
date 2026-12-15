@@ -1,0 +1,632 @@
+[
+  {
+    "ref": "5.1",
+    "title": "SecOps foundations and operational readiness",
+    "book": 98,
+    "slide": 258,
+    "brief": "Victor rehearses a bad model update with customer service, data science and security operations. Nobody knows who can authorize a rollback or where the previous configuration lives.",
+    "lesson": [
+      {
+        "title": "Assign responsibility",
+        "text": "The model owner decides on rollback. The MLOps engineer performs it. The on-duty security operations center (SOC) lead may pause Velu during an incident."
+      },
+      {
+        "title": "Rehearse the response",
+        "text": "A playbook sets roles, decisions and escalation paths. A runbook lists technical steps. A tabletop walks the team through a scenario to find gaps."
+      },
+      {
+        "title": "Establish baselines",
+        "text": "A surge in human overrides may signal drift. A fall to nearly zero can mean automatic approvals or a broken review screen. Track guardrail rejections too. Version prompts, rules, sources and model settings."
+      }
+    ],
+    "trap": "A change to live settings can cause configuration drift even if the model itself stays the same.",
+    "decision": {
+      "prompt": "How should Victor close the gaps exposed by the exercise?",
+      "options": [
+        "Assign all rollback decisions to whoever is on the console",
+        "Assign decision owners, document steps and version settings",
+        "Store a backup of the model weights alone"
+      ],
+      "answer": 1,
+      "reason": "Victor wrote playbooks with named decision-makers. MLOps documented rollback steps and the team added hourly configuration checks.",
+      "page": 99
+    },
+    "boss": [
+      {
+        "prompt": "The model owner decides a release must be reversed. Who should perform the technical rollback?",
+        "options": [
+          "MLOps engineer",
+          "Customer service lead",
+          "Data owner"
+        ],
+        "answer": 0,
+        "reason": "MLOps executes the rollback after the owner makes the decision.",
+        "page": 98
+      },
+      {
+        "prompt": "An engineer knows the decision to roll back has been made. Which document gives the exact procedure?",
+        "options": [
+          "Runbook",
+          "Release baseline",
+          "Escalation playbook"
+        ],
+        "answer": 0,
+        "reason": "The runbook provides step-by-step instructions for the technical task.",
+        "page": 99
+      },
+      {
+        "prompt": "Reviewers usually change 8% of drafts. The rate rises sharply for several days. What is the appropriate response?",
+        "options": [
+          "Adjust the baseline now and wait for customer complaints",
+          "Investigate possible drift or manipulation",
+          "Disable human review to reduce delays"
+        ],
+        "answer": 1,
+        "reason": "Sustained changes in override behavior can indicate a model problem or manipulation.",
+        "page": 98
+      },
+      {
+        "prompt": "The live tool allowlist differs from the approved configuration. What has the comparison identified?",
+        "options": [
+          "A rise in human overrides",
+          "A change in model accuracy",
+          "Configuration drift"
+        ],
+        "answer": 2,
+        "reason": "The approved and deployed settings have diverged.",
+        "page": 99
+      },
+      {
+        "prompt": "An emergency requires elevated access. What conditions should accompany it?",
+        "options": [
+          "A shared account until the next release",
+          "A permanent operator role",
+          "A time limit, logging and later review"
+        ],
+        "answer": 2,
+        "reason": "Break-glass access is temporary, recorded and reviewed afterward.",
+        "page": 98
+      }
+    ]
+  },
+  {
+    "ref": "5.2",
+    "title": "Monitoring, logging, and telemetry",
+    "book": 100,
+    "slide": 265,
+    "brief": "Velu produces prompts, answers, tool requests and document retrievals. Victor needs evidence for investigations without creating a permanent archive of identifiable customer conversations.",
+    "lesson": [
+      {
+        "title": "Capture context",
+        "text": "Use trace IDs to link masked prompts, answers, tool calls, guardrail decisions and retrieved chunk IDs. Record the model, adapter and configuration versions at the time."
+      },
+      {
+        "title": "Protect evidence",
+        "text": "Mask personal details before storage and separate the mapping. Trusted timestamps help prove when a record existed and whether it changed. Synchronize clocks and restrict access to signed, write-once logs."
+      },
+      {
+        "title": "Connect signals",
+        "text": "Security information and event management (SIEM) correlates events. Security orchestration, automation and response (SOAR) runs agreed actions. Analysts handle consequential decisions."
+      }
+    ],
+    "trap": "Repeating a question may give a different answer. Capture the original context while it is available.",
+    "decision": {
+      "prompt": "Which collection design balances Victor’s evidence and privacy needs?",
+      "options": [
+        "Mask records before storage and sign them in a write-once archive",
+        "Sign and archive the original conversations before masking exports",
+        "Store only daily totals of answered questions"
+      ],
+      "answer": 0,
+      "reason": "Victor routed data through masking collectors into the SIEM, retained masked text for 90 days and added an output novelty detector.",
+      "page": 102
+    },
+    "boss": [
+      {
+        "prompt": "Which detail helps investigators reconstruct a past answer after an adapter update?",
+        "options": [
+          "A replay of that prompt using today’s adapter",
+          "Original versions and retrieved chunk IDs",
+          "The latest available adapter version"
+        ],
+        "answer": 1,
+        "reason": "The original versions and retrieved material preserve context that a later replay may lose.",
+        "page": 101
+      },
+      {
+        "prompt": "Several unrelated answers are wrong. What record reveals whether they relied on the same source passage?",
+        "options": [
+          "Retrieved document chunk IDs",
+          "Average response latency",
+          "Total tokens per user"
+        ],
+        "answer": 0,
+        "reason": "Retrieval records link individual answers to specific source chunks.",
+        "page": 100
+      },
+      {
+        "prompt": "Investigators must follow one person’s session without exposing their name to every analyst. What meets both needs?",
+        "options": [
+          "Generate a fresh, unrelated identifier for every individual event",
+          "Publish raw names only in full-text logs",
+          "Use a consistent token with a separately protected mapping"
+        ],
+        "answer": 2,
+        "reason": "Pseudonymous tokens preserve connections while restricting access to identifying information.",
+        "page": 101
+      },
+      {
+        "prompt": "A team wants to correlate unusual guardrail blocks with failed logins. Which component serves that purpose?",
+        "options": [
+          "Model registry",
+          "SIEM",
+          "Secrets vault"
+        ],
+        "answer": 1,
+        "reason": "The SIEM correlates signals across AI services and identity records.",
+        "page": 101
+      },
+      {
+        "prompt": "The team has agreed how to notify responders for a known incident pattern. What executes those steps automatically?",
+        "options": [
+          "A signed log archive",
+          "A graph of output lengths",
+          "SOAR playbook"
+        ],
+        "answer": 2,
+        "reason": "SOAR runs approved response steps and leaves high-impact decisions to the analyst.",
+        "page": 101
+      }
+    ]
+  },
+  {
+    "ref": "5.3",
+    "title": "Detecting runtime threats and misuse",
+    "book": 103,
+    "slide": 273,
+    "brief": "At 10:40 on Tuesday, unrelated customers receive the same unfamiliar website address from Velu. A caller asks whether it is genuine. Victor needs to trace the common source.",
+    "lesson": [
+      {
+        "title": "Watch for unusual output",
+        "text": "Look for repeated new links, phrases or changes in tone. Compare affected conversations with the documents they retrieved and recent index changes."
+      },
+      {
+        "title": "Learn normal activity",
+        "text": "User and entity behavior analytics (UEBA) flags deviations from normal activity. Systematic, high-volume queries for probabilities may signal model extraction. Watch tool sequences, unusual parameters and token spikes too."
+      },
+      {
+        "title": "Check integrity",
+        "text": "Compare approved hashes or signatures with current models, indexes and pipeline definitions. Investigate unexplained changes and keep a human responsible for critical alerts."
+      }
+    ],
+    "trap": "An authorized call can still reveal excessive access if the agent has no business using that tool.",
+    "decision": {
+      "prompt": "Where should Victor’s team look for the source of the repeated address?",
+      "options": [
+        "Compare token costs across accounts reporting the issue",
+        "Compare retrieval records across affected answers",
+        "Review only failed customer sign-ins"
+      ],
+      "answer": 1,
+      "reason": "The SOC found a vendor guide replaced at 23:10 and cited by almost every affected answer. The team suspected indirect prompt injection.",
+      "page": 104
+    },
+    "boss": [
+      {
+        "prompt": "Ordinary user prompts produce a new phrase in many unrelated conversations. Which signal is most directly useful?",
+        "options": [
+          "Unusual recurring output",
+          "Failed gateway authentication",
+          "Average response latency"
+        ],
+        "answer": 0,
+        "reason": "Repeated unexpected content across answers can expose manipulation even when incoming prompts look ordinary.",
+        "page": 103
+      },
+      {
+        "prompt": "A partner agent uses a tool it should never have been allowed to call. The call succeeds. What needs review?",
+        "options": [
+          "The agent’s granted permissions",
+          "The customer’s login session duration",
+          "The model’s training duration"
+        ],
+        "answer": 0,
+        "reason": "A successful but inappropriate call can reveal excess privileges.",
+        "page": 104
+      },
+      {
+        "prompt": "A model file’s hash changes without an approved release. What is the correct initial classification?",
+        "options": [
+          "A routine change in response wording",
+          "Expected variation during inference",
+          "A potential integrity incident"
+        ],
+        "answer": 2,
+        "reason": "An unexplained change to an AI asset warrants investigation until accounted for.",
+        "page": 104
+      },
+      {
+        "prompt": "Which technique flags a service account’s actions because they differ from its learned history?",
+        "options": [
+          "Fixed thresholds on aggregate usage",
+          "Version pinning",
+          "User and entity behavior analytics"
+        ],
+        "answer": 2,
+        "reason": "UEBA compares behavior with learned patterns for the specific entity.",
+        "page": 104
+      },
+      {
+        "prompt": "A triage assistant groups alerts suggesting a critical incident. Who should decide whether to close it?",
+        "options": [
+          "A scheduling agent",
+          "A human SOC analyst",
+          "The assistant acting independently"
+        ],
+        "answer": 1,
+        "reason": "Victor’s SOC uses AI for triage and keeps critical alert decisions under human supervision.",
+        "page": 104
+      }
+    ]
+  },
+  {
+    "ref": "5.4",
+    "title": "Vulnerabilities and asset posture",
+    "book": 105,
+    "slide": 279,
+    "brief": "Velu’s agent framework has a serious flaw. The vendor of the old water quality monitor has also stopped providing updates. Victor must handle two different exposures.",
+    "lesson": [
+      {
+        "title": "Maintain a register",
+        "text": "Include software vulnerabilities and AI weaknesses such as excess tool access. Link each to affected assets, an owner, exposure, treatment and deadline."
+      },
+      {
+        "title": "Prioritize in context",
+        "text": "Combine severity with exposure, actual reachability, exploitation, risk tier and consequences. Give particular weight to safety and operational impacts."
+      },
+      {
+        "title": "Patch or contain",
+        "text": "Run updates through the pipeline with regression tests. Isolate unsupported systems, validate inputs, restrict use, monitor them and schedule retirement."
+      }
+    ],
+    "trap": "A severity score describes the flaw in general. The risk depends on how the affected system is used.",
+    "decision": {
+      "prompt": "What treatment should Victor choose for the two notices?",
+      "options": [
+        "Patch both systems directly in production and defer model evaluations",
+        "Test and patch Velu, isolate the old monitor and plan replacement",
+        "Isolate both systems and delay the framework patch until replacement"
+      ],
+      "answer": 1,
+      "reason": "Victor patched the reachable flaw after regression tests. He isolated the monitor, limited its inputs and commissioned a replacement.",
+      "page": 106
+    },
+    "boss": [
+      {
+        "prompt": "Which factor reveals whether a vulnerable capability is actually used along an accessible path?",
+        "options": [
+          "Reachability",
+          "The number of installed libraries",
+          "The age of the advisory"
+        ],
+        "answer": 0,
+        "reason": "Reachability examines whether the vulnerable code can be reached in this deployment.",
+        "page": 105
+      },
+      {
+        "prompt": "A review identifies an overpowered tool with no formal vulnerability identifier. Where should it be tracked?",
+        "options": [
+          "Only in the next procurement budget",
+          "In the AI weakness register with an owner and due date",
+          "Nowhere until a software advisory is issued"
+        ],
+        "answer": 1,
+        "reason": "The register includes design and exposure weaknesses even without a published software flaw.",
+        "page": 105
+      },
+      {
+        "prompt": "A serving library patch passes ordinary software tests. What else belongs in the release gate?",
+        "options": [
+          "An automatic extension of all existing credentials",
+          "A new product name",
+          "Model behavior and safety regression checks"
+        ],
+        "answer": 2,
+        "reason": "Library changes can alter model behavior even when the service runs correctly.",
+        "page": 105
+      },
+      {
+        "prompt": "Which metric shows whether unresolved register items are accumulating beyond agreed deadlines?",
+        "options": [
+          "Count of open past-due items",
+          "Number of incoming advisories",
+          "Percentage of signed model files"
+        ],
+        "answer": 0,
+        "reason": "Overdue treatments show where known risk is accumulating.",
+        "page": 106
+      },
+      {
+        "prompt": "A legacy monitor must operate briefly during replacement. Which input rule reduces its exposure?",
+        "options": [
+          "Accept data from every registered application",
+          "Accept all inputs from the private network",
+          "Accept only known, validated sensor inputs"
+        ],
+        "answer": 2,
+        "reason": "A strict input boundary compensates for an unsupported system’s unresolved weaknesses.",
+        "page": 105
+      }
+    ]
+  },
+  {
+    "ref": "5.5",
+    "title": "Responding to and containing incidents",
+    "book": 107,
+    "slide": 286,
+    "brief": "At 10:50, the vendor guide is the leading suspect. Customers are still receiving a false website address and the team cannot rule out other causes. The on-duty SOC lead must act.",
+    "lesson": [
+      {
+        "title": "Classify and escalate",
+        "text": "Identify the likely incident type and involve the right teams. For agency misuse, trace the agent and the user. For poisoned data, use lineage to identify affected assets."
+      },
+      {
+        "title": "Contain ongoing harm",
+        "text": "Use the narrowest action that reliably stops the harm. If the cause is uncertain and harm continues, pause broadly first. Stop running tasks, revoke tokens and activate fallback."
+      },
+      {
+        "title": "Preserve the evidence",
+        "text": "Before changing data or restoring service, snapshot the knowledge base, vector index and live configuration. Preserve signed logs, versions and hashes with a record of custody."
+      }
+    ],
+    "trap": "Hiding an agent’s interface leaves running tasks and credentials active. Suspend any pipeline that could reintroduce the problem.",
+    "decision": {
+      "prompt": "What should the authorized SOC lead do while the cause is still uncertain and customers are at risk?",
+      "options": [
+        "Wait for the vendor to confirm the root cause",
+        "Delete the guide before collecting evidence",
+        "Pause Velu and route customers to the safe fallback"
+      ],
+      "answer": 2,
+      "reason": "The SOC lead paused Velu at 10:52. Tasks stopped, tokens were revoked and customers switched to fallback. MLOps captured evidence before quarantining the guide.",
+      "page": 109
+    },
+    "boss": [
+      {
+        "prompt": "One source document has been confirmed as the entire cause and evidence is secured. Which response avoids unnecessary disruption?",
+        "options": [
+          "Isolate every unrelated endpoint",
+          "Quarantine the source and suspend its affected sync",
+          "Roll back all models and services to the prior release"
+        ],
+        "answer": 1,
+        "reason": "Targeted containment can remove a known source while preventing its return through the same pipeline.",
+        "page": 108
+      },
+      {
+        "prompt": "The support screen is closed but tasks remain queued under valid credentials. What completes agent termination?",
+        "options": [
+          "Stop tasks and revoke credentials",
+          "Clear the visible chat history",
+          "Disable new customer sign-ins only"
+        ],
+        "answer": 0,
+        "reason": "Tasks with live credentials can keep acting independently of the interface.",
+        "page": 108
+      },
+      {
+        "prompt": "Investigators want to examine the exact state of retrieval before cleanup. What should they preserve?",
+        "options": [
+          "The replacement document and a list of current permissions",
+          "Knowledge base and index snapshots with custody records",
+          "A newly rebuilt index after cleanup"
+        ],
+        "answer": 1,
+        "reason": "Snapshots taken before removal preserve the original investigative state.",
+        "page": 108
+      },
+      {
+        "prompt": "A tool was used outside its permitted scope. Which question best starts triage?",
+        "options": [
+          "Which identity acted and on whose behalf?",
+          "Which GPU processed the response?",
+          "Which model achieved the highest test accuracy?"
+        ],
+        "answer": 0,
+        "reason": "Agency misuse requires tracing the identity and the delegated authority behind the call.",
+        "page": 107
+      },
+      {
+        "prompt": "The incident may require notification about customer information. Who should assess those duties?",
+        "options": [
+          "The hardware operations team",
+          "The model’s training team alone",
+          "Legal and privacy teams"
+        ],
+        "answer": 2,
+        "reason": "Legal and privacy assess notification obligations while technical teams contain and restore.",
+        "page": 107
+      }
+    ]
+  },
+  {
+    "ref": "5.6",
+    "title": "Investigation, eradication, and forensics",
+    "book": 110,
+    "slide": 294,
+    "brief": "Velu is online again. Victor now needs to explain how the replaced guide reached customers, which controls failed and whether any training artifacts were affected.",
+    "lesson": [
+      {
+        "title": "Rebuild the timeline",
+        "text": "Trace source changes, retrievals, outputs and alerts to see which controls held. Dwell time runs from compromise to detection. Identify process gaps and express attribution with a confidence level."
+      },
+      {
+        "title": "Follow lineage",
+        "text": "Identify all affected data and derived artifacts. A retrieval-only incident calls for cleaning and rescanning the knowledge base. A contaminated training path may also require retraining."
+      },
+      {
+        "title": "Verify eradication",
+        "text": "Close the process gap and add tests based on the incident. Rerun functional, safety, security and fairness checks before reintroducing a fixed component."
+      }
+    ],
+    "trap": "Removing one document resolves a symptom. The ingestion path that admitted it must also be corrected.",
+    "decision": {
+      "prompt": "What lasting change should Victor require for vendor updates?",
+      "options": [
+        "Approve the vendor once and accept future versions automatically",
+        "Rely solely on customer reports",
+        "Verify signatures and rerun ingestion checks on every change"
+      ],
+      "answer": 2,
+      "reason": "Victor and the vendor reviewed the root cause. The utility introduced signature verification and ingestion checks for every change, and the vendor strengthened portal access.",
+      "page": 112
+    },
+    "boss": [
+      {
+        "prompt": "Which process weakness let the changed guide enter Velu’s knowledge base?",
+        "options": [
+          "The pilot’s automatic sync bypassed ingestion gates",
+          "The output filter checked only directly clickable links",
+          "The output novelty detector raised an alert"
+        ],
+        "answer": 0,
+        "reason": "The sync skipped sanitization. Output filtering weaknesses contributed later, after the document entered the system.",
+        "page": 110
+      },
+      {
+        "prompt": "The guide was retrieved but lineage shows it never entered training. Which remediation fits?",
+        "options": [
+          "Retrain the adapter as the only remedy",
+          "Rescan the knowledge base and repair ingestion",
+          "Replace the base model without checking retrieval"
+        ],
+        "answer": 1,
+        "reason": "Lineage shows where the contamination traveled. The retrieval path needs repair in this case.",
+        "page": 111
+      },
+      {
+        "prompt": "Intelligence suggests a group may be responsible. How should the report present that assessment?",
+        "options": [
+          "Treat the pattern as conclusive proof",
+          "Delay all remediation until the group is identified",
+          "State the supporting pattern and confidence level"
+        ],
+        "answer": 2,
+        "reason": "Attribution is uncertain and supports anticipating future risk.",
+        "page": 111
+      },
+      {
+        "prompt": "A repaired filter handles the original incident correctly. What validation remains?",
+        "options": [
+          "Accept results from before the change",
+          "Run the full regression suite plus new incident cases",
+          "Repeat the original example under several configurations only"
+        ],
+        "answer": 1,
+        "reason": "Fixes can affect unrelated behavior. Previous release results cannot establish safety after changes.",
+        "page": 111
+      },
+      {
+        "prompt": "Which observation belongs in the timeline as a control that worked?",
+        "options": [
+          "Repeated unusual wording triggered a novelty alert",
+          "The document sync skipped sanitization",
+          "The filter missed an address written as words"
+        ],
+        "answer": 0,
+        "reason": "The novelty alert surfaced the issue despite earlier control gaps.",
+        "page": 110
+      }
+    ]
+  },
+  {
+    "ref": "5.7",
+    "title": "Recovery, continuity, and post-incident review",
+    "book": 113,
+    "slide": 301,
+    "brief": "Victor has restored Velu. Now he needs a trusted recovery path, a service plan for the next outage and a way to track improvements after the incident.",
+    "lesson": [
+      {
+        "title": "Restore trusted state",
+        "text": "Use a signed approved model, clean training checkpoint or approved configuration. To rebuild a vector store, verify source documents, use the same embedding model and restore access labels."
+      },
+      {
+        "title": "Plan continuity",
+        "text": "Map dependencies and set targets for restoration time and acceptable data loss. Automatic circuit breakers and a human-operated kill switch should both activate the same safe fallback."
+      },
+      {
+        "title": "Follow through",
+        "text": "Hold a blameless review with owners and deadlines. Turn observed tactics into tests. On retirement, remove integrations and credentials and handle all copies and derivatives under retention rules."
+      }
+    ],
+    "trap": "A newer backup can already contain the problem. Verify the recovery point before restoring it.",
+    "decision": {
+      "prompt": "Victor wants Velu to enter fallback automatically during a sudden output anomaly. Which change fits?",
+      "options": [
+        "Set a circuit breaker on output novelty",
+        "Require an operator to check a dashboard hourly",
+        "Schedule a monthly restoration drill"
+      ],
+      "answer": 0,
+      "reason": "Victor added circuit breakers for output novelty and guardrail blocks. They activate the same fallback as the manual kill switch.",
+      "page": 115
+    },
+    "boss": [
+      {
+        "prompt": "Training data became contaminated after an earlier verified checkpoint. Where should recovery begin?",
+        "options": [
+          "At the last clean checkpoint before contamination",
+          "At a new copy of the contaminated weights",
+          "At the most recent checkpoint regardless of date"
+        ],
+        "answer": 0,
+        "reason": "Resuming from a verified clean state avoids carrying the affected training forward.",
+        "page": 113
+      },
+      {
+        "prompt": "The provider fails. Which task belongs to business continuity planning?",
+        "options": [
+          "Restore the provider connection to its original configuration",
+          "Keep customers served by the status page and staff",
+          "Rebuild the vector database"
+        ],
+        "answer": 1,
+        "reason": "Continuity keeps the business functioning during downtime. Disaster recovery restores the AI service.",
+        "page": 114
+      },
+      {
+        "prompt": "A service can lose up to 15 minutes of recorded changes. Which objective expresses this limit?",
+        "options": [
+          "Recovery time objective",
+          "Human override baseline",
+          "Recovery point objective"
+        ],
+        "answer": 2,
+        "reason": "The recovery point objective specifies acceptable data loss. The time objective sets a restoration deadline.",
+        "page": 114
+      },
+      {
+        "prompt": "How can the team turn observed attacker techniques into future checks?",
+        "options": [
+          "Delete the timeline after the review",
+          "Add them to the tactics, techniques and procedures register",
+          "Archive only the final outage duration"
+        ],
+        "answer": 1,
+        "reason": "Recording the observed techniques provides material for new detections and tests.",
+        "page": 114
+      },
+      {
+        "prompt": "The old monitor’s endpoint has been removed. What work remains for retirement?",
+        "options": [
+          "Remove the local files but leave all provider copies unreviewed",
+          "Keep every key active for future convenience",
+          "Revoke identities, handle data copies and update inventories"
+        ],
+        "answer": 2,
+        "reason": "Decommissioning covers credentials and derived artifacts, including copies held by providers, with retention rules respected.",
+        "page": 114
+      }
+    ]
+  }
+]

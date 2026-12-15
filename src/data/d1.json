@@ -1,0 +1,632 @@
+[
+  {
+    "ref": "1.1",
+    "title": "How AI and machine learning work",
+    "book": 6,
+    "slide": 4,
+    "brief": "Victor takes charge of AI security at Mannaru & Company. Three systems already inspect power lines, predict equipment failures and monitor water quality. He needs to know how each learned its job.",
+    "lesson": [
+      {
+        "title": "How machines learn",
+        "text": "Supervised learning pairs examples with labels. Unsupervised learning finds patterns without labels. Reinforcement learning rewards actions that move toward a goal. For each system, connect its learning method and data to where it runs and who owns it."
+      },
+      {
+        "title": "Where labels come from",
+        "text": "Semi-supervised learning combines a few labeled examples with many unlabeled ones. Self-supervised learning creates targets from the data itself, as when a language model predicts the next token."
+      },
+      {
+        "title": "Training and inference",
+        "text": "Training adjusts weights to reduce errors. Inference uses those weights to make predictions. A CNN finds spatial patterns in images. A transformer uses attention to weigh relationships across its input."
+      }
+    ],
+    "trap": "A rule-based expert system qualifies as AI even when it has never learned from examples.",
+    "decision": {
+      "prompt": "Which register would help Victor trace a bad prediction back to its source and assign follow-up?",
+      "options": [
+        "System, current predictions, model size and accuracy",
+        "System, hardware costs, uptime and maintenance window",
+        "System, method, inputs, location and owner"
+      ],
+      "answer": 2,
+      "reason": "Victor recorded each system’s method, inputs, location and business owner. That register later became the company’s AI inventory.",
+      "page": 8
+    },
+    "boss": [
+      {
+        "prompt": "An inspection team replaces correct damage labels with incorrect ones before the next training run. Why could future predictions change even if the code stays the same?",
+        "options": [
+          "The labels change the accelerator’s memory capacity",
+          "The model learns different weights from the new labels",
+          "The deployed model updates its weights on every prediction"
+        ],
+        "answer": 1,
+        "reason": "Training adjusts the model using the labeled examples. Changing those examples can change what the model learns.",
+        "page": 7
+      },
+      {
+        "prompt": "A monitor learns clusters from unmarked water readings and flags unusual ones. Which approach fits?",
+        "options": [
+          "Reinforcement learning",
+          "Supervised learning",
+          "Unsupervised learning"
+        ],
+        "answer": 2,
+        "reason": "The monitor discovers structure without labeled outcomes or rewards for actions.",
+        "page": 7
+      },
+      {
+        "prompt": "Engineers label 200 inspection photos and combine them with 8,000 unlabeled photos to train one classifier. Which method fits?",
+        "options": [
+          "Semi-supervised learning",
+          "Self-supervised learning",
+          "Reinforcement learning"
+        ],
+        "answer": 0,
+        "reason": "The combination of a small labeled set and a large unlabeled set defines semi-supervised learning.",
+        "page": 7
+      },
+      {
+        "prompt": "A team needs to recognize the spatial pattern of cracks in individual drone images. Which architecture in Victor’s inventory is designed for this?",
+        "options": [
+          "Convolutional neural network",
+          "Recurrent neural network",
+          "Rule-based scheduling system"
+        ],
+        "answer": 0,
+        "reason": "Convolutional networks specialize in spatial features such as patterns in images.",
+        "page": 7
+      },
+      {
+        "prompt": "A deployed forecast service uses fixed weights and runs around the clock. Which activity accounts for that ongoing compute cost?",
+        "options": [
+          "Labeling",
+          "Inference",
+          "Training"
+        ],
+        "answer": 1,
+        "reason": "Each forecast runs the trained model on new inputs. Training would adjust the weights.",
+        "page": 8
+      }
+    ]
+  },
+  {
+    "ref": "1.2",
+    "title": "Generative AI and modern architectures",
+    "book": 9,
+    "slide": 13,
+    "brief": "Velu, the new company assistant, will read equipment manuals, inspect customer photos and call tools. Victor has to work out how information enters each answer.",
+    "lesson": [
+      {
+        "title": "Inside the context window",
+        "text": "A language model predicts tokens, or fragments of text. Instructions, chat, retrieved text and the answer share limited space. Treat outside content as untrusted, including instructions hidden in images."
+      },
+      {
+        "title": "Retrieval or adaptation",
+        "text": "An embedding model turns document chunks into vectors that represent meaning. Retrieval-augmented generation (RAG) finds relevant chunks at request time. Fine-tuning changes behavior. LoRA trains a small adapter while keeping base weights fixed."
+      },
+      {
+        "title": "From answers to actions",
+        "text": "An agent plans, calls a tool, observes the result and repeats. Check permissions at every call and limit steps, time or cost. Persistent memory can carry mistakes between sessions."
+      }
+    ],
+    "trap": "A system prompt can leak or be ignored. Keep secrets outside the prompt and enforce permissions in code.",
+    "decision": {
+      "prompt": "How should Victor classify the inputs before assessing Velu’s exposure?",
+      "options": [
+        "Treat customer text, photos and vendor manuals as untrusted",
+        "Flag direct chat only because image and manual content arrives indirectly",
+        "Trust every file retrieved through the company’s search service"
+      ],
+      "answer": 0,
+      "reason": "Victor mapped the input sources and marked all three channels as untrusted. That list became the starting point for his threat review.",
+      "page": 12
+    },
+    "boss": [
+      {
+        "prompt": "Tariffs change weekly and each customer may see only their own contract. Which design keeps facts current while respecting that restriction?",
+        "options": [
+          "Retrieve current passages with access checked for each search",
+          "Fine-tune all contracts into one model every week",
+          "Retrieve every contract and tell the model which to quote"
+        ],
+        "answer": 0,
+        "reason": "Retrieval supplies current facts without changing the weights. Filtering during search keeps unauthorized text out of the context.",
+        "page": 10
+      },
+      {
+        "prompt": "An answer is cut short after several long manuals enter a conversation. What should the team budget together?",
+        "options": [
+          "Only the size of the stored document embeddings",
+          "Instructions, chat, passages and answer",
+          "Only the generated answer and the latest user message"
+        ],
+        "answer": 1,
+        "reason": "The context window covers the entire request and response. Retrieved passages consume part of it.",
+        "page": 9
+      },
+      {
+        "prompt": "Two departments want distinct writing styles while sharing a frozen base model. What should the team track and sign separately?",
+        "options": [
+          "The vector for each user query",
+          "A separate copy of the full retrained base for each department",
+          "Each department’s LoRA adapter"
+        ],
+        "answer": 2,
+        "reason": "LoRA trains small additional weights. These files can change behavior and need their own integrity controls.",
+        "page": 11
+      },
+      {
+        "prompt": "A tool returns the same unhelpful response repeatedly. Which control directly caps an agent’s attempts to complete the task?",
+        "options": [
+          "A larger context window for earlier responses",
+          "A shorter system prompt for each call",
+          "A maximum number of steps or cost per run"
+        ],
+        "answer": 2,
+        "reason": "The agent loop needs explicit stop conditions even when its goal remains unmet.",
+        "page": 11
+      },
+      {
+        "prompt": "A team removes the original documents but keeps the associated embeddings. How should it classify the remaining store?",
+        "options": [
+          "Sensitive because some text can be reconstructed",
+          "Public as long as the embedding model remains private",
+          "Anonymous because no readable sentences remain"
+        ],
+        "answer": 0,
+        "reason": "Embeddings encode meaning. Some source content can be reconstructed, so the store still needs protection.",
+        "page": 10
+      }
+    ]
+  },
+  {
+    "ref": "1.3",
+    "title": "Limits, drift, and measuring performance",
+    "book": 13,
+    "slide": 23,
+    "brief": "The transformer health model worked well for eight months. It then missed two failing units. Victor needs an early warning that will catch a decline before the next failure.",
+    "lesson": [
+      {
+        "title": "Name the change",
+        "text": "Data drift changes the inputs. Concept drift changes what those inputs predict. A population stability index (PSI) above 0.25 signals a substantial shift to investigate. Drift alone cannot establish intent."
+      },
+      {
+        "title": "Pick a denominator",
+        "text": "Precision asks how many alerts were real. Recall asks how many real events the model caught. F1 balances both. Accuracy can hide every missed failure when failures are rare. Track these measures over time and record which version made each prediction."
+      },
+      {
+        "title": "Decide who acts",
+        "text": "A human in the loop approves before action. A human on the loop monitors and can intervene while automation runs. More consequential decisions need closer supervision."
+      }
+    ],
+    "trap": "A confident answer may be invented. Check whether the retrieved documents actually support it and test across repeated runs.",
+    "decision": {
+      "prompt": "What would give Victor a warning tied directly to missed failures?",
+      "options": [
+        "Monitor alert volume and compare it with the cost of training",
+        "Monitor monthly recall by version and alert at 0.85",
+        "Review annual accuracy and keep only the latest model version"
+      ],
+      "answer": 1,
+      "reason": "Victor set a monthly recall alert at 0.85 and recorded model versions. He also required an engineer to approve Velu’s draft work orders.",
+      "page": 15
+    },
+    "boss": [
+      {
+        "prompt": "A model calls every unit healthy. Of 1,000 units, 10 actually failed. Which result reveals the operational problem?",
+        "options": [
+          "Recall is 99% because most units are healthy",
+          "Recall is zero despite 99% accuracy",
+          "Accuracy is zero because every failure was missed"
+        ],
+        "answer": 1,
+        "reason": "All 990 healthy units were classified correctly, but the model caught none of the ten failures.",
+        "page": 14
+      },
+      {
+        "prompt": "Inspectors verify 18 genuine defects among 30 alerts. There were 24 defects in total. What was precision?",
+        "options": [
+          "60%",
+          "75%",
+          "80%"
+        ],
+        "answer": 0,
+        "reason": "Precision divides the 18 confirmed alerts by all 30 alerts. Dividing by 24 would give recall.",
+        "page": 14
+      },
+      {
+        "prompt": "Identical sensor patterns now indicate a different outcome because a new failure mode has appeared. Which shift explains this?",
+        "options": [
+          "Concept drift",
+          "Behavioral drift in a language model",
+          "Data drift alone"
+        ],
+        "answer": 0,
+        "reason": "The relationship between inputs and the correct outcome has changed.",
+        "page": 13
+      },
+      {
+        "prompt": "An assistant drafts maintenance work orders but an engineer must authorize every dispatch. Which operating mode applies?",
+        "options": [
+          "Full automation",
+          "Human on the loop",
+          "Human in the loop"
+        ],
+        "answer": 2,
+        "reason": "The engineer makes an explicit decision before each dispatch can take effect.",
+        "page": 14
+      },
+      {
+        "prompt": "Two runs of the same request disagree. Which record best supports an investigation?",
+        "options": [
+          "The model name and the user’s satisfaction rating",
+          "Full input, output, model version and generation settings",
+          "The most recent output and average response time"
+        ],
+        "answer": 1,
+        "reason": "Sampling and settings can vary responses. Capturing the full request, response and configuration supports comparison.",
+        "page": 13
+      }
+    ]
+  },
+  {
+    "ref": "1.4",
+    "title": "Data and privacy basics for AI",
+    "book": 16,
+    "slide": 32,
+    "brief": "Velu’s vendor requests three years of customer chats for tuning. Some messages mention medical equipment that depends on uninterrupted power, alongside addresses and account numbers.",
+    "lesson": [
+      {
+        "title": "Inspect the source",
+        "text": "Tables have fixed fields. JSON logs have flexible tags. Free text and images can hide personal details anywhere. Collect only what the purpose needs and document origin, ownership, permission and changes."
+      },
+      {
+        "title": "Check data quality",
+        "text": "Accuracy checks whether values are correct. Completeness checks for missing values. Relevance, consistency and timeliness test whether the data fits the job, uses compatible formats and stays current."
+      },
+      {
+        "title": "Choose a privacy method",
+        "text": "Masking hides values. Tokenization substitutes random values linked through a vault. A group meeting k-anonymity shares identifying attributes across at least k records, yet sensitive traits can still be inferred. Free-text health details can remain sensitive even after account numbers are replaced."
+      }
+    ],
+    "trap": "Generated records can repeat real examples or omit rare cases. Test synthetic data for privacy and coverage.",
+    "decision": {
+      "prompt": "Before releasing the extract, which plan should Victor choose?",
+      "options": [
+        "Tokenize accounts, mask identifiers, strip health details and log origin",
+        "Replace names with tokens and send the remaining free text unchanged",
+        "Mask account numbers and rely on the vendor to identify medical details"
+      ],
+      "answer": 0,
+      "reason": "Victor applied all four safeguards and asked legal counsel whether the original consent covered tuning. Sensitive details can appear anywhere in a chat.",
+      "page": 18
+    },
+    "boss": [
+      {
+        "prompt": "Billing needs to recover a protected account number for approved corrections. Which method preserves that ability?",
+        "options": [
+          "Masking all but the last four digits",
+          "Tokenization backed by a protected vault",
+          "Irreversible anonymization of the number"
+        ],
+        "answer": 1,
+        "reason": "A vault maps the surrogate back to the original account number. Access to it remains sensitive.",
+        "page": 17
+      },
+      {
+        "prompt": "Two systems record the same valid dates in incompatible formats. Which quality check should catch this?",
+        "options": [
+          "Completeness",
+          "Consistency",
+          "Timeliness"
+        ],
+        "answer": 1,
+        "reason": "Both systems hold the dates. The disagreement lies in how the values are represented.",
+        "page": 16
+      },
+      {
+        "prompt": "Every person in a group of ten matching records has the same medical condition. What does k-anonymity still expose?",
+        "options": [
+          "The shared condition of anyone known to be in the group",
+          "The exact name of each person by definition",
+          "The vault key for each account"
+        ],
+        "answer": 0,
+        "reason": "Matching identifying fields hides which row is someone’s, but the shared condition reveals sensitive information anyway.",
+        "page": 17
+      },
+      {
+        "prompt": "A contractor supplies a clean, current dataset. Which record helps Victor decide whether the company may use it for tuning?",
+        "options": [
+          "The percentage of records with complete fields",
+          "The origin, owner, license and change history",
+          "The number of unique rows and duplicate rate"
+        ],
+        "answer": 1,
+        "reason": "Provenance documents origin and rights. Quality measurements alone cannot establish permission.",
+        "page": 16
+      },
+      {
+        "prompt": "A release omits names but retains birth dates, postcodes and gender. Why review them together?",
+        "options": [
+          "Each field is a reversible payment token",
+          "These fields make the records synthetic",
+          "Combined fields may identify a person"
+        ],
+        "answer": 2,
+        "reason": "Quasi-identifiers can single out people in combination even when no single field gives a name.",
+        "page": 17
+      }
+    ]
+  },
+  {
+    "ref": "1.5",
+    "title": "Security fundamentals and the threat landscape",
+    "book": 19,
+    "slide": 41,
+    "brief": "The CISO asks what could go wrong with Velu. Victor has a list of untrusted inputs and needs a way for the application and security teams to describe the same risks.",
+    "lesson": [
+      {
+        "title": "Locate the threat",
+        "text": "Poisoning changes training data. Evasion fools a deployed classifier. Direct injection comes from a user. Indirect injection arrives through content the system reads. An adversarial suffix is an unusual string added to a request to influence the response."
+      },
+      {
+        "title": "Identify the target",
+        "text": "Inversion tries to reconstruct training details. Membership inference asks whether a record was included. Extraction aims to copy model behavior. These risks call for different incident descriptions."
+      },
+      {
+        "title": "Choose a shared vocabulary",
+        "text": "OWASP lists application risks. MITRE ATLAS catalogs adversary techniques. The NIST AI RMF organizes risk management. Under Zero Trust, verify each request and restrict what the model can do."
+      }
+    ],
+    "trap": "A jailbreak targets model safety limits. Prompt injection targets the application’s instructions. They can overlap.",
+    "decision": {
+      "prompt": "What should Victor give the CISO to connect the source inventory to actionable risks?",
+      "options": [
+        "A ranked threat map with OWASP and ATLAS identifiers",
+        "A model accuracy chart grouped by input format",
+        "A list of approved vendors sorted by contract value"
+      ],
+      "answer": 0,
+      "reason": "Victor highlighted indirect injection via manuals and customer chats. His one-page map used OWASP and ATLAS identifiers so both teams could discuss the same findings.",
+      "page": 21
+    },
+    "boss": [
+      {
+        "prompt": "Historical sensor labels were corrupted before a model learned from them. Which phase and threat belong in the incident report?",
+        "options": [
+          "Inference and indirect prompt injection",
+          "Inference and evasion",
+          "Training and data poisoning"
+        ],
+        "answer": 2,
+        "reason": "The contaminated history changed the examples used to learn behavior during training.",
+        "page": 19
+      },
+      {
+        "prompt": "An assistant follows unwanted directions inside a manual returned by search. Which channel introduced the problem?",
+        "options": [
+          "Indirect prompt injection",
+          "Direct prompt injection",
+          "Training data poisoning"
+        ],
+        "answer": 0,
+        "reason": "The instructions entered through retrieved material. No direct chat instruction or change to training was needed.",
+        "page": 19
+      },
+      {
+        "prompt": "Investigators need case studies of adversary techniques to map existing detections. Which resource fits that task?",
+        "options": [
+          "OWASP Top 10 for LLM Applications",
+          "MITRE ATLAS",
+          "NIST AI RMF"
+        ],
+        "answer": 1,
+        "reason": "ATLAS organizes adversary tactics, techniques and cases. The other resources address risk governance and application risk categories.",
+        "page": 20
+      },
+      {
+        "prompt": "The only question investigators can answer is whether one record appeared in training. Which privacy risk is being assessed?",
+        "options": [
+          "Model extraction",
+          "Model inversion",
+          "Membership inference"
+        ],
+        "answer": 2,
+        "reason": "Membership concerns inclusion. Extraction concerns copying behavior, while inversion concerns recovering training details.",
+        "page": 20
+      },
+      {
+        "prompt": "Velu only needs outage status. Which permission best limits impact if its instructions are manipulated?",
+        "options": [
+          "A shared operator identity with every tool call logged",
+          "Read-only outage data isolated from controls",
+          "Write access to outage records limited by a prompt"
+        ],
+        "answer": 1,
+        "reason": "Least privilege gives Velu the ability to read status and removes unnecessary authority even if the model is misled.",
+        "page": 19
+      }
+    ]
+  },
+  {
+    "ref": "1.6",
+    "title": "Controls, safeguards, and responsible AI principles",
+    "book": 22,
+    "slide": 51,
+    "brief": "The vendor promises guardrails. Victor wants to know which steps they cover and whether a missed warning could let Velu reach operational equipment.",
+    "lesson": [
+      {
+        "title": "Separate three checks",
+        "text": "Check inputs for unsafe requests and personal data. Validate answers against sources, formats and privacy requirements. Enforce allowed tools, parameters and approvals before actions run."
+      },
+      {
+        "title": "Check the model",
+        "text": "Verify integrity with a hash or signature. Test behavior across versions and check robustness on difficult inputs. When explaining a decision, a counterfactual shows which change would have produced another result."
+      },
+      {
+        "title": "Isolate the workload",
+        "text": "Separate training, testing and production credentials. Sandbox agents that open files or run code. A network boundary can let Velu read a published outage feed without reaching the equipment behind it."
+      }
+    ],
+    "trap": "Transparency tells someone that AI is involved. Explainability helps them understand the reasons for a particular result.",
+    "decision": {
+      "prompt": "Which launch evidence should Victor require from both the vendor and the operations team?",
+      "options": [
+        "A passing input filter test and an operator promise to monitor alerts",
+        "A signed base model and a prompt banning equipment commands",
+        "Layered checks, signed files and network isolation"
+      ],
+      "answer": 2,
+      "reason": "Victor required input, output and action controls, signatures on all model files and adapters, and written confirmation that Velu had no network path to the controls.",
+      "page": 24
+    },
+    "boss": [
+      {
+        "prompt": "A request passes both text filters but asks for a consequential action outside an agent’s role. What should stop it?",
+        "options": [
+          "An answer format check before display",
+          "An enforced tool allowlist and approval check",
+          "A second language model scoring writing quality"
+        ],
+        "answer": 1,
+        "reason": "Action controls enforce permissions at execution time even if content filters miss the risk.",
+        "page": 22
+      },
+      {
+        "prompt": "The release signature checks out. What should testers do to learn whether a new version changed safety behavior?",
+        "options": [
+          "Verify the same signature a second time",
+          "Run the same safety suite on both versions",
+          "Check where the model was downloaded"
+        ],
+        "answer": 1,
+        "reason": "A signature supports file integrity. A repeated suite measures how observed responses changed.",
+        "page": 23
+      },
+      {
+        "prompt": "A support answer uses valid formatting but cites a policy that does not support its conclusion. Which check would catch the problem?",
+        "options": [
+          "Tool rate limiting",
+          "Groundedness check",
+          "File type validation"
+        ],
+        "answer": 1,
+        "reason": "Groundedness tests the answer against the documents it relies on.",
+        "page": 22
+      },
+      {
+        "prompt": "A document processor must open unfamiliar files and needs no external services. Which setup best restricts its reach?",
+        "options": [
+          "An isolated sandbox with networking disabled",
+          "A production host with shared test credentials",
+          "A connected workspace with an instruction to avoid the network"
+        ],
+        "answer": 0,
+        "reason": "A sandbox limits what the processor can reach even if a file causes unexpected behavior.",
+        "page": 23
+      },
+      {
+        "prompt": "A customer knows an AI scored their request but wants to know which inputs mattered. Which principle addresses that request?",
+        "options": [
+          "Transparency about AI use",
+          "Explainability",
+          "Fairness across groups"
+        ],
+        "answer": 1,
+        "reason": "Explaining the particular result requires showing the factors that drove it.",
+        "page": 22
+      }
+    ]
+  },
+  {
+    "ref": "1.7",
+    "title": "AI solutions and use cases",
+    "book": 25,
+    "slide": 59,
+    "brief": "Twelve AI proposals arrive in a week. Engineering wants coding help, security wants alert triage and finance wants to detect suspicious invoices. Victor needs a consistent first review.",
+    "lesson": [
+      {
+        "title": "Assess the use case",
+        "text": "Consider the harm a wrong answer could cause and the freedom the system has to act. A recommendation that someone reviews carries different consequences from a direct change to operations."
+      },
+      {
+        "title": "Review generated code",
+        "text": "Help developers keep code private with approved tools, clear rules, data loss prevention and training. Review and scan generated code. Restrict dependencies because invented package names can later point to malicious code."
+      },
+      {
+        "title": "Keep analysts involved",
+        "text": "AI can summarize intelligence and sort alerts. Logs can carry untrusted instructions, and summaries can invent facts. Keep critical alerts and disruptive responses under human review."
+      }
+    ],
+    "trap": "The same model may deserve very different controls in customer support, lending or a utility control room.",
+    "decision": {
+      "prompt": "Finance has yet to identify the data its invoice tool would process. Which rollout fits the three proposals?",
+      "options": [
+        "Authorize all three under the coding tool’s review process",
+        "Allow reviewed coding and triage, but hold the invoice tool",
+        "Allow automated operational responses if analysts inspect a daily summary"
+      ],
+      "answer": 1,
+      "reason": "Victor approved coding with controls and monitored triage without automatic action in the operational network. He paused finance pending a clear data description.",
+      "page": 26
+    },
+    "boss": [
+      {
+        "prompt": "One model drafts outage updates. Another can initiate a disruptive response alone. Which comparison should drive the initial review?",
+        "options": [
+          "Vendor reputation and response length",
+          "Potential harm and freedom to act",
+          "Number of model parameters and training hours"
+        ],
+        "answer": 1,
+        "reason": "The consequences of being wrong and the system’s authority determine the exposure of each use case.",
+        "page": 26
+      },
+      {
+        "prompt": "A coding assistant suggests a plausible package absent from the approved catalog. What should a reviewer do?",
+        "options": [
+          "Rely on the assistant’s description of its source",
+          "Verify the dependency and enforce the allowlist before use",
+          "Install it if the generated unit tests pass"
+        ],
+        "answer": 1,
+        "reason": "An invented package name can later point to malicious code. The dependency needs independent verification.",
+        "page": 25
+      },
+      {
+        "prompt": "A triage bot reads messages written by unknown senders. Why should critical alert closure require review?",
+        "options": [
+          "Only a human can group alerts by urgency",
+          "Log text may steer the bot’s judgment",
+          "Summarizing a log always retrains the bot"
+        ],
+        "answer": 1,
+        "reason": "The input can contain misleading instructions. Review prevents a manipulated recommendation from silently closing a critical event.",
+        "page": 25
+      },
+      {
+        "prompt": "An intelligence summary describes a new incident. What should the analyst check before acting on the claim?",
+        "options": [
+          "Whether the source reports support the claim",
+          "Whether the model generated a sufficiently long answer",
+          "Whether another copy of the same summary exists"
+        ],
+        "answer": 0,
+        "reason": "Generated intelligence summaries can invent facts. Inspecting the underlying evidence tests the claim.",
+        "page": 25
+      },
+      {
+        "prompt": "A credit team adopts a forecasting model for individual lending decisions. Which review becomes especially important?",
+        "options": [
+          "Clinical accuracy of medical imaging",
+          "Physical safety of substation equipment",
+          "Fairness of outcomes and explanations for applicants"
+        ],
+        "answer": 2,
+        "reason": "The use of the forecast in lending introduces concerns about fair treatment and explanations for applicants.",
+        "page": 25
+      }
+    ]
+  }
+]

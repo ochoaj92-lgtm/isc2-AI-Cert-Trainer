@@ -1,0 +1,632 @@
+[
+  {
+    "ref": "3.1",
+    "title": "Data governance, lineage, and accountability",
+    "book": 54,
+    "slide": 140,
+    "brief": "The team wants to retrain the transformer health model. Nobody can identify which sensor extract and labels produced the live version, and three managers disagree over who owns the maintenance records.",
+    "lesson": [
+      {
+        "title": "Assign responsibility",
+        "text": "The owner classifies data and approves use and access. A steward manages daily quality and definitions. A custodian runs storage, backup, encryption and other technical controls."
+      },
+      {
+        "title": "Know the boundaries",
+        "text": "Residency describes physical storage. Sovereignty concerns applicable law. Localization requires data to remain in a specific country. Check every location for training, inference, logs and backups."
+      },
+      {
+        "title": "Follow each handoff",
+        "text": "Lineage maps sources through versioned jobs and datasets to models. Chain of custody records who held each artifact, when and what they did. Hashes and signatures help verify each transfer."
+      }
+    ],
+    "trap": "A source label alone cannot identify which deployed models used a faulty extract. Keep the links between jobs and versioned outputs.",
+    "decision": {
+      "prompt": "Which change resolves both the ownership dispute and the missing history?",
+      "options": [
+        "Save the newest sensor file under the same name after each run",
+        "Assign dataset owners and automate lineage tracking",
+        "Ask the storage team to approve every future business use"
+      ],
+      "answer": 1,
+      "reason": "Victor secured council appointments for dataset owners and automated the lineage record. The next model documented every source, job, hash and signature.",
+      "page": 56
+    },
+    "boss": [
+      {
+        "prompt": "An unreliable maintenance extract fed several jobs. Which evidence identifies the exact models to revisit?",
+        "options": [
+          "Lineage linking extracts, jobs, dataset versions and model releases",
+          "The team’s current ownership directory",
+          "A list of all staff authorized to view maintenance data"
+        ],
+        "answer": 0,
+        "reason": "Lineage follows the extract into the specific versions and models that consumed it.",
+        "page": 55
+      },
+      {
+        "prompt": "A reliability engineer resolves conflicting definitions of a sensor field each day for the owner. Which role is this?",
+        "options": [
+          "Data processor",
+          "Data steward",
+          "Data custodian"
+        ],
+        "answer": 1,
+        "reason": "Stewards maintain quality, definitions and proper use on behalf of the owner.",
+        "page": 54
+      },
+      {
+        "prompt": "An organization has a requirement to keep a particular dataset inside one country. What is the term for this requirement?",
+        "options": [
+          "Data localization",
+          "Data lineage",
+          "Data residency"
+        ],
+        "answer": 0,
+        "reason": "Localization imposes a location requirement. Residency describes where data is actually stored.",
+        "page": 54
+      },
+      {
+        "prompt": "An investigator knows the pipeline stages but must prove who handled a snapshot at each transfer. What should they examine?",
+        "options": [
+          "The final model’s published accuracy score",
+          "A list of the fields used as features",
+          "Signed handoff records with hashes, times and handlers"
+        ],
+        "answer": 2,
+        "reason": "Chain of custody ties each handoff to a handler and evidence of the artifact’s integrity.",
+        "page": 55
+      },
+      {
+        "prompt": "A processing service must reject training uses that exceed the purpose approved for a dataset. Which metadata will let it decide?",
+        "options": [
+          "The name of the backup region",
+          "Tags recording the dataset’s permitted uses",
+          "The size of the source archive"
+        ],
+        "answer": 1,
+        "reason": "Machine-readable purpose tags let a pipeline compare the requested use against the owner’s approved uses.",
+        "page": 54
+      }
+    ]
+  },
+  {
+    "ref": "3.2",
+    "title": "Privacy and compliance controls",
+    "book": 57,
+    "slide": 148,
+    "brief": "A university wants two years of smart meter data to forecast demand. The readings can reveal when households wake up, leave and return. Victor wants useful statistics without exposing daily routines.",
+    "lesson": [
+      {
+        "title": "Set protective defaults",
+        "text": "Collect only the fields and history needed for an approved purpose. Begin with protective settings such as short retention. Test whether separate fields can be linked to identify a person."
+      },
+      {
+        "title": "Spend a privacy budget",
+        "text": "Differential privacy uses calibrated noise to limit how much one person changes a result. A smaller epsilon generally adds noise and strengthens privacy. Each additional query spends part of the budget."
+      },
+      {
+        "title": "Separate two risks",
+        "text": "Memorization can repeat a rare value seen during training. Inference can reveal a sensitive fact that was never supplied. Differentially private training can reduce memorization."
+      }
+    ],
+    "trap": "Differential privacy limits individual influence on results. Storage encryption and access controls still have separate jobs.",
+    "decision": {
+      "prompt": "What should Victor provide to the university for neighborhood demand forecasting?",
+      "options": [
+        "Neighborhood statistics with an owner-approved differential privacy budget",
+        "Raw household histories with names removed but individual routines intact",
+        "A shared account with access to the meter history database"
+      ],
+      "answer": 0,
+      "reason": "Victor supplied neighborhood statistics with an owner-approved epsilon between 1 and 2. The agreement prohibited re-identification attempts.",
+      "page": 59
+    },
+    "boss": [
+      {
+        "prompt": "Researchers lower epsilon while holding the analysis constant. What trade-off should they expect?",
+        "options": [
+          "Stronger privacy and less precise results",
+          "Stronger privacy and more precise results",
+          "Weaker privacy with no change to accuracy"
+        ],
+        "answer": 0,
+        "reason": "A smaller epsilon requires more noise, reducing how much can be learned about any one household.",
+        "page": 57
+      },
+      {
+        "prompt": "A new forecasting app keeps years of logs unless users change the settings. Which redesign supports privacy by default?",
+        "options": [
+          "Start with the shortest retention needed for the stated task",
+          "Keep the same default and publish instructions for changing it",
+          "Keep all logs and offer a shorter period on request"
+        ],
+        "answer": 0,
+        "reason": "A protective default applies before anyone changes a setting, including for people who never open the settings.",
+        "page": 57
+      },
+      {
+        "prompt": "A model repeats a rare account number exactly as it appeared in training. Which method directly limits this behavior during training?",
+        "options": [
+          "Masking the administrator’s dashboard",
+          "Differentially private training",
+          "Encrypting the connection to the model"
+        ],
+        "answer": 1,
+        "reason": "Training with differential privacy limits how strongly any individual example can shape the model, reducing memorization.",
+        "page": 58
+      },
+      {
+        "prompt": "No one supplies a medical history, yet a system predicts a health condition from household usage patterns. What kind of exposure is this?",
+        "options": [
+          "Direct repetition of a memorized diagnosis",
+          "Loss of a token vault mapping",
+          "Inference of a sensitive fact"
+        ],
+        "answer": 2,
+        "reason": "The system derives new information from patterns in other data even though the sensitive fact was never entered.",
+        "page": 58
+      },
+      {
+        "prompt": "A research portal releases many slightly different statistics from the same households. What must its privacy accounting track?",
+        "options": [
+          "Only the number of bytes in each response",
+          "The cumulative budget spent across queries",
+          "Only whether the underlying table has changed"
+        ],
+        "answer": 1,
+        "reason": "Each query spends some of the privacy budget, even when it draws on the same underlying records.",
+        "page": 57
+      }
+    ]
+  },
+  {
+    "ref": "3.3",
+    "title": "Securing training data and datasets",
+    "book": 60,
+    "slide": 155,
+    "brief": "Around 2% of drone photos show cracked insulators labeled as undamaged. Most errors came from one external batch. Victor has no record of who labeled each photo, so the cause is uncertain.",
+    "lesson": [
+      {
+        "title": "Review the labels",
+        "text": "Record each labeler, compare independent labels and resolve disagreements. Mix in examples with known answers to measure quality and ask experts to sample every batch."
+      },
+      {
+        "title": "Pin the approved data",
+        "text": "Verify sources, check schema and ranges, inspect outliers and review labels. Hash the accepted dataset and keep an immutable version. Stop training if the pinned hash fails to match. At scale, a Merkle tree combines file hashes into one root that the team can sign and check."
+      },
+      {
+        "title": "Keep a real reference",
+        "text": "Label synthetic data separately, limit its share and compare results against held-out real examples. Repeatedly feeding predictions back into training can amplify errors and erase rare patterns."
+      }
+    ],
+    "trap": "Ordinary accuracy tests can miss behavior triggered only by unusual inputs. Inspect the training source and test uncommon cases.",
+    "decision": {
+      "prompt": "Which recovery plan addresses both the current errors and the lack of traceability?",
+      "options": [
+        "Relabel, retrain from trusted data and record labelers",
+        "Discard every contractor label and keep only a batch-level total",
+        "Retrain on the latest folder and monitor average accuracy"
+      ],
+      "answer": 0,
+      "reason": "Victor arranged internal relabeling and retraining from the last good version. The investigation found careless work. The contract now required attribution, consensus and known-answer checks.",
+      "page": 62
+    },
+    "boss": [
+      {
+        "prompt": "A training job finds a different hash for the accepted dataset just before training. What should happen?",
+        "options": [
+          "Replace the approved hash with the current hash",
+          "Complete training and rely on the validation score",
+          "Stop the job and notify the responsible data owner"
+        ],
+        "answer": 2,
+        "reason": "The mismatch breaks the link to the validated data. A failed integrity gate stops the pipeline for review.",
+        "page": 61
+      },
+      {
+        "prompt": "A supervisor needs a direct measure of each labeler’s accuracy inside a normal batch. Which control fits?",
+        "options": [
+          "Insert examples with verified answers",
+          "Ask the team to agree on one answer for the full batch",
+          "Track how many images each person completes"
+        ],
+        "answer": 0,
+        "reason": "Gold questions provide a known reference for judging each labeler’s answers.",
+        "page": 60
+      },
+      {
+        "prompt": "Two contractors label the same photo differently. Which process uses that disagreement to improve the final label?",
+        "options": [
+          "Dataset hashing",
+          "Access logging",
+          "Consensus labeling"
+        ],
+        "answer": 2,
+        "reason": "Independent labels expose disagreements. Reviewing them before acceptance improves quality.",
+        "page": 60
+      },
+      {
+        "prompt": "A forecasting team plans to train mainly on last year’s generated forecasts. Which safeguard best detects lost coverage of rare real cases?",
+        "options": [
+          "Test on real data and cap synthetic inputs",
+          "Use generated examples for both training and evaluation",
+          "Treat generated records as ordinary measurements without labels"
+        ],
+        "answer": 0,
+        "reason": "Testing on real observations can reveal losses hidden by recursive training on similar synthetic outputs.",
+        "page": 61
+      },
+      {
+        "prompt": "Investigators find that accepted labels can still be edited by contractors after review. Which permission change protects the approved set?",
+        "options": [
+          "Require a batch name before allowing any final edits",
+          "Permit submissions and lock accepted labels",
+          "Give all labelers write access to the final training folder"
+        ],
+        "answer": 1,
+        "reason": "Least privilege lets contractors do their labeling work without altering the accepted training set.",
+        "page": 60
+      }
+    ]
+  },
+  {
+    "ref": "3.4",
+    "title": "Cryptography and data protection",
+    "book": 63,
+    "slide": 163,
+    "brief": "A scan finds old support tickets with account numbers in a forgotten test vector store. Three retired GPU servers that held training data are also due for recycling. Victor needs to account for both.",
+    "lesson": [
+      {
+        "title": "Find sensitive copies",
+        "text": "Data security posture management (DSPM) discovers sensitive stores and exposure. Cloud security posture management (CSPM) reviews configuration. Data loss prevention (DLP) inspects moving data, with semantic filters for sensitive meaning."
+      },
+      {
+        "title": "Protect each state",
+        "text": "Encrypt stored datasets, use TLS for transfers and protect running workloads in a trusted execution environment. Check remote attestation before releasing keys. For drives encrypted from the outset, destroying the keys can make stored data unreadable."
+      },
+      {
+        "title": "Manage encryption keys",
+        "text": "Envelope encryption protects data with individual data keys wrapped by a higher-level key. Rotating the wrapping key can leave bulk data untouched. BYOK imports a key into a provider’s service. HYOK keeps it with you."
+      }
+    ],
+    "trap": "Overwriting a solid-state drive is unreliable. Cryptographic erase depends on the data having been encrypted from the start.",
+    "decision": {
+      "prompt": "Which plan addresses the forgotten store and the servers’ drives, which were encrypted from the start?",
+      "options": [
+        "Delete the search index and perform a routine file deletion on each drive",
+        "Move the store to production and change the server login passwords",
+        "Trace and delete copies, then erase keys and document physical destruction"
+      ],
+      "answer": 2,
+      "reason": "Victor traced the tickets after deleting the store and scheduled weekly scans. The team destroyed the drive keys, micro-shredded the drives and retained certificates.",
+      "page": 65
+    },
+    "boss": [
+      {
+        "prompt": "Stored files and network transfers are encrypted. Which remaining exposure does confidential computing address?",
+        "options": [
+          "Old backups awaiting deletion in storage",
+          "Weights and data in memory during inference",
+          "Traffic moving between the application and provider"
+        ],
+        "answer": 1,
+        "reason": "A trusted execution environment isolates computations while data is in use.",
+        "page": 63
+      },
+      {
+        "prompt": "The security team needs to locate sensitive customer records across forgotten notebooks and vector stores. Which category of tool fits?",
+        "options": [
+          "Network DLP",
+          "CSPM",
+          "DSPM"
+        ],
+        "answer": 2,
+        "reason": "DSPM discovers and classifies stored data and who can access it. The other tools address configuration and movement.",
+        "page": 63
+      },
+      {
+        "prompt": "A team rotates the key that wraps many individual data keys. What makes this efficient?",
+        "options": [
+          "Decrypt all records and store them under one common data key",
+          "Move every dataset into a new storage region",
+          "Only the data keys need rewrapping"
+        ],
+        "answer": 2,
+        "reason": "Envelope encryption separates keys that protect the data from the higher-level key protecting those keys.",
+        "page": 64
+      },
+      {
+        "prompt": "A company requires its key to remain under its own control outside the provider’s key service. Which arrangement fits?",
+        "options": [
+          "Use a provider-generated key in that service",
+          "Hold your own key",
+          "Bring your own key into the provider’s service"
+        ],
+        "answer": 1,
+        "reason": "HYOK keeps the key with the customer. BYOK moves a customer-created key into the provider’s management service.",
+        "page": 64
+      },
+      {
+        "prompt": "A pattern filter removes account numbers but misses descriptions of a customer’s medical needs in prose. What should the team add?",
+        "options": [
+          "A scan of storage bucket settings",
+          "Semantic filtering of prompts and generated answers",
+          "A longer list of numeric account formats"
+        ],
+        "answer": 1,
+        "reason": "Semantic filters examine the meaning of natural language, including details with no fixed number pattern.",
+        "page": 63
+      }
+    ]
+  },
+  {
+    "ref": "3.5",
+    "title": "Model lifecycle and security governance",
+    "book": 66,
+    "slide": 171,
+    "brief": "It is Friday afternoon and the team wants to copy a new transformer health model into production. Victor asks who approved the update, what changed and how the team would reverse it.",
+    "lesson": [
+      {
+        "title": "Control promotion",
+        "text": "Use pinned data. Have reviewers independent of development validate accuracy, fairness, security and safety. Obtain approval at the required risk tier. Keep signed packages and model cards in the approved registry."
+      },
+      {
+        "title": "Release in stages",
+        "text": "The pipeline verifies signatures, uses scanned containers and retrieves credentials from a vault. A canary release sends a small share of traffic to the candidate before a wider rollout."
+      },
+      {
+        "title": "Protect the return path",
+        "text": "Keep the last approved version with matching data and guardrails. Monitor for drift, group differences and anomalous outputs. Record releases and rollbacks in tamper-evident logs with restricted access."
+      }
+    ],
+    "trap": "A model card documents purpose, testing and limitations. The deployment pipeline enforces which models can actually run.",
+    "decision": {
+      "prompt": "How should Victor handle the proposed Friday deployment?",
+      "options": [
+        "Replace the old version immediately and rebuild it later if needed",
+        "Copy it into production after the developers sign their own test summary",
+        "Require Tier 3 approval, registration and a canary rollout"
+      ],
+      "answer": 2,
+      "reason": "Victor postponed release. After approval and registration, the team deployed to 10% of transformers on Wednesday and retained the previous version for rollback.",
+      "page": 67
+    },
+    "boss": [
+      {
+        "prompt": "A team has a valid model card but the file comes from a developer’s workstation. What should the production system require?",
+        "options": [
+          "A signed, approved version delivered through the registry pipeline",
+          "A second copy of the same model card",
+          "A release email from the original author"
+        ],
+        "answer": 0,
+        "reason": "The registry and controlled pipeline enforce approval and signature checks. Documentation alone cannot authorize loading.",
+        "page": 66
+      },
+      {
+        "prompt": "A model update also changed input filters. Which rollback package restores the previous tested state?",
+        "options": [
+          "Only the earlier weights with today’s filters",
+          "The newest weights with an older model card",
+          "The last approved model with matching data and guardrails"
+        ],
+        "answer": 2,
+        "reason": "The previous system’s behavior depended on more than the model file. Rollback needs its companion versions.",
+        "page": 67
+      },
+      {
+        "prompt": "An approved candidate receives 5% of requests while the prior version serves the rest. What rollout technique is this?",
+        "options": [
+          "Emergency rollback",
+          "Model retirement",
+          "Canary deployment"
+        ],
+        "answer": 2,
+        "reason": "A canary limits initial exposure so the team can observe the new version before expanding it.",
+        "page": 66
+      },
+      {
+        "prompt": "An adapter was trained on harmless support conversations. Which evidence should the release approver still request?",
+        "options": [
+          "Safety test results for the adapted version",
+          "Only a statement that the tuning set was small",
+          "Only the original base model’s safety report"
+        ],
+        "answer": 0,
+        "reason": "Fine-tuning can change safety behavior. The new version needs fresh test evidence.",
+        "page": 67
+      },
+      {
+        "prompt": "Auditors need to link repeated events without seeing customer names. What fits the guide’s audit design?",
+        "options": [
+          "Separate anonymous totals with no way to link events",
+          "Keyed identifiers in restricted, tamper-evident logs",
+          "Plain names in a shared editable audit sheet"
+        ],
+        "answer": 1,
+        "reason": "Keyed hashes let reviewers correlate records. Access restrictions and chained record hashes help protect the trail.",
+        "page": 67
+      }
+    ]
+  },
+  {
+    "ref": "3.6",
+    "title": "Model confidentiality, integrity, and availability",
+    "book": 68,
+    "slide": 179,
+    "brief": "On Saturday night one customer account sends more than 600 questions per hour. The requests vary slightly and arrive at a steady rate. Victor suspects someone is mapping Velu’s behavior.",
+    "lesson": [
+      {
+        "title": "Protect model knowledge",
+        "text": "Limit registry access, encrypt weights and log downloads. Extraction can also copy behavior through ordinary responses. Authenticate requests, monitor patterns, apply quotas and limit confidence details."
+      },
+      {
+        "title": "Verify integrity and origin",
+        "text": "Verify the signature against a trusted key before loading. A trigger-set watermark makes secret inputs produce known answers. Fingerprinting recognizes existing behavior. Output watermarks identify generated content."
+      },
+      {
+        "title": "Maintain service",
+        "text": "Bound requests with timeouts, token caps and cost quotas. Plan a safe reduced service before disabling the model. Velu’s customers can use a status page or reach a person."
+      }
+    ],
+    "trap": "Watermarks can help establish ownership after a suspected copy. Preventive controls still need to restrict access and excessive querying.",
+    "decision": {
+      "prompt": "Which response addresses the suspicious account and limits repeated attempts?",
+      "options": [
+        "Raise the account’s quota and add an output watermark",
+        "Rotate the disk key and keep returning full confidence scores",
+        "Suspend the account, cap queries, omit confidence scores and alert on patterns"
+      ],
+      "answer": 2,
+      "reason": "The SOC lead suspended the account. Victor set a 200-question hourly quota per account, removed confidence details and added pattern alerts. He also recorded Velu’s adapter in the AIBOM.",
+      "page": 70
+    },
+    "boss": [
+      {
+        "prompt": "No weight files left the encrypted registry. How could a rival still imitate a service’s behavior?",
+        "options": [
+          "Recover the original weights from the model card alone",
+          "Read the authorized download count in an audit report",
+          "Train a substitute on many observed answers"
+        ],
+        "answer": 2,
+        "reason": "Extraction can use the input and output behavior of an exposed service without obtaining the actual parameters.",
+        "page": 68
+      },
+      {
+        "prompt": "A serving system finds that a package signature fails verification against the approved key. What is the correct response?",
+        "options": [
+          "Refuse to load the package",
+          "Load it if the version label looks familiar",
+          "Record a new hash and continue serving it"
+        ],
+        "answer": 0,
+        "reason": "An approved signature must verify before loading. A familiar name cannot establish authenticity.",
+        "page": 69
+      },
+      {
+        "prompt": "An investigator needs to identify an existing model through its characteristic behavior without modifying it. Which technique fits?",
+        "options": [
+          "Embedding a model watermark",
+          "Marking generated documents",
+          "Fingerprinting"
+        ],
+        "answer": 2,
+        "reason": "Fingerprinting observes patterns already present in the model. Watermarking adds a signal.",
+        "page": 69
+      },
+      {
+        "prompt": "Velu becomes unavailable during an outage. Which plan preserves useful customer service safely?",
+        "options": [
+          "Leave requests queued until the model returns",
+          "Allow the failing service to bypass its normal controls",
+          "Route customers to a status page and human support"
+        ],
+        "answer": 2,
+        "reason": "Graceful degradation provides a planned, safer service when normal AI operation cannot continue.",
+        "page": 69
+      },
+      {
+        "prompt": "Which change reduces information available to someone trying to copy behavior while preserving the customer’s answer?",
+        "options": [
+          "Omit detailed confidence scores from responses",
+          "Publish richer scoring diagnostics for all accounts",
+          "Return additional class probabilities with each reply"
+        ],
+        "answer": 0,
+        "reason": "Detailed confidence values provide extra information about how the model behaves. Users may need only the answer.",
+        "page": 68
+      }
+    ]
+  },
+  {
+    "ref": "3.7",
+    "title": "Data and model supply chain risk",
+    "book": 71,
+    "slide": 187,
+    "brief": "A data scientist downloads a popular weather dataset and open-weight model for outage prediction. The model format can execute code during loading. Neither item has a verified publisher or an entry in the AI inventory.",
+    "lesson": [
+      {
+        "title": "Check the source",
+        "text": "Verify publisher identity, licenses and signatures where available. Compare hashes with trusted published values, pin exact versions and record model and dataset dependencies in the AIBOM. Seek supplier warranties of lawful collection backed by audit rights and indemnities."
+      },
+      {
+        "title": "Control the first load",
+        "text": "A file can execute code before any prediction. Prefer a format such as safetensors that stores weights without executable code. Scan external files and isolate initial inspection in a sandbox."
+      },
+      {
+        "title": "Check inherited behavior",
+        "text": "An adapted model may retain biases and hidden behaviors from its base. Review training documentation, test unusual cases after adaptation and monitor the tracked base version for new findings."
+      }
+    ],
+    "trap": "A popular download or familiar name gives little assurance of origin. A hub tag can point to a different file over time.",
+    "decision": {
+      "prompt": "What should Victor do about the unchecked download before the weather project continues?",
+      "options": [
+        "Load it in the live forecasting service and compare accuracy",
+        "Rename it after the expected publisher and register that name",
+        "Quarantine, check the host and verify replacements"
+      ],
+      "answer": 2,
+      "reason": "Victor quarantined the download and checked the workstation. The team obtained safetensors from the verified publisher, pinned the hash and recorded the model, dataset and licenses.",
+      "page": 72
+    },
+    "boss": [
+      {
+        "prompt": "A fine-tuned weather model scores well on normal data. What remaining risk warrants testing unusual inputs?",
+        "options": [
+          "Automatic removal of every base model dependency",
+          "A guarantee that adaptation discarded all original biases",
+          "A hidden behavior inherited from the base model"
+        ],
+        "answer": 2,
+        "reason": "Fine-tuning builds on earlier learning. Hidden behaviors may survive and stay invisible in routine tests.",
+        "page": 71
+      },
+      {
+        "prompt": "A model hub lists two nearly identical publisher names. Which evidence best distinguishes the intended release?",
+        "options": [
+          "Publisher identity and a trusted hash",
+          "The entry with the more recent upload date",
+          "The entry with the higher download count"
+        ],
+        "answer": 0,
+        "reason": "Publisher verification addresses look-alike identities. A trusted hash ties the selected file to the intended release.",
+        "page": 71
+      },
+      {
+        "prompt": "The weather dataset is publicly readable. What should the team review before using it in commercial forecasting?",
+        "options": [
+          "Source, rights, sensitivity and labels",
+          "Only how quickly the archive downloads",
+          "Only whether the sample imports into a notebook"
+        ],
+        "answer": 0,
+        "reason": "Public datasets can carry use restrictions, sensitive information and biases introduced during collection or labeling.",
+        "page": 71
+      },
+      {
+        "prompt": "A teammate proposes loading an unfamiliar pickle file to find out what it contains. When can the risk first arise?",
+        "options": [
+          "Only when the first customer submits a forecast",
+          "During loading, before any prediction",
+          "Only when new weights are trained"
+        ],
+        "answer": 1,
+        "reason": "Some serialization formats can execute code as they load. Safe formats and isolated inspection matter before use.",
+        "page": 72
+      },
+      {
+        "prompt": "A new weakness affects one version of a foundation model. What helps the team locate every adapted service that may share it?",
+        "options": [
+          "The stable public name of the model family",
+          "The AIBOM links between each service and its base model version",
+          "The latest accuracy average across all services"
+        ],
+        "answer": 1,
+        "reason": "Tracking exact base versions lets reviewers follow an inherited weakness into the services built on that release.",
+        "page": 71
+      }
+    ]
+  }
+]
