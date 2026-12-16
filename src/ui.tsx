@@ -71,7 +71,17 @@ export function Title({
     </div>
   )
 }
-export function Source({ source = 'book', page }: { source?: string; page: number }) {
+export function Source({
+  source = 'book',
+  page,
+  reference,
+}: {
+  source?: string
+  page: number
+  reference?: string
+}) {
+  if (source === 'aisc' || reference)
+    return <span className="source">{reference || 'ISC2 AISC 2026'}</span>
   return (
     <a className="source" target="_blank" rel="noreferrer" href={pdf(source, page)}>
       {source === 'slides' ? 'Slides' : 'Book'} p. {page} <ExternalLink size={13} />

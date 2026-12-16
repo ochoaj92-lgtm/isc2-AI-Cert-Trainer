@@ -177,12 +177,32 @@ export function finalSet(s: State) {
   )
   const applied = order(bossBank.filter((q) => !q.id.endsWith('-0')))
   const weak = weakTopics(s)
-  const risks = new Map(weak.map((t) => [t.ref, t.risk]))
-  // The input order favors unseen questions, including ties across domains.
-  const selection = applied
-    .filter((q) => risks.has(q.ref))
-    .sort((a, b) => risks.get(b.ref)! - risks.get(a.ref)!)
-    .slice(0, 36)
+  const byRef = new Map<string, Question[]>()
+  for (const q of applied) {
+    let list = byRef.get(q.ref)
+    if (!list) byRef.set(q.ref, (list = []))
+    list.push(q)
+  }
+  // Interleave equal-risk weak sections round-robin while keeping unseen questions first in each section.
+  const selection: Question[] = []
+  let i = 0
+  while (i < weak.length && selection.length < 36) {
+    const tierRisk = weak[i].risk
+    const tierRefs: string[] = []
+    while (i < weak.length && weak[i].risk === tierRisk) tierRefs.push(weak[i++].ref)
+    let progressed = true
+    while (progressed && selection.length < 36) {
+      progressed = false
+      for (const r of tierRefs) {
+        if (selection.length >= 36) break
+        const nextQ = byRef.get(r)?.shift()
+        if (nextQ) {
+          selection.push(nextQ)
+          progressed = true
+        }
+      }
+    }
+  }
   const focus = selection.map((q) => q.id)
   const related = new Set(weak.map((t) => chapter(t.ref)))
   const remaining = applied.filter((q) => !selection.includes(q))

@@ -200,6 +200,40 @@
 .transcript-cue.active{background:color-mix(in srgb,var(--accent) 10%,#102235);border-color:color-mix(in srgb,var(--accent) 30%,transparent);color:#eff8ff}
 .transcript-cue .mono{color:var(--accent);font-size:13px;flex-shrink:0}
 
+/* Topic guide (AISC 2026) */
+.aisc-tag{font:600 10px var(--mono);text-transform:uppercase;padding:2px 6px;border-radius:999px;background:#192e44;color:#8cc8ff}
+.aisc-card{display:flex;flex-direction:column;gap:14px;padding:16px 18px;border-radius:12px;background:#0f1d2e;border:1px solid #21354a}
+.aisc-card h3{margin:0;font-size:19px;color:#eff7ff}
+.aisc-overview{margin:0;font-size:15px;line-height:1.65;color:#cfe0f2}
+.aisc-callouts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.aisc-tip,.aisc-role{padding:12px 14px;border-radius:10px;background:#0b1725;border:1px solid #1f3348}
+.aisc-tip{border-left:3px solid #ffca81}
+.aisc-tip .kicker{color:#ffca81;gap:6px;margin-bottom:6px}
+.aisc-role{border-left:3px solid var(--accent)}
+.aisc-role .kicker{color:var(--accent);gap:6px;margin-bottom:6px}
+.aisc-tip p,.aisc-role p{margin:0;font-size:13.5px;line-height:1.55;color:#c7d8ea}
+.aisc-figure{margin:0;padding:12px;border-radius:10px;background:#09131f;border:1px solid #1e3247;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.aisc-svg{--paper:#0b1624;--paper-2:#122539;--ink:#e7f2fe;--line:#2b435c;width:100%;overflow-x:auto}
+.aisc-svg svg{display:block;width:100%;max-width:700px;height:auto;margin:0 auto;border-radius:8px}
+.aisc-figure figcaption{font-size:12.5px;line-height:1.45;color:#9eb5cc;text-align:center}
+.aisc-deep{display:flex;flex-direction:column;gap:9px}
+.aisc-deep h4{margin:0;font-size:16px;color:#eaf4ff}
+.aisc-deep p{margin:0;font-size:14.5px;line-height:1.62;color:#c3d4e6}
+.aisc-example{border-radius:10px;background:#0b1726;border:1px solid #1f3348;overflow:hidden}
+.aisc-example summary{padding:11px 14px;font-weight:600;font-size:14px;color:var(--accent);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}
+.aisc-example summary:after{content:'+';font-size:18px;line-height:1}
+.aisc-example[open] summary:after{content:'−'}
+.aisc-example summary::-webkit-details-marker{display:none}
+.aisc-example>div{padding:0 14px 14px;display:flex;flex-direction:column;gap:8px}
+.aisc-example p{margin:0;font-size:14px;line-height:1.58;color:#c3d4e6}
+.aisc-practice{display:flex;flex-direction:column;gap:12px;padding:16px 18px;border-radius:12px;background:#0c1826;border:1px solid color-mix(in srgb,var(--accent) 26%,#203449)}
+.aisc-practice h4{margin:2px 0 0;font-size:16px}
+.aisc-q-prompt{margin:0;font-size:15px;line-height:1.55;color:#eef6ff;font-weight:530}
+.deck-nav-btn.on{border-color:var(--accent);color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,#132336)}
+@media(max-width:900px){
+ .aisc-callouts{grid-template-columns:1fr}
+}
+
 .screen.theater,.screen:fullscreen{position:fixed;z-index:5;inset:0;width:100%;height:100dvh;max-width:none;background:#091421;justify-content:center;overflow:auto;border-radius:0;border:0}
 .theater .film-art{max-height:44vh}
 .theater .stage{padding:1.8vh 5vw;align-items:center;overflow:auto}

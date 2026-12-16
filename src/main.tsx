@@ -136,7 +136,7 @@ function App({ initial, problem }: { initial: State; problem: string }) {
           <Flash filter={id} />
         ) : view === 'match' ? (
           <Match />
-        ) : view === 'run' && /^(boss[1-6]|exam[12]|sprint|final)$/.test(id) ? (
+        ) : view === 'run' && /^(boss[1-6]|exam[1-4]|sprint|final)$/.test(id) ? (
           <Challenge mode={id} />
         ) : view === 'report' && s.reports[Number(id)] ? (
           <Report run={s.reports[Number(id)]} />

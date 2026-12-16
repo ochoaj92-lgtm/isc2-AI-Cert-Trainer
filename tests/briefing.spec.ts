@@ -42,10 +42,19 @@ test('briefing plays concrete slide visuals, diagram interactions, checkpoint, a
   await player.getByRole('button', { name: 'Continue briefing' }).click()
   await expect(player.locator('.film-steps')).toBeVisible()
 
-  // Exercise all 4 MaterialDeck tabs
+  // Exercise all 5 MaterialDeck tabs including the merged AISC Topic guide
   const deck = page.getByRole('region', { name: 'In-depth lesson material' })
   await expect(deck.getByRole('tab', { name: /Slides/ })).toHaveAttribute('aria-selected', 'true')
   await expect(deck.getByRole('heading', { name: 'Three levels of AI' })).toBeVisible()
+
+  await deck.getByRole('tab', { name: /Topic guide/ }).click()
+  await expect(deck.getByRole('heading', { name: /AI types, evolution/ })).toBeVisible()
+  await expect(deck.locator('.aisc-tip')).toBeVisible()
+  await expect(deck.locator('.aisc-role')).toBeVisible()
+  await expect(deck.locator('.aisc-svg svg')).toBeVisible()
+  await deck.locator('.aisc-practice .option').first().click()
+  await expect(deck.locator('.aisc-practice [role="status"]')).toBeVisible()
+  await expect(deck.locator('.aisc-practice .wrong-reasons')).toBeVisible()
 
   await deck.getByRole('tab', { name: /Book deep dive/ }).click()
   await expect(deck.getByRole('heading', { name: 'From rules to learning' })).toBeVisible()

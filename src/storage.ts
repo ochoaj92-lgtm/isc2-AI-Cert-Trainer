@@ -7,7 +7,7 @@ const timestamp = count.max(8_640_000_000_000_000)
 const topic = z.string().refine((id) => Object.hasOwn(sections, id))
 const card = z.string().refine((id) => Object.hasOwn(cardById, id))
 const question = z.string().refine((id) => Object.hasOwn(questions, id))
-const mode = z.string().regex(/^(boss[1-6]|exam[12]|sprint|final)$/)
+const mode = z.string().regex(/^(boss[1-6]|exam[1-4]|sprint|final)$/)
 const unique = (ids: string[]) => new Set(ids).size === ids.length
 const validChoice = (id: string, n: number) =>
   Object.hasOwn(questions, id) && n < questions[id].options.length
@@ -33,12 +33,14 @@ const attempt = z
       validChoice(a.id, a.choice) &&
       questions[a.id].ref === a.ref &&
       a.correct === (questions[a.id].answer === a.choice) &&
-      (a.choice >= 0 || /^(B-|E[12]-)/.test(a.id)),
+      (a.choice >= 0 || /^(B-|E[1-4]-)/.test(a.id)),
   ) // Unanswered questions on submission use -1.
 
 const awards = new Map<string, number>([
   ['exam1', 250],
   ['exam2', 250],
+  ['exam3', 250],
+  ['exam4', 250],
   ['final', 500],
 ])
 for (const { ref } of topics) {

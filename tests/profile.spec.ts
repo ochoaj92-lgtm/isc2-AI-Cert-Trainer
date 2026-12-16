@@ -1,8 +1,11 @@
 import { test, expect } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
-import deck from '../src/data/cards.json' with { type: 'json' }
+import pdfCards from '../src/data/cards.json' with { type: 'json' }
+import aiscCards from '../src/data/aisc_cards.json' with { type: 'json' }
 import topics from '../src/data/d1.json' with { type: 'json' }
 import checks from '../src/data/checks.json' with { type: 'json' }
+
+const deck = [...pdfCards, ...aiscCards]
 
 test('personal rewards spend points without changing lifetime XP, restore recovers awards and redemptions', async ({
   page,
@@ -73,6 +76,7 @@ test('matching round persists and can be completed with a keyboard', async ({ pa
     await terms.nth(i).press('Enter')
     await page.getByText(card.definition, { exact: true }).press('Enter')
     if (i === 1) {
+      await expect(page.getByText('2 / 4 pairs')).toBeVisible()
       await page.reload()
       await expect(page.getByText('2 / 4 pairs')).toBeVisible()
     }

@@ -1,0 +1,1542 @@
+[
+  {
+    "id": "G-001",
+    "term": "Adversarial Example",
+    "definition": "An input deliberately crafted to cause a machine learning model to produce incorrect or unexpected output, exploiting vulnerabilities in the model's decision boundaries.",
+    "refs": [
+      "1.5",
+      "3.5"
+    ],
+    "page": 19,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-002",
+    "term": "Adversarial machine learning (AML)",
+    "definition": "Attacks that exploit statistical properties of machine learning models to cause intentional misclassification and bypass the system's intended decision logic.",
+    "refs": [
+      "1.5",
+      "1.1"
+    ],
+    "page": 19,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-003",
+    "term": "Agentic AI",
+    "definition": "AI systems capable of autonomous multi-step reasoning and action, using tools and APIs to complete complex tasks with minimal human supervision.",
+    "refs": [
+      "1.2",
+      "6.4"
+    ],
+    "page": 9,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-004",
+    "term": "AI Acceptable Use Policy",
+    "definition": "An organizational policy defining authorized uses of AI tools and services, addressing data handling, content restrictions and accountability for AI-generated outputs.",
+    "refs": [
+      "2.1",
+      "3.1"
+    ],
+    "page": 30,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-005",
+    "term": "AI Agent",
+    "definition": "An autonomous AI system capable of perceiving its environment, making decisions and taking actions to achieve goals, potentially interacting with APIs, databases and other systems.",
+    "refs": [
+      "1.2",
+      "1.6"
+    ],
+    "page": 9,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-006",
+    "term": "AI alignment",
+    "definition": "Field and practice of ensuring that AI systems pursue goals and exhibit behaviors consistent with human intentions, values and ethical principles.",
+    "refs": [
+      "2.2",
+      "1.6"
+    ],
+    "page": 35,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-007",
+    "term": "AI as a service (AIaaS)",
+    "definition": "AI capabilities, such as hosted models, inference APIs and training platforms, delivered by a cloud provider on a subscription or usage basis.",
+    "refs": [
+      "4.2",
+      "1.6"
+    ],
+    "page": 79,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-008",
+    "term": "AI audit",
+    "definition": "Independent, systematic examination of an AI system and its governance, data, models, controls and outcomes against defined criteria to provide assurance on compliance, performance, fairness and risk management.",
+    "refs": [
+      "2.1",
+      "2.6"
+    ],
+    "page": 30,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-009",
+    "term": "AI bill of materials",
+    "definition": "Inventory of the components that make up an AI system, including models, data sets, libraries, dependencies and their provenance, supporting supply chain risk management and transparency.",
+    "refs": [
+      "6.3",
+      "3.7"
+    ],
+    "page": 127,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-010",
+    "term": "AI Controls Matrix (AICM)",
+    "definition": "A control framework from the Cloud Security Alliance for governing the secure development, deployment and use of artificial intelligence systems. It extends the Cloud Controls Matrix structure with controls for AI-specific risks.",
+    "refs": [
+      "4.2",
+      "4.3"
+    ],
+    "page": 79,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-011",
+    "term": "AI designer",
+    "definition": "Professional who defines the architecture, data requirements, algorithms and user interactions of an AI system, translating business objectives and constraints into technical design decisions.",
+    "refs": [
+      "6.4",
+      "4.1"
+    ],
+    "page": 130,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-012",
+    "term": "AI development lifecycle (AIDLC)",
+    "definition": "The stages an AI system passes through from problem definition, data collection and model training through evaluation, deployment, monitoring and retirement, with security and governance activities attached to each stage.",
+    "refs": [
+      "6.2",
+      "3.5"
+    ],
+    "page": 125,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-013",
+    "term": "AI ethics board",
+    "definition": "Governance body of internal and sometimes external members that reviews AI initiatives for ethical risks, sets ethical principles and advises leadership on whether and how AI uses should proceed.",
+    "refs": [
+      "2.1",
+      "2.2"
+    ],
+    "page": 30,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-014",
+    "term": "AI Ethics Committee",
+    "definition": "A formal cross-functional governance body responsible for reviewing AI systems for ethical, legal and organizational risk compliance before deployment.",
+    "refs": [
+      "2.1",
+      "2.2"
+    ],
+    "page": 30,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-015",
+    "term": "AI Ethics Officer (AIEO)",
+    "definition": "A governance role responsible for ensuring an organization's AI systems meet ethical principles, policy and regulatory expectations. During AI authorization the AIEO advises on fairness, transparency and accountability risks.",
+    "refs": [
+      "2.1",
+      "2.2"
+    ],
+    "page": 30,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-016",
+    "term": "AI governance",
+    "definition": "The policies, roles, processes and oversight an organization uses to direct and control how AI is developed, procured and used, so that it stays lawful, ethical, secure and aligned with the organization's objectives.",
+    "refs": [
+      "2.1",
+      "1.1"
+    ],
+    "page": 30,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-017",
+    "term": "AI incident",
+    "definition": "An event in which the development or use of an AI system causes or nearly causes harm, such as injury, rights violations, property damage or disruption of critical services.",
+    "refs": [
+      "5.5",
+      "5.6"
+    ],
+    "page": 107,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-018",
+    "term": "AI inventory",
+    "definition": "Comprehensive register of all AI systems and models an organization develops, procures or uses, recording owners, purposes, risk ratings and status as a foundation for governance and audit.",
+    "refs": [
+      "2.1",
+      "3.1"
+    ],
+    "page": 30,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-019",
+    "term": "AI management system",
+    "definition": "Set of interrelated policies, objectives, processes and controls that an organization establishes to govern the responsible development, provision or use of AI systems, as specified in ISO/IEC 42001.",
+    "refs": [
+      "4.3",
+      "2.1"
+    ],
+    "page": 81,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-020",
+    "term": "AI observability",
+    "definition": "Capability to monitor and understand the internal behavior of deployed AI systems through collected metrics, logs, traces and model outputs, enabling detection of drift, errors, bias and performance degradation.",
+    "refs": [
+      "1.3",
+      "2.6"
+    ],
+    "page": 13,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-021",
+    "term": "AI Risk Management Framework",
+    "definition": "Voluntary NIST framework (AI RMF 1.0) that guides organizations in identifying, assessing and managing AI risks throughout the life cycle, organized around four core functions: Govern, Map, Measure and Manage.",
+    "refs": [
+      "4.3",
+      "2.3"
+    ],
+    "page": 81,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-022",
+    "term": "AI security posture management (AISPM)",
+    "definition": "Tooling and practices that discover AI assets across an environment (models, agents, data stores and AI services), assess their configurations and risks, and track remediation.",
+    "refs": [
+      "3.7",
+      "1.2"
+    ],
+    "page": 71,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-023",
+    "term": "AI steering committee",
+    "definition": "Senior cross-functional governance body that sets AI strategy, prioritizes and approves AI investments, assigns accountability and oversees AI risk and performance across the organization.",
+    "refs": [
+      "2.1",
+      "1.1"
+    ],
+    "page": 30,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-024",
+    "term": "AI system impact assessment",
+    "definition": "Formal, documented process by which the impacts on individuals, groups of individuals or both and societies are identified, evaluated and addressed by an organization developing, providing or using products or services that use artificial intelligence.",
+    "refs": [
+      "2.2",
+      "1.2"
+    ],
+    "page": 35,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-025",
+    "term": "AI-BOM (AI Bill of Materials)",
+    "definition": "An inventory of AI system components including model weights, training datasets, ML libraries, fine-tuning data and third-party AI services, extending the traditional SBOM concept.",
+    "refs": [
+      "6.3",
+      "1.5"
+    ],
+    "page": 127,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-026",
+    "term": "AI-CAIQ",
+    "definition": "AI Consensus Assessment Initiative Questionnaire: a CSA framework providing standardized questions for assessing AI service provider security posture.",
+    "refs": [
+      "3.1",
+      "1.1"
+    ],
+    "page": 54,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-027",
+    "term": "AICM (AI Controls Matrix)",
+    "definition": "Cloud Security Alliance AI Controls Matrix: a framework of 247 security controls across 18 domains for governing, assessing and managing AI systems across the AI supply chain.",
+    "refs": [
+      "1.2",
+      "2.5"
+    ],
+    "page": 9,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-028",
+    "term": "AICM AIS-11 (Agents Security Boundaries)",
+    "definition": "AICM v1.1 control requiring organizations to enforce and monitor security boundaries for autonomous AI agents to prevent unauthorized actions.",
+    "refs": [
+      "4.6",
+      "1.2"
+    ],
+    "page": 90,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-029",
+    "term": "AICM AIS-15 (Prompt Differentiation)",
+    "definition": "AICM v1.1 control requiring AI applications to technically separate system prompts from user inputs to prevent prompt injection attacks.",
+    "refs": [
+      "1.6",
+      "3.4"
+    ],
+    "page": 22,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-030",
+    "term": "AICM CEK Domain (Cryptography, Encryption and Key Management)",
+    "definition": "21 AICM v1.1 controls for cryptographic key lifecycle management, algorithm selection and encryption risk management.",
+    "refs": [
+      "3.4",
+      "4.3"
+    ],
+    "page": 63,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-031",
+    "term": "AICM DCS (Datacenter Security)",
+    "definition": "AICM v1.1 domain covering 18 controls for physical and logical security of data centers hosting AI and cloud workloads.",
+    "refs": [
+      "4.2",
+      "3.1"
+    ],
+    "page": 79,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-032",
+    "term": "AICM DCS Domain (Datacenter Security)",
+    "definition": "18 AICM v1.1 controls covering physical and logical security of data centers hosting AI and cloud workloads.",
+    "refs": [
+      "4.2",
+      "3.1"
+    ],
+    "page": 79,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-033",
+    "term": "AICM HRS (Human Resources Security)",
+    "definition": "AICM v1.1 domain covering 15 controls for personnel security, including background screening, acceptable use, security training and AI-specific workforce governance.",
+    "refs": [
+      "3.2",
+      "1.6"
+    ],
+    "page": 57,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-034",
+    "term": "AICM IAM (Identity and Access Management)",
+    "definition": "AICM v1.1 domain covering 18 controls for managing identities and access, including AI agent access restrictions and output modification authorization.",
+    "refs": [
+      "3.4",
+      "4.6"
+    ],
+    "page": 63,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-035",
+    "term": "AICM IAM-17 (Output Modification and Special Authorization)",
+    "definition": "AICM v1.1 control requiring elevated authorization for AI systems to modify their outputs in ways that could have significant impact.",
+    "refs": [
+      "1.6",
+      "3.4"
+    ],
+    "page": 22,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-036",
+    "term": "AICM IAM-18 (Agent Access Restriction)",
+    "definition": "AICM v1.1 control requiring organizations to define and enforce boundaries on what data, systems and actions autonomous AI agents can access.",
+    "refs": [
+      "4.6",
+      "1.2"
+    ],
+    "page": 90,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-037",
+    "term": "AICM IPY (Interoperability and Portability)",
+    "definition": "AICM v1.1 domain covering 4 controls ensuring cloud workloads and data can be moved between providers without security compromises.",
+    "refs": [
+      "4.2",
+      "3.1"
+    ],
+    "page": 79,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-038",
+    "term": "AICM IPY Domain (Interoperability and Portability)",
+    "definition": "4 AICM v1.1 controls ensuring cloud workloads and data can be moved between providers without security compromises.",
+    "refs": [
+      "4.2",
+      "3.1"
+    ],
+    "page": 79,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-039",
+    "term": "AICM MDS Domain",
+    "definition": "Model Development Security domain in AICM v1.1, covering 13 controls specifically for the AI model development lifecycle, from training pipeline security to model signing.",
+    "refs": [
+      "4.3",
+      "6.2"
+    ],
+    "page": 81,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-040",
+    "term": "AICM SEF (Security Incident Management)",
+    "definition": "AICM v1.1 domain covering 10 controls for security event and incident management, including response plans, metrics and breach notification.",
+    "refs": [
+      "2.5",
+      "3.4"
+    ],
+    "page": 44,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-041",
+    "term": "AICM STA Domain (Supply Chain Management)",
+    "definition": "16 AICM v1.1 controls for supply chain management, transparency and accountability including AI-specific supply chain risks.",
+    "refs": [
+      "2.5",
+      "3.7"
+    ],
+    "page": 44,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-042",
+    "term": "AICM TVM-13 (Guardrails)",
+    "definition": "AICM v1.1 control requiring organizations to implement technical guardrails that prevent AI systems from performing harmful, unauthorized or out-of-scope actions.",
+    "refs": [
+      "1.6",
+      "4.4"
+    ],
+    "page": 22,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-043",
+    "term": "AIOps (AI for IT Operations)",
+    "definition": "The application of artificial intelligence and machine learning to automate and enhance IT and security operations, including alert triage, anomaly detection and incident response.",
+    "refs": [
+      "1.1",
+      "4.3"
+    ],
+    "page": 6,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-044",
+    "term": "Algorithmic Liability",
+    "definition": "Legal accountability for harm caused by automated decision systems, including AI and ML models, encompassing bias discrimination, product liability and duty of care considerations.",
+    "refs": [
+      "2.1",
+      "2.2"
+    ],
+    "page": 30,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-045",
+    "term": "American Association for Laboratory Accreditation (A2LA)",
+    "definition": "A nonprofit accreditation body that assesses conformity assessment organizations. Under FedRAMP, it accredits third party assessment organizations (3PAOs) against ISO/IEC 17020 so their cloud security assessments can be trusted.",
+    "refs": [
+      "3.7",
+      "3.1"
+    ],
+    "page": 71,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-046",
+    "term": "API key",
+    "definition": "A secret token that identifies and authenticates a calling application to an API. Keys embedded in code, prompts or client applications are a frequent cause of AI service abuse.",
+    "refs": [
+      "1.5",
+      "1.6"
+    ],
+    "page": 19,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-047",
+    "term": "Approximate nearest neighbor (ANN) search",
+    "definition": "Search methods that find vectors close to a query vector quickly by accepting a small loss of accuracy; the basis of vector databases. ANN can also abbreviate artificial neural network.",
+    "refs": [
+      "1.1",
+      "1.2"
+    ],
+    "page": 6,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-048",
+    "term": "Area Under the Curve (AUC)",
+    "definition": "A machine learning performance metric, usually the area under the ROC curve, that measures how well a classifier separates positive and negative cases. An aggregate AUC can hide poor performance or bias affecting specific subgroups.",
+    "refs": [
+      "3.5",
+      "1.1"
+    ],
+    "page": 66,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-049",
+    "term": "Artificial general intelligence",
+    "definition": "Hypothetical AI that matches or exceeds human cognitive ability across virtually any intellectual task, able to transfer learning between domains without task-specific training.",
+    "refs": [
+      "2.4",
+      "1.1"
+    ],
+    "page": 41,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-050",
+    "term": "Artificial intelligence for IT operations (AIOps)",
+    "definition": "The use of machine learning and analytics on operational data such as logs, metrics and events to detect anomalies, correlate incidents and automate IT operations tasks.",
+    "refs": [
+      "1.1",
+      "3.5"
+    ],
+    "page": 6,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-051",
+    "term": "Artificial intelligence model",
+    "definition": "A component of an information system that implements AI technology and uses computational, statistical or machine-learning techniques to produce outputs from a given set of inputs.",
+    "refs": [
+      "1.1",
+      "1.2"
+    ],
+    "page": 6,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-052",
+    "term": "Artificial narrow intelligence",
+    "definition": "AI designed and trained to perform a specific task or narrow set of tasks, such as image recognition or language translation, without general reasoning ability beyond that scope.",
+    "refs": [
+      "1.2",
+      "6.1"
+    ],
+    "page": 9,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-053",
+    "term": "Attention mechanism",
+    "definition": "Neural network component that assigns weights to different parts of an input sequence according to their relevance to each element being processed, allowing the model to focus on important context.",
+    "refs": [
+      "1.1",
+      "5.4"
+    ],
+    "page": 6,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-054",
+    "term": "Automated machine learning (AutoML)",
+    "definition": "Tools that automate model selection, feature engineering and hyperparameter tuning so that models can be built with less manual effort.",
+    "refs": [
+      "4.3",
+      "5.1"
+    ],
+    "page": 81,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-055",
+    "term": "Bias",
+    "definition": "Systematic error that causes an AI system to produce skewed or unfair outcomes; in modeling, also the error from overly simple assumptions or the intercept term added to a neuron's weighted input.",
+    "refs": [
+      "2.6",
+      "2.2"
+    ],
+    "page": 47,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-056",
+    "term": "Bias-variance trade-off",
+    "definition": "Tension in model design between bias from overly simple assumptions that causes underfitting and variance from excessive sensitivity to training data that causes overfitting; optimal models balance both to minimize total error.",
+    "refs": [
+      "4.1",
+      "4.6"
+    ],
+    "page": 76,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-057",
+    "term": "Bidirectional encoder representations from transformers (BERT)",
+    "definition": "A deep learning model used for natural language processing tasks.",
+    "refs": [
+      "1.2",
+      "1.1"
+    ],
+    "page": 9,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-058",
+    "term": "Bots",
+    "definition": "An emerging and special class of mobile code. These employ limited machine learning capabilities to assist with user requests for help or assistance, automation of or assistance with workflows, data input quality validation and other similar tasks.",
+    "refs": [
+      "4.3",
+      "1.5"
+    ],
+    "page": 81,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-059",
+    "term": "Change Control and Configuration Management (CCC)",
+    "definition": "A control domain in the Cloud Security Alliance Cloud Controls Matrix and AI Controls Matrix. CCC controls cover change approval, baseline configurations, detection of unauthorized changes and baseline deviation.",
+    "refs": [
+      "4.2",
+      "3.1"
+    ],
+    "page": 79,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-060",
+    "term": "Cheon-Kim-Kim-Song (CKKS)",
+    "definition": "A homomorphic encryption scheme published in 2017 that supports approximate arithmetic on encrypted real or complex numbers. It trades small precision errors for efficiency, making it practical for privacy-preserving machine learning and statistical analysis.",
+    "refs": [
+      "3.5",
+      "1.1"
+    ],
+    "page": 66,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-061",
+    "term": "Clean-label poisoning attack",
+    "definition": "A data poisoning attack that inserts correctly labeled but subtly crafted training examples, making the poison hard to detect by label review while still causing targeted misbehavior.",
+    "refs": [
+      "3.3",
+      "1.5"
+    ],
+    "page": 60,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-062",
+    "term": "Cloud control matrix (CCM)",
+    "definition": "Framework maintained by Cloud Security Alliance identifying security controls applicable to cloud environments, with extensions (AICM) addressing artificial intelligence risks.",
+    "refs": [
+      "1.1",
+      "1.6"
+    ],
+    "page": 6,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-063",
+    "term": "Compute Unified Device Architecture (CUDA)",
+    "definition": "NVIDIA's parallel computing platform and programming interface for running general workloads on GPUs. Its drivers and libraries are part of the attack surface for AI and container workloads and need patching and isolation.",
+    "refs": [
+      "1.2",
+      "4.2"
+    ],
+    "page": 9,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-064",
+    "term": "Conditional Tabular Generative Adversarial Network (CTGAN)",
+    "definition": "A generative model that produces synthetic tabular data reproducing the statistical patterns of a real dataset. Paired with differential privacy, it can supply training or test data while reducing exposure of real records.",
+    "refs": [
+      "1.5",
+      "3.3"
+    ],
+    "page": 19,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-065",
+    "term": "Confabulation",
+    "definition": "The term NIST AI 600-1 uses for generative AI producing confident but false or fabricated content; commonly called hallucination.",
+    "refs": [
+      "4.3",
+      "3.6"
+    ],
+    "page": 81,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-066",
+    "term": "Convolutional neural network (CNN)",
+    "definition": "Deep learning architecture using convolutional layers to automatically extract hierarchical features from input data, commonly applied to image recognition and pattern detection tasks.",
+    "refs": [
+      "1.1",
+      "4.1"
+    ],
+    "page": 6,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-067",
+    "term": "Cross-Industry Standard Process for Data Mining (CRISP-DM)",
+    "definition": "A six-phase process model for data mining and machine learning projects: business understanding, data understanding, data preparation, modeling, evaluation and deployment.",
+    "refs": [
+      "4.3",
+      "3.5"
+    ],
+    "page": 81,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-068",
+    "term": "Data",
+    "definition": "Facts, measurements, observations or records in raw or processed form that AI systems ingest for training, validation, testing and inference; their quality directly determines model reliability.",
+    "refs": [
+      "4.3",
+      "1.1"
+    ],
+    "page": 81,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-069",
+    "term": "Data operations (DataOps)",
+    "definition": "A set of practices that applies automation, version control and continuous delivery to data pipelines so that data for analytics and AI arrives faster with consistent quality.",
+    "refs": [
+      "4.3",
+      "5.4"
+    ],
+    "page": 81,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-070",
+    "term": "Data Provenance",
+    "definition": "Documentation of the origin, custody and transformation history of data assets, essential for AI training data integrity and regulatory compliance.",
+    "refs": [
+      "3.1",
+      "1.4"
+    ],
+    "page": 54,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-071",
+    "term": "Data Security and Privacy Lifecycle Management (DSP)",
+    "definition": "A control domain in the Cloud Security Alliance Cloud Controls Matrix and AI Controls Matrix. DSP controls cover data classification, inventory, ownership, retention, privacy and protection of data throughout its lifecycle.",
+    "refs": [
+      "3.1",
+      "3.4"
+    ],
+    "page": 54,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-072",
+    "term": "Data Security Posture Management (DSPM)",
+    "definition": "A category of tools that discover and classify sensitive data across cloud environments and assess its exposure, access and protection. It complements CSPM by focusing on where data lives and who can reach it.",
+    "refs": [
+      "3.4",
+      "2.4"
+    ],
+    "page": 63,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-073",
+    "term": "Data Version Control (DVC)",
+    "definition": "An open-source tool that extends Git to version datasets, models and machine learning pipelines. It supports data lineage and reproducibility, helping teams trace which training data produced a model and detect tampering.",
+    "refs": [
+      "1.5",
+      "4.3"
+    ],
+    "page": 19,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-074",
+    "term": "Deep learning",
+    "definition": "Subset of machine learning that uses neural networks with many hidden layers to learn hierarchical representations directly from large volumes of data such as images, audio and text.",
+    "refs": [
+      "1.1",
+      "4.3"
+    ],
+    "page": 6,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-075",
+    "term": "Deep model",
+    "definition": "Neural network containing multiple hidden layers, allowing it to learn complex, nonlinear relationships that shallow models with few layers cannot capture.",
+    "refs": [
+      "1.1",
+      "1.5"
+    ],
+    "page": 6,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-076",
+    "term": "Deep Q-network (DQN)",
+    "definition": "A reinforcement learning method that uses a deep neural network to estimate the value of each action in each state.",
+    "refs": [
+      "1.1",
+      "1.5"
+    ],
+    "page": 6,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-077",
+    "term": "Do Anything Now (DAN)",
+    "definition": "A well-known jailbreak prompt that tells a large language model to adopt an unrestricted persona that ignores its safety policies. It is a common example of persona hijacking that prompt injection defenses must detect.",
+    "refs": [
+      "1.6",
+      "1.2"
+    ],
+    "page": 22,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-078",
+    "term": "Fair Housing Act (FHA)",
+    "definition": "The US law that prohibits discrimination in housing and housing-related lending based on protected characteristics. AI and automated decision systems used in lending or tenant screening must be tested for bias to comply with it.",
+    "refs": [
+      "2.2",
+      "1.6"
+    ],
+    "page": 35,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-079",
+    "term": "Fast Gradient Sign Method (FGSM)",
+    "definition": "A white-box adversarial attack that perturbs inputs in the direction of the loss gradient to cause misclassification. It is a standard baseline for testing machine learning model robustness.",
+    "refs": [
+      "6.4",
+      "1.5"
+    ],
+    "page": 130,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-080",
+    "term": "Feature store",
+    "definition": "Centralized repository for storing, managing and serving curated machine learning features consistently for both training and inference, supporting reuse, lineage and governance.",
+    "refs": [
+      "1.1",
+      "3.5"
+    ],
+    "page": 6,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-081",
+    "term": "Generative artificial intelligence",
+    "definition": "The class of AI models that emulate the structure and characteristics of input data in order to generate derived synthetic content. This can include images, videos, audio, text and other digital content.",
+    "refs": [
+      "1.2",
+      "1.1"
+    ],
+    "page": 9,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-082",
+    "term": "Generative Pre-trained Transformer (GPT)",
+    "definition": "A family of large language models built on the transformer architecture and pretrained on large text corpora, best known through OpenAI products. Applications built on them face risks such as prompt injection, data leakage and insecure output handling.",
+    "refs": [
+      "1.2",
+      "1.6"
+    ],
+    "page": 9,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-083",
+    "term": "Govern, Map, Measure, Manage",
+    "definition": "Four core functions of the NIST AI RMF: establishing risk culture and accountability, establishing context and identifying risks, analyzing and tracking risks, then prioritizing and responding to risks.",
+    "refs": [
+      "2.1",
+      "2.4"
+    ],
+    "page": 30,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-084",
+    "term": "Gradient leakage",
+    "definition": "The recovery of private training data from the gradients a model shares during training, a risk in federated learning that defenses such as secure aggregation and differential privacy address.",
+    "refs": [
+      "4.3",
+      "2.4"
+    ],
+    "page": 81,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-085",
+    "term": "Guardrails",
+    "definition": "Technical and policy controls that constrain an AI system's inputs, outputs and actions to keep behavior within safe, ethical and authorized limits.",
+    "refs": [
+      "1.6",
+      "4.4"
+    ],
+    "page": 22,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-086",
+    "term": "High-bandwidth memory (HBM)",
+    "definition": "Stacked memory packaged close to a processor that offers very high bandwidth; used in graphics processing units and AI accelerators to feed large models during training and inference.",
+    "refs": [
+      "1.6",
+      "4.2"
+    ],
+    "page": 22,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-087",
+    "term": "Human bias",
+    "definition": "Systematic errors in human thinking and judgment, such as confirmation or anchoring bias, that influence how people design, build, deploy and interpret AI systems (NIST SP 1270).",
+    "refs": [
+      "2.2",
+      "4.1"
+    ],
+    "page": 35,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-088",
+    "term": "Human in command (HIC)",
+    "definition": "An oversight approach in which humans retain overall control of an AI system, including the ability to decide when and how to use it and to override or stop it.",
+    "refs": [
+      "2.6",
+      "1.6"
+    ],
+    "page": 47,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-089",
+    "term": "Human on the loop",
+    "definition": "Oversight model in which an AI system acts autonomously while a human monitors its operation and can intervene or override decisions when necessary.",
+    "refs": [
+      "2.6",
+      "4.3"
+    ],
+    "page": 47,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-090",
+    "term": "Human oversight",
+    "definition": "Measures that let people monitor, understand, intervene in and stop an AI system; required for high-risk systems under Article 14 of the EU AI Act.",
+    "refs": [
+      "2.6",
+      "1.1"
+    ],
+    "page": 47,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-091",
+    "term": "Identity Security Posture Management (ISPM)",
+    "definition": "A category of tools that continuously discover identities, accounts and entitlements across systems and flag risky configurations. ISPM surfaces unmanaged and nonhuman identities that traditional access reviews miss.",
+    "refs": [
+      "4.7",
+      "3.4"
+    ],
+    "page": 93,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-092",
+    "term": "In-context learning",
+    "definition": "A language model's ability to perform a task from instructions or examples supplied in the prompt, without any change to its weights.",
+    "refs": [
+      "1.6",
+      "1.5"
+    ],
+    "page": 22,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-093",
+    "term": "Insecure output handling",
+    "definition": "OWASP LLM risk in which model outputs are passed to downstream systems without validation or sanitization, enabling attacks such as cross-site scripting, code execution or privilege escalation.",
+    "refs": [
+      "1.5",
+      "1.6"
+    ],
+    "page": 19,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-094",
+    "term": "Kolmogorov-Smirnov (KS) test",
+    "definition": "A nonparametric statistical test that compares two distributions by measuring the maximum difference between their cumulative distribution functions. In machine learning security it detects data drift between training and production data that may signal poisoning or degraded models.",
+    "refs": [
+      "1.5",
+      "5.1"
+    ],
+    "page": 19,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-095",
+    "term": "Large language model operations (LLMOps)",
+    "definition": "The practices and tooling for deploying, monitoring, evaluating and updating large language model applications in production, including prompt management, retrieval pipelines, guardrails and cost control.",
+    "refs": [
+      "4.3",
+      "1.6"
+    ],
+    "page": 81,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-096",
+    "term": "Machine learning as a service (MLaaS)",
+    "definition": "Cloud platforms that provide managed tools and infrastructure for training, deploying and serving machine learning models.",
+    "refs": [
+      "4.2",
+      "1.1"
+    ],
+    "page": 79,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-097",
+    "term": "Machine learning bill of materials (ML-BOM)",
+    "definition": "A bill of materials for machine learning components, such as models, datasets and their dependencies, supported as a component type by the CycloneDX standard.",
+    "refs": [
+      "1.1",
+      "1.5"
+    ],
+    "page": 6,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-098",
+    "term": "Machine learning security operations (MLSecOps)",
+    "definition": "The integration of security practices into machine learning operations: securing data pipelines, model artifacts, training infrastructure and deployment, and monitoring models for attack and misuse.",
+    "refs": [
+      "5.1",
+      "4.3"
+    ],
+    "page": 98,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-099",
+    "term": "MDS (Model Development Security)",
+    "definition": "AICM v1.1 domain covering 13 AI-specific security controls for the model development lifecycle, including training pipeline security, model integrity and adversarial robustness.",
+    "refs": [
+      "4.3",
+      "6.2"
+    ],
+    "page": 81,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-100",
+    "term": "Membership Inference Attack",
+    "definition": "An attack determining whether a specific data record was used to train a machine learning model by analyzing model outputs.",
+    "refs": [
+      "1.5",
+      "1.1"
+    ],
+    "page": 19,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-101",
+    "term": "ML Supply Chain Attack",
+    "definition": "An attack targeting the machine learning development pipeline including training data, model repositories, ML libraries or pre-trained models used by downstream developers.",
+    "refs": [
+      "1.2",
+      "1.5"
+    ],
+    "page": 9,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-102",
+    "term": "MLSecOps",
+    "definition": "The integration of security practices into the machine learning development and operations lifecycle, including security gates, model validation and continuous monitoring of ML pipelines.",
+    "refs": [
+      "5.1",
+      "3.5"
+    ],
+    "page": 98,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-103",
+    "term": "Model AI Governance Framework (Singapore)",
+    "definition": "Guidance from Singapore's Infocomm Media Development Authority and Personal Data Protection Commission on deploying AI responsibly, covering internal governance, human involvement, operations management and stakeholder communication; extended with a framework for generative AI.",
+    "refs": [
+      "4.3",
+      "2.6"
+    ],
+    "page": 81,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-104",
+    "term": "Model Development Security (MDS)",
+    "definition": "AICM v1.1 domain covering 13 controls for AI model development lifecycle security, including training pipeline security, model integrity verification, adversarial robustness and secure model distribution.",
+    "refs": [
+      "4.3",
+      "1.6"
+    ],
+    "page": 81,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-105",
+    "term": "Model Drift",
+    "definition": "The degradation of a machine learning model's predictive accuracy or reliability over time, caused by changes in the statistical properties of input data relative to training data.",
+    "refs": [
+      "3.5",
+      "1.1"
+    ],
+    "page": 66,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-106",
+    "term": "Model Inversion Attack",
+    "definition": "An attack that exploits access to a machine learning model to reconstruct sensitive information from its training data by analyzing model outputs.",
+    "refs": [
+      "1.5",
+      "2.4"
+    ],
+    "page": 19,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-107",
+    "term": "Model operations (ModelOps)",
+    "definition": "The governance and lifecycle management of analytical and AI models in production across an organization, covering deployment, monitoring, validation, version control and retirement.",
+    "refs": [
+      "4.3",
+      "3.5"
+    ],
+    "page": 81,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-108",
+    "term": "Model Poisoning",
+    "definition": "An AI attack where malicious data is injected into a machine learning model's training set, corrupting its behavior or introducing hidden vulnerabilities.",
+    "refs": [
+      "1.5",
+      "3.3"
+    ],
+    "page": 19,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-109",
+    "term": "Model weight",
+    "definition": "A numerical parameter within an AI model that helps determine the model’s outputs in response to i nputs.",
+    "refs": [
+      "3.3",
+      "1.5"
+    ],
+    "page": 60,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-110",
+    "term": "Model weights",
+    "definition": "The learned numeric parameters that define a trained model's behavior; often the most valuable asset in an AI system and a primary target of theft.",
+    "refs": [
+      "3.3",
+      "1.5"
+    ],
+    "page": 60,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-111",
+    "term": "Named Entity Recognition (NER)",
+    "definition": "A natural language processing technique that identifies names, places, identifiers and other entities in text. Security teams apply it to detect and redact personal or health information in training data and model outputs.",
+    "refs": [
+      "1.2",
+      "1.6"
+    ],
+    "page": 9,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-112",
+    "term": "Natural language processing (NLP)",
+    "definition": "The branch of AI focused on enabling computers to understand and process human languages, to get smarter and more useful over time.",
+    "refs": [
+      "1.2",
+      "2.6"
+    ],
+    "page": 9,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-113",
+    "term": "Neural network",
+    "definition": "Computational model inspired by the brain, composed of interconnected layers of artificial neurons whose weighted connections are adjusted during training to recognize patterns in data.",
+    "refs": [
+      "1.1",
+      "2.4"
+    ],
+    "page": 6,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-114",
+    "term": "Neural processing unit (NPU)",
+    "definition": "A processor designed to accelerate neural network operations, common in phones, laptops and edge devices for on-device AI inference.",
+    "refs": [
+      "1.1",
+      "1.2"
+    ],
+    "page": 6,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-115",
+    "term": "OECD AI Principles",
+    "definition": "Intergovernmental standard adopted by the OECD in 2019 and updated in 2024 promoting innovative, trustworthy AI that respects human rights and democratic values, with five values-based principles and five policy recommendations.",
+    "refs": [
+      "2.1",
+      "3.2"
+    ],
+    "page": 30,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-116",
+    "term": "Open Neural Network Exchange (ONNX)",
+    "definition": "An open format for representing machine learning models so they can move between frameworks and runtimes. Security teams should verify the integrity and provenance of ONNX model files because tampered models create AI supply chain risk.",
+    "refs": [
+      "3.7",
+      "4.3"
+    ],
+    "page": 71,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-117",
+    "term": "OWASP Top 10 for LLMs",
+    "definition": "A framework identifying the ten most critical security vulnerabilities in large language model applications, including prompt injection, insecure output handling and training data poisoning.",
+    "refs": [
+      "1.5",
+      "1.6"
+    ],
+    "page": 19,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-118",
+    "term": "Parameter-efficient fine-tuning (PEFT)",
+    "definition": "A family of techniques, such as low-rank adaptation, adapters and prompt tuning, that adapt a pretrained model by training only a small number of added or selected parameters instead of all of its weights.",
+    "refs": [
+      "1.2",
+      "1.6"
+    ],
+    "page": 9,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-119",
+    "term": "Perceptron",
+    "definition": "Simplest form of artificial neuron and earliest neural network model, which applies a threshold to a weighted sum of inputs to perform binary linear classification.",
+    "refs": [
+      "1.1",
+      "1.3"
+    ],
+    "page": 6,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-120",
+    "term": "Population Stability Index (PSI)",
+    "definition": "A metric that compares the distribution of a variable between a baseline sample and a current sample. In machine learning security and assurance, PSI detects data drift that can degrade model accuracy or signal tampering.",
+    "refs": [
+      "1.5",
+      "3.5"
+    ],
+    "page": 19,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-121",
+    "term": "Principal component analysis (PCA)",
+    "definition": "Mathematical technique extracting principal components from facial image data; used in eigenface facial recognition systems before modern deep learning approaches.",
+    "refs": [
+      "1.1",
+      "1.2"
+    ],
+    "page": 6,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-122",
+    "term": "Projected Gradient Descent (PGD)",
+    "definition": "An iterative white-box adversarial attack that repeatedly perturbs an input along the loss gradient while keeping changes within a set bound. It is a standard strong benchmark for measuring machine learning model robustness.",
+    "refs": [
+      "1.5",
+      "1.3"
+    ],
+    "page": 19,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-123",
+    "term": "Prompt engineering",
+    "definition": "Practice of designing and refining inputs to a generative AI model, including instructions, context and examples, to elicit accurate, relevant and safe outputs.",
+    "refs": [
+      "1.2",
+      "1.6"
+    ],
+    "page": 9,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-124",
+    "term": "Protected attribute",
+    "definition": "Personal characteristic, such as race, sex, religion, age or disability, on which discrimination is prohibited by law; AI fairness assessments must evaluate outcomes across these groups.",
+    "refs": [
+      "2.2",
+      "1.3"
+    ],
+    "page": 35,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-125",
+    "term": "Reinforcement learning from human feedback",
+    "definition": "Technique for aligning language models in which humans rank model outputs, a reward model is trained on those rankings and the language model is then optimized with reinforcement learning against that reward.",
+    "refs": [
+      "1.6",
+      "1.2"
+    ],
+    "page": 22,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-126",
+    "term": "Responsible AI",
+    "definition": "Approach to designing, developing and deploying AI that embeds ethical principles such as fairness, transparency, accountability, privacy and safety into governance and practice throughout the AI life cycle.",
+    "refs": [
+      "2.2",
+      "1.6"
+    ],
+    "page": 35,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-127",
+    "term": "Secure AI Framework (SAIF)",
+    "definition": "A Google framework announced in 2023 that sets out six principles for securing AI systems. It addresses risks such as data poisoning, model theft and adversarial inputs while extending existing security controls to AI.",
+    "refs": [
+      "1.5",
+      "3.3"
+    ],
+    "page": 19,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-128",
+    "term": "Sensitive information disclosure",
+    "definition": "OWASP's 2025 LLM risk (LLM02) in which a model or application reveals personal data, credentials, proprietary information or training data in its outputs.",
+    "refs": [
+      "2.4",
+      "1.5"
+    ],
+    "page": 41,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-129",
+    "term": "Shared Security Responsibility Model (SSRM)",
+    "definition": "The Cloud Security Alliance model that assigns ownership of each control among cloud or AI service providers and customers. It helps determine who must implement and remediate a given control.",
+    "refs": [
+      "3.1",
+      "4.2"
+    ],
+    "page": 54,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-130",
+    "term": "Spiking neural network (SNN)",
+    "definition": "A neural network that models neurons firing discrete spikes over time, closer to biological neurons and suited to energy-efficient neuromorphic hardware.",
+    "refs": [
+      "1.1",
+      "4.6"
+    ],
+    "page": 6,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-131",
+    "term": "Supply Chain Management, Transparency and Accountability (STA)",
+    "definition": "A control domain in the Cloud Security Alliance Cloud Controls Matrix and AI Controls Matrix. STA controls address supply chain risk, shared responsibility, supplier assessment and the provenance of components an organization depends on.",
+    "refs": [
+      "3.1",
+      "2.5"
+    ],
+    "page": 54,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-132",
+    "term": "Systemic bias",
+    "definition": "Bias arising from the procedures and practices of institutions that advantage some social groups and disadvantage others, embedded in data and AI systems even without conscious intent (NIST SP 1270).",
+    "refs": [
+      "2.2",
+      "3.5"
+    ],
+    "page": 35,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-133",
+    "term": "Tensor Processing Unit (TPU)",
+    "definition": "A Google-designed hardware accelerator optimized for machine learning workloads. TPUs are valuable, scarce resources, so their availability, physical protection and tenant isolation matter when planning AI services and their continuity.",
+    "refs": [
+      "4.2",
+      "1.1"
+    ],
+    "page": 79,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-134",
+    "term": "TensorFlow",
+    "definition": "Open-source machine learning framework developed by Google for building, training and deploying models, particularly deep neural networks, at scale.",
+    "refs": [
+      "1.1",
+      "1.5"
+    ],
+    "page": 6,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-135",
+    "term": "Test, Evaluation, Verification and Validation (TEVV)",
+    "definition": "The set of activities used to assess whether an AI system performs as intended, safely and reliably across its lifecycle. In the NIST AI Risk Management Framework, TEVV is carried out mainly within the MEASURE function.",
+    "refs": [
+      "3.7",
+      "4.3"
+    ],
+    "page": 71,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-136",
+    "term": "Threat and Vulnerability Management (TVM)",
+    "definition": "A control domain in the Cloud Security Alliance Cloud Controls Matrix and AI Controls Matrix (AICM). It covers threat analysis, vulnerability identification, prioritization and remediation across cloud and AI systems.",
+    "refs": [
+      "5.4",
+      "4.1"
+    ],
+    "page": 105,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-137",
+    "term": "Training Data Poisoning",
+    "definition": "An adversarial attack in which malicious data is injected into a machine learning model's training dataset to corrupt its behavior or introduce hidden backdoors.",
+    "refs": [
+      "1.5",
+      "3.3"
+    ],
+    "page": 19,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-138",
+    "term": "Trustworthy AI",
+    "definition": "AI that is valid and reliable, safe, secure and resilient, accountable and transparent, explainable and interpretable, privacy enhanced and fair with harmful bias managed, as characterized by the NIST AI RMF.",
+    "refs": [
+      "2.2",
+      "1.6"
+    ],
+    "page": 35,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-139",
+    "term": "Vector",
+    "definition": "Ordered array of numbers representing a point or direction in a multidimensional space; in machine learning, used to represent features, embeddings and model parameters.",
+    "refs": [
+      "1.2",
+      "3.1"
+    ],
+    "page": 9,
+    "reference": "ISC2 AISC 2026 Glossary"
+  },
+  {
+    "id": "G-140",
+    "term": "Vector database",
+    "definition": "Database designed to store, index and query high-dimensional embedding vectors by similarity, commonly used to retrieve relevant content for retrieval-augmented generation.",
+    "refs": [
+      "1.2",
+      "3.1"
+    ],
+    "page": 9,
+    "reference": "ISC2 AISC 2026 Glossary"
+  }
+]

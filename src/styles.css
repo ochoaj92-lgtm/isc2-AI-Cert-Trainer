@@ -1504,3 +1504,36 @@ select {
     transition: none !important;
   }
 }
+.diff-badge {
+  display: inline-block;
+  font: 600 11px var(--mono);
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #142538;
+  border: 1px solid #28405a;
+  color: #9ec3e6;
+}
+.wrong-reasons {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #0d1826;
+  border: 1px solid #203246;
+  font-size: 14px;
+}
+.wrong-reasons ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wrong-reasons li {
+  color: #aebfd3;
+  line-height: 1.5;
+}
+.wrong-reasons li.picked-wrong {
+  color: #ffd0d9;
+}

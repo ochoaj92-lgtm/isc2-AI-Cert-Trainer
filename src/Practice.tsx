@@ -15,7 +15,7 @@ import {
   Timer,
   Trophy,
 } from 'lucide-react'
-import { domains, questions, sections, chapter } from './catalog'
+import { cards, domains, questions, sections, chapter } from './catalog'
 import { finish, makeRun, modeName, percentage, band, type Run } from './engine'
 import { Back, Title, Source, Options, Guess, go, accent, useStore } from './ui'
 import { FinalBanner } from './Learn'
@@ -57,7 +57,7 @@ export function Practice() {
         <a className="panel pad game" href="#flash">
           <Layers3 className="mint" />
           <h3>Flashcard arena</h3>
-          <p>299 cards · Spaced review</p>
+          <p>{cards.length} cards · Spaced review</p>
           <strong>
             {s.deck ? 'Resume deck' : 'Choose a deck'} <ArrowRight />
           </strong>
@@ -81,13 +81,18 @@ export function Practice() {
       </div>
       <h2 className="subtitle">Practice exams</h2>
       <div className="panel divided">
-        {[1, 2].map((i) => (
+        {[
+          [1, 'Recall and scenarios'],
+          [2, 'Advanced judgment'],
+          [3, 'AISC standard scenarios · Moderate'],
+          [4, 'AISC architecture & SecOps · Challenging'],
+        ].map(([i, desc]) => (
           <a key={i} href={'#run/exam' + i} className="row line">
             <FileCheck2 className="mint" />
             <div>
               <b>Practice exam {i}</b>
               <p>
-                {i === 1 ? 'Recall and scenarios' : 'Advanced judgment'} · 160 questions · 3 hours
+                {desc} · 160 questions · 3 hours
               </p>
             </div>
             <span className="ml-auto quiet">
@@ -195,7 +200,11 @@ export function Challenge({ mode }: { mode: string }) {
                 <p>
                   {mode === 'exam1'
                     ? 'Start with recall and short scenarios.'
-                    : 'Apply judgment to more complex scenarios.'}{' '}
+                    : mode === 'exam2'
+                      ? 'Apply judgment to more complex scenarios.'
+                      : mode === 'exam3'
+                        ? 'Apply ISC2 AISC 2026 standards across core and moderate scenarios.'
+                        : 'Tackle challenging AISC architecture, governance, and SecOps scenarios.'}{' '}
                   Work independently, without notes. Answer every question to earn 250 points on
                   your first complete attempt.
                 </p>
@@ -477,9 +486,26 @@ export function Report({ run: r }: { run: Run }) {
             <div className="my-4">
               <Options q={q} value={r.choices[id]} reveal />
             </div>
+            <div className="between wraprow mb-2">
+              {q.difficulty && <span className="diff-badge">{q.difficulty}</span>}
+            </div>
             <p>{q.reason}</p>
-            <div className="row mt-4">
-              <Source source={q.source} page={q.page} />
+            {q.wrongReasons?.some(Boolean) && (
+              <div className="wrong-reasons">
+                <b>Why other options fail</b>
+                <ul>
+                  {q.wrongReasons.map((wr, oi) =>
+                    wr ? (
+                      <li key={oi} className={r.choices[id] === oi ? 'picked-wrong' : undefined}>
+                        <span className="mono">{String.fromCharCode(65 + oi)}.</span> {wr}
+                      </li>
+                    ) : null,
+                  )}
+                </ul>
+              </div>
+            )}
+            <div className="row wraprow mt-4">
+              <Source source={q.source} page={q.page} reference={q.reference} />
               <a href={'#quest/' + q.ref} className="link">
                 Quest {q.ref}
               </a>

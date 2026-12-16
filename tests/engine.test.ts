@@ -72,19 +72,33 @@ describe('Two-PDF course inventory', () => {
     expect(pdf('book', 101)).toContain('ISC2_AI_Cert_Unofficial_Book.pdf#page=101')
   })
 
-  it('keeps all 299 stable flashcard IDs and valid section links', () => {
-    expect(cards.map((c) => c.id)).toEqual(Array.from({ length: 299 }, (_, i) => 'F-' + pad(i + 1)))
-    expect(new Set(cards.flatMap((c) => c.refs))).toEqual(new Set(refs))
+  it('keeps all 299 stable PDF flashcard IDs plus curated AISC cards with valid section links', () => {
+    const pdfCards = cards.slice(0, 299)
+    const aiscCards = cards.slice(299)
+    expect(pdfCards.map((c) => c.id)).toEqual(Array.from({ length: 299 }, (_, i) => 'F-' + pad(i + 1)))
+    expect(new Set(pdfCards.flatMap((c) => c.refs))).toEqual(new Set(refs))
     expect(
-      cards.every(
+      pdfCards.every(
         (c) =>
           c.refs.length && c.term.trim() && c.definition.trim() && c.page >= 142 && c.page <= 155,
       ),
     ).toBe(true)
+    expect(aiscCards.length).toBeGreaterThanOrEqual(100)
+    expect(
+      aiscCards.every(
+        (c) =>
+          c.id.startsWith('G-') &&
+          c.refs.length > 0 &&
+          c.refs.every((r) => sections[r]) &&
+          c.term.trim() &&
+          c.definition.trim() &&
+          !!c.reference,
+      ),
+    ).toBe(true)
   })
 
-  it('uses only one copy of each exam with the guide’s domain and key distributions', () => {
-    expect(tests).toHaveLength(2)
+  it('uses four balanced 160-question exams with the blueprint domain and key distributions', () => {
+    expect(tests).toHaveLength(4)
     tests.forEach((ids, i) => {
       expect(ids).toEqual(Array.from({ length: 160 }, (_, n) => `E${i + 1}-Q${pad(n + 1)}`))
       expect(chapterCounts(ids)).toEqual([16, 27, 30, 29, 31, 27])
@@ -92,23 +106,38 @@ describe('Two-PDF course inventory', () => {
       expect(
         [0, 1, 2, 3].map((a) => ids.filter((id) => questions[id].answer === a).length),
       ).toEqual([40, 40, 40, 40])
-      expect(
-        ids.every(
-          (id) => questions[id].page >= (i ? 257 : 188) && questions[id].page <= (i ? 297 : 228),
-        ),
-      ).toBe(true)
+      if (i < 2) {
+        expect(
+          ids.every(
+            (id) => questions[id].page >= (i ? 257 : 188) && questions[id].page <= (i ? 297 : 228),
+          ),
+        ).toBe(true)
+      } else {
+        expect(
+          ids.every((id) => {
+            const q = questions[id]
+            return q.source === 'aisc' && !!q.reference && q.wrongReasons?.filter(Boolean).length === 3
+          }),
+        ).toBe(true)
+      }
     })
   })
 
   it('has distinct boss prompts and valid choices, explanations and source metadata', () => {
     expect(new Set(bossBank.map((q) => q.prompt)).size).toBe(bossBank.length)
-    expect(Object.keys(questions)).toHaveLength(bossBank.length + 41 * 2 + 320)
+    expect(Object.keys(questions)).toHaveLength(bossBank.length + 41 * 2 + 640)
     for (const [id, q] of Object.entries(questions)) {
       expect(sections[q.ref], id).toBeDefined()
-      expect(q.source, id).toBe(id.startsWith('Q-') ? 'slides' : 'book')
-      expect(q.options.length, id).toBeGreaterThanOrEqual(/^(Q-|E)/.test(id) ? 4 : 3)
+      const isAisc =
+        /^E[34]-/.test(id) || (id.startsWith('B-') && Number(id.split('-')[2]) >= 5)
+      expect(q.source, id).toBe(id.startsWith('Q-') ? 'slides' : isAisc ? 'aisc' : 'book')
+      expect(q.options.length, id).toBeGreaterThanOrEqual(/^(Q-|E)/.test(id) || isAisc ? 4 : 3)
       expect(new Set(q.options).size, id).toBe(q.options.length)
       expect(q.options[q.answer], id).toBeTruthy()
+      if (isAisc) {
+        expect(q.reference, id).toBeTruthy()
+        expect(q.wrongReasons?.filter(Boolean), id).toHaveLength(3)
+      }
       expect(
         [q.prompt, q.reason, ...q.options].every((v) => v.trim()),
         id,

@@ -10,11 +10,13 @@ function bank<T>(name: string): T[] {
 const topics = [1, 2, 3, 4, 5, 6].flatMap((n) => bank<Section>('d' + n))
 const checks = bank<Question>('checks')
 const exam = bank<Question>('exams').slice(0, 160)
-const prompts = new Map(
-  topics.flatMap((t) =>
+const aiscBoss = bank<Question>('aisc_boss')
+const prompts = new Map([
+  ...topics.flatMap((t) =>
     t.boss.map((q, i) => [q.prompt, { ...q, ref: t.ref, core: i === 0 }] as const),
   ),
-)
+  ...aiscBoss.map((q) => [q.prompt, { ...q, core: false }] as const),
+])
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 const options = (page: Page) => page.locator('main .option')

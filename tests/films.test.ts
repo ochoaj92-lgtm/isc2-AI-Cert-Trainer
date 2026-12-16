@@ -1,8 +1,14 @@
 import {describe,it,expect} from 'vitest'
 import {createHash} from 'node:crypto'
 import {statSync} from 'node:fs'
-import {topics,questions} from '../src/catalog'
-import {scripts,materials,tracks,frameAt} from '../src/films/story'
+import {topics,questions,cards} from '../src/catalog'
+import {scripts,materials,tracks,frameAt,type AiscTopic} from '../src/films/story'
+import a1 from '../src/data/briefings/a1.json'
+import a2 from '../src/data/briefings/a2.json'
+import a3 from '../src/data/briefings/a3.json'
+import a4 from '../src/data/briefings/a4.json'
+import a5 from '../src/data/briefings/a5.json'
+import a6 from '../src/data/briefings/a6.json'
 import {symbols} from '../src/films/Diagram'
 import {parseBackup} from '../src/storage'
 import {fresh} from '../src/engine'
@@ -102,5 +108,31 @@ describe('Animated briefing library',()=>{
    }
   })
   expect(JSON.stringify({scripts,materials,topics,questions})).not.toMatch(/victor|velu|mannar/i)
+ })
+ it('merges curated AISC 2026 topic guides, conceptual SVGs, and expanded banks without story leaks',()=>{
+  const guides={...a1,...a2,...a3,...a4,...a5,...a6} as Record<string,AiscTopic[]>
+  const refs=topics.map(t=>t.ref)
+  expect(Object.keys(guides)).toEqual(refs)
+  let totalTopics=0
+  for(const ref of refs){
+   const list=guides[ref]
+   expect(list.length).toBeGreaterThanOrEqual(3)
+   totalTopics+=list.length
+   for(const item of list){
+    expect(item.overview.trim()).toBeTruthy()
+    expect(item.overview).not.toMatch(/^(The children of|The child topics)/)
+    expect(item.deepDive.length).toBeGreaterThan(0)
+    expect(item.example.length).toBeGreaterThan(0)
+    expect(item.roleRelevance.trim()).toBeTruthy()
+    expect(item.examTip.trim()).toBeTruthy()
+    if(item.figure){
+     expect(item.figure.caption).not.toMatch(/Sub-topics within/)
+     expect(item.figure.svg).toContain('<svg')
+     expect(item.figure.svg).not.toMatch(/<script|onload=|onerror=|javascript:/i)
+    }
+   }
+  }
+  expect(totalTopics).toBeGreaterThanOrEqual(250)
+  expect(JSON.stringify({guides,cards})).not.toMatch(/victor|velu|mannar/i)
  })
 })

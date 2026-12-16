@@ -11,7 +11,8 @@ export default defineConfig({
       output: {
         codeSplitting: {
           groups: [
-            { name: 'study-content', test: /src[/\\]data[/\\][^/\\]+\.json$/ },
+            { name: 'aisc-bank', test: /src[/\\]data[/\\]aisc_(?:boss|exams)\.json$/ },
+            { name: 'study-content', test: /src[/\\]data[/\\](?!aisc_(?:boss|exams)\.json$)[^/\\]+\.json$/ },
             { name: 'vendor', test: /node_modules/ },
           ],
         },

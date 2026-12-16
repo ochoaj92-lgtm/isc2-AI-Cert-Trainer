@@ -54,7 +54,7 @@ export function Flash({ filter }: { filter?: string }) {
   return (
     <div className="narrow">
       <Back to="practice">Practice</Back>
-      <Title title="Flashcard arena" kicker="Chapter 7 · 299 cards">
+      <Title title="Flashcard arena" kicker={'Study deck · ' + cards.length + ' cards'}>
         Recall the definition before revealing it. Missed cards return after one day, then three and
         seven days as you improve.
       </Title>
@@ -78,7 +78,7 @@ export function Flash({ filter }: { filter?: string }) {
               <>
                 <p>{cardById[deck.ids[deck.index]].definition}</p>
                 <div className="row wraprow justify-center">
-                  <Source page={cardById[deck.ids[deck.index]].page} />
+                  <Source page={cardById[deck.ids[deck.index]].page} reference={cardById[deck.ids[deck.index]].reference} />
                   {cardById[deck.ids[deck.index]].refs.map((ref) => (
                     <a key={ref} href={'#quest/' + ref} className="link">
                       Quest {ref}

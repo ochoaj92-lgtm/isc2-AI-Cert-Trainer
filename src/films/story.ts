@@ -56,6 +56,37 @@ export type SectionMaterial = {
  book: BookSub[]
 }
 
+export type AiscTopic = {
+ code: string
+ title: string
+ foundation?: boolean
+ overview: string
+ deepDiveTitle: string
+ deepDive: string[]
+ exampleTitle: string
+ example: string[]
+ roleRelevance: string
+ examTip: string
+ figure?: { caption: string; svg: string }
+}
+
+const aiscCache: Record<number, Record<string, AiscTopic[]>> = {}
+const aiscLoaders: Record<number, () => Promise<{ default: Record<string, AiscTopic[]> }>> = {
+ 1: () => import('../data/briefings/a1.json') as Promise<{ default: Record<string, AiscTopic[]> }>,
+ 2: () => import('../data/briefings/a2.json') as Promise<{ default: Record<string, AiscTopic[]> }>,
+ 3: () => import('../data/briefings/a3.json') as Promise<{ default: Record<string, AiscTopic[]> }>,
+ 4: () => import('../data/briefings/a4.json') as Promise<{ default: Record<string, AiscTopic[]> }>,
+ 5: () => import('../data/briefings/a5.json') as Promise<{ default: Record<string, AiscTopic[]> }>,
+ 6: () => import('../data/briefings/a6.json') as Promise<{ default: Record<string, AiscTopic[]> }>,
+}
+
+export async function loadAiscDomain(domain: number): Promise<Record<string, AiscTopic[]>> {
+ if (aiscCache[domain]) return aiscCache[domain]
+ const mod = await aiscLoaders[domain]()
+ aiscCache[domain] = mod.default
+ return aiscCache[domain]
+}
+
 export const scripts = {...d1,...d2,...d3,...d4,...d5,...d6} as unknown as Record<string,Film>
 export const materials = {...m1,...m2,...m3,...m4,...m5,...m6} as unknown as Record<string,SectionMaterial>
 export const tracks: Record<string,{hash:string;cues:number[]}> = timing

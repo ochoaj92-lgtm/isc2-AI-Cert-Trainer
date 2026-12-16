@@ -1,22 +1,24 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   AlertTriangle,
   BookOpen,
   Check,
   ChevronLeft,
   ChevronRight,
+  Compass,
   FileText,
   Layers,
   ListChecks,
   Play,
   ShieldAlert,
+  Sparkles,
 } from 'lucide-react'
-import { cards, type Section } from '../catalog'
-import { Source, code } from '../ui'
+import { bossBank, cards, chapter, type Section } from '../catalog'
+import { Options, Source, code } from '../ui'
 import { SlideVisual } from './SlideVisual'
-import { stamp, type Film, type SectionMaterial } from './story'
+import { loadAiscDomain, stamp, type AiscTopic, type Film, type SectionMaterial } from './story'
 
-type TabId = 'slides' | 'book' | 'exam' | 'transcript'
+type TabId = 'slides' | 'guide' | 'book' | 'exam' | 'transcript'
 
 type MaterialDeckProps = {
   topic: Section
@@ -48,14 +50,38 @@ export function MaterialDeck({
   const [slideIdx, setSlideIdx] = useState(0)
   const [pinnedItem, setPinnedItem] = useState<number | null>(null)
   const [revealed, setRevealed] = useState<Record<string, boolean>>({})
+  const [aiscTopics, setAiscTopics] = useState<AiscTopic[] | null>(null)
+  const [guideIdx, setGuideIdx] = useState(0)
+  const [practiceIdx, setPracticeIdx] = useState(0)
+  const [practicePick, setPracticePick] = useState<Record<string, number>>({})
+
+  useEffect(() => {
+    let live = true
+    setGuideIdx(0)
+    setPracticeIdx(0)
+    loadAiscDomain(chapter(topic.ref)).then((dom) => {
+      if (live) setAiscTopics(dom[topic.ref] ?? [])
+    })
+    return () => {
+      live = false
+    }
+  }, [topic.ref])
 
   const sectionCards = useMemo(
     () => cards.filter((c) => c.refs.includes(topic.ref)),
     [topic.ref],
   )
+  const guideQuestions = useMemo(
+    () => bossBank.filter((q) => q.source === 'aisc' && q.ref === topic.ref).slice(0, 3),
+    [topic.ref],
+  )
 
   const safeSlideIdx = Math.min(slideIdx, Math.max(0, material.slides.length - 1))
   const activeSlide = material.slides[safeSlideIdx]
+  const safeGuideIdx = Math.min(guideIdx, Math.max(0, (aiscTopics?.length ?? 1) - 1))
+  const activeGuide = aiscTopics?.[safeGuideIdx] ?? null
+  const activePractice = guideQuestions[Math.min(practiceIdx, Math.max(0, guideQuestions.length - 1))]
+  const pickedPractice = activePractice ? practicePick[activePractice.id] : undefined
   const allRevealed = sectionCards.length > 0 && sectionCards.every((c) => revealed[c.id])
 
   function selectSlide(idx: number) {
@@ -72,6 +98,7 @@ export function MaterialDeck({
 
   const tabs: { id: TabId; label: string; count?: number; icon: typeof Layers }[] = [
     { id: 'slides', label: 'Slides', count: material.slides.length, icon: Layers },
+    { id: 'guide', label: 'Topic guide', count: aiscTopics?.length, icon: Compass },
     { id: 'book', label: 'Book deep dive', count: material.book.length, icon: BookOpen },
     {
       id: 'exam',
@@ -166,6 +193,150 @@ export function MaterialDeck({
               </button>
             </div>
           </div>
+        </div>
+      )}
+
+      {tab === 'guide' && (
+        <div role="tabpanel" id="deck-panel-guide" aria-labelledby="deck-tab-guide" className="deck-body aisc-guide">
+          {!aiscTopics ? (
+            <p className="quiet">Loading topic guide…</p>
+          ) : activeGuide && (
+            <>
+              <div className="slide-strip" aria-label="Sub-objectives">
+                {aiscTopics.map((t, i) => (
+                  <button
+                    key={t.code}
+                    type="button"
+                    className={'slide-pill' + (safeGuideIdx === i ? ' on' : '')}
+                    onClick={() => setGuideIdx(i)}
+                  >
+                    <span className="mono">{code(i + 1)}</span>
+                    <span className="slide-pill-title">{t.title}</span>
+                    {t.foundation && <span className="aisc-tag">Foundation</span>}
+                  </button>
+                ))}
+              </div>
+
+              <div className="aisc-card">
+                <div className="between wraprow">
+                  <h3>{activeGuide.title}</h3>
+                  <span className="sv-badge">
+                    {activeGuide.foundation ? 'Domain foundation' : 'Objective ' + activeGuide.code}
+                  </span>
+                </div>
+                <p className="aisc-overview">{activeGuide.overview}</p>
+
+                <div className="aisc-callouts">
+                  <div className="aisc-tip">
+                    <div className="kicker row"><Sparkles size={14} /> Exam tip</div>
+                    <p>{activeGuide.examTip}</p>
+                  </div>
+                  <div className="aisc-role">
+                    <div className="kicker row"><ShieldAlert size={14} /> ISC2 AISC role relevance</div>
+                    <p>{activeGuide.roleRelevance}</p>
+                  </div>
+                </div>
+
+                {activeGuide.figure && (
+                  <figure className="aisc-figure">
+                    <div
+                      className="aisc-svg"
+                      dangerouslySetInnerHTML={{ __html: activeGuide.figure.svg }}
+                    />
+                    <figcaption>{activeGuide.figure.caption}</figcaption>
+                  </figure>
+                )}
+
+                <div className="aisc-deep">
+                  <h4>{activeGuide.deepDiveTitle}</h4>
+                  {activeGuide.deepDive.map((p, pi) => (
+                    <p key={pi}>{p}</p>
+                  ))}
+                </div>
+
+                <details className="aisc-example">
+                  <summary>{activeGuide.exampleTitle}</summary>
+                  <div>
+                    {activeGuide.example.map((p, pi) => (
+                      <p key={pi}>{p}</p>
+                    ))}
+                  </div>
+                </details>
+              </div>
+
+              {activePractice && (
+                <div className="aisc-practice">
+                  <div className="between wraprow">
+                    <div>
+                      <div className="kicker">Topic check · Ungraded</div>
+                      <h4>Practice question {practiceIdx + 1} of {guideQuestions.length}</h4>
+                    </div>
+                    <div className="row">
+                      {activePractice.difficulty && (
+                        <span className="diff-badge">{activePractice.difficulty}</span>
+                      )}
+                      {guideQuestions.map((gq, gi) => (
+                        <button
+                          key={gq.id}
+                          type="button"
+                          className={'deck-nav-btn' + (practiceIdx === gi ? ' on' : '')}
+                          onClick={() => setPracticeIdx(gi)}
+                        >
+                          {gi + 1}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <p className="aisc-q-prompt">{activePractice.prompt}</p>
+                  <Options
+                    q={activePractice}
+                    value={pickedPractice}
+                    reveal={pickedPractice !== undefined}
+                    onPick={
+                      pickedPractice !== undefined
+                        ? undefined
+                        : (v) => setPracticePick((prev) => ({ ...prev, [activePractice.id]: v }))
+                    }
+                  />
+                  {pickedPractice !== undefined && (
+                    <div
+                      role="status"
+                      className={'callout ' + (pickedPractice === activePractice.answer ? '' : 'caution')}
+                    >
+                      <b>
+                        {pickedPractice === activePractice.answer ? 'Correct.' : 'Not quite.'}
+                      </b>
+                      <p>{activePractice.reason}</p>
+                      {activePractice.wrongReasons?.some(Boolean) && (
+                        <div className="wrong-reasons">
+                          <b>Why other options fail</b>
+                          <ul>
+                            {activePractice.wrongReasons.map((wr, oi) =>
+                              wr ? (
+                                <li
+                                  key={oi}
+                                  className={pickedPractice === oi ? 'picked-wrong' : undefined}
+                                >
+                                  <span className="mono">{String.fromCharCode(65 + oi)}.</span> {wr}
+                                </li>
+                              ) : null,
+                            )}
+                          </ul>
+                        </div>
+                      )}
+                      <div className="mt-2">
+                        <Source
+                          source={activePractice.source}
+                          page={activePractice.page}
+                          reference={activePractice.reference}
+                        />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+            </>
+          )}
         </div>
       )}
 

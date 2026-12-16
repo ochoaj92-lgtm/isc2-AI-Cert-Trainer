@@ -5,7 +5,10 @@ import d4 from './data/d4.json'
 import d5 from './data/d5.json'
 import d6 from './data/d6.json'
 import deck from './data/cards.json'
+import aiscCards from './data/aisc_cards.json'
 import exams from './data/exams.json'
+import aiscExams from './data/aisc_exams.json'
+import aiscBoss from './data/aisc_boss.json'
 import checks from './data/checks.json'
 
 export type Item = {
@@ -14,6 +17,17 @@ export type Item = {
   answer: number
   reason: string
   page: number
+  wrongReasons?: (string | null)[]
+  reference?: string
+  difficulty?: 'easy' | 'moderate' | 'challenging'
+}
+export type Card = {
+  id: string
+  term: string
+  definition: string
+  refs: string[]
+  page: number
+  reference?: string
 }
 export type Question = Item & { id: string; ref: string; source: string }
 export type Section = {
@@ -43,21 +57,23 @@ export const domains = [
 export const chapters: Section[][] = [d1, d2, d3, d4, d5, d6]
 export const topics = chapters.flat()
 export const sections: Record<string, Section> = Object.fromEntries(topics.map((s) => [s.ref, s]))
-export const cards = deck
-export const cardById = Object.fromEntries(cards.map((c) => [c.id, c]))
-export const bossBank: Question[] = topics.flatMap((s) =>
+export const cards: Card[] = [...deck, ...aiscCards]
+export const cardById: Record<string, Card> = Object.fromEntries(cards.map((c) => [c.id, c]))
+const pdfBossBank: Question[] = topics.flatMap((s) =>
   s.boss.map((q, i) => ({ ...q, ref: s.ref, source: 'book', id: 'B-' + s.ref + '-' + i })),
 )
+export const bossBank: Question[] = [...pdfBossBank, ...(aiscBoss as Question[])]
+const allExams: Question[] = [...exams, ...(aiscExams as Question[])]
 export const questions: Record<string, Question> = Object.fromEntries(
   [
-    ...exams,
+    ...allExams,
     ...checks,
     ...bossBank,
     ...topics.map((s) => ({ ...s.decision, id: 'D-' + s.ref, ref: s.ref, source: 'book' })),
   ].map((q) => [q.id, q]),
 )
-export const tests = [1, 2].map((i) =>
-  exams.filter((q) => q.id.startsWith('E' + i + '-')).map((q) => q.id),
+export const tests = [1, 2, 3, 4].map((i) =>
+  allExams.filter((q) => q.id.startsWith('E' + i + '-')).map((q) => q.id),
 )
 export const pdf = (source: string, page = 1) =>
   import.meta.env.BASE_URL +
