@@ -387,7 +387,7 @@ export function Quest({ topic: t }: { topic: Section }) {
                 <b>
                   {correct
                     ? step === 1
-                      ? 'Correct. Here’s what Victor did.'
+                      ? 'Correct. That addresses the risk.'
                       : 'Correct. Quest complete!'
                     : 'Take another look'}
                 </b>

@@ -4,7 +4,7 @@
     "title": "Governance, frameworks, and policies",
     "book": 30,
     "slide": 72,
-    "brief": "The CEO wants to know which rules apply to Velu, who owns its risk and what every AI team must do. Victor has an inventory but needs authority to act on it.",
+    "brief": "The CEO wants to know which rules apply to the AI assistant, who owns its risk and what every AI team must do. The security architect has an inventory but needs authority to act on it.",
     "lesson": [
       {
         "title": "Match the goal",
@@ -28,7 +28,7 @@
         "Have each vendor supply its own internal policy to the business units"
       ],
       "answer": 1,
-      "reason": "The board approved Victor’s policy and charter. The COO chaired the council and took executive accountability, with Victor serving as AI security lead.",
+      "reason": "The board approved the security architect’s policy and charter. The COO chaired the council and took executive accountability, with the security architect serving as AI security lead.",
       "page": 33
     },
     "boss": [
@@ -77,7 +77,7 @@
         "page": 30
       },
       {
-        "prompt": "A proposal needs someone to decide whether a dataset may be used. Who has that authority in Victor’s governance model?",
+        "prompt": "A proposal needs someone to decide whether a dataset may be used. Who has that authority in the security architect’s governance model?",
         "options": [
           "The internal auditor",
           "The data owner",
@@ -94,7 +94,7 @@
     "title": "Responsible AI and ethics in practice",
     "book": 35,
     "slide": 83,
-    "brief": "During the pilot, customer service notices that Velu gives shorter, less accurate answers in languages other than English. Victor must turn a fairness promise into a release test.",
+    "brief": "During the pilot, customer service notices that the AI assistant gives shorter, less accurate answers in languages other than English. The security architect must turn a fairness promise into a release test.",
     "lesson": [
       {
         "title": "Look beyond intent",
@@ -111,14 +111,14 @@
     ],
     "trap": "A model can describe plausible reasons for its own answer without revealing how it actually produced it.",
     "decision": {
-      "prompt": "Which release condition directly addresses Velu’s uneven service?",
+      "prompt": "Which release condition directly addresses the assistant’s uneven service?",
       "options": [
         "Require a minimum accuracy in each main regional language",
         "Require one high average across all language groups",
         "Require the same number of words in every translated answer"
       ],
       "answer": 0,
-      "reason": "Victor set a separate accuracy floor for each main language. He also checked that grid conditions alone drove restoration advice.",
+      "reason": "The security architect set a separate accuracy floor for each main language. The security architect also checked that grid conditions alone drove restoration advice.",
       "page": 37
     },
     "boss": [
@@ -184,7 +184,7 @@
     "title": "AI risk management and assessments",
     "book": 38,
     "slide": 93,
-    "brief": "The council wants a consistent way to rank AI uses. Velu sends medium-impact customer replies while a human monitors. The transformer model alerts the team if recall drops below 0.85.",
+    "brief": "The council wants a consistent way to rank AI uses. The AI assistant sends medium-impact customer replies while a human monitors. The transformer model alerts the team if recall drops below 0.85.",
     "lesson": [
       {
         "title": "Estimate the harm",
@@ -196,7 +196,7 @@
       },
       {
         "title": "Match controls to risk",
-        "text": "Victor’s tiers combine harm and autonomy. A medium-impact action with prior approval is Tier 2. With monitoring alone it rises to Tier 3, requiring council review and named oversight. A model change, drift alert or incident triggers reassessment."
+        "text": "Risk tiers combine harm and autonomy. A medium-impact action with prior approval is Tier 2. With monitoring alone it rises to Tier 3, requiring council review and named oversight. A model change, drift alert or incident triggers reassessment."
       }
     ],
     "trap": "An authorized owner must document and time-limit risk acceptance. A control team cannot silently accept business risk.",
@@ -208,12 +208,12 @@
         "Classify replies by model size and wait for the next annual review"
       ],
       "answer": 0,
-      "reason": "The council adopted four tiers. Velu’s replies required an impact assessment and named oversight, and a recall drop became a formal reassessment trigger.",
+      "reason": "The council adopted four tiers. The assistant’s replies required an impact assessment and named oversight, and a recall drop became a formal reassessment trigger.",
       "page": 40
     },
     "boss": [
       {
-        "prompt": "A medium-harm service moves from acting only after approval to acting while a person monitors. How does Victor’s matrix classify the change?",
+        "prompt": "A medium-harm service moves from acting only after approval to acting while a person monitors. How does the security architect’s matrix classify the change?",
         "options": [
           "Tier 2 in both modes",
           "Tier 3 to Tier 2",
@@ -274,7 +274,7 @@
     "title": "Privacy, data protection, and intellectual property",
     "book": 41,
     "slide": 102,
-    "brief": "The original privacy notice covered resolving customer issues and improving service. It never mentioned training Velu. Victor’s team has already masked the proposed chat extract, but it is still inside the company.",
+    "brief": "The original privacy notice covered resolving customer issues and improving service. It never mentioned training the AI assistant. The security architect’s team has already masked the proposed chat extract, but it is still inside the company.",
     "lesson": [
       {
         "title": "Check the purpose",
@@ -298,7 +298,7 @@
         "Hold the old chat extract and use a controlled knowledge base for retrieval"
       ],
       "answer": 2,
-      "reason": "Victor stopped the extract and switched to retrieval. The vendor received synthetic conversations and new opt-in chats after the notice changed. Health mentions were excluded.",
+      "reason": "The security architect stopped the extract and switched to retrieval. The vendor received synthetic conversations and new opt-in chats after the notice changed. Health mentions were excluded.",
       "page": 43
     },
     "boss": [
@@ -364,7 +364,7 @@
     "title": "Third-party and supply chain risk",
     "book": 44,
     "slide": 110,
-    "brief": "Procurement is ready to sign the model provider’s standard terms. Victor asks for two weeks to examine how the provider will handle company data and what happens when the model changes.",
+    "brief": "Procurement is ready to sign the model provider’s standard terms. The security architect asks for two weeks to examine how the provider will handle company data and what happens when the model changes.",
     "lesson": [
       {
         "title": "Review the provider",
@@ -381,14 +381,14 @@
     ],
     "trap": "Disk and network encryption leave processing as a separate exposure. A trusted execution environment protects data in use, and remote attestation lets a customer verify that environment.",
     "decision": {
-      "prompt": "Which package should Victor secure before procurement signs?",
+      "prompt": "Which package should the security architect secure before procurement signs?",
       "options": [
         "No provider training on company data, retention limits, notice rights and an AIBOM",
         "A software library list with no model version or data commitments",
         "A general uptime target and the provider’s standard data reuse rights"
       ],
       "answer": 0,
-      "reason": "Victor secured a training ban, 30-day regional retention for abuse monitoring, 24-hour incident reporting, 30 days’ change notice and annual assurance. He also produced Velu’s first AIBOM.",
+      "reason": "The security architect secured a training ban, 30-day regional retention for abuse monitoring, 24-hour incident reporting, 30 days’ change notice and annual assurance. The security architect also produced the assistant’s first AIBOM.",
       "page": 46
     },
     "boss": [
@@ -471,14 +471,14 @@
     ],
     "trap": "The person who signs off on a release and the person who can stop a live service can have different responsibilities.",
     "decision": {
-      "prompt": "Which overnight arrangement gives Victor an immediate way to halt harmful advice?",
+      "prompt": "Which overnight arrangement gives the security architect an immediate way to halt harmful advice?",
       "options": [
         "Allow the duty team to flag outputs but reserve shutdown for the next release",
         "Require the governance council to convene before any pause",
-        "Let the SOC lead or control room supervisor stop Velu on duty"
+        "Let the SOC lead or control room supervisor stop the AI assistant on duty"
       ],
       "answer": 2,
-      "reason": "Victor gave both on-duty roles immediate stop authority. He also launched an enterprise assistant with no retention, offered two weeks of amnesty and then blocked unapproved tools.",
+      "reason": "The security architect gave both on-duty roles immediate stop authority. The security architect also launched an enterprise assistant with no retention, offered two weeks of amnesty and then blocked unapproved tools.",
       "page": 49
     },
     "boss": [
@@ -516,7 +516,7 @@
         "page": 48
       },
       {
-        "prompt": "The team that operates Velu offers to perform the formal audit of its own controls. What would strengthen the audit?",
+        "prompt": "The team that operates the AI assistant offers to perform the formal audit of its own controls. What would strengthen the audit?",
         "options": [
           "Assign reviewers independent of the operating team",
           "Ask the operators to sign each other’s audit reports",
@@ -544,7 +544,7 @@
     "title": "Security education and awareness",
     "book": 50,
     "slide": 127,
-    "brief": "Staff have used unapproved chatbots without recognizing the risk. Control room engineers worry that repeated correct answers will teach operators to trust Velu too readily. Victor needs evidence that staff can respond well.",
+    "brief": "Staff have used unapproved chatbots without recognizing the risk. Control room engineers worry that repeated correct answers will teach operators to trust the AI assistant too readily. The security architect needs evidence that staff can respond well.",
     "lesson": [
       {
         "title": "Start with the job",
@@ -561,14 +561,14 @@
     ],
     "trap": "More reports after training can mean people recognize problems and feel safe raising them. Read reports alongside other evidence.",
     "decision": {
-      "prompt": "A familiar voice claiming to be the CFO requests a supplier bank change during Victor’s finance drill. What should the employee do?",
+      "prompt": "A familiar voice claiming to be the CFO requests a supplier bank change during the security architect’s finance drill. What should the employee do?",
       "options": [
         "Call back using an independently known number",
         "Approve the change if the voice sounds familiar",
         "Use the number supplied in the request"
       ],
       "answer": 0,
-      "reason": "Victor’s role-based drill required a callback on a known number. He reported behavior measures to the council each quarter.",
+      "reason": "The security architect’s role-based drill required a callback on a known number. The security architect reported behavior measures to the council each quarter.",
       "page": 51
     },
     "boss": [

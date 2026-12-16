@@ -10,7 +10,7 @@
           [
             "The live forecast",
             "chart",
-            "Victor needs to retrain the utility’s transformer health model. He asks which sensor readings taught the current version to recognize a failing transformer."
+            "The security architect needs to retrain the utility’s transformer health model. The security architect asks which sensor readings taught the current version to recognize a failing transformer."
           ],
           [
             "The missing link",
@@ -20,7 +20,7 @@
           [
             "Three managers",
             "users",
-            "Then three managers each point to someone else when Victor asks who owns the maintenance records. Rebuilding this history starts with assigning clear responsibilities."
+            "Then three managers each point to someone else when the security architect asks who owns the maintenance records. Rebuilding this history starts with assigning clear responsibilities."
           ]
         ]
       },
@@ -84,7 +84,7 @@
           [
             "Follow the jobs",
             "link",
-            "Each job produces a versioned dataset with a cryptographic hash. Recording which two versions trained model seven gives Victor a path back through the transformations."
+            "Each job produces a versioned dataset with a cryptographic hash. Recording which two versions trained model seven gives the security architect a path back through the transformations."
           ],
           [
             "Verify the handoffs",
@@ -112,7 +112,7 @@
           [
             "Keep the evidence",
             "box",
-            "Record each run automatically and archive read-only snapshots for the approved period. If a bad extract surfaces, Victor can identify exactly which models need attention."
+            "Record each run automatically and archive read-only snapshots for the approved period. If a bad extract surfaces, the security architect can identify exactly which models need attention."
           ]
         ]
       }
@@ -138,7 +138,7 @@
           [
             "A useful request",
             "building",
-            "A university asks Victor for two years of smart meter readings. Better demand forecasts could help the utility plan its water and electricity services."
+            "A university asks the security architect for two years of smart meter readings. Better demand forecasts could help the utility plan its water and electricity services."
           ],
           [
             "A private routine",
@@ -148,7 +148,7 @@
           [
             "A sharper question",
             "target",
-            "The researchers want to forecast demand across neighborhoods. Victor asks how much of that question they can answer without ever seeing an individual household’s history."
+            "The researchers want to forecast demand across neighborhoods. The security architect asks how much of that question they can answer without ever seeing an individual household’s history."
           ]
         ]
       },
@@ -230,7 +230,7 @@
           [
             "Approved release",
             "check",
-            "Victor arranges neighborhood statistics with a privacy budget approved by the data owner. The university agrees to avoid attempts to identify individual households."
+            "The security architect arranges neighborhood statistics with a privacy budget approved by the data owner. The university agrees to avoid attempts to identify individual households."
           ],
           [
             "Protect training",
@@ -266,7 +266,7 @@
           [
             "Inspection photos",
             "eye",
-            "Victor examines a drone photo of a cracked insulator. Beside it sits a reassuring label saying there is no damage. The photo and its label disagree."
+            "The security architect examines a drone photo of a cracked insulator. Beside it sits a reassuring label saying there is no damage. The photo and its label disagree."
           ],
           [
             "One batch stands out",
@@ -276,7 +276,7 @@
           [
             "Missing attribution",
             "user",
-            "The batch records cannot tell Victor who labeled each image. He needs a process that catches mistakes early and preserves enough evidence to investigate their cause."
+            "The batch records cannot tell the security architect who labeled each image. The security architect needs a process that catches mistakes early and preserves enough evidence to investigate their cause."
           ]
         ]
       },
@@ -345,7 +345,7 @@
           [
             "Protect the test",
             "lock",
-            "Protect evaluation data especially carefully. If the same errors enter both training and testing, an apparently reassuring score can conceal exactly the weakness Victor needs to see."
+            "Protect evaluation data especially carefully. If the same errors enter both training and testing, an apparently reassuring score can conceal exactly the weakness the security architect needs to see."
           ]
         ]
       },
@@ -368,7 +368,7 @@
           [
             "Return to trust",
             "refresh",
-            "For the original batch, Victor arranges fresh internal labels and retraining from the last trusted version. The investigation finds careless work, and the next contract requires traceable reviews."
+            "For the original batch, the security architect arranges fresh internal labels and retraining from the last trusted version. The investigation finds careless work, and the next contract requires traceable reviews."
           ]
         ]
       }
@@ -394,12 +394,12 @@
           [
             "An old experiment",
             "search",
-            "A cloud scan turns up a test database built months ago from support tickets. Victor finds customer account numbers still sitting inside its searchable collection."
+            "A cloud scan turns up a test database built months ago from support tickets. The security architect finds customer account numbers still sitting inside its searchable collection."
           ],
           [
             "A second exposure",
             "server",
-            "Three retired servers that held training data are about to leave for recycling. Victor now has to account for forgotten copies and for the storage devices themselves."
+            "Three retired servers that held training data are about to leave for recycling. The security architect now has to account for forgotten copies and for the storage devices themselves."
           ],
           [
             "Map the exposure",
@@ -486,12 +486,12 @@
           [
             "Trace the tickets",
             "link",
-            "Victor removes the forgotten store and follows the tickets through recorded lineage to look for other copies. Weekly scans now cover every environment used for artificial intelligence."
+            "The security architect removes the forgotten store and follows the tickets through recorded lineage to look for other copies. Weekly scans now cover every environment used for artificial intelligence."
           ],
           [
             "Check the drives",
             "search",
-            "Overwriting solid-state drives can leave information behind. Victor confirms the retired drives were encrypted from the beginning, so destroying the encryption keys can render existing data unreadable."
+            "Overwriting solid-state drives can leave information behind. The security architect confirms the retired drives were encrypted from the beginning, so destroying the encryption keys can render existing data unreadable."
           ],
           [
             "Document disposal",
@@ -527,7 +527,7 @@
           [
             "Three questions",
             "message",
-            "Victor asks who approved the update, what changed and how quickly the team could return to the old version. Nobody can answer all three questions."
+            "The security architect asks who approved the update, what changed and how quickly the team could return to the old version. Nobody can answer all three questions."
           ],
           [
             "An independent view",
@@ -601,7 +601,7 @@
           [
             "Watch a small share",
             "chart",
-            "A canary deployment sends a small share of live work to the candidate. Victor’s team starts with ten percent of the transformers before expanding coverage."
+            "A canary deployment sends a small share of live work to the candidate. The security architect’s team starts with ten percent of the transformers before expanding coverage."
           ]
         ]
       },
@@ -650,17 +650,17 @@
           [
             "An unusual night",
             "clock",
-            "One Saturday night, a single customer account sends Velu more than six hundred questions an hour. The busiest ordinary customers usually ask fewer than seventy."
+            "One Saturday night, a single customer account sends the AI assistant more than six hundred questions an hour. The busiest ordinary customers usually ask fewer than seventy."
           ],
           [
             "A repeated pattern",
             "chart",
-            "Look at the rhythm. Each question differs slightly from the last, and the stream continues overnight. Victor sees a pattern that deserves closer investigation."
+            "Look at the rhythm. Each question differs slightly from the last, and the stream continues overnight. The security architect sees a pattern that deserves closer investigation."
           ],
           [
             "An unexpected copy",
             "brain",
-            "Someone could collect the responses and train another model to imitate Velu. The original weight files could remain encrypted in their registry throughout the entire incident."
+            "Someone could collect the responses and train another model to imitate the AI assistant. The original weight files could remain encrypted in their registry throughout the entire incident."
           ]
         ]
       },
@@ -747,12 +747,12 @@
           [
             "Watch the pattern",
             "alert",
-            "After the suspicious night, Victor’s team combines an hourly account quota with alerts for systematic variations and less detail in responses. Each measure covers a different weakness."
+            "After the suspicious night, the security architect’s team combines an hourly account quota with alerts for systematic variations and less detail in responses. Each measure covers a different weakness."
           ],
           [
             "Offer a fallback",
             "users",
-            "Plan what happens when Velu must be paused. Customers can still reach the outage status page or a person, keeping essential support available while the team investigates."
+            "Plan what happens when the AI assistant must be paused. Customers can still reach the outage status page or a person, keeping essential support available while the team investigates."
           ]
         ]
       }
@@ -778,7 +778,7 @@
           [
             "A weather project",
             "cloud",
-            "A data scientist wants to predict outages from weather. Victor discovers that a popular model and a public dataset have already arrived on the scientist’s workstation."
+            "A data scientist wants to predict outages from weather. The security architect discovers that a popular model and a public dataset have already arrived on the scientist’s workstation."
           ],
           [
             "An early warning",
@@ -847,7 +847,7 @@
           [
             "Isolate the download",
             "shield",
-            "Victor quarantines the original download and has the workstation checked. A file that might execute code belongs in an isolated inspection environment while the team establishes trust."
+            "The security architect quarantines the original download and has the workstation checked. A file that might execute code belongs in an isolated inspection environment while the team establishes trust."
           ],
           [
             "Choose a safer format",

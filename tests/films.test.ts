@@ -101,5 +101,6 @@ describe('Animated briefing library',()=>{
     expect(JSON.stringify(sub.blocks)).not.toMatch(/What Victor/)
    }
   })
+  expect(JSON.stringify({scripts,materials,topics,questions})).not.toMatch(/victor|velu|mannar/i)
  })
 })

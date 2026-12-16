@@ -4,7 +4,7 @@
     "title": "Architecture and secure design principles",
     "book": 76,
     "slide": 199,
-    "brief": "The vendor’s diagram shows Velu as a single box connected to every service. Victor needs a design that stays safe even if someone tricks the model.",
+    "brief": "The vendor’s diagram shows the AI assistant as a single box connected to every service. The security architect needs a design that stays safe even if someone tricks the model.",
     "lesson": [
       {
         "title": "Draw the boundaries",
@@ -21,19 +21,19 @@
     ],
     "trap": "A managed model leaves your team responsible for the surrounding components. A tool description can itself contain hidden instructions.",
     "decision": {
-      "prompt": "How should Victor connect Velu to the utility’s tools?",
+      "prompt": "How should the security architect connect the AI assistant to the utility’s tools?",
       "options": [
         "Require calls through one internal gateway",
         "Allow any public MCP server with a valid connection",
         "Let the model choose which calls need authorization"
       ],
       "answer": 0,
-      "reason": "Victor kept the hosted model but routed all tools through the utility’s internal gateway and verified the partner agent before enabling its link.",
+      "reason": "The security architect kept the hosted model but routed all tools through the utility’s internal gateway and verified the partner agent before enabling its link.",
       "page": 78
     },
     "boss": [
       {
-        "prompt": "Assume Velu can be persuaded to request a forbidden action. Which component should enforce the final authorization check?",
+        "prompt": "Assume the AI assistant can be persuaded to request a forbidden action. Which component should enforce the final authorization check?",
         "options": [
           "The language model during planning",
           "The tool gateway on every call",
@@ -55,9 +55,9 @@
         "page": 78
       },
       {
-        "prompt": "A customer searches manuals through Velu. The same index also holds employee notes. Where should the customer’s access rights apply?",
+        "prompt": "A customer searches manuals through the AI assistant. The same index also holds employee notes. Where should the customer’s access rights apply?",
         "options": [
-          "Only when Velu displays its final answer",
+          "Only when the AI assistant displays its final answer",
           "During periodic index rebuilding only",
           "On every retrieval query"
         ],
@@ -94,7 +94,7 @@
     "title": "Secure infrastructure and platforms",
     "book": 79,
     "slide": 206,
-    "brief": "A training job slows live transformer health predictions for an hour. Facilities also needs Victor’s advice on two new high-density GPU racks.",
+    "brief": "A training job slows live transformer health predictions for an hour. Facilities also needs the security architect’s advice on two new high-density GPU racks.",
     "lesson": [
       {
         "title": "Separate workloads",
@@ -111,14 +111,14 @@
     ],
     "trap": "A plain container is a weak boundary for untrusted workloads. Accelerator memory may retain data after a job ends.",
     "decision": {
-      "prompt": "How should Victor prevent another training experiment from slowing critical predictions?",
+      "prompt": "How should the security architect prevent another training experiment from slowing critical predictions?",
       "options": [
         "Reserve production GPU nodes and cap a separate training pool",
         "Move both jobs into separate plain containers on the same GPU",
         "Share all GPUs and set a daily spending alert"
       ],
       "answer": 0,
-      "reason": "Victor dedicated production nodes to inference and gave training its own pool and quota. Facilities added dedicated circuits, cooling and leak detection.",
+      "reason": "The security architect dedicated production nodes to inference and gave training its own pool and quota. Facilities added dedicated circuits, cooling and leak detection.",
       "page": 80
     },
     "boss": [
@@ -184,7 +184,7 @@
     "title": "Securing data and model pipelines",
     "book": 81,
     "slide": 214,
-    "brief": "A customer withdraws consent after their chats have already been used to tune Velu. Victor needs to identify the affected adapter and remove the chats’ influence.",
+    "brief": "A customer withdraws consent after their chats have already been used to tune the AI assistant. The security architect needs to identify the affected adapter and remove the chats’ influence.",
     "lesson": [
       {
         "title": "Trace the build",
@@ -201,14 +201,14 @@
     ],
     "trap": "Approximate unlearning is difficult to verify. Removing a source document alone leaves its influence in trained weights.",
     "decision": {
-      "prompt": "The chats affected only Velu’s tuning adapter. What should Victor request?",
+      "prompt": "The chats affected only the assistant’s tuning adapter. What should the security architect request?",
       "options": [
         "Mask the chats in future conversations only",
         "Remove the chats from retrieval and retain the adapter",
         "Trace the dataset, rebuild the adapter without the chats and retest"
       ],
       "answer": 2,
-      "reason": "Victor used lineage to locate the chats. The provider rebuilt the adapter and passed it through every gate. Scheduled rebuilds now apply a deletion list.",
+      "reason": "The security architect used lineage to locate the chats. The provider rebuilt the adapter and passed it through every gate. Scheduled rebuilds now apply a deletion list.",
       "page": 83
     },
     "boss": [
@@ -274,7 +274,7 @@
     "title": "Guardrails and controls by design",
     "book": 84,
     "slide": 222,
-    "brief": "During a simulated storm, demand surges and Velu’s guardrail service times out. Victor discovers that the orchestrator then skips the security check.",
+    "brief": "During a simulated storm, demand surges and the assistant’s guardrail service times out. The security architect discovers that the orchestrator then skips the security check.",
     "lesson": [
       {
         "title": "Separate data and instructions",
@@ -291,19 +291,19 @@
     ],
     "trap": "Moving a limit into a prompt weakens its enforcement. Put it in the harness so it applies regardless of the model’s response.",
     "decision": {
-      "prompt": "What should Victor change before approving the storm-day release?",
+      "prompt": "What should the security architect change before approving the storm-day release?",
       "options": [
         "Skip the guardrail for short messages",
         "Ask the model to screen itself during timeouts",
         "Route unchecked requests to the status page or human agents"
       ],
       "answer": 2,
-      "reason": "Victor removed the bypass, scaled the guardrail service and made stress testing a release gate. The retest stayed under four seconds at 160 conversations per minute.",
+      "reason": "The security architect removed the bypass, scaled the guardrail service and made stress testing a release gate. The retest stayed under four seconds at 160 conversations per minute.",
       "page": 86
     },
     "boss": [
       {
-        "prompt": "Velu proposes a five-step plan with a restricted final action. Where should the full plan be checked before tools run?",
+        "prompt": "The AI assistant proposes a five-step plan with a restricted final action. Where should the full plan be checked before tools run?",
         "options": [
           "In the model’s own explanation of its plan",
           "In the end-of-day log review",
@@ -325,7 +325,7 @@
         "page": 85
       },
       {
-        "prompt": "An imported manual contains text that resembles a command to Velu. How should the application represent the manual?",
+        "prompt": "An imported manual contains text that resembles a command to the AI assistant. How should the application represent the manual?",
         "options": [
           "Clearly delimited untrusted data",
           "A temporary tool permission",
@@ -364,7 +364,7 @@
     "title": "Identification and authentication",
     "book": 87,
     "slide": 230,
-    "brief": "Every outage ticket lists “svc-velu” as the actor. Victor cannot tell which customer requested a ticket or prove who actually submitted it.",
+    "brief": "Every outage ticket lists “svc-assistant” as the actor. The security architect cannot tell which customer requested a ticket or prove who actually submitted it.",
     "lesson": [
       {
         "title": "Identify both parties",
@@ -381,14 +381,14 @@
     ],
     "trap": "A shared account makes attribution unreliable. Strong authentication and tamper-evident records work together to support non-repudiation.",
     "decision": {
-      "prompt": "Which change gives Victor an auditable chain from customer to ticket?",
+      "prompt": "Which change gives the security architect an auditable chain from customer to ticket?",
       "options": [
         "Log the ticket text under the existing service account",
-        "Give Velu its own identity and sign records of delegated actions",
+        "Give the AI assistant its own identity and sign records of delegated actions",
         "Rotate the shared account password for each shift"
       ],
       "answer": 1,
-      "reason": "Victor retired the shared account, gave Velu a workload identity and used signed gateway logs with on-behalf-of tokens.",
+      "reason": "The security architect retired the shared account, gave the AI assistant a workload identity and used signed gateway logs with on-behalf-of tokens.",
       "page": 89
     },
     "boss": [
@@ -454,11 +454,11 @@
     "title": "Authorization and access control",
     "book": 90,
     "slide": 238,
-    "brief": "A scheduling partner asks to borrow Velu’s billing permissions to check a customer before booking. Victor must decide how much authority the partner actually needs.",
+    "brief": "A scheduling partner asks to borrow the assistant’s billing permissions to check a customer before booking. The security architect must decide how much authority the partner actually needs.",
     "lesson": [
       {
         "title": "Limit access and autonomy",
-        "text": "Give a task only the tools, permissions and time it requires. Separate proposing a consequential action from approving it. Velu may draft a work order while an engineer approves it."
+        "text": "Give a task only the tools, permissions and time it requires. Separate proposing a consequential action from approving it. The AI assistant may draft a work order while an engineer approves it."
       },
       {
         "title": "Choose the access model",
@@ -471,21 +471,21 @@
     ],
     "trap": "Excessive functionality means extra tools. Excessive permissions mean too much access within a tool. Excessive autonomy means acting without required oversight.",
     "decision": {
-      "prompt": "What should Victor give the partner’s scheduling agent?",
+      "prompt": "What should the security architect give the partner’s scheduling agent?",
       "options": [
         "A booking-only grant that expires when the visit is booked",
         "A permanent read-only billing grant",
-        "Velu’s billing token for the duration of the booking"
+        "The assistant’s billing token for the duration of the booking"
       ],
       "answer": 0,
-      "reason": "Victor declined to share billing access. The partner received only the address, contact window and visit type for that booking.",
+      "reason": "The security architect declined to share billing access. The partner received only the address, contact window and visit type for that booking.",
       "page": 92
     },
     "boss": [
       {
-        "prompt": "Velu can draft and approve the same work order. What change directly restores separation of duties?",
+        "prompt": "The AI assistant can draft and approve the same work order. What change directly restores separation of duties?",
         "options": [
-          "Have Velu review its own draft twice",
+          "Have the AI assistant review its own draft twice",
           "Make the approval token expire in five minutes",
           "Require an engineer to approve the draft"
         ],
@@ -505,7 +505,7 @@
         "page": 90
       },
       {
-        "prompt": "An approved tool can read and change bills, but Velu only needs to read. Which cause of excessive agency applies?",
+        "prompt": "An approved tool can read and change bills, but the AI assistant only needs to read. Which cause of excessive agency applies?",
         "options": [
           "Excessive autonomy from missing approval",
           "Excessive permissions",
@@ -516,7 +516,7 @@
         "page": 91
       },
       {
-        "prompt": "A user asks Velu to use its privileges to obtain another customer’s record. Which check addresses the confused deputy risk?",
+        "prompt": "A user asks the AI assistant to use its privileges to obtain another customer’s record. Which check addresses the confused deputy risk?",
         "options": [
           "Confirm that billing is an approved tool",
           "Verify the user’s delegation on every call",
@@ -544,7 +544,7 @@
     "title": "Identity lifecycle and auditing",
     "book": 93,
     "slide": 245,
-    "brief": "Victor finds old provider keys, pilot accounts with write access and three keys created by departed staff. Some active identities have no owner at all.",
+    "brief": "The security architect finds old provider keys, pilot accounts with write access and three keys created by departed staff. Some active identities have no owner at all.",
     "lesson": [
       {
         "title": "Inventory every identity",
@@ -561,14 +561,14 @@
     ],
     "trap": "An account can outlive its project. Disable ownerless identities promptly and investigate their purpose.",
     "decision": {
-      "prompt": "Which immediate action should Victor take on the ownerless accounts and departed staff keys?",
+      "prompt": "Which immediate action should the security architect take on the ownerless accounts and departed staff keys?",
       "options": [
         "Rotate the keys but leave them assigned to former staff",
         "Disable them and investigate their use",
         "Keep them active until the next annual review"
       ],
       "answer": 1,
-      "reason": "Victor disabled the 11 orphaned identities and three departed staff keys that day. He also removed the pilot service accounts.",
+      "reason": "The security architect disabled the 11 orphaned identities and three departed staff keys that day. The security architect also removed the pilot service accounts.",
       "page": 94
     },
     "boss": [

@@ -366,7 +366,7 @@ export default function Briefing({ topic, review, onNext }: Props) {
       </aside>
     </div>
 
-    <div className="scenario-note"><div className="kicker">Victor’s mission</div><p>{topic.brief}</p></div>
+    <div className="scenario-note"><div className="kicker">Scenario brief</div><p>{topic.brief}</p></div>
 
     <MaterialDeck
       topic={topic}

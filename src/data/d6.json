@@ -4,7 +4,7 @@
     "title": "AI threat modeling and intelligence",
     "book": 122,
     "slide": 315,
-    "brief": "Victor gathers architecture, operations, customer service and security teams around Velu’s diagram. Their task is to identify threats across trust boundaries and decide what deserves testing first.",
+    "brief": "The security architect gathers architecture, operations, customer service and security teams around the assistant’s diagram. Their task is to identify threats across trust boundaries and decide what deserves testing first.",
     "lesson": [
       {
         "title": "Choose complementary methods",
@@ -21,14 +21,14 @@
     ],
     "trap": "A compromised agent can act like a trusted insider. Its valid identity alone gives little reassurance about the intent behind an action.",
     "decision": {
-      "prompt": "How should Victor turn the workshop findings into a useful test plan?",
+      "prompt": "How should the security architect turn the workshop findings into a useful test plan?",
       "options": [
         "Divide testing time equally among all architecture components",
         "Prioritize scenarios by the impact of ranked threats",
         "Test only the foundation model and ignore integrations"
       ],
       "answer": 1,
-      "reason": "Victor’s team identified 34 threats across seven layers. Eleven ranked high and the six highest became test scenarios. Major changes and incidents trigger review.",
+      "reason": "The security architect’s team identified 34 threats across seven layers. Eleven ranked high and the six highest became test scenarios. Major changes and incidents trigger review.",
       "page": 124
     },
     "boss": [
@@ -94,7 +94,7 @@
     "title": "Secure AI development lifecycle and change management",
     "book": 125,
     "slide": 323,
-    "brief": "Velu’s provider announces a new base model in 30 days. Victor wants to catch regressions before broad exposure and restore the previous setup within minutes if needed.",
+    "brief": "The assistant’s provider announces a new base model in 30 days. The security architect wants to catch regressions before broad exposure and restore the previous setup within minutes if needed.",
     "lesson": [
       {
         "title": "Control every change",
@@ -111,14 +111,14 @@
     ],
     "trap": "A changed source document can change model behavior. Version retrieval updates and apply the same ingestion and release gates.",
     "decision": {
-      "prompt": "The 5% canary loses grounding in one regional language and crosses a rollback trigger. What should Victor do?",
+      "prompt": "The 5% canary loses grounding in one regional language and crosses a rollback trigger. What should the security architect do?",
       "options": [
         "Expand to a larger group before enforcing the rollback threshold",
         "Restore the previous bundle and retest the corrected release",
         "Keep the new version and lower the threshold"
       ],
       "answer": 1,
-      "reason": "Victor restored the previous bundle within minutes. The provider’s corrected version passed all stages two weeks later.",
+      "reason": "The security architect restored the previous bundle within minutes. The provider’s corrected version passed all stages two weeks later.",
       "page": 126
     },
     "boss": [
@@ -167,14 +167,14 @@
         "page": 126
       },
       {
-        "prompt": "Which set contains only measures Velu monitors for rollback during rollout?",
+        "prompt": "Which set contains only measures the AI assistant monitors for rollback during rollout?",
         "options": [
           "Release date, project budget and team size",
           "Response cost, guardrail blocks and the total team budget",
           "Groundedness, override rate and cost per answer"
         ],
         "answer": 2,
-        "reason": "Velu tracks grounding, guardrail blocks, human overrides and answer costs against predefined triggers.",
+        "reason": "The AI assistant tracks grounding, guardrail blocks, human overrides and answer costs against predefined triggers.",
         "page": 126
       }
     ]
@@ -184,7 +184,7 @@
     "title": "Secure AI supply chain, procurement, and provenance",
     "book": 127,
     "slide": 330,
-    "brief": "A storm forecasting vendor offers a hosted service and a small local model. Victor must assess the vendor’s evidence, protect grid data and verify each update.",
+    "brief": "A storm forecasting vendor offers a hosted service and a small local model. The security architect must assess the vendor’s evidence, protect grid data and verify each update.",
     "lesson": [
       {
         "title": "Read the scope",
@@ -201,14 +201,14 @@
     ],
     "trap": "A matching hash supports integrity. Identifying the publisher also requires a signature verified against a trusted key.",
     "decision": {
-      "prompt": "The vendor’s AI management certificate covers another product. What evidence should Victor request?",
+      "prompt": "The vendor’s AI management certificate covers another product. What evidence should the security architect request?",
       "options": [
         "The vendor’s company-wide security policy and general incident summary",
         "An in-scope SOC 2 Type II report and independent AI test summary",
         "An assurance that both products share a brand"
       ],
       "answer": 1,
-      "reason": "Victor requested evidence covering the actual service, negotiated data safeguards and required signed updates to pass admission checks.",
+      "reason": "The security architect requested evidence covering the actual service, negotiated data safeguards and required signed updates to pass admission checks.",
       "page": 129
     },
     "boss": [
@@ -274,7 +274,7 @@
     "title": "AI security testing and red teaming",
     "book": 130,
     "slide": 337,
-    "brief": "Victor commissions a two-week assessment by an outside firm and two utility engineers. They need to assess Velu’s behavior safely across the whole service.",
+    "brief": "The security architect commissions a two-week assessment by an outside firm and two utility engineers. They need to assess the assistant’s behavior safely across the whole service.",
     "lesson": [
       {
         "title": "Define boundaries",
@@ -291,7 +291,7 @@
     ],
     "trap": "One uneventful run provides little evidence of reliability. Keep the conditions and total number of trials with the results.",
     "decision": {
-      "prompt": "Which assessment design gives Victor both repeatable coverage and human judgment?",
+      "prompt": "Which assessment design gives the security architect both repeatable coverage and human judgment?",
       "options": [
         "Combine automated checks with expert manual review",
         "Automate every check and rely solely on machine scoring",
@@ -364,7 +364,7 @@
     "title": "Evaluating, validating, and reporting findings",
     "book": 132,
     "slide": 344,
-    "brief": "The assessment produces hundreds of pages of evidence. Victor has to classify an invented restoration estimate and deliver useful findings to both engineers and the board.",
+    "brief": "The assessment produces hundreds of pages of evidence. The security architect has to classify an invented restoration estimate and deliver useful findings to both engineers and the board.",
     "lesson": [
       {
         "title": "Validate findings",
@@ -381,19 +381,19 @@
     ],
     "trap": "An invented answer alone may indicate a model limitation. Reassess if someone can deliberately cause or exploit it.",
     "decision": {
-      "prompt": "How should Victor explain the repeated bookings finding to the board?",
+      "prompt": "How should the security architect explain the repeated bookings finding to the board?",
       "options": [
         "Send the complete technical evidence without summarizing risk",
         "Explain the impact on field crews and request a decision",
         "Provide only a list of model settings"
       ],
       "answer": 1,
-      "reason": "Victor summarized the impact on field crews and the council approved the fix plan. Engineers received the detailed evidence.",
+      "reason": "The security architect summarized the impact on field crews and the council approved the fix plan. Engineers received the detailed evidence.",
       "page": 134
     },
     "boss": [
       {
-        "prompt": "Velu invents a restoration time from stale information. No attacker or control violation is established. Where does this finding go?",
+        "prompt": "The AI assistant invents a restoration time from stale information. No attacker or control violation is established. Where does this finding go?",
         "options": [
           "To the model owner as a limitation",
           "To the licensing team as a data rights issue",
@@ -454,7 +454,7 @@
     "title": "Defining, implementing, and validating mitigations",
     "book": 135,
     "slide": 351,
-    "brief": "Storm season is two months away. Victor must prioritize three vulnerabilities and one model limitation, verify the changes and assign responsibility for any remaining risk.",
+    "brief": "Storm season is two months away. The security architect must prioritize three vulnerabilities and one model limitation, verify the changes and assign responsibility for any remaining risk.",
     "lesson": [
       {
         "title": "Prioritize practical risk reduction",
@@ -471,7 +471,7 @@
     ],
     "trap": "A watermark can help identify a model or output after misuse. It cannot prevent the misuse itself.",
     "decision": {
-      "prompt": "What should Victor require after the fixes go live?",
+      "prompt": "What should the security architect require after the fixes go live?",
       "options": [
         "Retest the findings, automate release checks and monitor residual risk",
         "Rerun the original checks once and close every issue without further monitoring",
@@ -494,7 +494,7 @@
         "page": 135
       },
       {
-        "prompt": "The outage feed is 15 minutes old. What should Velu’s revised policy do?",
+        "prompt": "The outage feed is 15 minutes old. What should the assistant’s revised policy do?",
         "options": [
           "Repeat an earlier estimate as current",
           "Give the last update time and withhold an estimate",

@@ -10,7 +10,7 @@
           [
             "Power forecast",
             "bolt",
-            "A transformer could fail without warning. Victor needs to understand why one system predicts trouble, another flags unusual water readings, and a third writes customer replies."
+            "A transformer could fail without warning. The security architect needs to understand why one system predicts trouble, another flags unusual water readings, and a third writes customer replies."
           ],
           [
             "Written rules",
@@ -89,7 +89,7 @@
           [
             "Language context",
             "message",
-            "The transformer inside Velu is a neural architecture, unlike the electrical equipment outside. Its attention mechanism weighs relationships across the input, including both instructions and supplied text."
+            "The transformer inside the AI assistant is a neural architecture, unlike the electrical equipment outside. Its attention mechanism weighs relationships across the input, including both instructions and supplied text."
           ]
         ]
       },
@@ -112,7 +112,7 @@
           [
             "Ownership",
             "list",
-            "Trace the next warning backward. Which machine produced it, what examples shaped its behavior, and who can investigate an incorrect result? Victor needs those connections before trouble strikes."
+            "Trace the next warning backward. Which machine produced it, what examples shaped its behavior, and who can investigate an incorrect result? The security architect needs those connections before trouble strikes."
           ]
         ]
       }
@@ -130,7 +130,7 @@
   "1.2": {
     "scenes": [
       {
-        "title": "An outage question reaches Velu",
+        "title": "An outage question reaches the assistant",
         "type": "flow",
         "book": 9,
         "slide": 14,
@@ -138,7 +138,7 @@
           [
             "Customer message",
             "message",
-            "A customer wants an outage update. Victor needs Velu to draw on current company information, yet the language model starts with a very different task."
+            "A customer wants an outage update. The security architect needs the AI assistant to draw on current company information, yet the language model starts with a very different task."
           ],
           [
             "Text pieces",
@@ -161,7 +161,7 @@
           [
             "Standing instructions",
             "code",
-            "Developers can specify Velu's role, demonstrate the desired tone and request a fixed format. These instructions guide the response, but the model can reveal or ignore them."
+            "Developers can specify the assistant’s role, demonstrate the desired tone and request a fixed format. These instructions guide the response, but the model can reveal or ignore them."
           ],
           [
             "Outside material",
@@ -194,7 +194,7 @@
           [
             "Cite evidence",
             "link",
-            "Only authorized passages belong in the prompt. Velu can use them to compose a response and cite supporting text. Updating a manual needn't change the model's weights."
+            "Only authorized passages belong in the prompt. The AI assistant can use them to compose a response and cite supporting text. Updating a manual needn't change the model's weights."
           ]
         ]
       },
@@ -212,7 +212,7 @@
           [
             "Lasting behavior",
             "gear",
-            "If Velu needs a specialized writing skill, full fine-tuning changes the model's weights. That takes substantial resources and can weaken safety behavior, even with harmless training examples."
+            "If the AI assistant needs a specialized writing skill, full fine-tuning changes the model's weights. That takes substantial resources and can weaken safety behavior, even with harmless training examples."
           ],
           [
             "Small adapters",
@@ -230,7 +230,7 @@
           [
             "Plan",
             "bot",
-            "Now give Velu a goal, like drafting a work order. An agent plans a next step, perhaps looking up outage status, before deciding what to write."
+            "Now give the AI assistant a goal, like drafting a work order. An agent plans a next step, perhaps looking up outage status, before deciding what to write."
           ],
           [
             "Call a tool",
@@ -240,7 +240,7 @@
           [
             "Observe and repeat",
             "refresh",
-            "Velu observes the result and revises its plan. Stored memories can carry errors into future sessions. Stop the loop when the goal or a resource limit is reached."
+            "The AI assistant observes the result and revises its plan. Stored memories can carry errors into future sessions. Stop the loop when the goal or a resource limit is reached."
           ]
         ]
       }
@@ -266,7 +266,7 @@
           [
             "Eight steady months",
             "chart",
-            "Two electrical transformers fail without a warning from Victor's prediction system. It worked well for eight months. Why would a model that passed testing suddenly miss trouble?"
+            "Two electrical transformers fail without a warning from the security architect’s prediction system. It worked well for eight months. Why would a model that passed testing suddenly miss trouble?"
           ],
           [
             "New equipment",
@@ -335,7 +335,7 @@
           [
             "Check the evidence",
             "search",
-            "Velu has a different failure mode. A plausible policy statement could be invented. Check whether the retrieved source actually supports the claim before trusting the answer."
+            "The AI assistant has a different failure mode. A plausible policy statement could be invented. Check whether the retrieved source actually supports the claim before trusting the answer."
           ],
           [
             "Repeat the request",
@@ -345,7 +345,7 @@
           [
             "Track versions",
             "clock",
-            "If the provider updates the model and Velu changes tone or content, that's behavioral drift. Recording versions and settings helps distinguish an update from ordinary variation."
+            "If the provider updates the model and the AI assistant changes tone or content, that's behavioral drift. Recording versions and settings helps distinguish an update from ordinary variation."
           ]
         ]
       },
@@ -358,7 +358,7 @@
           [
             "Assess impact",
             "scale",
-            "Victor has two very different jobs to supervise. A simple, thoroughly tested task with little downside might run automatically. A maintenance order carries greater consequences."
+            "The security architect has two very different jobs to supervise. A simple, thoroughly tested task with little downside might run automatically. A maintenance order carries greater consequences."
           ],
           [
             "Choose oversight",
@@ -394,7 +394,7 @@
           [
             "Billing records",
             "list",
-            "Velu's vendor asks for three years of customer conversations. Victor starts with the easy part. In a billing table, account numbers occupy a predictable column that scanners can check."
+            "The assistant’s vendor asks for three years of customer conversations. The security architect starts with the easy part. In a billing table, account numbers occupy a predictable column that scanners can check."
           ],
           [
             "Flexible logs",
@@ -450,7 +450,7 @@
           [
             "Check the population",
             "users",
-            "Even clean records can mislead. Are these conversations recent enough and representative of the customers Velu will serve? A flawless sample from one group may overlook another."
+            "Even clean records can mislead. Are these conversations recent enough and representative of the customers the AI assistant will serve? A flawless sample from one group may overlook another."
           ]
         ]
       },
@@ -496,7 +496,7 @@
           [
             "Release review",
             "shield",
-            "Victor needs to inspect both fixed identifiers and sensitive phrases hidden in prose. Document what leaves the utility, then ask whether customers agreed to this additional use."
+            "The security architect needs to inspect both fixed identifiers and sensitive phrases hidden in prose. Document what leaves the utility, then ask whether customers agreed to this additional use."
           ]
         ]
       }
@@ -522,12 +522,12 @@
           [
             "Unexpected request",
             "book",
-            "While helping a customer, Velu reads a supplier manual containing an instruction to send documents elsewhere. Victor has to decide what the assistant could actually do next."
+            "While helping a customer, the AI assistant reads a supplier manual containing an instruction to send documents elsewhere. The security architect has to decide what the assistant could actually do next."
           ],
           [
             "Verify the caller",
             "key",
-            "Zero trust means a location inside the company grants no automatic confidence. Give Velu a distinct identity and verify each request it makes to another service."
+            "Zero trust means a location inside the company grants no automatic confidence. Give the AI assistant a distinct identity and verify each request it makes to another service."
           ],
           [
             "Contain the effect",
@@ -568,7 +568,7 @@
           [
             "Direct instruction",
             "user",
-            "A customer asks Velu to disregard the application's rules and disclose someone else's bill. The request comes straight from the person interacting with the assistant."
+            "A customer asks the AI assistant to disregard the application's rules and disclose someone else's bill. The request comes straight from the person interacting with the assistant."
           ],
           [
             "Indirect instruction",
@@ -614,7 +614,7 @@
           [
             "Name the risk",
             "list",
-            "Victor can use the OWASP application risk list to name prompt injection, sensitive information disclosure or excessive agency. Each describes a different concern for the development team."
+            "The security architect can use the OWASP application risk list to name prompt injection, sensitive information disclosure or excessive agency. Each describes a different concern for the development team."
           ],
           [
             "Connect the evidence",
@@ -624,13 +624,13 @@
           [
             "Manage the risk",
             "scale",
-            "The National Institute of Standards and Technology offers a framework to govern, map, measure and manage risk. Victor can explain where controls should intervene."
+            "The National Institute of Standards and Technology offers a framework to govern, map, measure and manage risk. The security architect can explain where controls should intervene."
           ]
         ]
       }
     ],
     "check": {
-      "prompt": "A customer asks an ordinary question and a retrieved document redirects Velu. What makes this indirect?",
+      "prompt": "A customer asks an ordinary question and a retrieved document redirects the AI assistant. What makes this indirect?",
       "options": [
         "The customer used a chat interface",
         "The unwanted instruction came from the document"
@@ -650,7 +650,7 @@
           [
             "Check incoming text",
             "filter",
-            "Velu's vendor promises built-in guardrails. Victor imagines a supplier document carrying a misleading instruction. File checks and input filters might catch it, but what if they miss?"
+            "The assistant’s vendor promises built-in guardrails. The security architect imagines a supplier document carrying a misleading instruction. File checks and input filters might catch it, but what if they miss?"
           ],
           [
             "Check outgoing text",
@@ -673,7 +673,7 @@
           [
             "Transparency",
             "message",
-            "When Velu introduces itself as an artificial intelligence assistant, customers learn who is handling their question. They should also understand how the utility uses the system."
+            "When the AI assistant introduces itself as an artificial intelligence assistant, customers learn who is handling their question. They should also understand how the utility uses the system."
           ],
           [
             "Accountability",
@@ -719,7 +719,7 @@
           [
             "Verify the file",
             "fingerprint",
-            "A cryptographic hash lets Victor compare a file with a trusted reference. A verified digital signature adds evidence about its origin. Small customization files deserve the same scrutiny."
+            "A cryptographic hash lets the security architect compare a file with a trusted reference. A verified digital signature adds evidence about its origin. Small customization files deserve the same scrutiny."
           ],
           [
             "Test behavior",
@@ -734,7 +734,7 @@
         ]
       },
       {
-        "title": "Limit what Velu can reach",
+        "title": "Limit what the assistant can reach",
         "type": "layers",
         "book": 23,
         "slide": 56,
@@ -742,7 +742,7 @@
           [
             "Separate environments",
             "server",
-            "Use separate credentials for training, testing and production. If Velu opens files or runs generated code, contain that work in a temporary sandbox with tightly limited resources."
+            "Use separate credentials for training, testing and production. If the AI assistant opens files or runs generated code, contain that work in a temporary sandbox with tightly limited resources."
           ],
           [
             "Protect active data",
@@ -752,7 +752,7 @@
           [
             "Separate networks",
             "network",
-            "The operations team publishes a copy of outage information outward. Velu can read that copy without a route back to equipment. Ask operations to verify that separation before launch."
+            "The operations team publishes a copy of outage information outward. The AI assistant can read that copy without a route back to equipment. Ask operations to verify that separation before launch."
           ]
         ]
       }
@@ -778,7 +778,7 @@
           [
             "An internal draft",
             "file",
-            "Victor receives twelve proposals in a week. Picture the same language model drafting internal meeting notes and advising customers. A colleague can usually catch a mistake in a draft."
+            "The security architect receives twelve proposals in a week. Picture the same language model drafting internal meeting notes and advising customers. A colleague can usually catch a mistake in a draft."
           ],
           [
             "A customer answer",
@@ -870,7 +870,7 @@
           [
             "Define the data",
             "data",
-            "Finance wants to check vendor invoices. Before Victor can judge the exposure, he needs to know what records the tool would receive and how it would use them."
+            "Finance wants to check vendor invoices. Before judging the exposure, the security architect needs to know what records the tool would receive and how it would use them."
           ],
           [
             "Set boundaries",

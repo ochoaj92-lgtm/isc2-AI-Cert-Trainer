@@ -4,7 +4,7 @@
     "title": "How AI and machine learning work",
     "book": 6,
     "slide": 4,
-    "brief": "Victor takes charge of AI security at Mannaru & Company. Three systems already inspect power lines, predict equipment failures and monitor water quality. He needs to know how each learned its job.",
+    "brief": "An AI security architect takes charge of AI security at a regional utility. Three systems already inspect power lines, predict equipment failures and monitor water quality. The team needs to know how each learned its job.",
     "lesson": [
       {
         "title": "How machines learn",
@@ -21,14 +21,14 @@
     ],
     "trap": "A rule-based expert system qualifies as AI even when it has never learned from examples.",
     "decision": {
-      "prompt": "Which register would help Victor trace a bad prediction back to its source and assign follow-up?",
+      "prompt": "Which register would help the security architect trace a bad prediction back to its source and assign follow-up?",
       "options": [
         "System, current predictions, model size and accuracy",
         "System, hardware costs, uptime and maintenance window",
         "System, method, inputs, location and owner"
       ],
       "answer": 2,
-      "reason": "Victor recorded each system’s method, inputs, location and business owner. That register later became the company’s AI inventory.",
+      "reason": "The security architect recorded each system’s method, inputs, location and business owner. That register later became the company’s AI inventory.",
       "page": 8
     },
     "boss": [
@@ -66,7 +66,7 @@
         "page": 7
       },
       {
-        "prompt": "A team needs to recognize the spatial pattern of cracks in individual drone images. Which architecture in Victor’s inventory is designed for this?",
+        "prompt": "A team needs to recognize the spatial pattern of cracks in individual drone images. Which architecture in the security architect’s inventory is designed for this?",
         "options": [
           "Convolutional neural network",
           "Recurrent neural network",
@@ -94,7 +94,7 @@
     "title": "Generative AI and modern architectures",
     "book": 9,
     "slide": 13,
-    "brief": "Velu, the new company assistant, will read equipment manuals, inspect customer photos and call tools. Victor has to work out how information enters each answer.",
+    "brief": "The new company AI assistant will read equipment manuals, inspect customer photos and call tools. The security architect has to work out how information enters each answer.",
     "lesson": [
       {
         "title": "Inside the context window",
@@ -111,14 +111,14 @@
     ],
     "trap": "A system prompt can leak or be ignored. Keep secrets outside the prompt and enforce permissions in code.",
     "decision": {
-      "prompt": "How should Victor classify the inputs before assessing Velu’s exposure?",
+      "prompt": "How should the security architect classify the inputs before assessing the assistant’s exposure?",
       "options": [
         "Treat customer text, photos and vendor manuals as untrusted",
         "Flag direct chat only because image and manual content arrives indirectly",
         "Trust every file retrieved through the company’s search service"
       ],
       "answer": 0,
-      "reason": "Victor mapped the input sources and marked all three channels as untrusted. That list became the starting point for his threat review.",
+      "reason": "The security architect mapped the input sources and marked all three channels as untrusted. That list became the starting point for the threat review.",
       "page": 12
     },
     "boss": [
@@ -184,7 +184,7 @@
     "title": "Limits, drift, and measuring performance",
     "book": 13,
     "slide": 23,
-    "brief": "The transformer health model worked well for eight months. It then missed two failing units. Victor needs an early warning that will catch a decline before the next failure.",
+    "brief": "The transformer health model worked well for eight months. It then missed two failing units. The security architect needs an early warning that will catch a decline before the next failure.",
     "lesson": [
       {
         "title": "Name the change",
@@ -201,14 +201,14 @@
     ],
     "trap": "A confident answer may be invented. Check whether the retrieved documents actually support it and test across repeated runs.",
     "decision": {
-      "prompt": "What would give Victor a warning tied directly to missed failures?",
+      "prompt": "What would give the security architect a warning tied directly to missed failures?",
       "options": [
         "Monitor alert volume and compare it with the cost of training",
         "Monitor monthly recall by version and alert at 0.85",
         "Review annual accuracy and keep only the latest model version"
       ],
       "answer": 1,
-      "reason": "Victor set a monthly recall alert at 0.85 and recorded model versions. He also required an engineer to approve Velu’s draft work orders.",
+      "reason": "The security architect set a monthly recall alert at 0.85 and recorded model versions. The security architect also required an engineer to approve the assistant’s draft work orders.",
       "page": 15
     },
     "boss": [
@@ -274,7 +274,7 @@
     "title": "Data and privacy basics for AI",
     "book": 16,
     "slide": 32,
-    "brief": "Velu’s vendor requests three years of customer chats for tuning. Some messages mention medical equipment that depends on uninterrupted power, alongside addresses and account numbers.",
+    "brief": "The assistant’s vendor requests three years of customer chats for tuning. Some messages mention medical equipment that depends on uninterrupted power, alongside addresses and account numbers.",
     "lesson": [
       {
         "title": "Inspect the source",
@@ -291,14 +291,14 @@
     ],
     "trap": "Generated records can repeat real examples or omit rare cases. Test synthetic data for privacy and coverage.",
     "decision": {
-      "prompt": "Before releasing the extract, which plan should Victor choose?",
+      "prompt": "Before releasing the extract, which plan should the security architect choose?",
       "options": [
         "Tokenize accounts, mask identifiers, strip health details and log origin",
         "Replace names with tokens and send the remaining free text unchanged",
         "Mask account numbers and rely on the vendor to identify medical details"
       ],
       "answer": 0,
-      "reason": "Victor applied all four safeguards and asked legal counsel whether the original consent covered tuning. Sensitive details can appear anywhere in a chat.",
+      "reason": "The security architect applied all four safeguards and asked legal counsel whether the original consent covered tuning. Sensitive details can appear anywhere in a chat.",
       "page": 18
     },
     "boss": [
@@ -336,7 +336,7 @@
         "page": 17
       },
       {
-        "prompt": "A contractor supplies a clean, current dataset. Which record helps Victor decide whether the company may use it for tuning?",
+        "prompt": "A contractor supplies a clean, current dataset. Which record helps the security architect decide whether the company may use it for tuning?",
         "options": [
           "The percentage of records with complete fields",
           "The origin, owner, license and change history",
@@ -364,7 +364,7 @@
     "title": "Security fundamentals and the threat landscape",
     "book": 19,
     "slide": 41,
-    "brief": "The CISO asks what could go wrong with Velu. Victor has a list of untrusted inputs and needs a way for the application and security teams to describe the same risks.",
+    "brief": "The CISO asks what could go wrong with the AI assistant. The security architect has a list of untrusted inputs and needs a way for the application and security teams to describe the same risks.",
     "lesson": [
       {
         "title": "Locate the threat",
@@ -381,14 +381,14 @@
     ],
     "trap": "A jailbreak targets model safety limits. Prompt injection targets the application’s instructions. They can overlap.",
     "decision": {
-      "prompt": "What should Victor give the CISO to connect the source inventory to actionable risks?",
+      "prompt": "What should the security architect give the CISO to connect the source inventory to actionable risks?",
       "options": [
         "A ranked threat map with OWASP and ATLAS identifiers",
         "A model accuracy chart grouped by input format",
         "A list of approved vendors sorted by contract value"
       ],
       "answer": 0,
-      "reason": "Victor highlighted indirect injection via manuals and customer chats. His one-page map used OWASP and ATLAS identifiers so both teams could discuss the same findings.",
+      "reason": "The security architect highlighted indirect injection via manuals and customer chats. The one-page map used OWASP and ATLAS identifiers so both teams could discuss the same findings.",
       "page": 21
     },
     "boss": [
@@ -437,14 +437,14 @@
         "page": 20
       },
       {
-        "prompt": "Velu only needs outage status. Which permission best limits impact if its instructions are manipulated?",
+        "prompt": "The AI assistant only needs outage status. Which permission best limits impact if its instructions are manipulated?",
         "options": [
           "A shared operator identity with every tool call logged",
           "Read-only outage data isolated from controls",
           "Write access to outage records limited by a prompt"
         ],
         "answer": 1,
-        "reason": "Least privilege gives Velu the ability to read status and removes unnecessary authority even if the model is misled.",
+        "reason": "Least privilege gives the AI assistant the ability to read status and removes unnecessary authority even if the model is misled.",
         "page": 19
       }
     ]
@@ -454,7 +454,7 @@
     "title": "Controls, safeguards, and responsible AI principles",
     "book": 22,
     "slide": 51,
-    "brief": "The vendor promises guardrails. Victor wants to know which steps they cover and whether a missed warning could let Velu reach operational equipment.",
+    "brief": "The vendor promises guardrails. The security architect wants to know which steps they cover and whether a missed warning could let the AI assistant reach operational equipment.",
     "lesson": [
       {
         "title": "Separate three checks",
@@ -466,19 +466,19 @@
       },
       {
         "title": "Isolate the workload",
-        "text": "Separate training, testing and production credentials. Sandbox agents that open files or run code. A network boundary can let Velu read a published outage feed without reaching the equipment behind it."
+        "text": "Separate training, testing and production credentials. Sandbox agents that open files or run code. A network boundary can let the AI assistant read a published outage feed without reaching the equipment behind it."
       }
     ],
     "trap": "Transparency tells someone that AI is involved. Explainability helps them understand the reasons for a particular result.",
     "decision": {
-      "prompt": "Which launch evidence should Victor require from both the vendor and the operations team?",
+      "prompt": "Which launch evidence should the security architect require from both the vendor and the operations team?",
       "options": [
         "A passing input filter test and an operator promise to monitor alerts",
         "A signed base model and a prompt banning equipment commands",
         "Layered checks, signed files and network isolation"
       ],
       "answer": 2,
-      "reason": "Victor required input, output and action controls, signatures on all model files and adapters, and written confirmation that Velu had no network path to the controls.",
+      "reason": "The security architect required input, output and action controls, signatures on all model files and adapters, and written confirmation that the AI assistant had no network path to the controls.",
       "page": 24
     },
     "boss": [
@@ -544,7 +544,7 @@
     "title": "AI solutions and use cases",
     "book": 25,
     "slide": 59,
-    "brief": "Twelve AI proposals arrive in a week. Engineering wants coding help, security wants alert triage and finance wants to detect suspicious invoices. Victor needs a consistent first review.",
+    "brief": "Twelve AI proposals arrive in a week. Engineering wants coding help, security wants alert triage and finance wants to detect suspicious invoices. The security architect needs a consistent first review.",
     "lesson": [
       {
         "title": "Assess the use case",
@@ -568,7 +568,7 @@
         "Allow automated operational responses if analysts inspect a daily summary"
       ],
       "answer": 1,
-      "reason": "Victor approved coding with controls and monitored triage without automatic action in the operational network. He paused finance pending a clear data description.",
+      "reason": "The security architect approved coding with controls and monitored triage without automatic action in the operational network. The security architect paused finance pending a clear data description.",
       "page": 26
     },
     "boss": [

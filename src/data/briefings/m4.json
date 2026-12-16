@@ -130,27 +130,16 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 76,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. The vendor's proposal shows Velu as one box with arrows to everything. Victor redraws it as separate components with trust boundaries between them, so that each connection can be threat modeled and controlled on its own.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "Security strategies applied to AI",
         "page": 76,
         "blocks": [
           {
             "kind": "table",
-            "caption": "Table 4.2: Design principles and how Velu applies them",
+            "caption": "Table 4.2: Design principles and how the assistant applies them",
             "headers": [
               "Principle",
               "Meaning",
-              "In Velu's design"
+              "In the assistant's design"
             ],
             "rows": [
               [
@@ -166,7 +155,7 @@
               [
                 "Privacy by design",
                 "Privacy built in from the start (see 3.2)",
-                "Velu sees only the logged-in customer's record"
+                "The assistant sees only the logged-in customer's record"
               ],
               [
                 "Secure defaults",
@@ -178,16 +167,16 @@
         ]
       },
       {
-        "heading": "Velu's reference architecture",
+        "heading": "Reference agent architecture",
         "page": 76,
         "blocks": [
           {
             "kind": "figure",
-            "caption": "Figure 4.1: Velu's architecture at full launch, with trust boundaries",
+            "caption": "Figure 4.1: The assistant's architecture at full launch, with trust boundaries",
             "steps": [
               "Untrusted zone: the customer portal (login required), the engineer app (single sign-on and multi-",
               "factor authentication), and the partner's scheduling agent.",
-              "All requests enter through an API gateway that authenticates them and applies rate limits. 3. The orchestrator (Velu's agent harness) plans each step and enforces policy. It calls the guardrail",
+              "All requests enter through an API gateway that authenticates them and applies rate limits. 3. The orchestrator (the assistant's agent harness) plans each step and enforces policy. It calls the guardrail",
               "service and the vector database.",
               "The orchestrator reaches the large language model and tuning adapter in the provider's cloud over a",
               "private link.",
@@ -280,7 +269,7 @@
                 "Mostly yours"
               ],
               [
-                "Mannaru & Co.'s choice",
+                "The utility's choice",
                 "The language model",
                 "Orchestrator, guardrails, vector database, tool gateway"
               ]
@@ -301,7 +290,7 @@
             "items": [
               "Tool poisoning. A tool's description, which the model reads, can carry hidden instructions. Review descriptions before approval.",
               "Rug pulls. A tool's definition changes after approval. Pin approved versions and alert on change.",
-              "Untrusted servers. Connect only to MCP servers on an allowlist. Mannaru & Co. runs its own internal MCP server as the tool gateway.",
+              "Untrusted servers. Connect only to MCP servers on an allowlist. The utility runs its own internal MCP server as the tool gateway.",
               "Over-broad tokens. Each connection gets the narrowest scope for the task (see 4.6).",
               "Unverified agents. Authenticate partner agents and verify their agent cards before delegating anything."
             ]
@@ -443,23 +432,12 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 79,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. The data science team wants to run large training jobs on the same GPU cluster that serves the transformer health model in production. During a test, a training job slowed predictions for an hour. At the same time, facilities asks whether the server room can take two new high-density GPU racks.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "Hardening cloud, on-premises, and hybrid deployments",
         "page": 79,
         "blocks": [
           {
             "kind": "p",
-            "text": "Mannaru & Co. now runs a hybrid estate: the language model in the provider's cloud, Velu's other components in its private cloud, and model training on its own GPU cluster. Each needs the usual hardening, applied to AI components too:"
+            "text": "The utility now runs a hybrid estate: the language model in the provider's cloud, the assistant's other components in its private cloud, and model training on its own GPU cluster. Each needs the usual hardening, applied to AI components too:"
           },
           {
             "kind": "list",
@@ -716,17 +694,6 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 81,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. A customer who opted in to share chats for Velu's tuning (see 2.4) withdraws consent and asks for their data to be removed. The chats are in the dataset that trained Velu's tuning adapter. Victor realizes that removal must be a routine pipeline step, not a special project every time someone asks.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "Secure CI/CD for models",
         "page": 81,
         "blocks": [
@@ -808,7 +775,7 @@
               [
                 "Fairness gate",
                 "Results by group or language",
-                "Velu's minimum accuracy in each main language (see 2.2)"
+                "The assistant's minimum accuracy in each main language (see 2.2)"
               ],
               [
                 "Policy gate",
@@ -1009,17 +976,6 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 84,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. Two weeks before launch, Victor runs a storm-day simulation: ten times the normal number of conversations, as on a day of widespread outages. Response times climb, and then the guardrail service stops responding. The test reveals a worse problem: the orchestrator had been configured to skip guardrails when they timed out.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "Input and output handling",
         "page": 84,
         "blocks": [
@@ -1068,7 +1024,7 @@
             "headers": [
               "Test",
               "Question it answers",
-              "Velu example"
+              "The assistant example"
             ],
             "rows": [
               [
@@ -1100,7 +1056,7 @@
           },
           {
             "kind": "table",
-            "caption": "Figure 4.3: Stress test of Velu before and after the fix (illustrative data)",
+            "caption": "Figure 4.3: Stress test of the assistant before and after the fix (illustrative data)",
             "headers": [
               "Conversations per minute",
               "40",
@@ -1136,7 +1092,7 @@
         "blocks": [
           {
             "kind": "p",
-            "text": "Every dependency will fail eventually. Decide in advance what happens. For a security control, the safe choice is usually to fail closed: if the guardrail cannot check a message, the message does not go through. For Velu, failing closed means routing customers to the outage status page and human agents, the graceful degradation planned in 3.6. Failing open, skipping the control to keep the service running, turns a performance problem into a security hole."
+            "text": "Every dependency will fail eventually. Decide in advance what happens. For a security control, the safe choice is usually to fail closed: if the guardrail cannot check a message, the message does not go through. For the assistant, failing closed means routing customers to the outage status page and human agents, the graceful degradation planned in 3.6. Failing open, skipping the control to keep the service running, turns a performance problem into a security hole."
           }
         ]
       }
@@ -1280,17 +1236,6 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 87,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. When Velu reports an outage for a customer, the ticket system records the action as \"svc-velu\". If something goes wrong, nobody could say which customer Velu was acting for, or prove that Velu, and not someone using its credentials, did it. Victor decides that Velu needs a real identity, and that every action needs a verifiable chain from person to agent to system.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "Human and non-human identities",
         "page": 87,
         "blocks": [
@@ -1299,7 +1244,7 @@
             "caption": "Table 4.10: Identity types in an AI system",
             "headers": [
               "Type",
-              "Examples at Mannaru & Co.",
+              "Examples in practice",
               "How it authenticates"
             ],
             "rows": [
@@ -1315,7 +1260,7 @@
               ],
               [
                 "Agent",
-                "Velu; the partner's scheduling agent",
+                "The assistant; the partner's scheduling agent",
                 "Its own identity, plus delegated tokens when acting for a user"
               ],
               [
@@ -1342,16 +1287,16 @@
         "blocks": [
           {
             "kind": "p",
-            "text": "Non-repudiation means an actor cannot credibly deny an action. For agents, it requires two identities in every action: who the agent is, and on whose behalf it acted. Velu authenticates as itself, and when it acts for a customer it exchanges the customer's session for a short, narrow token that names both. Every call is logged with both identities and signed, so the record cannot be quietly altered."
+            "text": "Non-repudiation means an actor cannot credibly deny an action. For agents, it requires two identities in every action: who the agent is, and on whose behalf it acted. The assistant authenticates as itself, and when it acts for a customer it exchanges the customer's session for a short, narrow token that names both. Every call is logged with both identities and signed, so the record cannot be quietly altered."
           },
           {
             "kind": "figure",
-            "caption": "Figure 4.4: Delegation chain for one Velu billing lookup",
+            "caption": "Figure 4.4: Delegation chain for one the assistant billing lookup",
             "steps": [
               "The customer logs in through OpenID Connect (OIDC).",
               "The customer portal holds the customer's session token.",
-              "The orchestrator authenticates with Velu's own workload identity.",
-              "A token exchange issues an on-behalf-of token naming both the customer (subject) and Velu (actor).",
+              "The orchestrator authenticates with the assistant's own workload identity.",
+              "A token exchange issues an on-behalf-of token naming both the customer (subject) and the assistant (actor).",
               "The token is scoped to billing:read, for the billing API only, expires in 5 minutes, and is bound to the gateway's certificate.",
               "The tool gateway checks policy, and the billing API returns that one customer's record."
             ]
@@ -1381,7 +1326,7 @@
         "blocks": [
           {
             "kind": "p",
-            "text": "Staff sign in through single sign-on (SSO) using federation protocols such as SAML 2.0 or OpenID Connect, so access is managed in one place and removed in one place. Multi-factor authentication (MFA) is required, and phishing-resistant MFA, such as security keys, is required for anyone who approves Velu's work orders or holds the kill switch (see 2.6). Customers must log in before Velu discusses their account."
+            "text": "Staff sign in through single sign-on (SSO) using federation protocols such as SAML 2.0 or OpenID Connect, so access is managed in one place and removed in one place. Multi-factor authentication (MFA) is required, and phishing-resistant MFA, such as security keys, is required for anyone who approves the assistant's work orders or holds the kill switch (see 2.6). Customers must log in before the assistant discusses their account."
           }
         ]
       },
@@ -1391,7 +1336,7 @@
         "blocks": [
           {
             "kind": "p",
-            "text": "API keys for the model provider, database credentials, and partner tokens live in a secrets vault (see 3.4), are rotated automatically, and are issued as short-lived dynamic secrets where possible. The most important AI-specific rule: the model never sees a credential. The tool gateway attaches credentials to calls after the model has decided what to do, so a prompt injection cannot make Velu reveal a key it never had."
+            "text": "API keys for the model provider, database credentials, and partner tokens live in a secrets vault (see 3.4), are rotated automatically, and are issued as short-lived dynamic secrets where possible. The most important AI-specific rule: the model never sees a credential. The tool gateway attaches credentials to calls after the model has decided what to do, so a prompt injection cannot make the assistant reveal a key it never had."
           }
         ]
       }
@@ -1515,23 +1460,12 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 90,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. The field-service partner's scheduling agent asks, through A2A, for Velu's billing access \"to check whether the customer is in good standing before booking\". It sounds efficient. Victor sees an agent from another company asking to borrow Velu's permissions.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "Least privilege and separation of duties for agents",
         "page": 90,
         "blocks": [
           {
             "kind": "p",
-            "text": "The principle of least privilege (PoLP) gives each identity only the access its task needs, for only as long as it needs it. Separation of duties (SoD) splits sensitive work so no single identity can complete it alone. For agents, both apply to every tool and every step. Velu may draft a work order, but only an engineer may approve it. The agent that books a visit cannot change a bill. No agent approves its own output."
+            "text": "The principle of least privilege (PoLP) gives each identity only the access its task needs, for only as long as it needs it. Separation of duties (SoD) splits sensitive work so no single identity can complete it alone. For agents, both apply to every tool and every step. The assistant may draft a work order, but only an engineer may approve it. The agent that books a visit cannot change a bill. No agent approves its own output."
           }
         ]
       },
@@ -1588,7 +1522,7 @@
           {
             "kind": "list",
             "items": [
-              "Allowlisted endpoints and methods for each tool. Velu's billing tool can read; it cannot write",
+              "Allowlisted endpoints and methods for each tool. The assistant's billing tool can read; it cannot write",
               "Parameter limits: outage tickets only for the customer's own address; scheduling only within the next 14 days",
               "Rate limits per tool, separate from user quotas",
               "Network egress limited to approved destinations, so a manipulated agent cannot send data elsewhere"
@@ -1621,7 +1555,7 @@
           {
             "kind": "list",
             "items": [
-              "Over-delegation. An agent passes its own broad credentials to another agent, as the partner asked Velu to do. Delegate only a new, narrower token for the specific task.",
+              "Over-delegation. An agent passes its own broad credentials to another agent, as the partner asked the assistant to do. Delegate only a new, narrower token for the specific task.",
               "Confused deputy. A trusted agent is tricked, by a user or by injected content, into using its privileges for someone else. Checking the user's delegation on every call (step 2 in Figure 4.5) prevents it.",
               "Lateral movement. A manipulated agent uses its access to reach other systems. Narrow scopes, egress limits, and separate identities per tool contain it."
             ]
@@ -1745,17 +1679,6 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 93,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. Before launch, Victor runs the first review of every identity and key that touches Mannaru & Co.'s AI systems. He expects a tidy list. He finds keys to the model provider in old project repositories, service accounts left over from the pilot with write access, and three keys created by people who no longer work at the company.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "AI identity inventories",
         "page": 93,
         "blocks": [
@@ -1781,7 +1704,7 @@
         "blocks": [
           {
             "kind": "p",
-            "text": "Periodic access reviews ask each owner to confirm that every identity and permission is still needed. Mannaru & Co. reviews Tier 3 systems quarterly and others yearly. Identity security posture management (ISPM) tools work continuously between reviews, flagging stale credentials, excessive permissions, missing MFA, and identities with no recent use."
+            "text": "Periodic access reviews ask each owner to confirm that every identity and permission is still needed. The utility reviews Tier 3 systems quarterly and others yearly. Identity security posture management (ISPM) tools work continuously between reviews, flagging stale credentials, excessive permissions, missing MFA, and identities with no recent use."
           },
           {
             "kind": "table",

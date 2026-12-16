@@ -184,17 +184,6 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 6,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. The data science team talks freely about \"supervised models\", \"CNNs\", and \"the GPU cluster\". Victor needs a working vocabulary before he can ask good security questions about the three systems already in production.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "From rules to learning",
         "page": 6,
         "blocks": [
@@ -233,7 +222,7 @@
             "headers": [
               "Paradigm",
               "How it learns",
-              "Example at Mannaru & Co.",
+              "Example in practice",
               "Security concern"
             ],
             "rows": [
@@ -293,7 +282,7 @@
               [
                 "Transformer",
                 "Sequences processed in parallel using attention, which weighs how much each part of the input matters to every other part. Scales to very large models",
-                "The large language model behind Velu"
+                "The large language model behind the assistant"
               ]
             ]
           },
@@ -523,17 +512,6 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 9,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. Velu is different from the other three systems. It writes its own answers, reads company documents, and takes actions through tools. The vendor's proposal is full of terms such as RAG, embeddings, LoRA, and context window. Victor works through them one at a time.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "Generative, language, and multimodal models",
         "page": 9,
         "blocks": [
@@ -570,7 +548,7 @@
         "blocks": [
           {
             "kind": "p",
-            "text": "A prompt is the input to an LLM. The system prompt holds the developer's standing instructions, such as \"You are Velu, Mannaru & Co.'s assistant. Answer only questions about our services.\" The user prompt is what the person types. Prompt engineering is the craft of writing prompts that produce reliable results: clear instructions, worked examples (few-shot prompting), asking for step-by-step reasoning, and a fixed output format."
+            "text": "A prompt is the input to an LLM. The system prompt holds the developer's standing instructions, such as \"You are the utility's customer service assistant. Answer only questions about our services.\" The user prompt is what the person types. Prompt engineering is the craft of writing prompts that produce reliable results: clear instructions, worked examples (few-shot prompting), asking for step-by-step reasoning, and a fixed output format."
           },
           {
             "kind": "p",
@@ -843,17 +821,6 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 13,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. The transformer health model ran well for its first eight months. Then it began missing failing transformers, and two failures went unflagged before anyone noticed. The data science team says the model \"drifted\". Victor wants to know what that means and how it could have been caught sooner.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "Why AI gets things wrong",
         "page": 13,
         "blocks": [
@@ -877,7 +844,7 @@
             "headers": [
               "Kind",
               "What changes",
-              "Example at Mannaru & Co."
+              "Example in practice"
             ],
             "rows": [
               [
@@ -898,7 +865,7 @@
               [
                 "Behavioral drift",
                 "An LLM or agent starts responding differently",
-                "Velu's provider updates the model and Velu's answers change tone and content"
+                "The assistant's provider updates the model and the assistant's answers change tone and content"
               ]
             ]
           },
@@ -1195,17 +1162,6 @@
       "Provenance = where from and can we use it; lineage = how it flowed and changed."
     ],
     "book": [
-      {
-        "heading": "Overview",
-        "page": 16,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. Velu's vendor asks for three years of customer service chat logs to tune the model. The logs contain names, addresses, account numbers, and occasional mentions of medical equipment at home that needs uninterrupted power. Before any of it leaves the company, Victor has to know what the data is, where it came from, and how to protect it.",
-            "callout": "victor"
-          }
-        ]
-      },
       {
         "heading": "Types of data",
         "page": 16,
@@ -1520,17 +1476,6 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 19,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. The CISO asks Victor a direct question: \"What could actually go wrong with Velu?\" Victor answers the way he would for an OT system: start from principles, then map the threats to recognized frameworks so that everyone uses the same language.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "Zero Trust applied to AI",
         "page": 19,
         "blocks": [
@@ -1552,7 +1497,7 @@
               ],
               [
                 "Least privilege",
-                "Velu gets read-only access to outage data and no route to control systems"
+                "The assistant gets read-only access to outage data and no route to control systems"
               ],
               [
                 "Assume breach",
@@ -1577,7 +1522,7 @@
               "Threat",
               "When",
               "What happens",
-              "Example against Mannaru & Co."
+              "Attack example"
             ],
             "rows": [
               [
@@ -1590,13 +1535,13 @@
                 "Indirect prompt injection",
                 "Inference",
                 "Instructions hidden in content the model reads, such as a document or web page",
-                "A vendor manual with hidden text telling Velu to send documents elsewhere"
+                "A vendor manual with hidden text telling the assistant to send documents elsewhere"
               ],
               [
                 "Jailbreaking",
                 "Inference",
                 "Tricks, often role-play, that bypass the model's safety training",
-                "Asking Velu to act as an \"unrestricted engineer\" with no rules"
+                "Asking the assistant to act as an \"unrestricted engineer\" with no rules"
               ],
               [
                 "Evasion",
@@ -1882,17 +1827,6 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 22,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. The vendor says Velu \"comes with guardrails\". Victor wants to know which ones, where they sit, and what happens when one of them fails.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "LLM guardrails",
         "page": 22,
         "blocks": [
@@ -1937,13 +1871,13 @@
             "headers": [
               "Principle",
               "Meaning",
-              "Example at Mannaru & Co."
+              "Example in practice"
             ],
             "rows": [
               [
                 "Transparency",
                 "People know when they are dealing with AI and how it is used",
-                "Velu introduces itself as an AI assistant"
+                "The assistant introduces itself as an AI assistant"
               ],
               [
                 "Explainability",
@@ -1958,12 +1892,12 @@
               [
                 "Accountability",
                 "A named person owns each system and its decisions",
-                "Each system in Victor's register has a business owner"
+                "Each system in the security architect's register has a business owner"
               ],
               [
                 "Safety and reliability",
                 "The system works as intended and fails safely",
-                "Velu cannot operate equipment"
+                "The assistant cannot operate equipment"
               ]
             ]
           },
@@ -1998,7 +1932,7 @@
             "items": [
               "Separate environments for training, testing, and production, with separate credentials.",
               "Sandboxes for any agent that runs code or opens files, with no network access unless required.",
-              "Network segmentation. At Mannaru & Co., Velu reads a copy of outage data published out of the OT network. It has no route back in.",
+              "Network segmentation. In practice, the assistant reads a copy of outage data published out of the OT network. It has no route back in.",
               "Confidential computing. Trusted execution environments (TEEs) protect data and models while in use, even from the cloud operator (see 2.5)."
             ]
           }
@@ -2116,17 +2050,6 @@
       "Beat deepfake fraud with process controls such as call-backs and dual approval."
     ],
     "book": [
-      {
-        "heading": "Overview",
-        "page": 25,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. Word of Victor's new role spreads. Within a week he has twelve requests. Engineers want an AI coding assistant, the security operations center (SOC) wants AI to triage alerts, and finance wants AI to check vendor invoices for fraud. Victor needs a quick way to see where each request sits on the risk scale.",
-            "callout": "victor"
-          }
-        ]
-      },
       {
         "heading": "AI in business workflows and software development",
         "page": 25,

@@ -4,11 +4,11 @@
     "title": "SecOps foundations and operational readiness",
     "book": 98,
     "slide": 258,
-    "brief": "Victor rehearses a bad model update with customer service, data science and security operations. Nobody knows who can authorize a rollback or where the previous configuration lives.",
+    "brief": "The security architect rehearses a bad model update with customer service, data science and security operations. Nobody knows who can authorize a rollback or where the previous configuration lives.",
     "lesson": [
       {
         "title": "Assign responsibility",
-        "text": "The model owner decides on rollback. The MLOps engineer performs it. The on-duty security operations center (SOC) lead may pause Velu during an incident."
+        "text": "The model owner decides on rollback. The MLOps engineer performs it. The on-duty security operations center (SOC) lead may pause the AI assistant during an incident."
       },
       {
         "title": "Rehearse the response",
@@ -21,14 +21,14 @@
     ],
     "trap": "A change to live settings can cause configuration drift even if the model itself stays the same.",
     "decision": {
-      "prompt": "How should Victor close the gaps exposed by the exercise?",
+      "prompt": "How should the security architect close the gaps exposed by the exercise?",
       "options": [
         "Assign all rollback decisions to whoever is on the console",
         "Assign decision owners, document steps and version settings",
         "Store a backup of the model weights alone"
       ],
       "answer": 1,
-      "reason": "Victor wrote playbooks with named decision-makers. MLOps documented rollback steps and the team added hourly configuration checks.",
+      "reason": "The security architect wrote playbooks with named decision-makers. MLOps documented rollback steps and the team added hourly configuration checks.",
       "page": 99
     },
     "boss": [
@@ -94,7 +94,7 @@
     "title": "Monitoring, logging, and telemetry",
     "book": 100,
     "slide": 265,
-    "brief": "Velu produces prompts, answers, tool requests and document retrievals. Victor needs evidence for investigations without creating a permanent archive of identifiable customer conversations.",
+    "brief": "The AI assistant produces prompts, answers, tool requests and document retrievals. The security architect needs evidence for investigations without creating a permanent archive of identifiable customer conversations.",
     "lesson": [
       {
         "title": "Capture context",
@@ -111,14 +111,14 @@
     ],
     "trap": "Repeating a question may give a different answer. Capture the original context while it is available.",
     "decision": {
-      "prompt": "Which collection design balances Victor’s evidence and privacy needs?",
+      "prompt": "Which collection design balances the security architect’s evidence and privacy needs?",
       "options": [
         "Mask records before storage and sign them in a write-once archive",
         "Sign and archive the original conversations before masking exports",
         "Store only daily totals of answered questions"
       ],
       "answer": 0,
-      "reason": "Victor routed data through masking collectors into the SIEM, retained masked text for 90 days and added an output novelty detector.",
+      "reason": "The security architect routed data through masking collectors into the SIEM, retained masked text for 90 days and added an output novelty detector.",
       "page": 102
     },
     "boss": [
@@ -184,7 +184,7 @@
     "title": "Detecting runtime threats and misuse",
     "book": 103,
     "slide": 273,
-    "brief": "At 10:40 on Tuesday, unrelated customers receive the same unfamiliar website address from Velu. A caller asks whether it is genuine. Victor needs to trace the common source.",
+    "brief": "At 10:40 on Tuesday, unrelated customers receive the same unfamiliar website address from the AI assistant. A caller asks whether it is genuine. The security architect needs to trace the common source.",
     "lesson": [
       {
         "title": "Watch for unusual output",
@@ -201,7 +201,7 @@
     ],
     "trap": "An authorized call can still reveal excessive access if the agent has no business using that tool.",
     "decision": {
-      "prompt": "Where should Victor’s team look for the source of the repeated address?",
+      "prompt": "Where should the security architect’s team look for the source of the repeated address?",
       "options": [
         "Compare token costs across accounts reporting the issue",
         "Compare retrieval records across affected answers",
@@ -264,7 +264,7 @@
           "The assistant acting independently"
         ],
         "answer": 1,
-        "reason": "Victor’s SOC uses AI for triage and keeps critical alert decisions under human supervision.",
+        "reason": "The security architect’s SOC uses AI for triage and keeps critical alert decisions under human supervision.",
         "page": 104
       }
     ]
@@ -274,7 +274,7 @@
     "title": "Vulnerabilities and asset posture",
     "book": 105,
     "slide": 279,
-    "brief": "Velu’s agent framework has a serious flaw. The vendor of the old water quality monitor has also stopped providing updates. Victor must handle two different exposures.",
+    "brief": "The assistant’s agent framework has a serious flaw. The vendor of the old water quality monitor has also stopped providing updates. The security architect must handle two different exposures.",
     "lesson": [
       {
         "title": "Maintain a register",
@@ -291,14 +291,14 @@
     ],
     "trap": "A severity score describes the flaw in general. The risk depends on how the affected system is used.",
     "decision": {
-      "prompt": "What treatment should Victor choose for the two notices?",
+      "prompt": "What treatment should the security architect choose for the two notices?",
       "options": [
         "Patch both systems directly in production and defer model evaluations",
-        "Test and patch Velu, isolate the old monitor and plan replacement",
+        "Test and patch the AI assistant, isolate the old monitor and plan replacement",
         "Isolate both systems and delay the framework patch until replacement"
       ],
       "answer": 1,
-      "reason": "Victor patched the reachable flaw after regression tests. He isolated the monitor, limited its inputs and commissioned a replacement.",
+      "reason": "The security architect patched the reachable flaw after regression tests. The security architect isolated the monitor, limited its inputs and commissioned a replacement.",
       "page": 106
     },
     "boss": [
@@ -385,10 +385,10 @@
       "options": [
         "Wait for the vendor to confirm the root cause",
         "Delete the guide before collecting evidence",
-        "Pause Velu and route customers to the safe fallback"
+        "Pause the AI assistant and route customers to the safe fallback"
       ],
       "answer": 2,
-      "reason": "The SOC lead paused Velu at 10:52. Tasks stopped, tokens were revoked and customers switched to fallback. MLOps captured evidence before quarantining the guide.",
+      "reason": "The SOC lead paused the AI assistant at 10:52. Tasks stopped, tokens were revoked and customers switched to fallback. MLOps captured evidence before quarantining the guide.",
       "page": 109
     },
     "boss": [
@@ -454,7 +454,7 @@
     "title": "Investigation, eradication, and forensics",
     "book": 110,
     "slide": 294,
-    "brief": "Velu is online again. Victor now needs to explain how the replaced guide reached customers, which controls failed and whether any training artifacts were affected.",
+    "brief": "The AI assistant is online again. The security architect now needs to explain how the replaced guide reached customers, which controls failed and whether any training artifacts were affected.",
     "lesson": [
       {
         "title": "Rebuild the timeline",
@@ -471,19 +471,19 @@
     ],
     "trap": "Removing one document resolves a symptom. The ingestion path that admitted it must also be corrected.",
     "decision": {
-      "prompt": "What lasting change should Victor require for vendor updates?",
+      "prompt": "What lasting change should the security architect require for vendor updates?",
       "options": [
         "Approve the vendor once and accept future versions automatically",
         "Rely solely on customer reports",
         "Verify signatures and rerun ingestion checks on every change"
       ],
       "answer": 2,
-      "reason": "Victor and the vendor reviewed the root cause. The utility introduced signature verification and ingestion checks for every change, and the vendor strengthened portal access.",
+      "reason": "The security architect and the vendor reviewed the root cause. The utility introduced signature verification and ingestion checks for every change, and the vendor strengthened portal access.",
       "page": 112
     },
     "boss": [
       {
-        "prompt": "Which process weakness let the changed guide enter Velu’s knowledge base?",
+        "prompt": "Which process weakness let the changed guide enter the assistant’s knowledge base?",
         "options": [
           "The pilot’s automatic sync bypassed ingestion gates",
           "The output filter checked only directly clickable links",
@@ -544,7 +544,7 @@
     "title": "Recovery, continuity, and post-incident review",
     "book": 113,
     "slide": 301,
-    "brief": "Victor has restored Velu. Now he needs a trusted recovery path, a service plan for the next outage and a way to track improvements after the incident.",
+    "brief": "The security architect has restored the AI assistant. Now the architect needs a trusted recovery path, a service plan for the next outage and a way to track improvements after the incident.",
     "lesson": [
       {
         "title": "Restore trusted state",
@@ -561,14 +561,14 @@
     ],
     "trap": "A newer backup can already contain the problem. Verify the recovery point before restoring it.",
     "decision": {
-      "prompt": "Victor wants Velu to enter fallback automatically during a sudden output anomaly. Which change fits?",
+      "prompt": "The security architect wants the AI assistant to enter fallback automatically during a sudden output anomaly. Which change fits?",
       "options": [
         "Set a circuit breaker on output novelty",
         "Require an operator to check a dashboard hourly",
         "Schedule a monthly restoration drill"
       ],
       "answer": 0,
-      "reason": "Victor added circuit breakers for output novelty and guardrail blocks. They activate the same fallback as the manual kill switch.",
+      "reason": "The security architect added circuit breakers for output novelty and guardrail blocks. They activate the same fallback as the manual kill switch.",
       "page": 115
     },
     "boss": [

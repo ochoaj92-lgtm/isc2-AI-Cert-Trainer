@@ -10,7 +10,7 @@
           [
             "Last night’s update",
             "clock",
-            "Imagine the transformer health model starts predicting nonsense after an overnight update. Victor asks the room who can put yesterday’s model back into service."
+            "Imagine the transformer health model starts predicting nonsense after an overnight update. The security architect asks the room who can put yesterday’s model back into service."
           ],
           [
             "Ten minutes later",
@@ -43,7 +43,7 @@
           [
             "Security lead",
             "shield",
-            "The on-duty security operations lead can pause Velu without waiting for approval. Permission to contain an incident gives that responder no authority to rewrite guardrail rules."
+            "The on-duty security operations lead can pause the AI assistant without waiting for approval. Permission to contain an incident gives that responder no authority to rewrite guardrail rules."
           ]
         ]
       },
@@ -61,7 +61,7 @@
           [
             "Runbook",
             "list",
-            "Once the owner approves a rollback, the engineer needs exact steps. A runbook describes one technical task, like restoring a previous version of Velu’s adapter."
+            "Once the owner approves a rollback, the engineer needs exact steps. A runbook describes one technical task, like restoring a previous version of the assistant’s adapter."
           ],
           [
             "Tabletop",
@@ -79,7 +79,7 @@
           [
             "Usual behavior",
             "chart",
-            "Before release, establish a baseline. Engineers normally reject about eight percent of Velu’s draft work orders. That gives Victor a reference point for interpreting changes."
+            "Before release, establish a baseline. Engineers normally reject about eight percent of the assistant’s draft work orders. That gives the security architect a reference point for interpreting changes."
           ],
           [
             "Human review",
@@ -89,7 +89,7 @@
           [
             "Automated screening",
             "filter",
-            "Velu’s output guardrail usually blocks less than half a percent of replies. A spike could mean excessive blocking or an attack. A sharp drop deserves investigation too."
+            "The assistant’s output guardrail usually blocks less than half a percent of replies. A spike could mean excessive blocking or an attack. A sharp drop deserves investigation too."
           ]
         ]
       },
@@ -107,7 +107,7 @@
           [
             "Compare live settings",
             "search",
-            "Victor’s team checks live settings against approved versions every hour. An unauthorized difference is configuration drift. A decline in prediction quality is a different signal."
+            "The security architect’s team checks live settings against approved versions every hour. An unauthorized difference is configuration drift. A decline in prediction quality is a different signal."
           ],
           [
             "Control the change",
@@ -138,7 +138,7 @@
           [
             "A customer calls",
             "message",
-            "A customer questions a reply from Velu. Victor could ask the same question again, but the model might answer differently. What would show what actually happened?"
+            "A customer questions a reply from the AI assistant. The security architect could ask the same question again, but the model might answer differently. What would show what actually happened?"
           ],
           [
             "Trace the request",
@@ -230,7 +230,7 @@
           [
             "Watch behavior",
             "eye",
-            "Victor’s team keeps masked text for ninety days. While Velu runs, analysts watch changing answer patterns, unusual tool activity and how quickly agents consume their budgets."
+            "The security architect’s team keeps masked text for ninety days. While the AI assistant runs, analysts watch changing answer patterns, unusual tool activity and how quickly agents consume their budgets."
           ],
           [
             "Spot novelty",
@@ -266,7 +266,7 @@
           [
             "Tuesday morning",
             "clock",
-            "At ten forty on Tuesday, Velu’s monitoring system flags an unfamiliar website address. Customers asking different questions have all received the same suggestion to verify their accounts."
+            "At ten forty on Tuesday, the assistant’s monitoring system flags an unfamiliar website address. Customers asking different questions have all received the same suggestion to verify their accounts."
           ],
           [
             "A caller notices",
@@ -312,7 +312,7 @@
           [
             "Unexpected access",
             "key",
-            "Imagine an engineer who usually reads outage reports suddenly requesting billing information. Compare the person’s authority with what Velu actually did on that person’s behalf."
+            "Imagine an engineer who usually reads outage reports suddenly requesting billing information. Compare the person’s authority with what the AI assistant actually did on that person’s behalf."
           ],
           [
             "Unexpected success",
@@ -392,9 +392,9 @@
         "slide": 280,
         "beats": [
           [
-            "Velu’s framework",
+            "Agent framework",
             "code",
-            "Two notices arrive at Victor’s desk in the same week. One describes a serious software flaw in the framework that coordinates Velu’s actions."
+            "Two notices arrive at the security architect’s desk in the same week. One describes a serious software flaw in the framework that coordinates the assistant’s actions."
           ],
           [
             "The water monitor",
@@ -404,7 +404,7 @@
           [
             "Beyond software",
             "brain",
-            "Now consider an agent authorized to do far more than its job requires. That weakness may lack a published advisory entirely. Victor needs a register covering all three cases."
+            "Now consider an agent authorized to do far more than its job requires. That weakness may lack a published advisory entirely. The security architect needs a register covering all three cases."
           ]
         ]
       },
@@ -473,7 +473,7 @@
           [
             "Track outcomes",
             "check",
-            "Velu’s flaw was reachable from the internet. After regression checks passed, the team patched it within three days. Track patch times by severity and investigate overdue work."
+            "The assistant’s flaw was reachable from the internet. After regression checks passed, the team patched it within three days. Track patch times by severity and investigate overdue work."
           ]
         ]
       },
@@ -496,7 +496,7 @@
           [
             "Set an end date",
             "clock",
-            "Victor’s team commissioned a replacement and set a retirement date. Track the remaining exposure until then. Temporary safeguards reduce risk while the underlying weakness still exists."
+            "The security architect’s team commissioned a replacement and set a retirement date. Track the remaining exposure until then. Temporary safeguards reduce risk while the underlying weakness still exists."
           ]
         ]
       }
@@ -522,7 +522,7 @@
           [
             "The suspect guide",
             "file",
-            "At ten fifty on Tuesday, Victor’s team suspects an altered guide. Customers are still receiving a false website address. Nobody knows whether the guide is the only source."
+            "At ten fifty on Tuesday, the security architect’s team suspects an altered guide. Customers are still receiving a false website address. Nobody knows whether the guide is the only source."
           ],
           [
             "Classify the incident",
@@ -578,7 +578,7 @@
           [
             "Uncertain spread",
             "shield",
-            "Now return to Velu. When harm continues and its reach is uncertain, a broader pause may be justified. First make sure customers have a safe alternative."
+            "Now return to the AI assistant. When harm continues and its reach is uncertain, a broader pause may be justified. First make sure customers have a safe alternative."
           ]
         ]
       },
@@ -591,7 +591,7 @@
           [
             "Stop the work",
             "bot",
-            "Closing the chat window would leave Velu’s running tasks active. Stop work already underway and cancel queued actions so requests cannot continue out of sight."
+            "Closing the chat window would leave the assistant’s running tasks active. Stop work already underway and cancel queued actions so requests cannot continue out of sight."
           ],
           [
             "Revoke authority",
@@ -614,7 +614,7 @@
           [
             "Protect customers",
             "users",
-            "At ten fifty-two, the on-duty security lead paused Velu. Running tasks stopped, credentials were revoked and customers could still use the status page and human support."
+            "At ten fifty-two, the on-duty security lead paused the AI assistant. Running tasks stopped, credentials were revoked and customers could still use the status page and human support."
           ],
           [
             "Capture evidence",
@@ -624,7 +624,7 @@
           [
             "Document custody",
             "fingerprint",
-            "Record each item’s fingerprint and who handled it. With the evidence secured and the affected sync stopped, Velu returned at eleven thirty-nine after forty-seven minutes in fallback."
+            "Record each item’s fingerprint and who handled it. With the evidence secured and the affected sync stopped, the AI assistant returned at eleven thirty-nine after forty-seven minutes in fallback."
           ]
         ]
       }
@@ -650,7 +650,7 @@
           [
             "A changed source",
             "file",
-            "Velu is back online, but Victor still needs to explain two hundred and twelve affected answers. The first clue is a customer guide on a vendor’s portal."
+            "The AI assistant is back online, but the security architect still needs to explain two hundred and twelve affected answers. The first clue is a customer guide on a vendor’s portal."
           ],
           [
             "Automatic ingestion",
@@ -696,7 +696,7 @@
           [
             "Immediate event",
             "alert",
-            "The guide contained misleading instructions. Removing that version addresses what customers saw, but Victor still needs to understand why the document was accepted in the first place."
+            "The guide contained misleading instructions. Removing that version addresses what customers saw, but the security architect still needs to understand why the document was accepted in the first place."
           ],
           [
             "Process gap",
@@ -742,7 +742,7 @@
           [
             "Close the gap",
             "shield",
-            "The vendor reset portal access and added another authentication factor. Victor’s utility now verifies each document signature and repeats ingestion checks on every changed version."
+            "The vendor reset portal access and added another authentication factor. The security architect’s utility now verifies each document signature and repeats ingestion checks on every changed version."
           ],
           [
             "Test beyond one case",
@@ -770,7 +770,7 @@
   "5.7": {
     "scenes": [
       {
-        "title": "Which backup can Victor trust?",
+        "title": "Which backup can the team trust?",
         "type": "gate",
         "book": 113,
         "slide": 302,
@@ -778,7 +778,7 @@
           [
             "The latest backup",
             "clock",
-            "Velu has returned to service. Now imagine Victor discovers that the newest backup was made after the altered guide arrived. Restoring it could bring the incident back."
+            "The AI assistant has returned to service. Now imagine the security architect discovers that the newest backup was made after the altered guide arrived. Restoring it could bring the incident back."
           ],
           [
             "Verify the source",
@@ -834,7 +834,7 @@
           [
             "Shared fallback",
             "users",
-            "Both controls should lead customers to the same safe alternative. Log and rehearse the transitions so people know how to keep serving customers while Velu is unavailable."
+            "Both controls should lead customers to the same safe alternative. Log and rehearse the transitions so people know how to keep serving customers while the AI assistant is unavailable."
           ]
         ]
       },
@@ -847,7 +847,7 @@
           [
             "Continuity",
             "building",
-            "Business continuity asks how customers get help during an outage. At the utility, a status page and human agents provide service while the team restores Velu."
+            "Business continuity asks how customers get help during an outage. At the utility, a status page and human agents provide service while the team restores the AI assistant."
           ],
           [
             "Recovery targets",
@@ -875,7 +875,7 @@
           [
             "Assign improvements",
             "list",
-            "The review produced nine actions with owners and dates. Victor added automatic pauses for guardrail spikes and unusual output, both leading to the same fallback as the manual stop."
+            "The review produced nine actions with owners and dates. The security architect added automatic pauses for guardrail spikes and unusual output, both leading to the same fallback as the manual stop."
           ],
           [
             "Retire completely",

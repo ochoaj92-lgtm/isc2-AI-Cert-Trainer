@@ -10,7 +10,7 @@
           [
             "A box full of arrows",
             "network",
-            "The vendor gives Victor one box labeled Velu, with arrows reaching almost every utility service. One of those arrows leads straight toward billing records."
+            "The vendor gives the security architect one box labeled the AI assistant, with arrows reaching almost every utility service. One of those arrows leads straight toward billing records."
           ],
           [
             "A customer request",
@@ -20,12 +20,12 @@
           [
             "Draw the boundaries",
             "list",
-            "Victor separates the portal, gateway, orchestrator, model, search index and tools. Wherever information crosses into a different level of trust, he marks a boundary to examine."
+            "The security architect separates the portal, gateway, orchestrator, model, search index and tools. Wherever information crosses into a different level of trust, the architect marks a boundary to examine."
           ]
         ]
       },
       {
-        "title": "Trace a request through Velu",
+        "title": "Trace a request through the assistant",
         "type": "flow",
         "book": 76,
         "slide": 200,
@@ -61,7 +61,7 @@
           [
             "Local controls",
             "server",
-            "Victor wants direct control of the orchestrator, guardrails, search database and tool gateway. His team must supply the skills to maintain, monitor and secure those components."
+            "The security architect wants direct control of the orchestrator, guardrails, search database and tool gateway. The security team must supply the skills to maintain, monitor and secure those components."
           ],
           [
             "Record the tradeoffs",
@@ -89,7 +89,7 @@
           [
             "Verify the partner",
             "fingerprint",
-            "The Agent2Agent protocol lets systems discover partners and delegate work. Victor verifies the scheduling partner’s identity and published agent card before enabling the connection through his gateway."
+            "The Agent2Agent protocol lets systems discover partners and delegate work. The security architect verifies the scheduling partner’s identity and published agent card before enabling the connection through the internal gateway."
           ]
         ]
       },
@@ -112,7 +112,7 @@
           [
             "Operate and maintain",
             "refresh",
-            "During operation and maintenance, revisit decisions when tools or providers change. Velu can read a separate copy of outage data while the control network stays unreachable."
+            "During operation and maintenance, revisit decisions when tools or providers change. The AI assistant can read a separate copy of outage data while the control network stays unreachable."
           ]
         ]
       }
@@ -143,7 +143,7 @@
           [
             "A competing demand",
             "chip",
-            "The training team wants more computing time. Operations needs predictable capacity, even during a busy experiment. Victor has to decide which workloads can safely share hardware."
+            "The training team wants more computing time. Operations needs predictable capacity, even during a busy experiment. The security architect has to decide which workloads can safely share hardware."
           ],
           [
             "Two more racks",
@@ -230,7 +230,7 @@
           [
             "Reserve capacity",
             "target",
-            "Victor assigns the live transformer service dedicated processors. Training moves into a separate pool with its own quota, so experiments can continue without taking capacity from predictions."
+            "The security architect assigns the live transformer service dedicated processors. Training moves into a separate pool with its own quota, so experiments can continue without taking capacity from predictions."
           ],
           [
             "Supply and cool",
@@ -266,7 +266,7 @@
           [
             "A request to remove",
             "message",
-            "A customer who agreed to share support chats now withdraws consent. Victor finds that the conversations have already helped train a small adapter used by Velu."
+            "A customer who agreed to share support chats now withdraws consent. The security architect finds that the conversations have already helped train a small adapter used by the AI assistant."
           ],
           [
             "Find the version",
@@ -276,7 +276,7 @@
           [
             "Four linked records",
             "link",
-            "Link every adapter to its base model version, tuning dataset version, training settings and evaluation results. Those records let Victor trace a customer request into a specific release."
+            "Link every adapter to its base model version, tuning dataset version, training settings and evaluation results. Those records let the security architect trace a customer request into a specific release."
           ]
         ]
       },
@@ -335,7 +335,7 @@
           [
             "Quality and fairness",
             "chart",
-            "A quality gate could require transformer recall of at least eighty-five percent. A fairness gate could separately require adequate accuracy in each language Velu supports."
+            "A quality gate could require transformer recall of at least eighty-five percent. A fairness gate could separately require adequate accuracy in each language the AI assistant supports."
           ],
           [
             "Security and policy",
@@ -363,7 +363,7 @@
           [
             "Trained adapter",
             "brain",
-            "For Velu, lineage identifies the affected tuning dataset. The provider rebuilds just the small adapter without the customer’s chats and sends it through the release checks again."
+            "For the AI assistant, lineage identifies the affected tuning dataset. The provider rebuilds just the small adapter without the customer’s chats and sends it through the release checks again."
           ],
           [
             "Larger model",
@@ -394,7 +394,7 @@
           [
             "Ten times the traffic",
             "cloud",
-            "Two weeks before launch, Victor simulates a major storm. Ten times the usual number of conversations arrive as customers across the region ask about outages."
+            "Two weeks before launch, the security architect simulates a major storm. Ten times the usual number of conversations arrive as customers across the region ask about outages."
           ],
           [
             "A dependency stalls",
@@ -404,7 +404,7 @@
           [
             "Unchecked messages",
             "alert",
-            "Velu keeps replying because its orchestrator skips the checks whenever they take too long. A performance problem has quietly changed which safety rules the system enforces."
+            "The AI assistant keeps replying because its orchestrator skips the checks whenever they take too long. A performance problem has quietly changed which safety rules the system enforces."
           ]
         ]
       },
@@ -440,7 +440,7 @@
           [
             "Request a structure",
             "list",
-            "Suppose Velu drafts an outage ticket. Ask for a fixed set of fields so the application can check them individually before passing anything to the ticket service."
+            "Suppose the AI assistant drafts an outage ticket. Ask for a fixed set of fields so the application can check them individually before passing anything to the ticket service."
           ],
           [
             "Inspect the response",
@@ -473,7 +473,7 @@
           [
             "Prefer a draft",
             "user",
-            "Let Velu prepare a work order or simulate a change first. A person can inspect the proposal and reverse course before an irreversible action requires explicit approval."
+            "Let the AI assistant prepare a work order or simulate a change first. A person can inspect the proposal and reverse course before an irreversible action requires explicit approval."
           ]
         ]
       },
@@ -496,7 +496,7 @@
           [
             "Verify the repair",
             "check",
-            "Victor removes the bypass and expands guardrail capacity. In the retest, Velu handles one hundred sixty conversations per minute in under four seconds, with the safety checks still active."
+            "The security architect removes the bypass and expands guardrail capacity. In the retest, the AI assistant handles one hundred sixty conversations per minute in under four seconds, with the safety checks still active."
           ]
         ]
       }
@@ -522,7 +522,7 @@
           [
             "One service name",
             "file",
-            "An outage ticket appears under a shared service account. Victor asks which customer requested the report and whether Velu actually submitted it. The entry cannot answer either question."
+            "An outage ticket appears under a shared service account. The security architect asks which customer requested the report and whether the AI assistant actually submitted it. The entry cannot answer either question."
           ],
           [
             "A shared problem",
@@ -532,7 +532,7 @@
           [
             "An accountable agent",
             "bot",
-            "Give Velu a unique identity, an accountable human owner and a recorded purpose. Now its permissions, activity and shutdown decisions can follow the agent itself."
+            "Give the AI assistant a unique identity, an accountable human owner and a recorded purpose. Now its permissions, activity and shutdown decisions can follow the agent itself."
           ]
         ]
       },
@@ -555,7 +555,7 @@
           [
             "Your agent acts",
             "bot",
-            "A billing lookup has two participants. The customer authorizes a limited task and Velu performs it. A delegated token lets the receiving service distinguish both participants."
+            "A billing lookup has two participants. The customer authorizes a limited task and the AI assistant performs it. A delegated token lets the receiving service distinguish both participants."
           ]
         ]
       },
@@ -568,12 +568,12 @@
           [
             "Customer session",
             "user",
-            "The customer signs in through the portal. The portal retains the customer’s session, while the orchestrator proves that it is running under Velu’s own workload identity."
+            "The customer signs in through the portal. The portal retains the customer’s session, while the orchestrator proves that it is running under the assistant’s own workload identity."
           ],
           [
             "Exchange the token",
             "key",
-            "A token exchange creates a new credential for this lookup. The subject identifies the customer, and the actor claim records Velu as the agent representing that person."
+            "A token exchange creates a new credential for this lookup. The subject identifies the customer, and the actor claim records the AI assistant as the agent representing that person."
           ],
           [
             "Narrow the authority",
@@ -619,12 +619,12 @@
           [
             "Attach at execution",
             "gear",
-            "Velu can propose a billing lookup without reading the secret that authorizes it. The gateway retrieves and attaches the credential after checking the requested operation."
+            "The AI assistant can propose a billing lookup without reading the secret that authorizes it. The gateway retrieves and attaches the credential after checking the requested operation."
           ],
           [
             "Verify actions",
             "file",
-            "Victor retires the shared account and requires signed records for delegated calls. If a secret is exposed, revoke it, rotate it and inspect what the agent did."
+            "The security architect retires the shared account and requires signed records for delegated calls. If a secret is exposed, revoke it, rotate it and inspect what the agent did."
           ]
         ]
       }
@@ -650,12 +650,12 @@
           [
             "A booking request",
             "message",
-            "The utility’s field-service partner wants to check whether a customer is in good standing before booking a visit. Its scheduling agent asks Velu for billing access."
+            "The utility’s field-service partner wants to check whether a customer is in good standing before booking a visit. Its scheduling agent asks the AI assistant for billing access."
           ],
           [
             "Two different tasks",
             "list",
-            "Victor separates the jobs. Arranging a visit requires an address, a contact window and the type of visit. Reading a customer’s financial history serves a different purpose."
+            "The security architect separates the jobs. Arranging a visit requires an address, a contact window and the type of visit. Reading a customer’s financial history serves a different purpose."
           ],
           [
             "Three decisions",
@@ -678,7 +678,7 @@
           [
             "Least agency",
             "bot",
-            "Now limit what the agent can decide independently. Velu can prepare a work order while an engineer retains the decision to authorize it for execution."
+            "Now limit what the agent can decide independently. The AI assistant can prepare a work order while an engineer retains the decision to authorize it for execution."
           ],
           [
             "Separate duties",
@@ -747,12 +747,12 @@
           [
             "Issue narrower access",
             "key",
-            "Victor declines to lend Velu’s billing credentials. The partner receives only the details required for the visit, with fresh authority that expires once the booking is complete."
+            "The security architect declines to lend the assistant’s billing credentials. The partner receives only the details required for the visit, with fresh authority that expires once the booking is complete."
           ],
           [
             "Record the outcome",
             "file",
-            "The gateway verifies policy, parameters and approval requirements before execution. Any failed check denies the call safely, and the logged decision lets Victor explain what happened afterward."
+            "The gateway verifies policy, parameters and approval requirements before execution. Any failed check denies the call safely, and the logged decision lets the security architect explain what happened afterward."
           ]
         ]
       }
@@ -778,7 +778,7 @@
           [
             "A prelaunch review",
             "search",
-            "Victor expects a short, tidy access list before Velu launches. Instead he finds model provider keys in old project repositories and pilot accounts that can still write data."
+            "The security architect expects a short, tidy access list before the AI assistant launches. Instead the architect finds model provider keys in old project repositories and pilot accounts that can still write data."
           ],
           [
             "Departed employees",
@@ -788,7 +788,7 @@
           [
             "Forgotten software",
             "bot",
-            "An agent can keep working long after its pilot ends. Victor needs a way to discover lingering access even when no employee thinks to report it."
+            "An agent can keep working long after its pilot ends. The security architect needs a way to discover lingering access even when no employee thinks to report it."
           ]
         ]
       },
@@ -880,7 +880,7 @@
           [
             "Close the gaps",
             "check",
-            "Victor disables eleven ownerless identities and three departed staff keys, replaces fourteen old keys and narrows nine accounts. Operations now receives usage data for ongoing monitoring."
+            "The security architect disables eleven ownerless identities and three departed staff keys, replaces fourteen old keys and narrows nine accounts. Operations now receives usage data for ongoing monitoring."
           ]
         ]
       }

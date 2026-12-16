@@ -39,7 +39,7 @@ export type SlideDeckItem = SlideContent & {
 }
 
 export type BookBlock =
- | { kind: 'p'; text: string; callout?: 'victor' | 'security' | 'trap' }
+ | { kind: 'p'; text: string; callout?: 'security' | 'trap' }
  | { kind: 'list'; items: string[] }
  | { kind: 'figure'; caption: string; steps: string[] }
  | { kind: 'table'; caption: string; headers: string[]; rows: string[][] }

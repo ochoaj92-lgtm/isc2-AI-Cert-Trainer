@@ -88,6 +88,64 @@ def join_lines(lines: list[str]) -> str:
     return " ".join(out.split())
 
 
+def sanitize_story(text: str) -> str:
+    """Replace fictional story names (Victor, Velu, Mannaru) with neutral terminology."""
+    if not text:
+        return text
+    s = text
+    replacements = [
+        (r"\bsvc-velu\b", "svc-assistant"),
+        (r"\brestoremannaru\b", "restorepower"),
+        (r"You are Velu,\s*Mannaru\s*&\s*Co\.[’']s assistant\.", "You are the utility's customer service assistant."),
+        (r"\bExamples at Mannaru\s*&\s*Co\.", "Examples in practice"),
+        (r"\bExample at Mannaru\s*&\s*Co\.", "Example in practice"),
+        (r"\bExample against Mannaru\s*&\s*Co\.", "Attack example"),
+        (r"\bAt Mannaru\s*&\s*Co\.,", "In practice,"),
+        (r"\bAt Mannaru\s*&\s*Co\.", "In practice"),
+        (r"\bat Mannaru\s*&\s*Co\.", "at the utility"),
+        (r"\bfor Mannaru\s*&\s*Co\.", "for the utility"),
+        (r"\bMannaru\s*&\s*Co\.,\s*the SOC\b", "The SOC"),
+        (r"\bMannaru\s*&\s*Co\.\s+risk tiers\b", "Use-case risk tiers"),
+        (r"\bMannaru\s*&\s*Co\.[’']s\b", "the utility's"),
+        (r"\bMannaru\s*&\s*Company\b", "the utility"),
+        (r"\bMannaru\s*&\s*Co\.", "the utility"),
+        (r"\bVelu[’']s reference architecture\b", "Reference agent architecture"),
+        (r"\bExtract from Velu[’']s AIBOM\b", "Extract from the agent AIBOM"),
+        (r"\bWho may do what with Velu\b", "Intervention and approval authorities"),
+        (r"\bVelu,\s*the new company assistant\b", "the new company AI assistant"),
+        (r"\bthe Velu\b", "the assistant"),
+        (r"\bVictor[’']s\b", "the security architect's"),
+        (r"\bVelu[’']s\b", "the assistant's"),
+        (r"\bVictor\b", "the security architect"),
+        (r"\bVelu\b", "the assistant"),
+    ]
+    for pat, rep in replacements:
+        s = re.sub(pat, rep, s)
+    # Collapse accidental duplicate articles and normalize sentence-start capitalization.
+    s = re.sub(r"\b(the|a|an)\s+(the|a|an)\b", r"\2", s, flags=re.I)
+    s = re.sub(r"^([\"“]?)(the\b)", lambda m: m.group(1) + "The", s)
+    s = re.sub(r"([.?!]\s+[\"“]?)(the\b)", lambda m: m.group(1) + "The", s)
+    s = re.sub(r"((?:Table|Figure)\s+\d+\.\d+:\s+)(the\b)", lambda m: m.group(1) + "The", s)
+    return " ".join(s.split())
+
+
+def sanitize_book_sub(sub: dict) -> dict:
+    sub["heading"] = sanitize_story(sub["heading"])
+    for blk in sub["blocks"]:
+        if blk["kind"] == "p":
+            blk["text"] = sanitize_story(blk["text"])
+        elif blk["kind"] == "list":
+            blk["items"] = [sanitize_story(item) for item in blk["items"]]
+        elif blk["kind"] == "figure":
+            blk["caption"] = sanitize_story(blk["caption"])
+            blk["steps"] = [sanitize_story(st) for st in blk["steps"]]
+        elif blk["kind"] == "table":
+            blk["caption"] = sanitize_story(blk["caption"])
+            blk["headers"] = [sanitize_story(h) for h in blk["headers"]]
+            blk["rows"] = [[sanitize_story(c) for c in row] for row in blk["rows"]]
+    return sub
+
+
 def clean_text(s: str) -> str:
     return " ".join(s.replace("\u00a0", " ").split())
 
@@ -715,11 +773,12 @@ def extract_book() -> dict[str, list[dict]]:
                     cur_sub["blocks"].append({"kind": "list", "items": list_items})
                 continue
 
-            # Standard paragraph or callout
-            callout = None
+            # Standard paragraph or callout — omit fictional "Victor's situation." story intros
             if txt.startswith("Victor's situation.") or txt.startswith("Victor’s situation."):
-                callout = "victor"
-            elif txt.startswith("Security consequence:") or txt.startswith("Security note:") or txt.startswith("Exam note:"):
+                i += 1
+                continue
+            callout = None
+            if txt.startswith("Security consequence:") or txt.startswith("Security note:") or txt.startswith("Exam note:"):
                 callout = "security"
             elif txt.startswith("Exam trap:"):
                 callout = "trap"
@@ -731,7 +790,7 @@ def extract_book() -> dict[str, list[dict]]:
 
         if cur_sub and cur_sub["blocks"]:
             subs.append(cur_sub)
-        book_by_ref[ref] = subs
+        book_by_ref[ref] = [sanitize_book_sub(sub) for sub in subs]
 
     return book_by_ref
 
@@ -777,6 +836,8 @@ def validate_and_write(slides_by_ref, exam_by_ref, book_by_ref):
                 for blk in sub["blocks"]:
                     txt = json.dumps(blk)
                     assert "What Victor" not in txt, f"Spoiler text in {ref}"
+                    assert not re.search(r"victor|velu|mannar", txt, re.I), f"Story name leaked in {ref}: {txt[:120]}"
+                    assert not re.search(r"\b(the|a|an)\s+(the|a|an)\b", txt, re.I), f"Double article in {ref}: {txt[:120]}"
                     if blk["kind"] == "table":
                         total_tables += 1
 
@@ -789,7 +850,9 @@ def validate_and_write(slides_by_ref, exam_by_ref, book_by_ref):
             }
 
         out_path = BRIEFINGS / f"m{d}.json"
-        out_path.write_text(json.dumps(domain_out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        serialized = json.dumps(domain_out, indent=2, ensure_ascii=False) + "\n"
+        assert not re.search(r"victor|velu|mannar", serialized, re.I), f"Story name leaked in m{d}.json"
+        out_path.write_text(serialized, encoding="utf-8")
 
     print(
         f"Extracted 41 sections: {total_slides} slides ({dict(layout_counts)}), "

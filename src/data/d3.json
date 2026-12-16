@@ -28,7 +28,7 @@
         "Ask the storage team to approve every future business use"
       ],
       "answer": 1,
-      "reason": "Victor secured council appointments for dataset owners and automated the lineage record. The next model documented every source, job, hash and signature.",
+      "reason": "The security architect secured council appointments for dataset owners and automated the lineage record. The next model documented every source, job, hash and signature.",
       "page": 56
     },
     "boss": [
@@ -94,7 +94,7 @@
     "title": "Privacy and compliance controls",
     "book": 57,
     "slide": 148,
-    "brief": "A university wants two years of smart meter data to forecast demand. The readings can reveal when households wake up, leave and return. Victor wants useful statistics without exposing daily routines.",
+    "brief": "A university wants two years of smart meter data to forecast demand. The readings can reveal when households wake up, leave and return. The security architect wants useful statistics without exposing daily routines.",
     "lesson": [
       {
         "title": "Set protective defaults",
@@ -111,14 +111,14 @@
     ],
     "trap": "Differential privacy limits individual influence on results. Storage encryption and access controls still have separate jobs.",
     "decision": {
-      "prompt": "What should Victor provide to the university for neighborhood demand forecasting?",
+      "prompt": "What should the security architect provide to the university for neighborhood demand forecasting?",
       "options": [
         "Neighborhood statistics with an owner-approved differential privacy budget",
         "Raw household histories with names removed but individual routines intact",
         "A shared account with access to the meter history database"
       ],
       "answer": 0,
-      "reason": "Victor supplied neighborhood statistics with an owner-approved epsilon between 1 and 2. The agreement prohibited re-identification attempts.",
+      "reason": "The security architect supplied neighborhood statistics with an owner-approved epsilon between 1 and 2. The agreement prohibited re-identification attempts.",
       "page": 59
     },
     "boss": [
@@ -184,7 +184,7 @@
     "title": "Securing training data and datasets",
     "book": 60,
     "slide": 155,
-    "brief": "Around 2% of drone photos show cracked insulators labeled as undamaged. Most errors came from one external batch. Victor has no record of who labeled each photo, so the cause is uncertain.",
+    "brief": "Around 2% of drone photos show cracked insulators labeled as undamaged. Most errors came from one external batch. The security architect has no record of who labeled each photo, so the cause is uncertain.",
     "lesson": [
       {
         "title": "Review the labels",
@@ -208,7 +208,7 @@
         "Retrain on the latest folder and monitor average accuracy"
       ],
       "answer": 0,
-      "reason": "Victor arranged internal relabeling and retraining from the last good version. The investigation found careless work. The contract now required attribution, consensus and known-answer checks.",
+      "reason": "The security architect arranged internal relabeling and retraining from the last good version. The investigation found careless work. The contract now required attribution, consensus and known-answer checks.",
       "page": 62
     },
     "boss": [
@@ -274,7 +274,7 @@
     "title": "Cryptography and data protection",
     "book": 63,
     "slide": 163,
-    "brief": "A scan finds old support tickets with account numbers in a forgotten test vector store. Three retired GPU servers that held training data are also due for recycling. Victor needs to account for both.",
+    "brief": "A scan finds old support tickets with account numbers in a forgotten test vector store. Three retired GPU servers that held training data are also due for recycling. The security architect needs to account for both.",
     "lesson": [
       {
         "title": "Find sensitive copies",
@@ -298,7 +298,7 @@
         "Trace and delete copies, then erase keys and document physical destruction"
       ],
       "answer": 2,
-      "reason": "Victor traced the tickets after deleting the store and scheduled weekly scans. The team destroyed the drive keys, micro-shredded the drives and retained certificates.",
+      "reason": "The security architect traced the tickets after deleting the store and scheduled weekly scans. The team destroyed the drive keys, micro-shredded the drives and retained certificates.",
       "page": 65
     },
     "boss": [
@@ -364,7 +364,7 @@
     "title": "Model lifecycle and security governance",
     "book": 66,
     "slide": 171,
-    "brief": "It is Friday afternoon and the team wants to copy a new transformer health model into production. Victor asks who approved the update, what changed and how the team would reverse it.",
+    "brief": "It is Friday afternoon and the team wants to copy a new transformer health model into production. The security architect asks who approved the update, what changed and how the team would reverse it.",
     "lesson": [
       {
         "title": "Control promotion",
@@ -381,14 +381,14 @@
     ],
     "trap": "A model card documents purpose, testing and limitations. The deployment pipeline enforces which models can actually run.",
     "decision": {
-      "prompt": "How should Victor handle the proposed Friday deployment?",
+      "prompt": "How should the security architect handle the proposed Friday deployment?",
       "options": [
         "Replace the old version immediately and rebuild it later if needed",
         "Copy it into production after the developers sign their own test summary",
         "Require Tier 3 approval, registration and a canary rollout"
       ],
       "answer": 2,
-      "reason": "Victor postponed release. After approval and registration, the team deployed to 10% of transformers on Wednesday and retained the previous version for rollback.",
+      "reason": "The security architect postponed release. After approval and registration, the team deployed to 10% of transformers on Wednesday and retained the previous version for rollback.",
       "page": 67
     },
     "boss": [
@@ -454,7 +454,7 @@
     "title": "Model confidentiality, integrity, and availability",
     "book": 68,
     "slide": 179,
-    "brief": "On Saturday night one customer account sends more than 600 questions per hour. The requests vary slightly and arrive at a steady rate. Victor suspects someone is mapping Velu’s behavior.",
+    "brief": "On Saturday night one customer account sends more than 600 questions per hour. The requests vary slightly and arrive at a steady rate. The security architect suspects someone is mapping the assistant’s behavior.",
     "lesson": [
       {
         "title": "Protect model knowledge",
@@ -466,7 +466,7 @@
       },
       {
         "title": "Maintain service",
-        "text": "Bound requests with timeouts, token caps and cost quotas. Plan a safe reduced service before disabling the model. Velu’s customers can use a status page or reach a person."
+        "text": "Bound requests with timeouts, token caps and cost quotas. Plan a safe reduced service before disabling the model. The assistant’s customers can use a status page or reach a person."
       }
     ],
     "trap": "Watermarks can help establish ownership after a suspected copy. Preventive controls still need to restrict access and excessive querying.",
@@ -478,7 +478,7 @@
         "Suspend the account, cap queries, omit confidence scores and alert on patterns"
       ],
       "answer": 2,
-      "reason": "The SOC lead suspended the account. Victor set a 200-question hourly quota per account, removed confidence details and added pattern alerts. He also recorded Velu’s adapter in the AIBOM.",
+      "reason": "The SOC lead suspended the account. The security architect set a 200-question hourly quota per account, removed confidence details and added pattern alerts. The security architect also recorded the assistant’s adapter in the AIBOM.",
       "page": 70
     },
     "boss": [
@@ -516,7 +516,7 @@
         "page": 69
       },
       {
-        "prompt": "Velu becomes unavailable during an outage. Which plan preserves useful customer service safely?",
+        "prompt": "The AI assistant becomes unavailable during an outage. Which plan preserves useful customer service safely?",
         "options": [
           "Leave requests queued until the model returns",
           "Allow the failing service to bypass its normal controls",
@@ -561,14 +561,14 @@
     ],
     "trap": "A popular download or familiar name gives little assurance of origin. A hub tag can point to a different file over time.",
     "decision": {
-      "prompt": "What should Victor do about the unchecked download before the weather project continues?",
+      "prompt": "What should the security architect do about the unchecked download before the weather project continues?",
       "options": [
         "Load it in the live forecasting service and compare accuracy",
         "Rename it after the expected publisher and register that name",
         "Quarantine, check the host and verify replacements"
       ],
       "answer": 2,
-      "reason": "Victor quarantined the download and checked the workstation. The team obtained safetensors from the verified publisher, pinned the hash and recorded the model, dataset and licenses.",
+      "reason": "The security architect quarantined the download and checked the workstation. The team obtained safetensors from the verified publisher, pinned the hash and recorded the model, dataset and licenses.",
       "page": 72
     },
     "boss": [

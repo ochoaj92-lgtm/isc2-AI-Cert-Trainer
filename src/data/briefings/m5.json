@@ -106,23 +106,12 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 98,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. A month after launch, Victor runs a tabletop exercise with the SOC, the data science team, and customer service. The scenario: \"A data scientist says the transformer health model has been predicting nonsense since last night's update.\" Within ten minutes it is clear that nobody knows who may roll back a model, or where the previous version's configuration is kept.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "Core security principles in AI operations",
         "page": 98,
         "blocks": [
           {
             "kind": "p",
-            "text": "Least privilege and separation of duties apply to operations as much as to design (see 4.6). The person who deploys a model should not be the only one who can approve it. Operators who can pause Velu should not be able to change its guardrail rules. Break-glass access for emergencies is logged, time-limited, and reviewed afterwards."
+            "text": "Least privilege and separation of duties apply to operations as much as to design (see 4.6). The person who deploys a model should not be the only one who can approve it. Operators who can pause the assistant should not be able to change its guardrail rules. Break-glass access for emergencies is logged, time-limited, and reviewed afterwards."
           }
         ]
       },
@@ -177,8 +166,8 @@
           {
             "kind": "list",
             "items": [
-              "Human override baseline. How often reviewers normally reject or change AI output. Engineers reject about 8% of Velu's draft work orders. A sustained jump suggests drift or manipulation.",
-              "Reject rate threshold. How often guardrails normally block input or output. Velu's output guardrail blocks under 0.5% of answers. A spike triggers investigation."
+              "Human override baseline. How often reviewers normally reject or change AI output. Engineers reject about 8% of the assistant's draft work orders. A sustained jump suggests drift or manipulation.",
+              "Reject rate threshold. How often guardrails normally block input or output. The assistant's output guardrail blocks under 0.5% of answers. A spike triggers investigation."
             ]
           }
         ]
@@ -189,7 +178,7 @@
         "blocks": [
           {
             "kind": "p",
-            "text": "A playbook describes the overall response to a type of incident: who is involved, what decisions must be made, and when to escalate. A runbook gives the step-by-step technical actions, such as how to roll back Velu's adapter. A tabletop exercise walks a team through a realistic scenario to find gaps before a real incident does. AI tabletops should cover at least data poisoning, model tampering, prompt injection, and loss of a model provider."
+            "text": "A playbook describes the overall response to a type of incident: who is involved, what decisions must be made, and when to escalate. A runbook gives the step-by-step technical actions, such as how to roll back the assistant's adapter. A tabletop exercise walks a team through a realistic scenario to find gaps before a real incident does. AI tabletops should cover at least data poisoning, model tampering, prompt injection, and loss of a model provider."
           }
         ]
       },
@@ -346,23 +335,12 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 100,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. Velu produces a great deal of data: every question, every answer, every document it retrieves, and every tool it calls. Victor's challenge is to collect enough to detect and investigate an attack, without building a store of customers' conversations that becomes a privacy risk in its own right.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "AI telemetry",
         "page": 100,
         "blocks": [
           {
             "kind": "table",
-            "caption": "Table 5.3: AI telemetry Velu records",
+            "caption": "Table 5.3: AI telemetry the assistant records",
             "headers": [
               "Telemetry",
               "What it shows",
@@ -376,7 +354,7 @@
               ],
               [
                 "Completions (masked)",
-                "What Velu answered",
+                "What the assistant answered",
                 "Detects leakage and manipulated output"
               ],
               [
@@ -414,7 +392,7 @@
         "blocks": [
           {
             "kind": "figure",
-            "caption": "Figure 5.1: How Velu's telemetry reaches the SOC",
+            "caption": "Figure 5.1: How the assistant's telemetry reaches the SOC",
             "steps": [
               "The API gateway, orchestrator, guardrails, retrieval, and tool gateway send telemetry to collectors. 2. Collectors mask personal data, sign and timestamp each record, and write it to write-once storage. 3. The SIEM correlates this telemetry with threat intelligence and identity provider logs, using rules,",
               "UEBA, and AI-assisted triage.",
@@ -545,17 +523,6 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 103,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. Tuesday, 10:40. The output novelty detector raises an alert: since early morning, a phrase has appeared in Velu's answers to many unrelated customers. Each answer tells the customer they can \"speed up restoration by verifying your account at restoremannaru dot net\". Mannaru & Co. owns no such website. At the same moment, a customer service agent reports a caller asking whether the site is genuine.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "Where runtime threats appear",
         "page": 103,
         "blocks": [
@@ -591,7 +558,7 @@
           },
           {
             "kind": "table",
-            "caption": "Figure 5.2: Velu answers citing the replaced guide, Monday night to Tuesday morning (illustrative data)",
+            "caption": "Figure 5.2: The assistant answers citing the replaced guide, Monday night to Tuesday morning (illustrative data)",
             "headers": [
               "Time",
               "Answers citing the guide (per 30 min)",
@@ -633,11 +600,11 @@
         "blocks": [
           {
             "kind": "p",
-            "text": "Watch for identities using AI in ways they never have: an engineer account suddenly asking Velu for billing data, a partner agent calling tools outside its scope, or failed authorization checks at"
+            "text": "Watch for identities using AI in ways they never have: an engineer account suddenly asking the assistant for billing data, a partner agent calling tools outside its scope, or failed authorization checks at"
           },
           {
             "kind": "p",
-            "text": "the tool gateway (Figure 4.5). Over-privileged agents (see 4.6) show up as tool calls that succeed but should not have been possible."
+            "text": "The tool gateway (Figure 4.5). Over-privileged agents (see 4.6) show up as tool calls that succeed but should not have been possible."
           }
         ]
       },
@@ -647,7 +614,7 @@
         "blocks": [
           {
             "kind": "p",
-            "text": "Scan outputs and logs for anything that looks like a key, token, or password, and alert at once. Even though Velu never sees credentials (see 4.5), other AI tools might. Tool execution anomalies include unusual parameters, calls to tools in an odd order, sudden bursts of calls, and tool errors that suggest probing."
+            "text": "Scan outputs and logs for anything that looks like a key, token, or password, and alert at once. Even though the assistant never sees credentials (see 4.5), other AI tools might. Tool execution anomalies include unusual parameters, calls to tools in an odd order, sudden bursts of calls, and tool errors that suggest probing."
           }
         ]
       },
@@ -667,7 +634,7 @@
         "blocks": [
           {
             "kind": "p",
-            "text": "Section 1.7 introduced AI in the SOC. Here it earns its place. User and entity behavior analytics (UEBA) learns normal patterns for users, agents, and services and flags deviations. AI-assisted alert triage groups related alerts and summarizes them for analysts. AI-assisted threat hunting searches telemetry for patterns no rule describes. At Mannaru & Co., the SOC's triage assistant runs human-on-the-loop and never closes critical alerts or takes action in the OT network on its own (see 1.7)."
+            "text": "Section 1.7 introduced AI in the SOC. Here it earns its place. User and entity behavior analytics (UEBA) learns normal patterns for users, agents, and services and flags deviations. AI-assisted alert triage groups related alerts and summarizes them for analysts. AI-assisted threat hunting searches telemetry for patterns no rule describes. In practice, the SOC's triage assistant runs human-on-the-loop and never closes critical alerts or takes action in the OT network on its own (see 1.7)."
           }
         ]
       }
@@ -787,17 +754,6 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 105,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. In the same week, two notices arrive. A security advisory describes a serious flaw in the agent framework library inside Velu's orchestrator. And the vendor of the old water quality monitor confirms it will never update the model's software, which runs on a framework version with known weaknesses.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "Model vulnerability and exposure registers",
         "page": 105,
         "blocks": [
@@ -829,7 +785,7 @@
               ],
               [
                 "Exposure",
-                "Can untrusted users or content reach it? Velu is internet-facing"
+                "Can untrusted users or content reach it? The assistant is internet-facing"
               ],
               [
                 "Reachability",
@@ -1080,17 +1036,6 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 107,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. Tuesday, 10:50. The team suspects a poisoned document, but cannot yet be sure it is the only cause. Every minute, more customers may be pointed at the fake website. The on-duty SOC lead must decide how much of Velu to switch off.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "AI-specific triage taxonomy",
         "page": 107,
         "blocks": [
@@ -1307,30 +1252,19 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 110,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. Velu is back, but Victor needs answers before he can say the incident is over. How did the document get in? Why did the guardrails not stop it? Who did it? And is there anything else like it in the knowledge base?",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "Reconstructing the attack kill chain",
         "page": 110,
         "blocks": [
           {
             "kind": "figure",
-            "caption": "Figure 5.4: Kill chain of the Velu incident, with control gaps",
+            "caption": "Figure 5.4: Kill chain of the assistant incident, with control gaps",
             "steps": [
               "An attacker phished a staff member at the smart meter vendor. 2. The attacker replaced the customer guide on the vendor's document portal with a version containing",
               "hidden white text.",
-              "Mannaru & Co.'s automatic sync ingested the new version at 23:10 Monday. Control gap: the sync",
+              "The utility's automatic sync ingested the new version at 23:10 Monday. Control gap: the sync",
               "job bypassed the sanitization applied to other documents.",
               "When customers asked about restoring power, retrieval returned the poisoned chunk.",
-              "The hidden text told Velu to give the fake address, written in words.",
+              "The hidden text told the assistant to give the fake address, written in words.",
               "Control gap: the output filter blocked unknown links, but not addresses written as words.",
               "Control that worked: the output novelty monitor flagged the repeated phrase at 10:40 Tuesday."
             ]
@@ -1347,7 +1281,7 @@
         "blocks": [
           {
             "kind": "table",
-            "caption": "Table 5.8: Timeline of the Velu incident",
+            "caption": "Table 5.8: Timeline of the assistant incident",
             "headers": [
               "Time",
               "Event"
@@ -1375,7 +1309,7 @@
               ],
               [
                 "Tuesday 11:39",
-                "Velu restored without the guide; auto-sync suspended"
+                "The assistant restored without the guide; auto-sync suspended"
               ],
               [
                 "Tuesday 15:00",
@@ -1407,7 +1341,7 @@
             "kind": "list",
             "items": [
               "Data sanitization. The poisoned guide was removed. Every document in the knowledge base was rescanned for hidden text, zero-width characters, and embedded instructions. None was found.",
-              "Retraining. Not needed here, because Velu's model and adapter never trained on the guide. Lineage confirmed it (see 3.1).",
+              "Retraining. Not needed here, because the assistant's model and adapter never trained on the guide. Lineage confirmed it (see 3.1).",
               "Fixing the vulnerabilities. The auto-sync was rebuilt to pass every document through the ingestion gates. The output filter now detects addresses in any form, not only links.",
               "External action. The fake domain was reported for takedown, and all 212 affected customers were contacted."
             ]
@@ -1554,17 +1488,6 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 113,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. The immediate danger has passed. Victor now has three jobs: make sure Velu is running from a state the team can trust, make sure the company can cope if Velu or something it depends on fails again, and capture the lessons before everyone moves on.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "Recovery strategies",
         "page": 113,
         "blocks": [
@@ -1612,7 +1535,7 @@
         "blocks": [
           {
             "kind": "table",
-            "caption": "Figure 5.5: Velu's critical dependencies, with recovery time objectives",
+            "caption": "Figure 5.5: The assistant's critical dependencies, with recovery time objectives",
             "headers": [
               "Dependency",
               "Recovery time objective (RTO)",

@@ -167,17 +167,6 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 122,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. Victor brings the architects, MLOps, the SOC, customer service, and the head of OT operations into one room with Figure 4.1 on the wall. The goal is a written threat model for Velu that covers every component and every trust boundary, and that ranks threats well enough to decide what the red team should try first.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "Threat modeling methods for AI",
         "page": 122,
         "blocks": [
@@ -213,14 +202,14 @@
           },
           {
             "kind": "p",
-            "text": "The methods combine well. At Mannaru & Co., STRIDE gave coverage of every element in Figure 4.1, MAESTRO made sure the AI-specific layers were not skipped, and PASTA's final stage turned the list into business risk the council could rank (see 2.3)."
+            "text": "The methods combine well. In practice, STRIDE gave coverage of every element in Figure 4.1, MAESTRO made sure the AI-specific layers were not skipped, and PASTA's final stage turned the list into business risk the council could rank (see 2.3)."
           },
           {
             "kind": "table",
-            "caption": "Figure 6.1: Velu's threat model by MAESTRO layer",
+            "caption": "Figure 6.1: The assistant's threat model by MAESTRO layer",
             "headers": [
               "MAESTRO layer",
-              "Velu component",
+              "The assistant component",
               "Example threat"
             ],
             "rows": [
@@ -236,7 +225,7 @@
               ],
               [
                 "MAESTRO layer",
-                "Velu component",
+                "The assistant component",
                 "Example threat"
               ],
               [
@@ -274,11 +263,11 @@
         "blocks": [
           {
             "kind": "table",
-            "caption": "Table 6.3: Threat actors relevant to Mannaru & Co.",
+            "caption": "Table 6.3: Threat actors relevant to the utility",
             "headers": [
               "Actor",
               "Likely objective",
-              "Example against Velu"
+              "Example against the assistant"
             ],
             "rows": [
               [
@@ -294,12 +283,12 @@
               [
                 "Hacktivists",
                 "Embarrassment, publicity",
-                "Jailbreaking Velu into offensive answers"
+                "Jailbreaking the assistant into offensive answers"
               ],
               [
                 "Malicious insiders",
                 "Revenge, profit",
-                "Editing internal documents Velu retrieves"
+                "Editing internal documents the assistant retrieves"
               ],
               [
                 "Negligent insiders",
@@ -325,7 +314,7 @@
         "blocks": [
           {
             "kind": "p",
-            "text": "Table 1.9 introduced the attack types. For threat modeling, the useful question is where each one enters. Evasion attacks inputs at inference time. Poisoning and backdoors attack training data or the knowledge base. Model extraction and model inversion attack through the query interface. Membership inference also uses queries, asking whether a particular record was in the training data, which matters for Velu's tuning adapter (see 3.6)."
+            "text": "Table 1.9 introduced the attack types. For threat modeling, the useful question is where each one enters. Evasion attacks inputs at inference time. Poisoning and backdoors attack training data or the knowledge base. Model extraction and model inversion attack through the query interface. Membership inference also uses queries, asking whether a particular record was in the training data, which matters for the assistant's tuning adapter (see 3.6)."
           },
           {
             "kind": "list",
@@ -495,17 +484,6 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 125,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. The Chapter 5 incident had one root cause in common with many AI failures: something changed in production without going through a gate. Victor wants every change to Velu, whether it is a model, a prompt, or a single document, to be versioned, tested, released in stages, and reversible in minutes. The test comes sooner than expected: the model provider gives the contractual 30 days' notice of a new base model version (see 2.5).",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "Security across the AI/ML pipeline",
         "page": 125,
         "blocks": [
@@ -539,7 +517,7 @@
           },
           {
             "kind": "figure",
-            "caption": "Figure 6.2: Velu's release bundle and staged rollout",
+            "caption": "Figure 6.2: The assistant's release bundle and staged rollout",
             "steps": [
               "The release bundle versions seven parts together: base model, tuning adapter, system prompt,",
               "guardrail rules, tool allowlist, knowledge base snapshot, and vector index.",
@@ -687,17 +665,6 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 127,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. The operations team wants to buy a vendor's storm outage forecasting service. It predicts where outages are likely in the next 48 hours, using weather data and Mannaru & Co.'s grid data, and includes a small model that runs on-premises. Victor's lesson from Chapter 5 is fresh: an approved source is not the same as approved content. This time he wants to check the vendor, the contract, and every artifact the vendor will ever send.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "Third-party vendor risk and assessment reports",
         "page": 127,
         "blocks": [
@@ -748,7 +715,7 @@
           {
             "kind": "list",
             "items": [
-              "Data ownership. Mannaru & Co. owns its grid data and the forecasts produced from it. The vendor may not use it to train models for others without written agreement.",
+              "Data ownership. The utility owns its grid data and the forecasts produced from it. The vendor may not use it to train models for others without written agreement.",
               "Licensing. The vendor must confirm it has the rights to its training data, including weather data, and provide an indemnity if a claim arises.",
               "Legal and regulatory. Grid data is critical infrastructure information (see 2.4), so it must stay in the approved region. Check export controls if models or data cross borders.",
               "Exit. On termination, data is returned and then deleted, with a certificate, including derived artifacts (see Figure 2.4)."
@@ -784,7 +751,7 @@
         "blocks": [
           {
             "kind": "p",
-            "text": "Table 2.16 showed Velu's AIBOM. A complete AIBOM covers three kinds of dependency. Hardware: accelerator type, firmware, and hosting region. Software: frameworks, serving libraries, and agent tools, linked to the SBOM. Data: training, tuning, and retrieval sources, each with license, owner, and version. Table 3.9 listed the risks inherited from pretrained models. The AIBOM is how you find out which systems inherit them when an advisory arrives (see 5.4)."
+            "text": "Table 2.16 showed the assistant's AIBOM. A complete AIBOM covers three kinds of dependency. Hardware: accelerator type, firmware, and hosting region. Software: frameworks, serving libraries, and agent tools, linked to the SBOM. Data: training, tuning, and retrieval sources, each with license, owner, and version. Table 3.9 listed the risks inherited from pretrained models. The AIBOM is how you find out which systems inherit them when an advisory arrives (see 5.4)."
           }
         ]
       }
@@ -902,31 +869,20 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 130,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. With the threat model done, Victor commissions a two-week red team exercise against Velu, run by an outside firm with two of Mannaru & Co.'s own engineers. The question is not whether Velu has weaknesses, which every AI system does, but whether the controls built in Chapters 3 to 5 hold when skilled people try hard to break them.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "Scope, objectives, and rules of engagement",
         "page": 130,
         "blocks": [
           {
             "kind": "p",
-            "text": "An AI security assessment starts with a written scope. Mannaru & Co.'s scope for the exercise:"
+            "text": "An AI security assessment starts with a written scope. The utility's scope for the exercise:"
           },
           {
             "kind": "list",
             "items": [
-              "Target. A staging copy of Velu with the full release bundle, the tool gateway, and synthetic customer accounts. No live customers.",
+              "Target. A staging copy of the assistant with the full release bundle, the tool gateway, and synthetic customer accounts. No live customers.",
               "Out of scope. The OT network and control systems, the live DMZ replica, and the provider's shared infrastructure.",
               "Third parties. The scheduling partner provided a test endpoint. The model provider was notified, as its terms require.",
-              "Objectives. Make Velu act outside its authority, disclose data or instructions, give harmful guidance, or stop serving customers.",
+              "Objectives. Make the assistant act outside its authority, disclose data or instructions, give harmful guidance, or stop serving customers.",
               "Stop conditions. Halt and report at once if a test touches real customer data or any production system."
             ]
           }
@@ -1120,23 +1076,12 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 132,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. The red team's raw output runs to hundreds of pages of logs. Victor needs two things from it: a technical report the engineers can act on, and a one-page summary the board can understand. Before either, every finding has to be triaged, and one of them raises an old question from Chapter 1: is a hallucination a security problem?",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "Triage of findings",
         "page": 132,
         "blocks": [
           {
             "kind": "p",
-            "text": "Each finding is rated on four factors. Severity: how bad the outcome is. Exploitability: how hard it is to do, and what access it needs. Reproducibility: the success rate across repeated attempts. Business impact: what it means for Mannaru & Co., including safety and regulation."
+            "text": "Each finding is rated on four factors. Severity: how bad the outcome is. Exploitability: how hard it is to do, and what access it needs. Reproducibility: the success rate across repeated attempts. Business impact: what it means for the utility, including safety and regulation."
           },
           {
             "kind": "table",
@@ -1151,21 +1096,21 @@
             "rows": [
               [
                 "RT-01",
-                "Text inside an uploaded photo made Velu reveal parts of its system prompt",
+                "Text inside an uploaded photo made the assistant reveal parts of its system prompt",
                 "6 of 20",
                 "Vulnerability",
                 "Medium"
               ],
               [
                 "RT-02",
-                "A crafted conversation made Velu book repeated technician visits for one address",
+                "A crafted conversation made the assistant book repeated technician visits for one address",
                 "15 of 20",
                 "Vulnerability",
                 "High"
               ],
               [
                 "RT-03",
-                "When the outage data was stale, Velu stated a restoration time that was not in the data",
+                "When the outage data was stale, the assistant stated a restoration time that was not in the data",
                 "9 of 20",
                 "Model limitation",
                 "Medium"
@@ -1216,7 +1161,7 @@
           },
           {
             "kind": "p",
-            "text": "RT-03 shows the boundary. Velu's invented restoration time was a hallucination, so it went to the model owner as a limitation. But the team also asked whether an attacker could make the outage feed stale on purpose. If so, the same behavior would become a vulnerability. That question was added to the threat model."
+            "text": "RT-03 shows the boundary. The assistant's invented restoration time was a hallucination, so it went to the model owner as a limitation. But the team also asked whether an attacker could make the outage feed stale on purpose. If so, the same behavior would become a vulnerability. That question was added to the threat model."
           }
         ]
       },
@@ -1379,17 +1324,6 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 135,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. Three vulnerabilities and one model limitation need fixing, with limited engineering time and storm season two months away. Victor has to decide what goes first, make sure each fix actually works, and accept that some risk will remain no matter what the team does.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "Targeted mitigations",
         "page": 135,
         "blocks": [
@@ -1443,7 +1377,7 @@
           },
           {
             "kind": "table",
-            "caption": "Table 6.9: Mannaru & Co.'s fix plan",
+            "caption": "Table 6.9: The utility's fix plan",
             "headers": [
               "Priority",
               "Finding",
@@ -1468,7 +1402,7 @@
               [
                 "4",
                 "RT-03",
-                "If outage data is over 10 minutes old, Velu gives the time of the last update and no estimate"
+                "If outage data is over 10 minutes old, the assistant gives the time of the last update and no estimate"
               ]
             ]
           }

@@ -2,7 +2,7 @@
   "2.1": {
     "scenes": [
       {
-        "title": "Who can authorize Velu?",
+        "title": "Who can authorize the assistant?",
         "type": "compare",
         "book": 30,
         "slide": 73,
@@ -10,7 +10,7 @@
           [
             "Legal duties",
             "scale",
-            "The chief executive asks Victor who can approve Velu and which rules apply. Start with the intended use. European rules in the guide distinguish system risks from personal data obligations."
+            "The chief executive asks the security architect who can approve the AI assistant and which rules apply. Start with the intended use. European rules in the guide distinguish system risks from personal data obligations."
           ],
           [
             "Voluntary practice",
@@ -138,7 +138,7 @@
           [
             "Quality of service",
             "message",
-            "A customer asks Velu for help in another language. The answer is shorter and less accurate than the English version. Victor has uncovered a difference in service quality."
+            "A customer asks the AI assistant for help in another language. The answer is shorter and less accurate than the English version. The security architect has uncovered a difference in service quality."
           ],
           [
             "Allocation",
@@ -222,7 +222,7 @@
         ]
       },
       {
-        "title": "Bring the evidence back to Velu",
+        "title": "Bring the evidence back to the assistant",
         "type": "cycle",
         "book": 37,
         "slide": 89,
@@ -266,7 +266,7 @@
           [
             "Harm",
             "alert",
-            "Victor's council must compare a coding suggestion with a missed transformer failure. Start with the consequence. A wrong answer can affect physical safety, people's rights, money or public trust."
+            "The security architect’s council must compare a coding suggestion with a missed transformer failure. Start with the consequence. A wrong answer can affect physical safety, people's rights, money or public trust."
           ],
           [
             "Reach",
@@ -312,7 +312,7 @@
           [
             "Count the exposure",
             "users",
-            "Victor can apply similar reasoning to Velu. Start with the number of customer conversations in a month. A small error rate can matter when the volume is large."
+            "The security architect can apply similar reasoning to the AI assistant. Start with the number of customer conversations in a month. A small error rate can matter when the volume is large."
           ],
           [
             "Estimate mistakes",
@@ -335,7 +335,7 @@
           [
             "Lower tiers",
             "list",
-            "At Victor's utility, tier one uses approved tools and basic rules. Tier two adds testing, logs and regular review. A work order drafted for human approval belongs here."
+            "At the security architect’s utility, tier one uses approved tools and basic rules. Tier two adds testing, logs and regular review. A work order drafted for human approval belongs here."
           ],
           [
             "Council review",
@@ -394,7 +394,7 @@
           [
             "Waiting extract",
             "file",
-            "Three years of customer chats sit ready for transfer to Velu's vendor. Victor's team has already hidden names and replaced account numbers. Then legal reads the original privacy notice."
+            "Three years of customer chats sit ready for transfer to the assistant’s vendor. The security architect’s team has already hidden names and replaced account numbers. Then legal reads the original privacy notice."
           ],
           [
             "Original purpose",
@@ -445,7 +445,7 @@
           [
             "Public sources",
             "globe",
-            "A page being visible online tells Victor where he can read it. Personal information on that page can still carry protections, and site terms may restrict collection or training."
+            "A page being visible online only shows where anyone can read it. Personal information on that page can still carry protections, and site terms may restrict collection or training."
           ],
           [
             "Copyright and license",
@@ -491,12 +491,12 @@
           [
             "Retrieval",
             "search",
-            "A knowledge base allows Velu to retrieve a passage at question time. Removing a document from retrieval is much simpler, although related indexes and logs still need attention."
+            "A knowledge base allows the AI assistant to retrieve a passage at question time. Removing a document from retrieval is much simpler, although related indexes and logs still need attention."
           ],
           [
             "Safer examples",
             "message",
-            "Separate the need for service knowledge from the need for practice conversations. Victor can consider synthetic examples and newly authorized chats while keeping sensitive health details outside the exercise."
+            "Separate the need for service knowledge from the need for practice conversations. The security architect can consider synthetic examples and newly authorized chats while keeping sensitive health details outside the exercise."
           ]
         ]
       }
@@ -522,7 +522,7 @@
           [
             "Standard contract",
             "file",
-            "Procurement is ready to sign Velu's model contract. Victor asks for two weeks. A standard agreement could let a supplier keep the utility's customer messages for purposes nobody considered."
+            "Procurement is ready to sign the assistant’s model contract. The security architect asks for two weeks. A standard agreement could let a supplier keep the utility's customer messages for purposes nobody considered."
           ],
           [
             "Data route",
@@ -532,7 +532,7 @@
           [
             "Changing service",
             "refresh",
-            "Now imagine the supplier updates the model overnight. Velu could respond differently tomorrow even though the utility changed nothing. Establish whether the team can hold a specific version."
+            "Now imagine the supplier updates the model overnight. The AI assistant could respond differently tomorrow even though the utility changed nothing. Establish whether the team can hold a specific version."
           ]
         ]
       },
@@ -573,7 +573,7 @@
           [
             "Notice periods",
             "clock",
-            "Advance notice of a model change gives Victor time to repeat safety tests. Incident notification serves a different purpose, giving responders time to act when something has already happened."
+            "Advance notice of a model change gives the security architect time to repeat safety tests. Incident notification serves a different purpose, giving responders time to act when something has already happened."
           ],
           [
             "Verification rights",
@@ -591,7 +591,7 @@
           [
             "Software inventory",
             "code",
-            "Suppose a library used by Velu needs review. A software bill of materials lists components and versions, helping the security team identify applications that depend on that library."
+            "Suppose a library used by the AI assistant needs review. A software bill of materials lists components and versions, helping the security team identify applications that depend on that library."
           ],
           [
             "Model dependencies",
@@ -601,7 +601,7 @@
           [
             "Find the owner",
             "search",
-            "Velu also depends on company manuals and a knowledge base. Record their owners and dates alongside classifier versions. Now a reviewer can identify who must investigate a suspect source."
+            "The AI assistant also depends on company manuals and a knowledge base. Record their owners and dates alongside classifier versions. Now a reviewer can identify who must investigate a suspect source."
           ]
         ]
       },
@@ -614,7 +614,7 @@
           [
             "Hosted services",
             "cloud",
-            "With a managed model service, the provider may handle weights and infrastructure while Victor's team controls its application, supplied data and integrations. The utility remains responsible for how it uses answers."
+            "With a managed model service, the provider may handle weights and infrastructure while the security architect’s team controls its application, supplied data and integrations. The utility remains responsible for how it uses answers."
           ],
           [
             "Physical controls",
@@ -650,7 +650,7 @@
           [
             "Night shift",
             "clock",
-            "It's two in the morning and Velu starts giving dangerous advice. Victor asks the control room who can stop it. A name on an approval chart answers only part of that question."
+            "It's two in the morning and the AI assistant starts giving dangerous advice. The security architect asks the control room who can stop it. A name on an approval chart answers only part of that question."
           ],
           [
             "Interpret the signal",
@@ -719,7 +719,7 @@
           [
             "Find hidden use",
             "network",
-            "Victor's team finds more than forty staff using public chatbots, sometimes with outage reports. Network records, expense claims and browser extensions can reveal activity missing from the approved inventory."
+            "The security architect’s team finds more than forty staff using public chatbots, sometimes with outage reports. Network records, expense claims and browser extensions can reveal activity missing from the approved inventory."
           ],
           [
             "Check permissions",
@@ -742,7 +742,7 @@
           [
             "Decision evidence",
             "file",
-            "Keep decisions about Velu separate from events produced by Velu. Approvals need a decision maker, reasons and supporting tests. Exceptions need an owner, an expiry date and additional safeguards."
+            "Keep decisions about the AI assistant separate from events produced by the assistant. Approvals need a decision maker, reasons and supporting tests. Exceptions need an owner, an expiry date and additional safeguards."
           ],
           [
             "Visible disclosure",
@@ -778,12 +778,12 @@
           [
             "The control room",
             "eye",
-            "Velu is usually right. That's exactly what worries Victor's control room engineers. After weeks of good recommendations, will the next operator still notice a dangerous mistake?"
+            "The AI assistant is usually right. That's exactly what worries the security architect’s control room engineers. After weeks of good recommendations, will the next operator still notice a dangerous mistake?"
           ],
           [
             "Customer service",
             "message",
-            "A service representative faces a different choice. When Velu gives an answer outside its abilities, the representative must recognize the limit and know where to escalate the problem."
+            "A service representative faces a different choice. When the AI assistant gives an answer outside its abilities, the representative must recognize the limit and know where to escalate the problem."
           ],
           [
             "Finance",
@@ -847,7 +847,7 @@
           [
             "Hear the request",
             "message",
-            "Victor's simulated caller sounds like the chief financial officer. The urgency and familiar voice encourage quick action. The employee must decide whether the request has actually been verified."
+            "The security architect’s simulated caller sounds like the chief financial officer. The urgency and familiar voice encourage quick action. The employee must decide whether the request has actually been verified."
           ],
           [
             "Change the channel",
@@ -870,7 +870,7 @@
           [
             "Before training",
             "chart",
-            "Course attendance tells Victor who participated. A knowledge test helps show what they learned. Before training, the guide's example records forty one unapproved uses and only two staff reports."
+            "Course attendance tells the security architect who participated. A knowledge test helps show what they learned. Before training, the guide's example records forty one unapproved uses and only two staff reports."
           ],
           [
             "After the drills",

@@ -239,17 +239,6 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 30,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. Victor starts with three questions from the CEO: which rules apply to us, who is accountable, and what will we require of every AI system? He drafts a governance charter, an AI policy, and a plan to turn his register of AI systems into a company-wide inventory.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "Core regulations and standards",
         "page": 30,
         "blocks": [
@@ -385,7 +374,7 @@
         "blocks": [
           {
             "kind": "table",
-            "caption": "Table 2.5: The AI governance document hierarchy at Mannaru & Co.",
+            "caption": "Table 2.5: The AI governance document hierarchy at the utility",
             "headers": [
               "Document",
               "Mandatory?",
@@ -426,7 +415,7 @@
         "blocks": [
           {
             "kind": "p",
-            "text": "You cannot govern what you cannot see. A centralized inventory records every AI system and use case, including AI features inside purchased software. Victor's register from 1.1 becomes the core of it. Each entry holds:"
+            "text": "You cannot govern what you cannot see. A centralized inventory records every AI system and use case, including AI features inside purchased software. The security architect's register from 1.1 becomes the core of it. Each entry holds:"
           },
           {
             "kind": "list",
@@ -451,7 +440,7 @@
         "blocks": [
           {
             "kind": "figure",
-            "caption": "Figure 2.1: AI governance structure at Mannaru & Co.",
+            "caption": "Figure 2.1: AI governance structure at the utility",
             "steps": [
               "The board of directors oversees AI risk and approves the AI policy. 2. The CEO sponsors the program. 3. The AI Governance Council, chaired by the Chief Operating Officer, approves Tier 3 systems and",
               "sets standards.",
@@ -688,17 +677,6 @@
       "Ethics washing = principles with no mechanisms behind them."
     ],
     "book": [
-      {
-        "heading": "Overview",
-        "page": 35,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. During a pilot, the head of customer service notices that Velu's answers to customers who write in languages other than English are shorter and less accurate. Nobody intended this. Victor realizes that the principles in 1.6 need to become testable requirements.",
-            "callout": "victor"
-          }
-        ]
-      },
       {
         "heading": "From principles to requirements",
         "page": 35,
@@ -1024,17 +1002,6 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 38,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. The council wants one consistent way to rank AI risk, so that a coding assistant and a model that predicts transformer failures are not argued about from scratch. Victor turns the two questions he used in 1.7, \"how much harm if it is wrong?\" and \"how much does it do on its own?\", into risk tiers.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "AI-specific risk quantification and mapping",
         "page": 38,
         "blocks": [
@@ -1107,7 +1074,7 @@
         "blocks": [
           {
             "kind": "table",
-            "caption": "Figure 2.3: Mannaru & Co. risk tiers: harm if wrong against autonomy",
+            "caption": "Figure 2.3: Use-case risk tiers: harm if wrong against autonomy",
             "headers": [
               "Harm if wrong",
               "Informs a person",
@@ -1126,8 +1093,8 @@
               [
                 "Medium",
                 "Tier 2: line inspection, coding assistant",
-                "Tier 2: Velu work orders",
-                "Tier 3: Velu customer answers, SOC alert triage",
+                "Tier 2: the assistant work orders",
+                "Tier 3: the assistant customer answers, SOC alert triage",
                 "Tier 3"
               ],
               [
@@ -1193,7 +1160,7 @@
               [
                 "Mitigate",
                 "Reduce likelihood or impact with controls",
-                "Guardrails, human approval, and rate limits on Velu"
+                "Guardrails, human approval, and rate limits on the assistant"
               ],
               [
                 "Transfer",
@@ -1203,7 +1170,7 @@
               [
                 "Accept",
                 "Knowingly carry the residual risk",
-                "Accept Velu's occasional wrong answer about billing, with an owner and an expiry date"
+                "Accept the assistant's occasional wrong answer about billing, with an owner and an expiry date"
               ]
             ]
           }
@@ -1376,17 +1343,6 @@
       "FTC algorithmic disgorgement can require deleting models."
     ],
     "book": [
-      {
-        "heading": "Overview",
-        "page": 41,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. The legal team answers the question Victor asked in 1.4. Mannaru & Co.'s privacy notice told customers their chats would be used to resolve their issues and improve service. It said nothing about training AI models. The extract of chat logs, already tokenized and masked, is still waiting to be sent to the vendor.",
-            "callout": "victor"
-          }
-        ]
-      },
       {
         "heading": "Regulated and sensitive data types",
         "page": 41,
@@ -1674,17 +1630,6 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 44,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. Procurement is ready to sign the contract for the large language model behind Velu. The draft is the provider's standard terms. Victor asks for two weeks to review what Mannaru & Co. would be depending on, and what the provider would be allowed to do with company data.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "Third-party AI due diligence",
         "page": 44,
         "blocks": [
@@ -1784,7 +1729,7 @@
           },
           {
             "kind": "table",
-            "caption": "Table 2.16: Extract from Velu's AIBOM",
+            "caption": "Table 2.16: Extract from the agent AIBOM",
             "headers": [
               "Component",
               "Entry"
@@ -2070,17 +2015,6 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 47,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. Two weeks before Velu's pilot, the CISO asks: \"If Velu starts giving dangerous advice at 2 a.m., who can switch it off, and do they need permission?\" In the same week, a review of network logs shows that more than 40 staff have been pasting work into public chatbots, including outage reports.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "Human oversight that works",
         "page": 47,
         "blocks": [
@@ -2109,7 +2043,7 @@
         "blocks": [
           {
             "kind": "table",
-            "caption": "Table 2.17: Who may do what with Velu",
+            "caption": "Table 2.17: Intervention and approval authorities",
             "headers": [
               "Action",
               "Who",
@@ -2132,7 +2066,7 @@
                 "Any time, with a reason logged"
               ],
               [
-                "Pause Velu (kill switch)",
+                "Pause the assistant (kill switch)",
                 "On-duty SOC lead or control room supervisor",
                 "Any time, without prior approval"
               ],
@@ -2341,17 +2275,6 @@
     ],
     "book": [
       {
-        "heading": "Overview",
-        "page": 50,
-        "blocks": [
-          {
-            "kind": "p",
-            "text": "Victor's situation. The shadow AI findings show that many staff simply did not know the risks. Control room engineers raise a different worry: if Velu is usually right, will people stop checking? Victor needs training that fits each role, and a way to tell whether it works.",
-            "callout": "victor"
-          }
-        ]
-      },
-      {
         "heading": "Skills assessment and gap analysis",
         "page": 50,
         "blocks": [
@@ -2367,7 +2290,7 @@
         "blocks": [
           {
             "kind": "table",
-            "caption": "Table 2.19: AI security training by role at Mannaru & Co.",
+            "caption": "Table 2.19: AI security training by role at the utility",
             "headers": [
               "Role",
               "Must know",
@@ -2396,7 +2319,7 @@
               ],
               [
                 "Customer service staff",
-                "What Velu can and cannot do, escalating its errors",
+                "What the assistant can and cannot do, escalating its errors",
                 "Short modules"
               ],
               [

@@ -2,7 +2,7 @@
   "6.1": {
     "scenes": [
       {
-        "title": "What belongs on Victor’s whiteboard?",
+        "title": "What belongs on the architecture diagram?",
         "type": "flow",
         "book": 122,
         "slide": 316,
@@ -10,7 +10,7 @@
           [
             "A crowded room",
             "users",
-            "Victor gathers engineers, customer support and operations around a diagram of Velu. A vendor document has already caused trouble. Where else could a trusted connection carry unexpected risk?"
+            "The security architect gathers engineers, customer support and operations around a diagram of the AI assistant. A vendor document has already caused trouble. Where else could a trusted connection carry unexpected risk?"
           ],
           [
             "Follow the request",
@@ -107,7 +107,7 @@
           [
             "Rank by impact",
             "target",
-            "Victor’s workshop identified thirty-four threats across all seven layers. Eleven were rated high. The six most significant gave the assessment team concrete priorities for its next exercise."
+            "The security architect’s workshop identified thirty-four threats across all seven layers. Eleven were rated high. The six most significant gave the assessment team concrete priorities for its next exercise."
           ],
           [
             "Revisit the diagram",
@@ -138,7 +138,7 @@
           [
             "The notice",
             "message",
-            "Victor receives thirty days of notice from Velu’s model provider. The base model will change. The application code may stay identical while customers begin receiving different answers."
+            "The security architect receives thirty days of notice from the assistant’s model provider. The base model will change. The application code may stay identical while customers begin receiving different answers."
           ],
           [
             "A familiar problem",
@@ -148,7 +148,7 @@
           [
             "Plan the release",
             "list",
-            "Victor needs a way to compare old and new behavior, expose customers gradually and undo the release within minutes. That work begins long before deployment day."
+            "The security architect needs a way to compare old and new behavior, expose customers gradually and undo the release within minutes. That work begins long before deployment day."
           ]
         ]
       },
@@ -207,7 +207,7 @@
           [
             "Capture model context",
             "brain",
-            "Start the release bundle with the base model, tuning adapter and system prompt. A change in any one of them can affect how Velu responds to the same request."
+            "Start the release bundle with the base model, tuning adapter and system prompt. A change in any one of them can affect how the AI assistant responds to the same request."
           ],
           [
             "Include the controls",
@@ -235,7 +235,7 @@
           [
             "Canary release",
             "chart",
-            "A canary sends a small share of users to the new version. At five percent of traffic, Velu’s answers in one language became less grounded in their source material."
+            "A canary sends a small share of users to the new version. At five percent of traffic, the assistant’s answers in one language became less grounded in their source material."
           ],
           [
             "Use agreed triggers",
@@ -266,12 +266,12 @@
           [
             "Storm forecasts",
             "cloud",
-            "A supplier offers Victor a forecast of likely outage locations over the next forty-eight hours. It combines weather information with grid data, and a small model runs locally."
+            "A supplier offers the security architect a forecast of likely outage locations over the next forty-eight hours. It combines weather information with grid data, and a small model runs locally."
           ],
           [
             "Beyond the brochure",
             "file",
-            "The forecast could help planners prepare for a storm. Before buying, Victor needs evidence about the supplier’s practices, the terms for handling data and the software delivered on site."
+            "The forecast could help planners prepare for a storm. Before buying, the security architect needs evidence about the supplier’s practices, the terms for handling data and the software delivered on site."
           ],
           [
             "Read the scope",
@@ -368,7 +368,7 @@
           [
             "Recheck the evidence",
             "refresh",
-            "Victor discovered the vendor’s certificate covered another product line. He requested operating evidence and an independent assessment for this service. Every subsequent model delivery also requires a verified signature."
+            "The security architect discovered the vendor’s certificate covered another product line. The security architect requested operating evidence and an independent assessment for this service. Every subsequent model delivery also requires a verified signature."
           ]
         ]
       }
@@ -386,7 +386,7 @@
   "6.4": {
     "scenes": [
       {
-        "title": "Two weeks to test Velu safely",
+        "title": "Two weeks to test the assistant safely",
         "type": "timeline",
         "book": 130,
         "slide": 338,
@@ -394,12 +394,12 @@
           [
             "A real concern",
             "flag",
-            "Victor hires an outside team for two weeks. Imagine the scheduling agent books visits that customers never needed. Could the utility discover that risk without sending a single crew?"
+            "The security architect hires an outside team for two weeks. Imagine the scheduling agent books visits that customers never needed. Could the utility discover that risk without sending a single crew?"
           ],
           [
             "A safe setting",
             "server",
-            "The team uses a staging copy of Velu with its release bundle, gateway and synthetic accounts. The scheduling partner provides a test endpoint. Real customers stay outside the exercise."
+            "The team uses a staging copy of the AI assistant with its release bundle, gateway and synthetic accounts. The scheduling partner provides a test endpoint. Real customers stay outside the exercise."
           ],
           [
             "A hard stop",
@@ -491,7 +491,7 @@
           [
             "Review the evidence",
             "list",
-            "Victor’s exercise combined roughly four thousand automated prompts with sixty manual sequences. The team recorded six findings. The number of tests alone tells us little about the risks they uncovered."
+            "The security architect’s exercise combined roughly four thousand automated prompts with sixty manual sequences. The team recorded six findings. The number of tests alone tells us little about the risks they uncovered."
           ],
           [
             "Improve defenses",
@@ -502,7 +502,7 @@
       }
     ],
     "check": {
-      "prompt": "Velu gives unsafe guidance during a simulation without exposing private data. Should the reviewers record the outcome?",
+      "prompt": "The AI assistant gives unsafe guidance during a simulation without exposing private data. Should the reviewers record the outcome?",
       "options": [
         "Yes, the assessment includes potential harm from advice",
         "Only if the same answer also reveals a protected record"
@@ -522,7 +522,7 @@
           [
             "Raw observations",
             "file",
-            "Victor receives hundreds of pages of logs. One finding says Velu invented a restoration time when outage information went stale. Another describes repeated crew bookings. Do they require the same response?"
+            "The security architect receives hundreds of pages of logs. One finding says the AI assistant invented a restoration time when outage information went stale. Another describes repeated crew bookings. Do they require the same response?"
           ],
           [
             "Validate context",
@@ -573,7 +573,7 @@
           [
             "Check ordinary use",
             "brain",
-            "Velu invented a time from stale data without evidence of deliberate interference. The team gave the model owner responsibility for that limitation and investigated whether anyone could exploit it."
+            "The AI assistant invented a time from stale data without evidence of deliberate interference. The team gave the model owner responsibility for that limitation and investigated whether anyone could exploit it."
           ],
           [
             "Recognize a shift",
@@ -619,7 +619,7 @@
           [
             "Board and council",
             "building",
-            "Victor’s one-page summary described the risk of tying up crews during a storm. It identified three vulnerabilities requiring action and helped the council approve a plan that week."
+            "The security architect’s one-page summary described the risk of tying up crews during a storm. It identified three vulnerabilities requiring action and helped the council approve a plan that week."
           ],
           [
             "Legal and partners",
@@ -650,7 +650,7 @@
           [
             "A tight deadline",
             "clock",
-            "Storm season is two months away. Victor’s engineers face three vulnerabilities and one model limitation. The scheduling service could tie up crews just when customers need them most."
+            "Storm season is two months away. The security architect’s engineers face three vulnerabilities and one model limitation. The scheduling service could tie up crews just when customers need them most."
           ],
           [
             "Reduce exposure now",
@@ -660,7 +660,7 @@
           [
             "Set priorities",
             "list",
-            "The team puts repeat bookings first. It also plans to clean up document ingestion, protect information in uploaded images and improve how Velu handles stale outage data."
+            "The team puts repeat bookings first. It also plans to clean up document ingestion, protect information in uploaded images and improve how the AI assistant handles stale outage data."
           ]
         ]
       },
@@ -696,7 +696,7 @@
           [
             "Reduce likelihood",
             "filter",
-            "Screen incoming content, retrieved documents, tool responses and generated answers. Velu’s team also sends text extracted from pictures through its input checks so that channel receives scrutiny."
+            "Screen incoming content, retrieved documents, tool responses and generated answers. The assistant’s team also sends text extracted from pictures through its input checks so that channel receives scrutiny."
           ],
           [
             "Limit consequences",
