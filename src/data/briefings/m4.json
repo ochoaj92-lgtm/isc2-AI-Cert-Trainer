@@ -1,0 +1,1856 @@
+{
+  "4.1": {
+    "slides": [
+      {
+        "page": 200,
+        "title": "Secure design strategies for AI",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Assume compromise",
+            "body": "Design as if the model is tricked; limit its reach"
+          },
+          {
+            "title": "Zero Trust",
+            "body": "AI and MCP gateways check every request"
+          },
+          {
+            "title": "Defense in depth",
+            "body": "Many layers, so one failure is not fatal"
+          },
+          {
+            "title": "Complete mediation",
+            "body": "Authorize every tool call and retrieval"
+          },
+          {
+            "title": "Fail closed",
+            "body": "High-risk functions stop if guardrails fail"
+          },
+          {
+            "title": "Secure defaults",
+            "body": "No tools, egress or memory until needed"
+          }
+        ],
+        "scene": 1
+      },
+      {
+        "page": 201,
+        "title": "Threat model the whole system",
+        "layout": "steps",
+        "items": [
+          {
+            "num": "1",
+            "title": "User and app",
+            "body": "Who can send what"
+          },
+          {
+            "num": "2",
+            "title": "Gateway",
+            "body": "Authentication, limits, filters"
+          },
+          {
+            "num": "3",
+            "title": "Model",
+            "body": "Context mixes instructions and untrusted content"
+          },
+          {
+            "num": "4",
+            "title": "RAG and memory",
+            "body": "Documents and stored context"
+          },
+          {
+            "num": "5",
+            "title": "Tools and agents",
+            "body": "Actions in other systems"
+          }
+        ],
+        "lead": "Most AI incidents happen where parts connect, not inside the model.",
+        "keyPoint": "The context window itself contains a trust boundary between instructions and untrusted data.",
+        "scene": 0
+      },
+      {
+        "page": 202,
+        "title": "Build or buy?",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "Hosted model or SaaS",
+            "bullets": [
+              "Faster to start; provider runs the infrastructure",
+              "Less control over data, versions and location",
+              "Check contracts, data use and change notice"
+            ]
+          },
+          {
+            "title": "Self-hosted model",
+            "bullets": [
+              "Full control of data, versions and residency",
+              "You own all the security work",
+              "Needs GPU, patching and monitoring skills"
+            ]
+          }
+        ],
+        "keyPoint": "Decide trade-offs (speed vs safety) by risk tier; record them in ADRs.",
+        "scene": 2
+      },
+      {
+        "page": 203,
+        "title": "Connecting agents to tools: MCP",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "MCP risks",
+            "bullets": [
+              "Tool poisoning: hidden instructions in tool descriptions",
+              "Rug pulls: a tool changes after approval",
+              "Confused deputy and token passthrough",
+              "Local servers with too much access"
+            ]
+          },
+          {
+            "title": "MCP controls",
+            "bullets": [
+              "Allow-list and pin approved servers",
+              "Detect changes to tool definitions",
+              "Per-user tokens bound to one service",
+              "Sandboxes, approvals and an MCP gateway"
+            ]
+          }
+        ],
+        "scene": 3
+      }
+    ],
+    "examPoints": [
+      "Design as if the model is compromised; limit what it can reach.",
+      "AI and MCP gateways are Zero Trust enforcement points.",
+      "Secure defaults: no tools, egress, memory or auto-rendering; guardrails on.",
+      "Authorize every tool call and retrieval; fail closed for high-risk functions.",
+      "Self-hosting gives control but moves all security work to you.",
+      "MCP risks: tool poisoning, rug pulls, token passthrough; use allow-lists, pinning and per-user tokens."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 76,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. The vendor's proposal shows Velu as one box with arrows to everything. Victor redraws it as separate components with trust boundaries between them, so that each connection can be threat modeled and controlled on its own.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Security strategies applied to AI",
+        "page": 76,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 4.2: Design principles and how Velu applies them",
+            "headers": [
+              "Principle",
+              "Meaning",
+              "In Velu's design"
+            ],
+            "rows": [
+              [
+                "Zero Trust",
+                "Verify every request; trust nothing by location (see 1.5)",
+                "Every tool call is authenticated and authorized at the tool gateway"
+              ],
+              [
+                "Defense in depth",
+                "Layered controls, so one failure is not fatal",
+                "Gateway, guardrails, orchestrator policy, tool gateway, and logging"
+              ],
+              [
+                "Privacy by design",
+                "Privacy built in from the start (see 3.2)",
+                "Velu sees only the logged-in customer's record"
+              ],
+              [
+                "Secure defaults",
+                "The safe setting is the starting setting",
+                "New tools are disabled until approved. Unknown requests are denied"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Velu's reference architecture",
+        "page": 76,
+        "blocks": [
+          {
+            "kind": "figure",
+            "caption": "Figure 4.1: Velu's architecture at full launch, with trust boundaries",
+            "steps": [
+              "Untrusted zone: the customer portal (login required), the engineer app (single sign-on and multi-",
+              "factor authentication), and the partner's scheduling agent.",
+              "All requests enter through an API gateway that authenticates them and applies rate limits. 3. The orchestrator (Velu's agent harness) plans each step and enforces policy. It calls the guardrail",
+              "service and the vector database.",
+              "The orchestrator reaches the large language model and tuning adapter in the provider's cloud over a",
+              "private link.",
+              "The orchestrator calls tools only through the tool gateway, an internal MCP server that checks",
+              "authorization, holds secrets, and logs every call.",
+              "The tool gateway reaches four tools: billing (read, one customer), outage tickets (create), work orders",
+              "(draft only), and scheduling (partner, limited).",
+              "The tool gateway reads outage and alarm data from a DMZ replica. Control systems send that data",
+              "one way and have no route from IT."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Threat modeling AI components",
+        "page": 77,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Each component in Figure 4.1 is threat modeled separately, using the STRIDE categories (Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege). Chapter 6 covers threat modeling methods in depth (see 6.1). At architecture level, the AI-specific components carry these main threats:"
+          },
+          {
+            "kind": "table",
+            "caption": "Table 4.3: Architecture-level threats to AI components",
+            "headers": [
+              "Component",
+              "Main threats",
+              "Design response"
+            ],
+            "rows": [
+              [
+                "RAG retrieval (Figure 1.2)",
+                "Indirect prompt injection in documents; retrieval of documents the user may not see",
+                "Ingest only approved documents; apply the user's permissions to every search"
+              ],
+              [
+                "Vector database",
+                "Disclosure of stored text; embeddings partly reversible (see 1.2)",
+                "Encrypt, segment by audience, authenticate every query"
+              ],
+              [
+                "Inference (model API)",
+                "Prompt injection, data leakage, resource exhaustion",
+                "Guardrails, output validation, quotas, private link"
+              ],
+              [
+                "Orchestrator",
+                "Being steered into harmful tool calls",
+                "Deterministic policy outside the model (see 4.4)"
+              ],
+              [
+                "Tool gateway",
+                "Over-broad permissions, credential theft",
+                "Per-call authorization and scoped, short-lived tokens (see 4.5 and 4.6)"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Architectural trade-offs and build versus buy",
+        "page": 77,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Every AI design trades latency, explainability, cost, and control against each other. A second guardrail check adds safety and delay. Citing sources adds transparency and tokens. A larger model may answer better but costs more and is slower. Record each trade-off as a design decision with an owner."
+          },
+          {
+            "kind": "table",
+            "caption": "Table 4.4: Hosted versus self-managed AI components",
+            "headers": [
+              "Factor",
+              "Hosted (managed service)",
+              "Self-managed"
+            ],
+            "rows": [
+              [
+                "Speed and effort",
+                "Fast to start, provider runs it",
+                "Slower, needs skilled staff"
+              ],
+              [
+                "Control and data location",
+                "Limited to the contract (see 2.5)",
+                "Full control"
+              ],
+              [
+                "Security responsibility",
+                "Shared (see Figure 2.5)",
+                "Mostly yours"
+              ],
+              [
+                "Mannaru & Co.'s choice",
+                "The language model",
+                "Orchestrator, guardrails, vector database, tool gateway"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Secure integration of tools, APIs, and plugins",
+        "page": 77,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "The Model Context Protocol (MCP) is an open standard for connecting AI applications to tools and data through MCP servers, and its authorization model builds on OAuth. The Agent2Agent (A2A) protocol, now hosted by the Linux Foundation, lets agents from different organizations discover each other through published agent cards and delegate tasks. Both make integration easy. Both widen the attack surface."
+          },
+          {
+            "kind": "list",
+            "items": [
+              "Tool poisoning. A tool's description, which the model reads, can carry hidden instructions. Review descriptions before approval.",
+              "Rug pulls. A tool's definition changes after approval. Pin approved versions and alert on change.",
+              "Untrusted servers. Connect only to MCP servers on an allowlist. Mannaru & Co. runs its own internal MCP server as the tool gateway.",
+              "Over-broad tokens. Each connection gets the narrowest scope for the task (see 4.6).",
+              "Unverified agents. Authenticate partner agents and verify their agent cards before delegating anything."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "4.2": {
+    "slides": [
+      {
+        "page": 207,
+        "title": "Harden the platform",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Cloud",
+            "body": "Separate accounts by environment and sensitivity; org-wide guardrails."
+          },
+          {
+            "title": "Notebooks",
+            "body": "No public IPs, no embedded secrets, limited egress. They are high risk."
+          },
+          {
+            "title": "Kubernetes",
+            "body": "Least-privilege RBAC, network policies, admission control, separate GPU node pools."
+          },
+          {
+            "title": "Hybrid",
+            "body": "Risk is inconsistent policy and flat trust; federate identity and segment networks."
+          }
+        ],
+        "keyPoint": "Patch GPU drivers and container toolkits. Flaws there have allowed container escapes.",
+        "scene": 1
+      },
+      {
+        "page": 208,
+        "title": "Isolation and sandboxing",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Split training and inference",
+            "body": "Separate environments, identities and networks."
+          },
+          {
+            "title": "Sandbox generated code",
+            "body": "Short-lived microVMs, no secrets, restricted network."
+          },
+          {
+            "title": "Separate tenants",
+            "body": "Customers never share caches, memory or indexes."
+          }
+        ],
+        "scene": 3
+      },
+      {
+        "page": 209,
+        "title": "Keep AI compute available",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Rate limits",
+            "body": "Token bucket: allows short bursts but enforces an average rate."
+          },
+          {
+            "title": "Priorities and quotas",
+            "body": "Stop training jobs from starving live inference."
+          },
+          {
+            "title": "LLMjacking",
+            "body": "Stolen keys used to run your LLMs. Protect keys, restrict models, set quotas, monitor."
+          },
+          {
+            "title": "Reserve capacity",
+            "body": "Keep GPUs for critical AI, including security tools during incidents."
+          }
+        ],
+        "scene": 0
+      },
+      {
+        "page": 210,
+        "title": "How strongly are GPUs isolated?",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Host",
+            "body": "Dedicated host: strongest, most expensive"
+          },
+          {
+            "title": "MIG",
+            "body": "GPU split into hardwareisolated slices Sharing by turns: weakest isolation"
+          }
+        ],
+        "note": "Time-slice",
+        "lead": "From strongest to weakest isolation when sharing accelerators:",
+        "keyPoint": "Dedicated host > dedicated GPU > MIG > time-slicing. Clear GPU memory between users.",
+        "scene": 2
+      },
+      {
+        "page": 211,
+        "title": "Physical and environmental security",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Power",
+            "body": "Redundant feeds and power capping"
+          },
+          {
+            "title": "Cooling",
+            "body": "Liquid cooling with leak detection"
+          },
+          {
+            "title": "Racks",
+            "body": "Rack-level access control"
+          },
+          {
+            "title": "Fire",
+            "body": "VESDA early detection, clean agent suppression"
+          },
+          {
+            "title": "Monitoring",
+            "body": "Feed facility alarms to the SOC"
+          },
+          {
+            "title": "Edge sites",
+            "body": "Secure boot, TPM keys, tamper detection"
+          }
+        ],
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "Separate cloud accounts by environment and sensitivity; notebooks are high risk.",
+      "Patch GPU drivers and container toolkits.",
+      "Separate training from inference; sandbox generated code in short-lived microVMs.",
+      "LLMjacking: protect keys, restrict models and regions, set quotas, monitor.",
+      "Token bucket allows bursts while enforcing an average rate.",
+      "Isolation: dedicated host > dedicated GPU > MIG > time-slicing."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 79,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. The data science team wants to run large training jobs on the same GPU cluster that serves the transformer health model in production. During a test, a training job slowed predictions for an hour. At the same time, facilities asks whether the server room can take two new high-density GPU racks.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Hardening cloud, on-premises, and hybrid deployments",
+        "page": 79,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Mannaru & Co. now runs a hybrid estate: the language model in the provider's cloud, Velu's other components in its private cloud, and model training on its own GPU cluster. Each needs the usual hardening, applied to AI components too:"
+          },
+          {
+            "kind": "list",
+            "items": [
+              "Minimal, patched base images for model servers and notebooks, built to a recognized benchmark such as CIS",
+              "No public endpoints for model serving or vector databases. Private links and network segmentation instead",
+              "Accelerator drivers and AI frameworks patched like any other software, and listed in the SBOM",
+              "Notebook and experiment environments separated from production, with no production credentials"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Isolation and sandboxing for training and inference",
+        "page": 79,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 4.5: Isolation options for AI workloads",
+            "headers": [
+              "Option",
+              "Isolation strength",
+              "Use for"
+            ],
+            "rows": [
+              [
+                "Separate physical nodes or clusters",
+                "Strongest",
+                "Production inference for Tier 3 systems; sensitive training"
+              ],
+              [
+                "Hardware GPU partitioning (such as Multi-Instance GPU)",
+                "Strong",
+                "Sharing one accelerator between workloads of similar trust"
+              ],
+              [
+                "Virtual machines and microVMs",
+                "Strong",
+                "Running untrusted code, such as agentgenerated code"
+              ],
+              [
+                "Hardened containers with a sandboxed runtime",
+                "Medium",
+                "Packaged model services"
+              ],
+              [
+                "Plain containers",
+                "Weakest",
+                "Trusted, low-risk workloads only"
+              ]
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Accelerators can keep data in memory after a job ends. Make sure memory is cleared between tenants, and never let workloads of different trust levels share an accelerator without hardware partitioning. Any code an agent writes or runs must execute in a sandbox with no network access unless required (see 1.6)."
+          }
+        ]
+      },
+      {
+        "heading": "Availability: resource exhaustion and isolated capacity",
+        "page": 79,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "AI workloads are expensive and easy to exhaust (see 1.2 and 3.6). Controls include rate limits, token and cost budgets per user and per agent, compute throttling, timeouts, and caps on autoscaling so an attack cannot run up unlimited cost, sometimes called denial of wallet. Isolated accelerator capacity means reserving dedicated GPUs for critical inference, so that training jobs, experiments, or other tenants can never starve it."
+          }
+        ]
+      },
+      {
+        "heading": "Physical and environmental security",
+        "page": 80,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 4.6: Physical and environmental controls for AI hardware",
+            "headers": [
+              "Area",
+              "AI-specific concern",
+              "Control"
+            ],
+            "rows": [
+              [
+                "Power",
+                "GPU racks draw far more power than ordinary servers",
+                "Dedicated circuits, uninterruptible power supplies, generators"
+              ],
+              [
+                "Cooling",
+                "High heat density; cooling failure causes thermal shutdown",
+                "Liquid or enhanced cooling, temperature alarms"
+              ],
+              [
+                "Rack security",
+                "Accelerators and drives are valuable and hold sensitive data",
+                "Locked racks, access logging, cameras"
+              ],
+              [
+                "Fire suppression",
+                "Water damages dense, expensive equipment",
+                "Clean agent gas suppression, early detection"
+              ],
+              [
+                "Environmental monitoring",
+                "Heat, humidity, and water leaks",
+                "Sensors linked to the operations center"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "4.3": {
+    "slides": [
+      {
+        "page": 215,
+        "title": "Pipeline threats and controls",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "Threats",
+            "bullets": [
+              "Poisoned pipeline: attacker edits the build steps",
+              "Stolen CI secrets",
+              "Dependency confusion: fake public package wins",
+              "LLMOps adds prompts, indexes and guardrails to protect"
+            ]
+          },
+          {
+            "title": "Controls",
+            "bullets": [
+              "Review pipeline changes; no secrets for untrusted pull requests",
+              "Short-lived OIDC credentials; fresh runners per job",
+              "Private registries and pinned hashes",
+              "SLSA provenance for what you build"
+            ]
+          }
+        ],
+        "scene": 2
+      },
+      {
+        "page": 216,
+        "title": "Safe data ingestion: zones",
+        "layout": "steps",
+        "items": [
+          {
+            "num": "1",
+            "title": "Quarantine",
+            "body": "New data waits for checks"
+          },
+          {
+            "num": "2",
+            "title": "Raw (bronze)",
+            "body": "Kept unchanged and read-only"
+          },
+          {
+            "num": "3",
+            "title": "Cleaned (silver)",
+            "body": "Validated and deduplicated"
+          },
+          {
+            "num": "4",
+            "title": "Ready (gold)",
+            "body": "Approved for training or RAG"
+          }
+        ],
+        "lead": "Data moves through gated zones, sometimes called the medallion pattern.",
+        "keyPoint": "Data contracts catch silent changes from upstream data sources.",
+        "scene": 1
+      },
+      {
+        "page": 217,
+        "title": "Fine-tuning lineage: record everything",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Inputs",
+            "body": "Base model hash, dataset versions and hashes"
+          },
+          {
+            "title": "How",
+            "body": "Configuration, code version, container image"
+          },
+          {
+            "title": "Results",
+            "body": "Safety tests before and after, approvals"
+          }
+        ],
+        "keyPoint": "Big changes to a general-purpose model can make you its provider under EU guidance.",
+        "scene": 0
+      },
+      {
+        "page": 218,
+        "title": "Gates at every stage",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Every stage",
+            "body": "Data, training, evaluation, packaging and deployment checks"
+          },
+          {
+            "title": "Fail closed",
+            "body": "If a check cannot run, the release stops"
+          },
+          {
+            "title": "Policy as code",
+            "body": "Rules are versioned, tested and signed"
+          }
+        ],
+        "keyPoint": "Emergency bypasses need approval, a limited scope and a review afterwards.",
+        "scene": 3
+      },
+      {
+        "page": 219,
+        "title": "Unlearning: removing data from models",
+        "layout": "table",
+        "headers": [
+          "Approach",
+          "How",
+          "Trade-off"
+        ],
+        "rows": [
+          [
+            "Exact",
+            "Retrain without the data, or retrain one shard",
+            "Reliable but costly"
+          ],
+          [
+            "Approximate",
+            "Adjust the model to forget",
+            "Cheaper but hard to prove"
+          ],
+          [
+            "Output suppression",
+            "Block the content in answers",
+            "Temporary fix only"
+          ],
+          [
+            "Design for it",
+            "Keep personal data in RAG, not weights",
+            "Easiest: delete from the index"
+          ]
+        ],
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "LLMOps adds prompts, RAG indexes, guardrails and test suites to protect.",
+      "No secrets for untrusted pull requests; OIDC and fresh runners, no static keys.",
+      "Dependency confusion: private registries, scoped names, pinned hashes.",
+      "SLSA: L1 provenance; L2 signed by hosted platform; L3 hardened builds.",
+      "Gates at every stage, fail closed; emergency bypasses are approved and reviewed.",
+      "Exact unlearning = retrain; easiest = delete from RAG or remove an adapter."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 81,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. A customer who opted in to share chats for Velu's tuning (see 2.4) withdraws consent and asks for their data to be removed. The chats are in the dataset that trained Velu's tuning adapter. Victor realizes that removal must be a routine pipeline step, not a special project every time someone asks.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Secure CI/CD for models",
+        "page": 81,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Machine learning operations (MLOps), and large language model operations (LLMOps) for generative AI, apply continuous integration and deployment practices to models. The pipeline in Figure 4.2 joins the data gates from Figure 3.3 and the governance gates from Figure 3.5 into one automated, controlled flow."
+          },
+          {
+            "kind": "figure",
+            "caption": "Figure 4.2: A secure MLOps pipeline",
+            "steps": [
+              "Code and configuration: reviewed, signed commits.",
+              "Data ingest: the integrity gates of Figure 3.3.",
+              "Train or fine-tune: in an isolated environment, recording lineage.",
+              "Evaluate: the governance gates of Figure 3.5.",
+              "Package: build a container, scan it, produce an SBOM, and sign it.",
+              "Registry: store the attested artifact.",
+              "Deploy: verify the signature, then release to a canary group first.",
+              "Each stage runs under its own service identity and records provenance: who, what, and from which inputs."
+            ]
+          },
+          {
+            "kind": "list",
+            "items": [
+              "Packaging and containers. Build from minimal, pinned base images; scan for vulnerabilities and malicious files; never include credentials.",
+              "Build provenance. Record a signed statement of how each artifact was built and from what inputs. Frameworks such as SLSA describe levels of build integrity.",
+              "Separate identities. The training stage cannot write to the registry; only the packaging stage can, and only after evaluation passes."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Integrity and confidentiality for ingestion and transformation",
+        "page": 81,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Data enters the pipeline from authenticated sources over encrypted channels, lands in a writeonce zone, and is transformed only by versioned, logged jobs. Each transformation job has its own identity and reads only the datasets it needs. These controls make the lineage in Figure 3.1 trustworthy, because nothing can change data without leaving a record."
+          }
+        ]
+      },
+      {
+        "heading": "Lineage tracking for fine-tuning",
+        "page": 81,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "A fine-tuned model is defined by four things: the base model version, the tuning dataset version, the training settings, and the evaluation results. Record all four for every adapter or fine-tuned"
+          },
+          {
+            "kind": "p",
+            "text": "model. Without them, you cannot answer \"which customers' data is in this adapter?\", which is exactly the question a deletion request asks."
+          }
+        ]
+      },
+      {
+        "heading": "Validation checkpoints and gating patterns",
+        "page": 82,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 4.7: Gate types in an AI pipeline",
+            "headers": [
+              "Gate",
+              "Checks",
+              "Example"
+            ],
+            "rows": [
+              [
+                "Quality gate",
+                "Accuracy and performance thresholds",
+                "Recall at or above 0.85 for the transformer health model"
+              ],
+              [
+                "Security gate",
+                "Scans, signature checks, adversarial tests",
+                "No critical vulnerabilities; injection test pass rate met"
+              ],
+              [
+                "Fairness gate",
+                "Results by group or language",
+                "Velu's minimum accuracy in each main language (see 2.2)"
+              ],
+              [
+                "Policy gate",
+                "Rules written as code",
+                "No dataset tagged \"no training\" may enter"
+              ],
+              [
+                "Human approval gate",
+                "Sign-off at the required tier",
+                "Council approval for Tier 3 (see 2.3)"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Data unlearning for trained artifacts",
+        "page": 82,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Removing data from a vector store takes seconds. Removing it from trained weights is hard (see Figure 2.4). The options:"
+          },
+          {
+            "kind": "table",
+            "caption": "Table 4.8: Ways to remove data from AI systems",
+            "headers": [
+              "Method",
+              "How it works",
+              "Assurance"
+            ],
+            "rows": [
+              [
+                "Delete and re-index (RAG)",
+                "Remove the document from the vector store",
+                "High, and fast"
+              ],
+              [
+                "Retrain from scratch",
+                "Train again on a dataset without the data",
+                "High, but costly for large models"
+              ],
+              [
+                "Sharded training (SISA)",
+                "Train separate parts on separate data shards, then retrain only the affected shard",
+                "High, if designed in from the start"
+              ],
+              [
+                "Retrain a small adapter",
+                "Rebuild only the LoRA adapter without the data",
+                "High, and cheap"
+              ],
+              [
+                "Approximate unlearning",
+                "Adjust the model to suppress the data's influence",
+                "Lower, and hard to verify"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "4.4": {
+    "slides": [
+      {
+        "page": 223,
+        "title": "Handle inputs safely",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Separate roles",
+            "body": "Untrusted content never goes into the system prompt. Use templates."
+          },
+          {
+            "title": "Escape delimiters",
+            "body": "Stop attackers closing a data section and starting instructions."
+          },
+          {
+            "title": "Spotlighting",
+            "body": "Mark untrusted content clearly. It helps, but does not stop all injection."
+          },
+          {
+            "title": "Check the context",
+            "body": "Label sources, authorize retrieved content, limit sizes."
+          }
+        ],
+        "scene": 1
+      },
+      {
+        "page": 224,
+        "title": "Handle outputs safely",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "Structure",
+            "bullets": [
+              "Ask for structured output, such as JSON",
+              "Validate it against a schema",
+              "Reject anything unexpected"
+            ]
+          },
+          {
+            "title": "Encode for where it goes",
+            "bullets": [
+              "Web page: HTML-encode it",
+              "Database: parameterized SQL",
+              "Code: run only in a sandbox"
+            ]
+          }
+        ],
+        "scene": 2
+      },
+      {
+        "page": 225,
+        "title": "The harness controls the agent",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Allow-lists",
+            "body": "Only approved tools and actions"
+          },
+          {
+            "title": "Policy check",
+            "body": "Before every single tool call"
+          },
+          {
+            "title": "Approvals",
+            "body": "Humans approve high-impact actions"
+          },
+          {
+            "title": "Limits",
+            "body": "Steps, budget and time"
+          },
+          {
+            "title": "Reversible first",
+            "body": "Drafts and dry runs before real changes"
+          },
+          {
+            "title": "Guardian model",
+            "body": "A second model reviews; it adds to, not replaces, policy"
+          }
+        ],
+        "scene": 3
+      },
+      {
+        "page": 226,
+        "title": "Testing AI systems",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Functional",
+            "body": "Test properties over sets of examples, not exact strings. Use golden sets."
+          },
+          {
+            "title": "Load",
+            "body": "Test with guardrails on and realistic prompt lengths."
+          },
+          {
+            "title": "Stress and chaos",
+            "body": "Break things on purpose; check that it fails safely and alerts fire."
+          }
+        ],
+        "scene": 0
+      },
+      {
+        "page": 227,
+        "title": "Failing safely",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Fail closed",
+            "body": "If guardrails fail, stop. Never run unvalidated actions."
+          },
+          {
+            "title": "Safe retries",
+            "body": "Backoff with jitter, retry budgets and circuit breakers stop retry storms."
+          },
+          {
+            "title": "Idempotency keys",
+            "body": "Retries do not create duplicate payments or emails."
+          },
+          {
+            "title": "Compensation",
+            "body": "Plan how to undo an agent's action if a later step fails."
+          }
+        ],
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "Untrusted content never goes in the system prompt; escape delimiters.",
+      "Spotlighting reduces indirect injection but does not eliminate it.",
+      "Structured outputs plus validation; encode for the destination.",
+      "The harness controls autonomy: allow-lists, policy checks, approvals, limits.",
+      "Guardian models add to deterministic policy; they do not replace it.",
+      "Fail closed; backoff with jitter, retry budgets, circuit breakers, idempotency keys."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 84,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. Two weeks before launch, Victor runs a storm-day simulation: ten times the normal number of conversations, as on a day of widespread outages. Response times climb, and then the guardrail service stops responding. The test reveals a worse problem: the orchestrator had been configured to skip guardrails when they timed out.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Input and output handling",
+        "page": 84,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Figure 1.6 showed the guardrail layers. This section looks inside them."
+          },
+          {
+            "kind": "list",
+            "items": [
+              "Prompt sanitization. Normalize text and strip what humans cannot see but models can read: hidden text in documents, zero-width characters, HTML comments, and encoded payloads.",
+              "Content filtering. Classify inputs and outputs for injection attempts, toxicity, and sensitive data, using the semantic filtering in 3.4.",
+              "Context boundary validation. Keep instructions and data apart. Mark retrieved documents and tool outputs as untrusted data, wrap them in clear delimiters, and never let them change what the agent is allowed to do.",
+              "Structured outputs. Where possible, require the model to answer in a fixed format that code can validate, rather than free text that is passed on as is."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Architectural guardrails for autonomous behavior",
+        "page": 84,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "The orchestrator, often called the agent harness, is ordinary deterministic code around the model. It is where the most reliable guardrails live, because the model cannot talk its way past code. The harness enforces:"
+          },
+          {
+            "kind": "list",
+            "items": [
+              "An allowlist of tools for each type of task, with parameter checks",
+              "Limits on steps, time, tokens, and cost per task (see Figure 1.3)",
+              "Human approval nodes for consequential actions",
+              "A plan-then-execute pattern: the plan is checked against policy before any tool runs",
+              "Separation of roles: a model that reads untrusted content is not the one that decides which tools to call, sometimes called the dual-model pattern"
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Functional, performance, and load testing",
+        "page": 84,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 4.9: Testing types for AI systems",
+            "headers": [
+              "Test",
+              "Question it answers",
+              "Velu example"
+            ],
+            "rows": [
+              [
+                "Functional",
+                "Does it do the job correctly?",
+                "Correct outage status for 500 test addresses"
+              ],
+              [
+                "Performance",
+                "Is it fast enough at normal load?",
+                "Median response under 3 seconds"
+              ],
+              [
+                "Load",
+                "Does it hold at expected peak?",
+                "40 new conversations per minute"
+              ],
+              [
+                "Stress",
+                "How does it behave beyond peak, and how does it fail?",
+                "160 per minute, as on a storm day"
+              ],
+              [
+                "Exception handling",
+                "What happens when a dependency fails?",
+                "Provider timeout, malformed tool output, guardrail service down"
+              ]
+            ]
+          },
+          {
+            "kind": "table",
+            "caption": "Figure 4.3: Stress test of Velu before and after the fix (illustrative data)",
+            "headers": [
+              "Conversations per minute",
+              "40",
+              "100",
+              "140",
+              "160",
+              "200"
+            ],
+            "rows": [
+              [
+                "Before (seconds)",
+                "2.0",
+                "3.4",
+                "11",
+                "24",
+                "Failed"
+              ],
+              [
+                "After (seconds)",
+                "2.0",
+                "2.6",
+                "3.4",
+                "3.9",
+                "5.2"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Stress testing and exception handling: fail closed",
+        "page": 85,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Every dependency will fail eventually. Decide in advance what happens. For a security control, the safe choice is usually to fail closed: if the guardrail cannot check a message, the message does not go through. For Velu, failing closed means routing customers to the outage status page and human agents, the graceful degradation planned in 3.6. Failing open, skipping the control to keep the service running, turns a performance problem into a security hole."
+          }
+        ]
+      }
+    ]
+  },
+  "4.5": {
+    "slides": [
+      {
+        "page": 231,
+        "title": "AI agents are a new kind of identity",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "What makes agents different",
+            "bullets": [
+              "Act on their own",
+              "Can be manipulated by content they read",
+              "Often act on behalf of a person"
+            ]
+          },
+          {
+            "title": "What every agent needs",
+            "bullets": [
+              "Its own unique identity, never shared",
+              "An accountable human owner",
+              "Recorded purpose, scopes and risk tier"
+            ]
+          }
+        ],
+        "keyPoint": "Shared service accounts destroy non-repudiation: you cannot prove which agent did what.",
+        "scene": 0
+      },
+      {
+        "page": 232,
+        "title": "Keeping the chain of who acted for whom",
+        "layout": "steps",
+        "items": [
+          {
+            "num": "1",
+            "title": "User signs in",
+            "body": "Alice authenticates"
+          },
+          {
+            "num": "2",
+            "title": "Token exchange",
+            "body": "Agent gets a token showing it acts for Alice ('act' claim)"
+          },
+          {
+            "num": "3",
+            "title": "Narrow scope",
+            "body": "Each hop gets fewer permissions"
+          },
+          {
+            "num": "4",
+            "title": "Log it",
+            "body": "Logs show 'agent X for Alice'"
+          }
+        ],
+        "keyPoint": "SPIFFE/SPIRE give workloads short-lived identities based on attestation.",
+        "scene": 2
+      },
+      {
+        "page": 233,
+        "title": "Machine-to-machine authentication",
+        "layout": "table",
+        "headers": [
+          "Method or rule",
+          "What to remember"
+        ],
+        "rows": [
+          [
+            "Client credentials grant",
+            "The OAuth flow for machines with no user"
+          ],
+          [
+            "Sender-constrained tokens",
+            "mTLS-bound or DPoP tokens cannot be replayed if stolen"
+          ],
+          [
+            "Validate every token",
+            "Signature, issuer, audience, expiry and scopes"
+          ],
+          [
+            "Audience restriction",
+            "A token for one service cannot be used at another; never pass tokens through"
+          ],
+          [
+            "Static API keys",
+            "Weak; if needed, vault, scope, one per app, behind a gateway"
+          ]
+        ],
+        "scene": 3
+      },
+      {
+        "page": 234,
+        "title": "SSO, MFA and step-up",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "SSO and SCIM",
+            "body": "One login for AI tools; fast removal when people leave."
+          },
+          {
+            "title": "Phishing-resistant MFA",
+            "body": "FIDO2 keys or passkeys for AI platform admins."
+          },
+          {
+            "title": "Step-up approval",
+            "body": "The person approves high-risk agent actions, for example through CIBA."
+          },
+          {
+            "title": "Deepfake-proof checks",
+            "body": "Voices can be cloned. Verify big requests out of band."
+          }
+        ],
+        "scene": 1
+      },
+      {
+        "page": 235,
+        "title": "Secrets never enter the context window",
+        "layout": "bullets",
+        "bullets": [
+          "If a secret is in the prompt, assume it will leak. Inject credentials at tool-call time from a vault instead.",
+          "Inventory secrets",
+          "Token vaults",
+          "If compromised",
+          "API keys, tokens, certificates and connection strings.",
+          "Add credentials when the tool runs, outside the model.",
+          "Revoke, rotate and check what the agent did."
+        ],
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "Agents are non-human identities: unique identity and an accountable owner each.",
+      "Shared service accounts destroy non-repudiation.",
+      "Token exchange with an 'act' claim keeps 'agent for user'; narrow scope each hop.",
+      "Client credentials = machine flow; DPoP or mTLS-bound tokens stop replay.",
+      "Validate signature, issuer, audience, expiry, scopes; never pass tokens through.",
+      "Phishing-resistant MFA for admins; secrets never enter the context window."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 87,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. When Velu reports an outage for a customer, the ticket system records the action as \"svc-velu\". If something goes wrong, nobody could say which customer Velu was acting for, or prove that Velu, and not someone using its credentials, did it. Victor decides that Velu needs a real identity, and that every action needs a verifiable chain from person to agent to system.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Human and non-human identities",
+        "page": 87,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 4.10: Identity types in an AI system",
+            "headers": [
+              "Type",
+              "Examples at Mannaru & Co.",
+              "How it authenticates"
+            ],
+            "rows": [
+              [
+                "Human",
+                "Customers, engineers, control room staff",
+                "Passwords with MFA; single sign-on for staff"
+              ],
+              [
+                "Workload",
+                "The orchestrator service, pipeline stages",
+                "Workload identity certificates, no static secrets"
+              ],
+              [
+                "Agent",
+                "Velu; the partner's scheduling agent",
+                "Its own identity, plus delegated tokens when acting for a user"
+              ],
+              [
+                "Service",
+                "Billing API, ticket system",
+                "Mutual TLS and service credentials"
+              ],
+              [
+                "Tool",
+                "MCP servers, including the tool gateway",
+                "Registered, pinned, and authenticated like services"
+              ]
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Non-human identities often far outnumber human ones and are easy to forget, which is why 4.7 covers their lifecycle. Section 1.5 said to give the AI its own identity. Here is why: an agent that borrows a shared service account cannot be held to its own permissions, monitored as itself, or switched off without breaking something else."
+          }
+        ]
+      },
+      {
+        "heading": "Identity architecture for non-repudiation and accountability",
+        "page": 87,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Non-repudiation means an actor cannot credibly deny an action. For agents, it requires two identities in every action: who the agent is, and on whose behalf it acted. Velu authenticates as itself, and when it acts for a customer it exchanges the customer's session for a short, narrow token that names both. Every call is logged with both identities and signed, so the record cannot be quietly altered."
+          },
+          {
+            "kind": "figure",
+            "caption": "Figure 4.4: Delegation chain for one Velu billing lookup",
+            "steps": [
+              "The customer logs in through OpenID Connect (OIDC).",
+              "The customer portal holds the customer's session token.",
+              "The orchestrator authenticates with Velu's own workload identity.",
+              "A token exchange issues an on-behalf-of token naming both the customer (subject) and Velu (actor).",
+              "The token is scoped to billing:read, for the billing API only, expires in 5 minutes, and is bound to the gateway's certificate.",
+              "The tool gateway checks policy, and the billing API returns that one customer's record."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Machine-to-machine authentication and API tokens",
+        "page": 88,
+        "blocks": [
+          {
+            "kind": "list",
+            "items": [
+              "OAuth 2.0 client credentials let a service obtain a token as itself.",
+              "Token exchange (OAuth 2.0 Token Exchange, RFC 8693) issues a new token for acting on behalf of a user, naming both.",
+              "Workload identity frameworks such as SPIFFE give each workload a verifiable identity without stored secrets.",
+              "Mutual TLS authenticates both ends of a connection with certificates.",
+              "Sender-constrained tokens are bound to a key or certificate, so a stolen token is useless elsewhere.",
+              "Short lifetimes and narrow audiences limit the damage of any leaked token."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Federated identity, MFA, and SSO",
+        "page": 88,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Staff sign in through single sign-on (SSO) using federation protocols such as SAML 2.0 or OpenID Connect, so access is managed in one place and removed in one place. Multi-factor authentication (MFA) is required, and phishing-resistant MFA, such as security keys, is required for anyone who approves Velu's work orders or holds the kill switch (see 2.6). Customers must log in before Velu discusses their account."
+          }
+        ]
+      },
+      {
+        "heading": "Secrets and key management for AI platforms",
+        "page": 88,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "API keys for the model provider, database credentials, and partner tokens live in a secrets vault (see 3.4), are rotated automatically, and are issued as short-lived dynamic secrets where possible. The most important AI-specific rule: the model never sees a credential. The tool gateway attaches credentials to calls after the model has decided what to do, so a prompt injection cannot make Velu reveal a key it never had."
+          }
+        ]
+      }
+    ]
+  },
+  "4.6": {
+    "slides": [
+      {
+        "page": 239,
+        "title": "Least privilege and least agency",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Least privilege",
+            "body": "The minimum access needed for the task"
+          },
+          {
+            "title": "Least agency",
+            "body": "The minimum autonomy needed for the task"
+          },
+          {
+            "title": "Separation of duties",
+            "body": "The agent that proposes cannot approve"
+          }
+        ],
+        "keyPoint": "Maker-checker: one party prepares an action, a different party approves it.",
+        "scene": 0
+      },
+      {
+        "page": 240,
+        "title": "Authorization models",
+        "layout": "table",
+        "headers": [
+          "Model",
+          "Decides access by",
+          "Best for"
+        ],
+        "rows": [
+          [
+            "RBAC",
+            "Role",
+            "Simple, coarse access"
+          ],
+          [
+            "ABAC",
+            "Attributes such as time, data label, location",
+            "Context-aware rules"
+          ],
+          [
+            "ReBAC",
+            "Relationships, like who shared what",
+            "RAG, because it mirrors source sharing"
+          ],
+          [
+            "PBAC",
+            "Central policy engine",
+            "Consistent rules everywhere"
+          ]
+        ],
+        "keyPoint": "Just-in-time access: give agents short-lived, task-scoped permissions; no standing privileges.",
+        "scene": 2
+      },
+      {
+        "page": 241,
+        "title": "Execution boundaries and narrow scopes",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "Execution boundaries",
+            "bullets": [
+              "Sandbox with allowed commands",
+              "Restricted file paths",
+              "Egress allow-list",
+              "Resource and time limits"
+            ]
+          },
+          {
+            "title": "Narrow scopes",
+            "bullets": [
+              "Separate read and write",
+              "Limit by resource, field and value",
+              "No wildcards",
+              "Narrow tools: get_order_status, not run_sql"
+            ]
+          }
+        ],
+        "scene": 3
+      },
+      {
+        "page": 242,
+        "title": "Stop excessive agency",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Root causes (LLM06)",
+            "body": "Too much functionality, too many permissions, too much autonomy."
+          },
+          {
+            "title": "Over-delegation",
+            "body": "Sub-agents get a subset of scopes, never more. Limit delegation depth."
+          },
+          {
+            "title": "Confused deputy",
+            "body": "Authorize based on the end user's permissions, not the agent's."
+          },
+          {
+            "title": "Lateral movement",
+            "body": "Per-agent baselines, canary resources and egress monitoring."
+          }
+        ],
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "Authorization is enforced outside the model.",
+      "Least privilege plus least agency; proposer cannot approve (maker-checker).",
+      "RBAC is coarse; add ABAC or ReBAC; ReBAC fits RAG.",
+      "Just-in-time, task-scoped credentials; zero standing privileges.",
+      "Narrow tools beat broad tools; no wildcard scopes.",
+      "Sub-agents get fewer scopes; authorize on the end user's permissions."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 90,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. The field-service partner's scheduling agent asks, through A2A, for Velu's billing access \"to check whether the customer is in good standing before booking\". It sounds efficient. Victor sees an agent from another company asking to borrow Velu's permissions.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Least privilege and separation of duties for agents",
+        "page": 90,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "The principle of least privilege (PoLP) gives each identity only the access its task needs, for only as long as it needs it. Separation of duties (SoD) splits sensitive work so no single identity can complete it alone. For agents, both apply to every tool and every step. Velu may draft a work order, but only an engineer may approve it. The agent that books a visit cannot change a bill. No agent approves its own output."
+          }
+        ]
+      },
+      {
+        "heading": "Authorization methodologies",
+        "page": 90,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 4.11: Access control models for AI",
+            "headers": [
+              "Model",
+              "Decides access by",
+              "AI example"
+            ],
+            "rows": [
+              [
+                "Role-based (RBAC)",
+                "The role assigned to the identity",
+                "Role \"customer assistant\" may call outage status and billing lookup"
+              ],
+              [
+                "Attribute-based (ABAC)",
+                "Attributes of user, resource, and context",
+                "Billing record readable only if record owner equals the logged-in customer"
+              ],
+              [
+                "Policy-based (PBAC)",
+                "Central policies evaluated at each request, often written as code",
+                "Gateway policy combines role, attributes, time, and risk"
+              ],
+              [
+                "Purpose-based (also abbreviated PBAC)",
+                "The declared purpose of the task (see 3.4)",
+                "Data tagged for billing support only"
+              ],
+              [
+                "Just-in-time (JIT)",
+                "Temporary access granted on request, then removed",
+                "An engineer gets registry write access for one approved release"
+              ]
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Agents also benefit from just-in-time access: tokens issued per task, for that task's tools only, expiring when the task ends."
+          }
+        ]
+      },
+      {
+        "heading": "Execution boundaries and API scope limits",
+        "page": 90,
+        "blocks": [
+          {
+            "kind": "list",
+            "items": [
+              "Allowlisted endpoints and methods for each tool. Velu's billing tool can read; it cannot write",
+              "Parameter limits: outage tickets only for the customer's own address; scheduling only within the next 14 days",
+              "Rate limits per tool, separate from user quotas",
+              "Network egress limited to approved destinations, so a manipulated agent cannot send data elsewhere"
+            ]
+          },
+          {
+            "kind": "figure",
+            "caption": "Figure 4.5: Authorization checks at the tool gateway",
+            "steps": [
+              "Authenticate the agent.",
+              "Verify the user's delegation.",
+              "Evaluate policy: role, attributes, and purpose.",
+              "Validate parameters and limits.",
+              "Decide whether human approval is needed. If yes, queue the request for an engineer.",
+              "Execute with a scoped credential.",
+              "Log the decision.",
+              "Any failed check denies the call with a safe error. The model never sees credentials."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Preventing excessive agency, over-delegation, and lateral movement",
+        "page": 91,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "OWASP traces excessive agency to three roots: excessive functionality (tools the task does not need), excessive permissions (tools with more access than needed), and excessive autonomy (consequential actions without approval). Three further agent risks follow from them:"
+          },
+          {
+            "kind": "list",
+            "items": [
+              "Over-delegation. An agent passes its own broad credentials to another agent, as the partner asked Velu to do. Delegate only a new, narrower token for the specific task.",
+              "Confused deputy. A trusted agent is tricked, by a user or by injected content, into using its privileges for someone else. Checking the user's delegation on every call (step 2 in Figure 4.5) prevents it.",
+              "Lateral movement. A manipulated agent uses its access to reach other systems. Narrow scopes, egress limits, and separate identities per tool contain it."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "4.7": {
+    "slides": [
+      {
+        "page": 246,
+        "title": "Inventory every AI identity",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "What to list",
+            "body": "Agents, service accounts, API keys, OAuth grants, MCP servers, delegated tokens."
+          },
+          {
+            "title": "Owner for each",
+            "body": "Orphaned identities are reassigned or disabled."
+          },
+          {
+            "title": "Discover continuously",
+            "body": "IdP, cloud IAM, vaults, CI/CD, code scans, gateways, billing."
+          },
+          {
+            "title": "Zombie agents",
+            "body": "Old agents still running with live access. Find and remove them."
+          }
+        ],
+        "scene": 0
+      },
+      {
+        "page": 247,
+        "title": "Joiners, movers and leavers",
+        "layout": "steps",
+        "items": [
+          {
+            "num": "1",
+            "title": "Joiner",
+            "body": "Give only the access the role needs"
+          },
+          {
+            "num": "2",
+            "title": "Mover",
+            "body": "Remove old access; re-approve new. Agent scope changes count too"
+          },
+          {
+            "num": "3",
+            "title": "Leaver",
+            "body": "Revoke agent tokens, keys, OAuth and MCP links; reassign agents"
+          },
+          {
+            "num": "4",
+            "title": "Retire agent",
+            "body": "On retirement, inactivity, expiry or incident"
+          }
+        ],
+        "keyPoint": "Movers cause privilege creep. Ephemeral identities expire on their own.",
+        "scene": 2
+      },
+      {
+        "page": 248,
+        "title": "Access reviews and posture",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "Access reviews",
+            "bullets": [
+              "Review by risk tier: high-risk agents often, such as quarterly",
+              "Show reviewers actual usage data",
+              "Require a reason to keep access",
+              "Remove unused permissions"
+            ]
+          },
+          {
+            "title": "ISPM vs ITDR",
+            "bullets": [
+              "ISPM: fix identity weaknesses before an attack",
+              "ITDR: detect and respond during an attack",
+              "Track metrics such as orphaned and unused identities"
+            ]
+          }
+        ],
+        "scene": 3
+      },
+      {
+        "page": 249,
+        "title": "Audit AI usage",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Token accounting",
+            "body": "Track tokens per user, app and agent. Spots LLMjacking, runaway agents and extraction."
+          },
+          {
+            "title": "Match the bill",
+            "body": "Reconcile your records with the provider's invoice."
+          },
+          {
+            "title": "Quota changes",
+            "body": "Changes to quotas and rate limits are approved and logged."
+          },
+          {
+            "title": "Session limits",
+            "body": "Timeouts for people; run time and token lifetime for agents."
+          }
+        ],
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "Inventory humans and non-humans: agents, keys, OAuth grants, MCP servers, tokens.",
+      "Every identity needs an owner; orphaned ones are reassigned or disabled.",
+      "Leavers: revoke agent tokens, keys, OAuth and MCP links; reassign agents.",
+      "Agent scope changes are mover events needing re-approval; prevent zombie agents.",
+      "Review by risk tier with usage data; ISPM before attack, ITDR during attack.",
+      "Token accounting finds LLMjacking and runaway agents; reconcile with bills."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 93,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. Before launch, Victor runs the first review of every identity and key that touches Mannaru & Co.'s AI systems. He expects a tidy list. He finds keys to the model provider in old project repositories, service accounts left over from the pilot with write access, and three keys created by people who no longer work at the company.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "AI identity inventories",
+        "page": 93,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Every human and non-human identity with access to an AI system belongs in an inventory, linked to the AI use-case inventory (see 2.1). Each entry records the identity, its type, its owner, the AI systems it can reach, its permissions, and when it was last used and last reviewed. An identity with no owner is a finding in itself."
+          }
+        ]
+      },
+      {
+        "heading": "Provisioning and deprovisioning",
+        "page": 93,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Provisioning ties each identity to a registered AI system and a named owner: no system, no identity. Deprovisioning must happen at every transition: when a person changes role or leaves, when an agent version is replaced, when a pilot ends, and when a system is retired (see 5.7). Non-human identities are the ones most often forgotten, because no one leaves a goodbye email for a service account."
+          }
+        ]
+      },
+      {
+        "heading": "Access reviews and identity security posture management",
+        "page": 93,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Periodic access reviews ask each owner to confirm that every identity and permission is still needed. Mannaru & Co. reviews Tier 3 systems quarterly and others yearly. Identity security posture management (ISPM) tools work continuously between reviews, flagging stale credentials, excessive permissions, missing MFA, and identities with no recent use."
+          },
+          {
+            "kind": "table",
+            "caption": "Figure 4.6: Findings of the first AI identity review (illustrative data)",
+            "headers": [
+              "Finding",
+              "Count"
+            ],
+            "rows": [
+              [
+                "Active and correct",
+                "41"
+              ],
+              [
+                "Orphaned (no owner)",
+                "11"
+              ],
+              [
+                "Over-privileged",
+                "9"
+              ],
+              [
+                "Static keys older than a year",
+                "14"
+              ],
+              [
+                "Keys belonging to departed staff",
+                "3"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Auditing AI resource use",
+        "page": 94,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 4.12: What to audit in AI resource use",
+            "headers": [
+              "Measure",
+              "Why it matters for security"
+            ],
+            "rows": [
+              [
+                "Token accounting per identity",
+                "Unusual usage can reveal extraction (see 3.6), runaway loops, or stolen keys"
+              ],
+              [
+                "Rate limit events",
+                "Repeated limits from one identity suggest abuse or a fault"
+              ],
+              [
+                "Session time-outs",
+                "Idle and absolute limits stop abandoned sessions from being reused"
+              ],
+              [
+                "Cost per agent and per task",
+                "Sudden cost spikes are an early sign of denial of wallet (see 4.2)"
+              ],
+              [
+                "Tool calls per identity",
+                "Calls to tools outside an identity's usual pattern may signal compromise"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

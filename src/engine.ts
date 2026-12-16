@@ -36,6 +36,7 @@ export type Reward = { id: string; name: string; cost: number }
 export type State = {
   version: 1
   practiceDays?: number[]
+  briefings?: Record<string, { time:number; answer?:number; checkpoint?:boolean; finished?:boolean }>
   quests: Record<string, Quest>
   last?: string
   completed: string[]

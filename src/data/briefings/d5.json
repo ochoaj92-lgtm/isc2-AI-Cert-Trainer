@@ -1,0 +1,898 @@
+{
+  "5.1": {
+    "scenes": [
+      {
+        "title": "A rollback with nobody in charge",
+        "type": "timeline",
+        "book": 98,
+        "slide": 261,
+        "beats": [
+          [
+            "Last night’s update",
+            "clock",
+            "Imagine the transformer health model starts predicting nonsense after an overnight update. Victor asks the room who can put yesterday’s model back into service."
+          ],
+          [
+            "Ten minutes later",
+            "users",
+            "Ten minutes into the exercise, nobody knows who can make that call. Even worse, nobody knows where to find the configuration that worked yesterday."
+          ],
+          [
+            "Rehearse surprises",
+            "flag",
+            "This is a tabletop exercise. The team walks through a realistic incident, adds surprises and records the gaps while the real service keeps running."
+          ]
+        ]
+      },
+      {
+        "title": "Who decides and who acts?",
+        "type": "compare",
+        "book": 98,
+        "slide": 263,
+        "beats": [
+          [
+            "Model owner",
+            "user",
+            "The model owner weighs whether to roll back or retire the model. That person also accepts the remaining risk when the organization decides to continue."
+          ],
+          [
+            "Operations engineer",
+            "gear",
+            "The machine learning operations engineer carries out the rollback. Separating that technical work from the approval keeps one person from controlling the entire change."
+          ],
+          [
+            "Security lead",
+            "shield",
+            "The on-duty security operations lead can pause Velu without waiting for approval. Permission to contain an incident gives that responder no authority to rewrite guardrail rules."
+          ]
+        ]
+      },
+      {
+        "title": "Prepare the team for the next call",
+        "type": "layers",
+        "book": 98,
+        "slide": 261,
+        "beats": [
+          [
+            "Playbook",
+            "book",
+            "Picture the next alert. A playbook tells the responders who joins the call, what decisions they face and when they need to escalate."
+          ],
+          [
+            "Runbook",
+            "list",
+            "Once the owner approves a rollback, the engineer needs exact steps. A runbook describes one technical task, like restoring a previous version of Velu’s adapter."
+          ],
+          [
+            "Tabletop",
+            "message",
+            "Bring the teams together and rehearse both documents. Imagine the model provider goes offline halfway through. Record any missing instructions in the report after the exercise."
+          ]
+        ]
+      },
+      {
+        "title": "Read the signals before reacting",
+        "type": "compare",
+        "book": 98,
+        "slide": 260,
+        "beats": [
+          [
+            "Usual behavior",
+            "chart",
+            "Before release, establish a baseline. Engineers normally reject about eight percent of Velu’s draft work orders. That gives Victor a reference point for interpreting changes."
+          ],
+          [
+            "Human review",
+            "eye",
+            "If rejections surge, investigate model drift or manipulation. If they almost disappear, check whether reviewers still examine drafts and whether the review screen still works."
+          ],
+          [
+            "Automated screening",
+            "filter",
+            "Velu’s output guardrail usually blocks less than half a percent of replies. A spike could mean excessive blocking or an attack. A sharp drop deserves investigation too."
+          ]
+        ]
+      },
+      {
+        "title": "Can you restore yesterday’s behavior?",
+        "type": "cycle",
+        "book": 99,
+        "slide": 262,
+        "beats": [
+          [
+            "Record a baseline",
+            "file",
+            "Save the approved prompts, tool permissions, guardrail rules and retrieval sources alongside model versions. Restoring yesterday’s model alone could leave today’s faulty instructions in place."
+          ],
+          [
+            "Compare live settings",
+            "search",
+            "Victor’s team checks live settings against approved versions every hour. An unauthorized difference is configuration drift. A decline in prediction quality is a different signal."
+          ],
+          [
+            "Control the change",
+            "refresh",
+            "Send provider updates and automatic refreshes through release checks. If emergency access is needed, log its use, limit its duration and review what happened afterward."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "The rollback is approved, but the engineer cannot find the adapter restoration steps. Which document needs work?",
+      "options": [
+        "The rollback runbook",
+        "The escalation playbook"
+      ],
+      "answer": 0,
+      "why": "The decision is settled. The engineer needs the technical procedure for restoring that particular component."
+    }
+  },
+  "5.2": {
+    "scenes": [
+      {
+        "title": "One answer, many traces",
+        "type": "flow",
+        "book": 100,
+        "slide": 266,
+        "beats": [
+          [
+            "A customer calls",
+            "message",
+            "A customer questions a reply from Velu. Victor could ask the same question again, but the model might answer differently. What would show what actually happened?"
+          ],
+          [
+            "Trace the request",
+            "link",
+            "Give the request a trace identifier. Follow it from the gateway through retrieval and model processing to the final answer, even when different components keep separate logs."
+          ],
+          [
+            "Capture context",
+            "file",
+            "Record the model and adapter versions, the configuration fingerprint and the document passages retrieved. Capture guardrail decisions and which tools acted for which customer."
+          ]
+        ]
+      },
+      {
+        "title": "Keep conversations private",
+        "type": "gate",
+        "book": 101,
+        "slide": 269,
+        "beats": [
+          [
+            "Minimize text",
+            "filter",
+            "A record of every raw conversation would expose customers to a second risk. Keep restricted content out of logs and use identifiers or fingerprints instead."
+          ],
+          [
+            "Mask at collection",
+            "fingerprint",
+            "Replace names and account numbers before storage. A consistent token lets an analyst follow the same customer across events without displaying that customer’s real identity."
+          ],
+          [
+            "Limit reidentification",
+            "lock",
+            "Keep the mapping separately in a tightly controlled vault. An approved investigator can resolve an identity when necessary. Ordinary readers see only the masked record."
+          ]
+        ]
+      },
+      {
+        "title": "What connects these events?",
+        "type": "layers",
+        "book": 100,
+        "slide": 267,
+        "beats": [
+          [
+            "Join the evidence",
+            "network",
+            "A guardrail block alone may tell you very little. Now imagine the same identity just failed two authentication checks. That combination deserves a closer look."
+          ],
+          [
+            "Find the pattern",
+            "search",
+            "Security information and event management brings records together. Analysts can compare suspicious answers with identity events, network activity and threat intelligence to identify shared patterns."
+          ],
+          [
+            "Coordinate a response",
+            "users",
+            "Security orchestration, automation and response can add context and send agreed notifications. A human analyst still decides whether the situation warrants disabling a service."
+          ]
+        ]
+      },
+      {
+        "title": "Make the timeline trustworthy",
+        "type": "flow",
+        "book": 101,
+        "slide": 268,
+        "beats": [
+          [
+            "Move logs promptly",
+            "server",
+            "Send records off the original server quickly. Someone who gains control of that server then has less opportunity to erase the only copy of its history."
+          ],
+          [
+            "Protect the record",
+            "shield",
+            "Sign or hash the entries and keep them in write-once storage. Limit who can read them and investigate when an expected source of logs suddenly goes quiet."
+          ],
+          [
+            "Establish time",
+            "clock",
+            "Synchronized clocks help place events in order. A trusted timestamp provides evidence that a particular record existed at a given time and has remained unchanged since."
+          ]
+        ]
+      },
+      {
+        "title": "Turn records into early warning",
+        "type": "cycle",
+        "book": 102,
+        "slide": 270,
+        "beats": [
+          [
+            "Watch behavior",
+            "eye",
+            "Victor’s team keeps masked text for ninety days. While Velu runs, analysts watch changing answer patterns, unusual tool activity and how quickly agents consume their budgets."
+          ],
+          [
+            "Spot novelty",
+            "alert",
+            "Suppose the same unfamiliar address appears in replies to unrelated customers within an hour. A novelty detector flags the repetition even before anyone knows its meaning."
+          ],
+          [
+            "Refine alerts",
+            "chart",
+            "Compare those replies with retrieved passages and normal activity. Group duplicate alerts and prioritize the highest risks so the team can investigate meaningful changes promptly."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "An analyst needs to connect one customer’s requests without seeing the customer’s name. What should the collector use?",
+      "options": [
+        "A new unrelated value for every event",
+        "A consistent token with a separately secured mapping"
+      ],
+      "answer": 1,
+      "why": "Consistent tokens preserve the link between events. A separately controlled mapping limits who can recover the original identity."
+    }
+  },
+  "5.3": {
+    "scenes": [
+      {
+        "title": "An unfamiliar address keeps appearing",
+        "type": "timeline",
+        "book": 103,
+        "slide": 274,
+        "beats": [
+          [
+            "Tuesday morning",
+            "clock",
+            "At ten forty on Tuesday, Velu’s monitoring system flags an unfamiliar website address. Customers asking different questions have all received the same suggestion to verify their accounts."
+          ],
+          [
+            "A caller notices",
+            "user",
+            "A customer service agent hears from a caller who wants to know if the site is genuine. The utility owns no such site. Two signals now agree."
+          ],
+          [
+            "Trace the replies",
+            "search",
+            "Instead of inspecting one customer question in isolation, compare the affected conversations. Look for the same new phrase, a shared document or a recent change in retrieval."
+          ]
+        ]
+      },
+      {
+        "title": "Follow the request across the system",
+        "type": "flow",
+        "book": 103,
+        "slide": 274,
+        "beats": [
+          [
+            "Incoming prompts",
+            "message",
+            "Review the conversation as a whole and consider the identity behind it. A sequence can look unusual even when each message on its own appears ordinary."
+          ],
+          [
+            "Retrieved material",
+            "book",
+            "Check which passages the system brought into each conversation. An ordinary question can produce a misleading answer when the retrieval service supplies an altered document."
+          ],
+          [
+            "Outgoing answers",
+            "alert",
+            "Compare new links, unusual wording and changes in tone across replies. When unrelated answers depend on the same recently replaced source, investigate that connection first."
+          ]
+        ]
+      },
+      {
+        "title": "When success looks suspicious",
+        "type": "compare",
+        "book": 104,
+        "slide": 275,
+        "beats": [
+          [
+            "Unexpected access",
+            "key",
+            "Imagine an engineer who usually reads outage reports suddenly requesting billing information. Compare the person’s authority with what Velu actually did on that person’s behalf."
+          ],
+          [
+            "Unexpected success",
+            "bot",
+            "A partner agent calls a tool outside its usual scope. A refusal shows a control working. A successful response might reveal that the agent has excessive privileges."
+          ],
+          [
+            "Exposed credentials",
+            "lock",
+            "Watch for unfamiliar destinations, unusual tool sequences and exposed secrets. If a credential appears in output or logs, rotate it. Removing the visible text leaves the credential valid."
+          ]
+        ]
+      },
+      {
+        "title": "Look beyond the conversation",
+        "type": "layers",
+        "book": 104,
+        "slide": 276,
+        "beats": [
+          [
+            "Learn normal patterns",
+            "chart",
+            "User and entity behavior analytics learns how each account, service and agent normally behaves. An unusual pattern becomes a reason to investigate, even without a failed login."
+          ],
+          [
+            "Check asset integrity",
+            "fingerprint",
+            "Compare current files with approved fingerprints and signatures. If a knowledge index or model changes without a corresponding change record, treat it as an incident until explained."
+          ],
+          [
+            "Keep human oversight",
+            "users",
+            "An assistant can group alerts for the security team, but the alert text itself may be misleading. At the utility, people retain responsibility for closing critical alerts."
+          ]
+        ]
+      },
+      {
+        "title": "What did the pattern reveal?",
+        "type": "cycle",
+        "book": 104,
+        "slide": 277,
+        "beats": [
+          [
+            "Connect the dots",
+            "link",
+            "By ten fifty, the team has connected nearly every suspect reply to a smart meter guide replaced overnight. The evidence points toward indirect instructions from the document."
+          ],
+          [
+            "Compare usage",
+            "data",
+            "Other problems leave different traces. Rising token costs may reflect a runaway loop. Large numbers of systematic queries asking for probabilities can indicate an attempt to copy a model."
+          ],
+          [
+            "Improve detection",
+            "refresh",
+            "Compare activity across identities, conversations and retrieved sources before settling on a cause. Turn a useful discovery into an automatic check so the next investigation starts earlier."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "An agent’s tool call succeeded even though the requesting customer lacked permission. What should the team compare first?",
+      "options": [
+        "The requester’s authority and the action performed",
+        "The processing time and the customer’s normal message length"
+      ],
+      "answer": 0,
+      "why": "A successful call can conceal misuse of an agent’s broader permissions. Checking delegated authority tests that possibility directly."
+    }
+  },
+  "5.4": {
+    "scenes": [
+      {
+        "title": "Two notices, two different risks",
+        "type": "compare",
+        "book": 105,
+        "slide": 280,
+        "beats": [
+          [
+            "Velu’s framework",
+            "code",
+            "Two notices arrive at Victor’s desk in the same week. One describes a serious software flaw in the framework that coordinates Velu’s actions."
+          ],
+          [
+            "The water monitor",
+            "chip",
+            "The other concerns a water quality monitor. Its software has known weaknesses, and the vendor confirms it will never provide another update. A patch may never arrive."
+          ],
+          [
+            "Beyond software",
+            "brain",
+            "Now consider an agent authorized to do far more than its job requires. That weakness may lack a published advisory entirely. Victor needs a register covering all three cases."
+          ]
+        ]
+      },
+      {
+        "title": "Which systems are affected?",
+        "type": "flow",
+        "book": 105,
+        "slide": 280,
+        "beats": [
+          [
+            "Find dependencies",
+            "network",
+            "Start with the inventory of components. The artificial intelligence bill of materials connects models, software and data sources to the services that rely on them."
+          ],
+          [
+            "Record exposure",
+            "list",
+            "For each weakness, identify the affected systems and who can reach them. Record the proposed treatment, the person responsible and when the work is due."
+          ],
+          [
+            "Choose a treatment",
+            "gear",
+            "A software flaw might need a library update. Excessive access could call for narrower permissions. A persistent model weakness may require guardrails, retraining or replacement."
+          ]
+        ]
+      },
+      {
+        "title": "Why a severity score falls short",
+        "type": "gate",
+        "book": 105,
+        "slide": 281,
+        "beats": [
+          [
+            "Examine exposure",
+            "globe",
+            "A severity score describes a flaw in general. Ask whether outside users can reach this service and whether their requests actually pass through the affected component."
+          ],
+          [
+            "Examine impact",
+            "scale",
+            "Compare a service that only advises staff with one that can initiate actions. Sensitive data, the ability to act and consequences for physical safety can change the priority."
+          ],
+          [
+            "Account for retries",
+            "refresh",
+            "Consider how often the weakness can be exploited. Even a low success rate can become important when repeated attempts are cheap. Check for evidence of active exploitation too."
+          ]
+        ]
+      },
+      {
+        "title": "What can a patch change?",
+        "type": "cycle",
+        "book": 105,
+        "slide": 282,
+        "beats": [
+          [
+            "Identify the version",
+            "file",
+            "Keep an exact version record for serving libraries, frameworks and accelerator drivers. Pinning versions helps reproduce a deployment, while scheduled updates keep known defects from accumulating."
+          ],
+          [
+            "Evaluate behavior",
+            "chart",
+            "A patched service can start successfully and still give different answers. Compare accuracy, behavior and safety with the approved baseline before allowing the build to progress."
+          ],
+          [
+            "Track outcomes",
+            "check",
+            "Velu’s flaw was reachable from the internet. After regression checks passed, the team patched it within three days. Track patch times by severity and investigate overdue work."
+          ]
+        ]
+      },
+      {
+        "title": "Buy time for a safe replacement",
+        "type": "layers",
+        "book": 106,
+        "slide": 283,
+        "beats": [
+          [
+            "Isolate the monitor",
+            "server",
+            "The unsupported monitor needs a different treatment. Give it a restricted network segment, remove internet access and pass only validated sensor inputs through its boundary."
+          ],
+          [
+            "Limit its influence",
+            "user",
+            "Restrict who can use its output and have people review consequential decisions. Extra monitoring can reveal problems while these temporary protections are in place."
+          ],
+          [
+            "Set an end date",
+            "clock",
+            "Victor’s team commissioned a replacement and set a retirement date. Track the remaining exposure until then. Temporary safeguards reduce risk while the underlying weakness still exists."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "A vulnerable library is installed, but no requests use its affected function. Which factor did you just assess?",
+      "options": [
+        "The general severity of the published flaw",
+        "Reachability in this particular deployment"
+      ],
+      "answer": 1,
+      "why": "Reachability describes whether activity can pass through the vulnerable capability. The general severity rating can stay the same across different deployments."
+    }
+  },
+  "5.5": {
+    "scenes": [
+      {
+        "title": "Every minute matters",
+        "type": "timeline",
+        "book": 107,
+        "slide": 287,
+        "beats": [
+          [
+            "The suspect guide",
+            "file",
+            "At ten fifty on Tuesday, Victor’s team suspects an altered guide. Customers are still receiving a false website address. Nobody knows whether the guide is the only source."
+          ],
+          [
+            "Classify the incident",
+            "search",
+            "Start by asking where the instructions came from. If a document supplied them during retrieval, investigate indirect prompt injection. A change in trained behavior suggests a different path."
+          ],
+          [
+            "Assess the harm",
+            "alert",
+            "Separate security, safety and quality concerns. A harmful answer may require an immediate response even if the team cannot yet establish that anyone deliberately caused it."
+          ]
+        ]
+      },
+      {
+        "title": "Bring in the right people",
+        "type": "layers",
+        "book": 107,
+        "slide": 288,
+        "beats": [
+          [
+            "Coordinate response",
+            "users",
+            "The security operations team leads the response. Bring in data scientists early when poisoning is suspected. Machine learning operations engineers help identify affected assets and restore services."
+          ],
+          [
+            "Assess obligations",
+            "scale",
+            "Personal information can bring the privacy team into the incident. Legal and compliance staff assess notification duties, which may involve several reporting deadlines running at once."
+          ],
+          [
+            "Keep people informed",
+            "message",
+            "Customer service needs guidance for callers. Identify who speaks to the vendor and who contacts customers. Use an independent communication channel if the usual one might be compromised."
+          ]
+        ]
+      },
+      {
+        "title": "Choose the smallest effective response",
+        "type": "compare",
+        "book": 108,
+        "slide": 289,
+        "beats": [
+          [
+            "One known source",
+            "file",
+            "Imagine the investigation confirms a single affected document. After securing evidence, quarantine that source and pause the update path that could put it straight back."
+          ],
+          [
+            "One affected tool",
+            "gear",
+            "If an unrelated agent tool is responsible, disabling that capability may stop the harm while other functions remain available. The scope should follow the evidence."
+          ],
+          [
+            "Uncertain spread",
+            "shield",
+            "Now return to Velu. When harm continues and its reach is uncertain, a broader pause may be justified. First make sure customers have a safe alternative."
+          ]
+        ]
+      },
+      {
+        "title": "What a pause must accomplish",
+        "type": "flow",
+        "book": 108,
+        "slide": 290,
+        "beats": [
+          [
+            "Stop the work",
+            "bot",
+            "Closing the chat window would leave Velu’s running tasks active. Stop work already underway and cancel queued actions so requests cannot continue out of sight."
+          ],
+          [
+            "Revoke authority",
+            "key",
+            "Revoke delegated credentials as part of stopping the agent. Review linked agents and completed actions to identify any remaining work or consequences that need attention."
+          ],
+          [
+            "Prevent recurrence",
+            "refresh",
+            "Suspend the affected data sync. If the incident touches training or deployment, freeze those operations too. Otherwise the same content could move into a fresh release."
+          ]
+        ]
+      },
+      {
+        "title": "Secure the record before cleanup",
+        "type": "timeline",
+        "book": 109,
+        "slide": 291,
+        "beats": [
+          [
+            "Protect customers",
+            "users",
+            "At ten fifty-two, the on-duty security lead paused Velu. Running tasks stopped, credentials were revoked and customers could still use the status page and human support."
+          ],
+          [
+            "Capture evidence",
+            "data",
+            "Preserve fragile evidence early. Collect short-lived logs and running state where safe. The utility captured the knowledge base, vector index and configuration before removing the guide."
+          ],
+          [
+            "Document custody",
+            "fingerprint",
+            "Record each item’s fingerprint and who handled it. With the evidence secured and the affected sync stopped, Velu returned at eleven thirty-nine after forty-seven minutes in fallback."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "The normal incident chat channel may be compromised. What should the response lead do?",
+      "options": [
+        "Move coordination to an independent channel with authorized participants",
+        "Keep using the suspect channel and label updates confidential"
+      ],
+      "answer": 0,
+      "why": "Independent communication reduces the risk that incident details or instructions pass through a compromised channel."
+    }
+  },
+  "5.6": {
+    "scenes": [
+      {
+        "title": "What happened before the alert?",
+        "type": "timeline",
+        "book": 110,
+        "slide": 295,
+        "beats": [
+          [
+            "A changed source",
+            "file",
+            "Velu is back online, but Victor still needs to explain two hundred and twelve affected answers. The first clue is a customer guide on a vendor’s portal."
+          ],
+          [
+            "Automatic ingestion",
+            "refresh",
+            "A compromised vendor account allowed the guide to be replaced. At eleven ten on Monday night, an automatic sync brought the new version into the utility’s knowledge base."
+          ],
+          [
+            "A misleading reply",
+            "message",
+            "When customers asked about restoring power, retrieval supplied the affected passage. The false address spread across answers until unusual repetition drew attention on Tuesday morning."
+          ]
+        ]
+      },
+      {
+        "title": "Build a defensible timeline",
+        "type": "flow",
+        "book": 110,
+        "slide": 296,
+        "beats": [
+          [
+            "Connect records",
+            "link",
+            "Use trace identifiers to connect a request, the source passages it retrieved and the resulting answer. Link the document version back to the ingestion job that admitted it."
+          ],
+          [
+            "Compare times",
+            "clock",
+            "Put timestamps on a common clock and record the source and confidence of each event. Dwell time runs from compromise until detection, which can precede formal incident declaration."
+          ],
+          [
+            "Test the account",
+            "search",
+            "To check a theory, replay events with the recorded versions and settings. Repeat the comparison because answers can vary. A hosted provider may limit what you can reproduce."
+          ]
+        ]
+      },
+      {
+        "title": "Find the condition that allowed it",
+        "type": "layers",
+        "book": 110,
+        "slide": 296,
+        "beats": [
+          [
+            "Immediate event",
+            "alert",
+            "The guide contained misleading instructions. Removing that version addresses what customers saw, but Victor still needs to understand why the document was accepted in the first place."
+          ],
+          [
+            "Process gap",
+            "gear",
+            "The vendor sync began as a pilot convenience. It bypassed the checks required for other documents. A change to that process can protect every future update."
+          ],
+          [
+            "Contributing cause",
+            "filter",
+            "The output filter also missed the address when expressed in words. Separating that contributing weakness from the ingestion failure helps the team assign a specific fix to each."
+          ]
+        ]
+      },
+      {
+        "title": "How far did the data travel?",
+        "type": "gate",
+        "book": 111,
+        "slide": 297,
+        "beats": [
+          [
+            "Follow lineage",
+            "network",
+            "Trace the guide through the system. Did it stay in retrieval, or did a training job also learn from it? The answer determines which artifacts require repair."
+          ],
+          [
+            "Scope the cleanup",
+            "data",
+            "In this incident, lineage showed that neither the base model nor the adapter trained on the guide. The team rescanned the knowledge base and repaired document ingestion."
+          ],
+          [
+            "Check descendants",
+            "brain",
+            "If contaminated data entered training, trace every derived model and restore or retrain affected versions. Keep any claim about the responsible group separate and state your confidence."
+          ]
+        ]
+      },
+      {
+        "title": "Prove the repair holds",
+        "type": "cycle",
+        "book": 112,
+        "slide": 298,
+        "beats": [
+          [
+            "Close the gap",
+            "shield",
+            "The vendor reset portal access and added another authentication factor. Victor’s utility now verifies each document signature and repeats ingestion checks on every changed version."
+          ],
+          [
+            "Test beyond one case",
+            "check",
+            "Agree on acceptance criteria first. Repeat the original evaluation, include variations and rerun tests for safety, privacy and fairness. A narrow fix can cause an unrelated failure."
+          ],
+          [
+            "Return gradually",
+            "chart",
+            "Compare the repaired component on live requests without showing customers its output. Then expose a small share of traffic under extra monitoring and obtain the necessary approval."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "Why should the review examine the vendor sync even after the altered guide is gone?",
+      "options": [
+        "To prove which group compromised the vendor account",
+        "To identify a process gap that could admit another altered document"
+      ],
+      "answer": 1,
+      "why": "The sync skipped the usual checks. Repairing that route addresses future changes regardless of who was responsible for the first incident."
+    }
+  },
+  "5.7": {
+    "scenes": [
+      {
+        "title": "Which backup can Victor trust?",
+        "type": "gate",
+        "book": 113,
+        "slide": 302,
+        "beats": [
+          [
+            "The latest backup",
+            "clock",
+            "Velu has returned to service. Now imagine Victor discovers that the newest backup was made after the altered guide arrived. Restoring it could bring the incident back."
+          ],
+          [
+            "Verify the source",
+            "fingerprint",
+            "Check the recovery point against the incident timeline and data lineage. A signed model may still be affected if it was trained on the same contaminated data."
+          ],
+          [
+            "Restore the set",
+            "refresh",
+            "Select a verified version from before the compromise. Restore the matching parts together so yesterday’s approved model does not unexpectedly run with today’s changed settings."
+          ]
+        ]
+      },
+      {
+        "title": "Match recovery to the damage",
+        "type": "compare",
+        "book": 113,
+        "slide": 302,
+        "beats": [
+          [
+            "Training checkpoint",
+            "brain",
+            "If contamination reached training, find a clean checkpoint saved before the bad data entered. Those saved states need the same protection as a production model."
+          ],
+          [
+            "Retrieval index",
+            "data",
+            "If retrieval was affected, restore a clean snapshot or rebuild from verified documents. Use the same embedding model so the rebuilt index and incoming search queries remain compatible."
+          ],
+          [
+            "Access and settings",
+            "lock",
+            "Restore the access labels too. A search can return relevant documents and still expose another customer’s information. For a settings error, restore the approved configuration from version control."
+          ]
+        ]
+      },
+      {
+        "title": "Two ways to reach safety",
+        "type": "compare",
+        "book": 113,
+        "slide": 303,
+        "beats": [
+          [
+            "Human intervention",
+            "user",
+            "A kill switch lets an authorized person pause the service immediately. It needs a dependable path to that safe state even when the agent itself is malfunctioning."
+          ],
+          [
+            "Automatic response",
+            "bolt",
+            "A circuit breaker watches a measured signal. A sharp rise in guardrail blocks or unusual answers can trigger a pause before a person has time to react."
+          ],
+          [
+            "Shared fallback",
+            "users",
+            "Both controls should lead customers to the same safe alternative. Log and rehearse the transitions so people know how to keep serving customers while Velu is unavailable."
+          ]
+        ]
+      },
+      {
+        "title": "What must keep running?",
+        "type": "layers",
+        "book": 114,
+        "slide": 304,
+        "beats": [
+          [
+            "Continuity",
+            "building",
+            "Business continuity asks how customers get help during an outage. At the utility, a status page and human agents provide service while the team restores Velu."
+          ],
+          [
+            "Recovery targets",
+            "clock",
+            "Disaster recovery asks how to restore the service. Set a time objective for how fast it must return and a point objective for how much data loss is acceptable."
+          ],
+          [
+            "Shared dependencies",
+            "network",
+            "Map identity services, the model provider, retrieval and the tool gateway. Several services may all depend on one provider. Test fallback systems with the same care as production."
+          ]
+        ]
+      },
+      {
+        "title": "Close the loop after recovery",
+        "type": "cycle",
+        "book": 115,
+        "slide": 307,
+        "beats": [
+          [
+            "Record lessons",
+            "book",
+            "A blameless review asks which conditions allowed the incident and what worked. Record the observed techniques so future exercises and monitoring can check for them."
+          ],
+          [
+            "Assign improvements",
+            "list",
+            "The review produced nine actions with owners and dates. Victor added automatic pauses for guardrail spikes and unusual output, both leading to the same fallback as the manual stop."
+          ],
+          [
+            "Retire completely",
+            "box",
+            "When the old water monitor retired, its identities were removed and sensitive material erased. Check provider copies and derived data under retention rules, then update inventories and archive required records."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "An authorized operator notices a dangerous outcome before any alert threshold is crossed. Which control allows immediate intervention?",
+      "options": [
+        "The manual kill switch",
+        "The threshold-triggered circuit breaker"
+      ],
+      "answer": 0,
+      "why": "A person can activate the kill switch directly. A circuit breaker responds automatically when the measured conditions meet its trigger."
+    }
+  }
+}

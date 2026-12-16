@@ -1,0 +1,1728 @@
+{
+  "3.1": {
+    "slides": [
+      {
+        "page": 141,
+        "title": "Who owns the data?",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Data owner",
+            "body": "Accountable. Decides how data is classified and used."
+          },
+          {
+            "title": "Data steward",
+            "body": "Looks after quality and metadata day to day."
+          },
+          {
+            "title": "Data custodian",
+            "body": "Runs the controls: storage, encryption, backups."
+          },
+          {
+            "title": "Controller",
+            "body": "Decides why and how personal data is used."
+          },
+          {
+            "title": "Processor",
+            "body": "Processes personal data on the controller's instructions."
+          },
+          {
+            "title": "Watch out",
+            "body": "A vendor training on your data acts as a controller."
+          }
+        ],
+        "scene": 0
+      },
+      {
+        "page": 142,
+        "title": "Where data lives, and whose laws apply",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Residency",
+            "body": "Where the data is physically stored and processed."
+          },
+          {
+            "title": "Sovereignty",
+            "body": "Whose laws can reach the data, even if it is abroad."
+          },
+          {
+            "title": "Localization",
+            "body": "A legal rule that data must stay in one country."
+          }
+        ],
+        "keyPoint": "For AI, residency must cover inference, logs, support access and fine-tuning, not just storage.",
+        "scene": 1
+      },
+      {
+        "page": 143,
+        "title": "Labels, tags and the high-water mark",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "Labels and tags",
+            "bullets": [
+              "Labels tell people how to handle data",
+              "Tags let systems enforce rules automatically",
+              "AI tags: personal data, license, consent, source"
+            ]
+          },
+          {
+            "title": "The high-water mark",
+            "bullets": [
+              "Anything built from data takes its highest label",
+              "Embeddings, indexes and models included",
+              "One secret document makes the whole index sensitive"
+            ]
+          }
+        ],
+        "scene": 2
+      },
+      {
+        "page": 144,
+        "title": "Lineage and chain of custody",
+        "layout": "steps",
+        "items": [
+          {
+            "num": "1",
+            "title": "Source",
+            "body": "Where it came from, with license and consent"
+          },
+          {
+            "num": "2",
+            "title": "Hand-off",
+            "body": "Who received it, when, and why"
+          },
+          {
+            "num": "3",
+            "title": "Verify",
+            "body": "Hash or signature checked at each step"
+          },
+          {
+            "num": "4",
+            "title": "Transform",
+            "body": "Changes recorded in lineage"
+          },
+          {
+            "num": "5",
+            "title": "Use",
+            "body": "Which models and indexes it fed"
+          }
+        ],
+        "lead": "Every hand-off of data should be recorded and verifiable.",
+        "keyPoint": "Mark synthetic data as synthetic, so it does not mix unseen with real data.",
+        "scene": 3
+      },
+      {
+        "page": 145,
+        "title": "Validation gates in the data lifecycle",
+        "layout": "steps",
+        "items": [
+          {
+            "num": "1",
+            "title": "Collect",
+            "body": "Approved sources only"
+          },
+          {
+            "num": "2",
+            "title": "Validate",
+            "body": "Schema, quality, PII and poison checks"
+          },
+          {
+            "num": "3",
+            "title": "Approve",
+            "body": "Owner signs off for use"
+          },
+          {
+            "num": "4",
+            "title": "Use",
+            "body": "Training, RAG or testing"
+          },
+          {
+            "num": "5",
+            "title": "Archive",
+            "body": "Encrypted and verifiable"
+          },
+          {
+            "num": "6",
+            "title": "Delete",
+            "body": "Every copy and derived item"
+          }
+        ],
+        "keyPoint": "Gates are the cheapest place to stop poisoning and contamination.",
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "Owner = accountable and decides; steward = quality; custodian = runs controls.",
+      "A vendor training on your data for its own use acts as a controller.",
+      "Residency = where; sovereignty = whose laws; localization = must stay in-country.",
+      "Tags let systems enforce rules; labels inform people.",
+      "High-water mark: embeddings, indexes and models take the highest input label.",
+      "Chain of custody needs a hash or signature at every hand-off."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 54,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. The data science team wants to retrain the transformer health model again, but nobody can say for certain which sensor extract and which labels produced the version in production. When Victor asks who owns the maintenance records, three managers each say it is someone else.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Data ownership roles",
+        "page": 54,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 3.2: Who is accountable for data",
+            "headers": [
+              "Role",
+              "Responsibility",
+              "At Mannaru & Co."
+            ],
+            "rows": [
+              [
+                "Information (data) owner",
+                "Accountable for a dataset: classifies it, approves its uses, and decides who gets access",
+                "Head of OT operations owns the sensor data"
+              ],
+              [
+                "Data steward",
+                "Looks after quality, definitions, and correct use day to day, on the owner's behalf",
+                "A reliability engineer stewards the maintenance records"
+              ],
+              [
+                "Data custodian",
+                "Implements technical controls: storage, backup, encryption, access",
+                "The IT data platform team"
+              ],
+              [
+                "Controller (GDPR)",
+                "Decides why and how personal data is processed",
+                "Mannaru & Co. for customer data"
+              ],
+              [
+                "Processor (GDPR)",
+                "Processes personal data on the controller's instructions",
+                "Velu's model provider"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Data sovereignty and residency",
+        "page": 54,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Data residency is where data is physically stored. Data sovereignty is whose laws apply to it, which can include the laws of the provider's home country even when the data sits elsewhere. Data localization is a legal requirement to keep certain data inside a country. AI makes these harder, because training, inference, logging, and backups may each happen in a different region. Map every location, including the provider's (see 2.5)."
+          }
+        ]
+      },
+      {
+        "heading": "Classification, tagging, and sensitive data impact assessment",
+        "page": 54,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Every dataset used for AI needs a classification label (for example public, internal, confidential, restricted) and tags that travel with it: owner, personal data present, permitted purposes, residency, and retention. Tags let pipelines enforce rules automatically. Before a sensitive dataset is used for a new AI purpose, a sensitive data impact assessment asks what could happen if the data, or anything derived from it, leaked or was misused (see Figure 2.4)."
+          }
+        ]
+      },
+      {
+        "heading": "Provenance, lineage, and sourcing",
+        "page": 54,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Section 1.4 introduced provenance: where data came from. Lineage goes further. It records the full path from source to model: which sources fed which jobs, which dataset versions came out, and which model was trained on which versions. Lineage must also record whether data is real or synthetic, because the two carry different risks (see 3.3)."
+          },
+          {
+            "kind": "figure",
+            "caption": "Figure 3.1: Lineage from sources to a signed model, with chain of custody",
+            "steps": [
+              "The OT historian export and maintenance records feed the clean and join job (version 3.2). 2. The licensed vendor dataset and synthetic generator feed the label and QA job (version 1.4). 3. The jobs produce versioned datasets identified by hash: sensor dataset 2026-09 (a91f) and labeled",
+              "set 2026-10 (7c02).",
+              "Both datasets train the transformer health model version 7, which is signed. 5. At every hop, chain of custody records who handled the data, when, its hash, and the signature."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Chain of custody",
+        "page": 55,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Chain of custody is the documented, unbroken record of who held data or a model, when, and what they did with it. It matters for two reasons. It lets you prove integrity in an investigation or audit. And it lets you find exactly which models are affected when a source turns out to be bad. Practical controls include hashes recorded at every hand-off, signed transformation outputs, write-once storage for training snapshots, and access logs that cannot be altered."
+          }
+        ]
+      },
+      {
+        "heading": "The AI data lifecycle",
+        "page": 55,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 3.3: Governance controls across the AI data lifecycle",
+            "headers": [
+              "Stage",
+              "Key control"
+            ],
+            "rows": [
+              [
+                "Collection",
+                "Approved source, known purpose, lawful basis, minimum needed"
+              ],
+              [
+                "Validation",
+                "Schema, range, and quality checks before data is accepted"
+              ],
+              [
+                "Transformation",
+                "Versioned, logged jobs. Lineage recorded automatically"
+              ],
+              [
+                "Retention",
+                "Kept only as long as the purpose and the law require"
+              ],
+              [
+                "Archiving",
+                "Training snapshots kept read-only for reproducibility and investigation"
+              ],
+              [
+                "Deletion",
+                "Secure deletion of the data and its derived artifacts (see 2.4 and 3.4)"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "3.2": {
+    "slides": [
+      {
+        "page": 149,
+        "title": "Privacy by design, applied to AI",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Private by default",
+            "body": "Training on user data is off unless people opt in. Keep data for as short a time as possible."
+          },
+          {
+            "title": "Built in, not bolted on",
+            "body": "Privacy controls are part of the design from day one."
+          },
+          {
+            "title": "Purpose limitation",
+            "body": "Reusing data to train AI needs a check that the new purpose fits, or a new legal basis."
+          },
+          {
+            "title": "Minimize",
+            "body": "Collect and keep only what the AI really needs."
+          }
+        ],
+        "scene": 0
+      },
+      {
+        "page": 150,
+        "title": "The PII redaction gateway",
+        "layout": "steps",
+        "items": [
+          {
+            "num": "1",
+            "title": "User prompt",
+            "body": "May contain names, emails, account numbers"
+          },
+          {
+            "num": "2",
+            "title": "Detect",
+            "body": "Find personal data with patterns and NER"
+          },
+          {
+            "num": "3",
+            "title": "Replace",
+            "body": "Swap it for tokens such as [NAME_1]"
+          },
+          {
+            "num": "4",
+            "title": "Model",
+            "body": "Works on the cleaned text"
+          },
+          {
+            "num": "5",
+            "title": "Restore",
+            "body": "Put real values back only where allowed"
+          }
+        ],
+        "lead": "A common pattern: clean personal data before it reaches the model.",
+        "keyPoint": "This is pseudonymization, not anonymization. The data is still personal data.",
+        "scene": 2
+      },
+      {
+        "page": 151,
+        "title": "Key privacy rules for AI",
+        "layout": "table",
+        "headers": [
+          "Rule",
+          "What to remember"
+        ],
+        "rows": [
+          [
+            "GDPR",
+            "Tell the authority about a breach within 72 hours where feasible"
+          ],
+          [
+            "HIPAA",
+            "Administrative, physical and technical safeguards; notify people within 60 days"
+          ],
+          [
+            "PCI DSS v4.0.1",
+            "Keep card data out of AI: block it, or tokenize it at the door"
+          ],
+          [
+            "Others",
+            "US state laws, Canada, Brazil, China, India and more"
+          ]
+        ],
+        "keyPoint": "Where to add noise for privacy: inputs, training (DP-SGD), or outputs.",
+        "scene": 3
+      },
+      {
+        "page": 152,
+        "title": "Privacy problems special to AI",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Right to erasure",
+            "body": "Must reach indexes, logs, backups and sometimes the model itself."
+          },
+          {
+            "title": "Accuracy",
+            "body": "Made-up statements about real people raise GDPR accuracy and correction duties."
+          },
+          {
+            "title": "Fairness vs privacy",
+            "body": "Bias tests may need sensitive data. Collect only if truly needed, with safeguards."
+          },
+          {
+            "title": "Right to object",
+            "body": "People may object to or opt out of their data being used for training."
+          }
+        ],
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "GDPR Article 25: data protection by design and by default.",
+      "Default: AI training on user data off unless people opt in.",
+      "Redaction gateways create pseudonymized data, not anonymous data.",
+      "Anonymization tests: singling out, linkability, inference; motivated intruder.",
+      "GDPR breach notice: 72 hours to the authority; HIPAA: people within 60 days.",
+      "Keep card data out of AI systems: block or tokenize at the door."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 57,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. A university research group asks for two years of smart meter readings to build a better water and power demand forecast. The forecast would help Mannaru & Co., but smart meter data is revealing: it shows when people wake, leave, and come home. Victor needs a way to share useful statistics without exposing any household.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Privacy by Design",
+        "page": 57,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Privacy by Design means building privacy into a system from the start, not adding it later. The GDPR makes it a legal duty as data protection by design and by default. For AI, the core principles become concrete requirements:"
+          },
+          {
+            "kind": "list",
+            "items": [
+              "Lawful use and consent: a valid lawful basis for each purpose (see 2.4).",
+              "Purpose limitation: data used only for the stated purpose, enforced by tags (see 3.1).",
+              "Data minimization: only the fields and history the model actually needs.",
+              "Privacy by default: the most protective setting is the starting setting, such as short log retention."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Data protection techniques",
+        "page": 57,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Section 1.4 covered masking, tokenization, k-anonymity, and synthetic data. Two more techniques complete the toolkit."
+          },
+          {
+            "kind": "p",
+            "text": "Anonymization removes the link to a person so completely that re-identification is not reasonably possible. Truly anonymous data falls outside the GDPR. It is harder than it looks: combining a few quasi-identifiers can re-identify people, so claimed anonymization should be tested."
+          },
+          {
+            "kind": "p",
+            "text": "Differential privacy is a mathematical guarantee. Carefully calibrated random noise is added to results, so that the output looks almost the same whether or not any one person's data was included. The privacy budget, called epsilon, sets the trade-off: a smaller epsilon means more noise and stronger privacy, but less accurate results. Each query spends part of the budget. Differential privacy can protect published statistics, and it can be applied during training (a method called DP-SGD) so the model itself memorizes less about individuals. Noise injection is the general idea behind it; differential privacy makes the noise provable."
+          },
+          {
+            "kind": "table",
+            "caption": "Figure 3.2: The privacy-utility trade-off in differential privacy (illustrative data)",
+            "headers": [
+              "Epsilon",
+              "0.1",
+              "0.25",
+              "0.5",
+              "1",
+              "2",
+              "4",
+              "8"
+            ],
+            "rows": [
+              [
+                "Average error (%)",
+                "38",
+                "17",
+                "9",
+                "4.6",
+                "2.4",
+                "1.3",
+                "0.7"
+              ]
+            ]
+          },
+          {
+            "kind": "table",
+            "caption": "Table 3.4: Choosing a data protection technique",
+            "headers": [
+              "Need",
+              "Strongest fit"
+            ],
+            "rows": [
+              [
+                "Use real values later, under control",
+                "Tokenization"
+              ],
+              [
+                "Hide values from people who see the data",
+                "Masking"
+              ],
+              [
+                "Publish statistics with a provable guarantee",
+                "Differential privacy"
+              ],
+              [
+                "Share records with no link to real people",
+                "Anonymization or synthetic data, tested for re-identification"
+              ],
+              [
+                "Train a model that memorizes less",
+                "Differential privacy during training"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Global privacy and industry regulations",
+        "page": 58,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 3.5: Regulations that most often apply to AI data",
+            "headers": [
+              "Regulation",
+              "Scope",
+              "Point most relevant to AI"
+            ],
+            "rows": [
+              [
+                "GDPR",
+                "Personal data of people in the EU",
+                "Lawful basis, minimization, rights including erasure, DPIAs, limits on solely automated decisions"
+              ],
+              [
+                "HIPAA",
+                "Health information handled by United States healthcare organizations and their business associates",
+                "De-identification standards and business associate agreements with AI vendors"
+              ],
+              [
+                "PCI DSS",
+                "Payment card data",
+                "Card data must not flow into prompts, logs, or training sets outside the protected environment"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Privacy challenges specific to AI",
+        "page": 58,
+        "blocks": [
+          {
+            "kind": "list",
+            "items": [
+              "Unintentional bias. Removing sensitive fields to protect privacy can make bias harder to detect (see 2.2).",
+              "Right to erasure. Easy for records, hard for trained models (see Figure 2.4 and 4.3).",
+              "Memorization. Models can memorize and repeat rare training data, such as an account number seen once.",
+              "Inference. Models can infer sensitive facts that were never provided, such as health from usage patterns."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "3.3": {
+    "slides": [
+      {
+        "page": 156,
+        "title": "Keep training data trustworthy",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Hash everything",
+            "body": "Record hashes of every file and dataset version."
+          },
+          {
+            "title": "Merkle trees",
+            "body": "A signed root hash checks millions of files quickly."
+          },
+          {
+            "title": "Lock storage",
+            "body": "Write-once storage stops silent changes."
+          }
+        ],
+        "keyPoint": "Protect test (evaluation) data even more than training data. Tampering there hides problems.",
+        "scene": 2
+      },
+      {
+        "page": 157,
+        "title": "Defense in depth against poisoning",
+        "layout": "steps",
+        "items": [
+          {
+            "num": "1",
+            "title": "Trusted sources",
+            "body": "Approved, known data only"
+          },
+          {
+            "num": "2",
+            "title": "Screen",
+            "body": "Remove duplicates and outliers"
+          },
+          {
+            "num": "3",
+            "title": "Detect",
+            "body": "Spot odd patterns in data and labels"
+          },
+          {
+            "num": "4",
+            "title": "Train robustly",
+            "body": "DP-SGD limits the effect of a few bad samples"
+          },
+          {
+            "num": "5",
+            "title": "Test after",
+            "body": "Scan the model for hidden triggers"
+          }
+        ],
+        "keyPoint": "Tools to know: STRIP spots triggers at use time; Neural Cleanse finds them after training.",
+        "scene": 3
+      },
+      {
+        "page": 158,
+        "title": "Stop the model leaking its training data",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "During training",
+            "bullets": [
+              "Remove duplicates",
+              "Use differential privacy (DP-SGD)",
+              "Add canaries to measure memorization"
+            ]
+          },
+          {
+            "title": "When answering",
+            "bullets": [
+              "Block word-for-word copies of training data",
+              "Rate limit to slow extraction",
+              "Protect the dataset itself from theft"
+            ]
+          }
+        ],
+        "scene": 3
+      },
+      {
+        "page": 159,
+        "title": "Protecting labels and blocking bad datasets",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Label integrity",
+            "body": "Several labelers per item, hidden test items, audit trails and separation of duties."
+          },
+          {
+            "title": "Labeler behavior",
+            "body": "Watch for labelers who disagree a lot or work too fast."
+          },
+          {
+            "title": "Malicious datasets",
+            "body": "Some dataset loaders can run code. Never enable remote code when loading."
+          },
+          {
+            "title": "Version everything",
+            "body": "Every dataset change gets a version, a hash and an approval."
+          }
+        ],
+        "scene": 1
+      },
+      {
+        "page": 160,
+        "title": "Training on AI-made data",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "The risk",
+            "body": "Models trained on AI output can lose quality and copy errors or bias."
+          },
+          {
+            "title": "Controls",
+            "body": "Check the generator, mix in real data, keep tests real and independent."
+          },
+          {
+            "title": "Judge synthetic data",
+            "body": "Train on synthetic, test on real (TSTR) for usefulness; privacy tests for leaks."
+          }
+        ],
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "Protect evaluation data more strictly than training data.",
+      "Merkle trees with signed roots verify huge datasets efficiently.",
+      "DP-SGD limits memorization and the influence of a few poisoned samples.",
+      "STRIP: detect triggers at use time; Neural Cleanse: find triggers after training.",
+      "Never enable remote code when loading datasets.",
+      "Synthetic data: TSTR for usefulness; nearest-neighbor and membership tests for privacy."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 60,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. A routine quality check on the line inspection model finds about 2% of drone images labeled \"no damage\" where cracked insulators are clearly visible. Most come from one batch done by the outside labeling firm. Was it carelessness or sabotage? Nobody can tell, because the labeling records do not show who labeled what.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Why training data integrity matters",
+        "page": 60,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "A model can only be as trustworthy as its training data. Integrity failures are hard to see: a poisoned model passes ordinary tests and misbehaves only in the cases the attacker chose. Section 1.5 introduced poisoning and backdoors. This section covers the controls."
+          }
+        ]
+      },
+      {
+        "heading": "Poisoning, backdoors, and extraction threats",
+        "page": 60,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 3.6: Training data threats and their controls",
+            "headers": [
+              "Threat",
+              "How it works",
+              "Main controls"
+            ],
+            "rows": [
+              [
+                "Data poisoning",
+                "Corrupt or misleading records shift what the model learns",
+                "Trusted sources, validation, outlier detection, lineage"
+              ],
+              [
+                "Backdoor",
+                "Poisoned examples teach a hidden trigger, such as a small mark that makes damage look healthy",
+                "Label QA, trigger scanning, testing with unusual inputs, provenance of pretrained models"
+              ],
+              [
+                "Label flipping",
+                "Correct labels changed to wrong ones",
+                "Labeler attribution, consensus labeling, sampling audits"
+              ],
+              [
+                "Malicious dataset files",
+                "Dataset or model files that run code when loaded",
+                "Safe file formats, scanning, loading in a sandbox (see 3.7)"
+              ],
+              [
+                "Training data extraction",
+                "Attackers recover memorized training data from the model",
+                "Data minimization, deduplication, differential privacy during training (see 3.2)"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Protecting labels and detecting malicious datasets",
+        "page": 60,
+        "blocks": [
+          {
+            "kind": "list",
+            "items": [
+              "Attribution. Record which labeler produced each label, so errors and sabotage can be traced.",
+              "Consensus. Have two or more labelers label the same item, and review disagreements.",
+              "Sampling audits. Have experts check a random sample of every batch before it is accepted.",
+              "Gold questions. Mix in items with known answers to measure each labeler's accuracy.",
+              "Least privilege. Labelers can create labels, but not change accepted ones or training sets."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Tampering and versioning",
+        "page": 60,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Every training dataset should be versioned and identified by a cryptographic hash, and stored where accepted versions cannot be changed, such as write-once storage. Training then uses a pinned version, never \"whatever is in the folder today\". If the hash does not match, training stops. Versioning also makes rollback possible: when a dataset turns out to be bad, retrain from the last good version."
+          },
+          {
+            "kind": "figure",
+            "caption": "Figure 3.3: Integrity gates between raw data and training",
+            "steps": [
+              "Verify the source.",
+              "Run schema and range checks.",
+              "Scan for outliers and signs of poisoning.",
+              "Check labels by sampling and consensus.",
+              "Hash the dataset and store the version in immutable storage.",
+              "Train only from the pinned version.",
+              "Any failed gate stops the pipeline and opens a ticket with the data owner."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Recursive training and synthetic data trustworthiness",
+        "page": 61,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Synthetic data is useful: Velu's vendor tuning used it (see 2.4). But section 1.3 warned of model collapse when models learn from model output generation after generation. Treat synthetic data as a distinct, labeled source. Limit its share of any training set, validate models against held-out real data, and test synthetic records for memorized real ones. Never let a model's own outputs flow back into its training data without review, because errors and poisoned behavior then reinforce themselves."
+          }
+        ]
+      }
+    ]
+  },
+  "3.4": {
+    "slides": [
+      {
+        "page": 164,
+        "title": "Find it first: DSPM and DLP",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "DSPM",
+            "bullets": [
+              "Finds where sensitive data lives",
+              "Shows who can reach it and how exposed it is",
+              "Catches shadow copies, such as customer data in a test bucket"
+            ]
+          },
+          {
+            "title": "DLP for AI",
+            "bullets": [
+              "Checks prompts, uploads, outputs and logs",
+              "Simple patterns miss summaries and translations",
+              "Add meaning-based (semantic) filters too"
+            ]
+          }
+        ],
+        "scene": 0
+      },
+      {
+        "page": 165,
+        "title": "Encrypt data in all three states",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "At rest",
+            "body": "Encrypted storage with envelope encryption and managed keys."
+          },
+          {
+            "title": "In transit",
+            "body": "TLS everywhere; mTLS also proves both sides' identity."
+          },
+          {
+            "title": "In use",
+            "body": "Confidential computing; release keys only after attestation."
+          }
+        ],
+        "keyPoint": "Plan for post-quantum crypto: attackers may steal data now and decrypt it later.",
+        "scene": 2
+      },
+      {
+        "page": 166,
+        "title": "Envelope encryption in four steps",
+        "layout": "steps",
+        "items": [
+          {
+            "num": "1",
+            "title": "Data key",
+            "body": "A data key (DEK) encrypts the data"
+          },
+          {
+            "num": "2",
+            "title": "Wrap",
+            "body": "A master key (KEK) in a KMS or HSM encrypts the data key"
+          },
+          {
+            "num": "3",
+            "title": "Store",
+            "body": "The wrapped data key sits next to the data"
+          },
+          {
+            "num": "4",
+            "title": "Rotate",
+            "body": "Rotate the master key by re-wrapping, not re-encrypting all data"
+          }
+        ],
+        "keyPoint": "BYOK: you create the key, the provider holds it. HYOK: the key never leaves you.",
+        "scene": 1
+      },
+      {
+        "page": 167,
+        "title": "Access by purpose, not just by role",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Purpose-based access",
+            "body": "Data is released only for an approved purpose, like fraud training."
+          },
+          {
+            "title": "Restricted views",
+            "body": "Masking, row filters and clean rooms show only what is needed."
+          },
+          {
+            "title": "Agents",
+            "body": "Agents get governed data through catalogs and tools, not raw passwords."
+          }
+        ],
+        "scene": 3
+      },
+      {
+        "page": 168,
+        "title": "Wiping AI storage safely",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Clear",
+            "body": "Overwrite for reuse inside the organization"
+          },
+          {
+            "title": "Purge",
+            "body": "Crypto erase or sanitize commands; resists lab attacks Shred or melt; microshred dense flash"
+          }
+        ],
+        "note": "Destroy",
+        "lead": "NIST SP 800-88 defines three levels of sanitization.",
+        "keyPoint": "Overwriting does not reliably wipe SSDs. Use cryptographic erase, then destroy if needed.",
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "DSPM = where sensitive data is and how exposed; CSPM = is infrastructure configured securely.",
+      "Pattern DLP misses summaries and translations; add semantic filtering.",
+      "Envelope encryption: DEK encrypts data; KEK wraps the DEK; rotate by re-wrapping.",
+      "BYOK = you create, provider holds; HYOK = key stays with you.",
+      "Post-quantum standards: FIPS 203, 204, 205 (2024).",
+      "Overwriting is unreliable on SSDs; NIST SP 800-88: clear, purge, destroy."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 63,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. A new data security tool scans Mannaru & Co.'s cloud storage and finds a surprise: a vector store in a test environment, built months ago from old support tickets, that still contains customer account numbers. In the same month, three retired GPU servers that held training data are due to leave the building for recycling.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Data security posture management (DSPM)",
+        "page": 63,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "DSPM tools continuously discover where sensitive data lives across cloud and on-premises stores, classify it, and show who can reach it. They are especially useful for AI, which copies data into new places: vector stores, notebooks, feature stores, and evaluation sets. DSPM finds data at rest. Cloud security posture management (CSPM) checks configurations. Data loss prevention (DLP) stops data in motion."
+          }
+        ]
+      },
+      {
+        "heading": "DLP and semantic filtering for AI",
+        "page": 63,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Traditional DLP looks for patterns, such as a 16-digit card number. That misses sensitive content in natural language, such as \"the customer at the farm on Ridge Road uses a home dialysis machine\". Semantic filtering uses language models or classifiers to judge meaning. Apply it in both directions: on prompts going to an AI system, and on outputs coming back, as part of the guardrail layers in Figure 1.6."
+          }
+        ]
+      },
+      {
+        "heading": "Encryption for every data state",
+        "page": 63,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 3.7: Protecting AI data in each state",
+            "headers": [
+              "State",
+              "Example in AI",
+              "Control"
+            ],
+            "rows": [
+              [
+                "At rest",
+                "Training sets, model weights, vector stores, logs",
+                "Storage encryption with managed keys"
+              ],
+              [
+                "In transit",
+                "API calls to the model provider, data moving to training clusters",
+                "TLS, with mutual TLS between services"
+              ],
+              [
+                "In use",
+                "Data and weights in memory during training or inference",
+                "Confidential computing and TEEs (see 2.5). In research or niche use: homomorphic encryption and secure multi-party computation"
+              ]
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Homomorphic encryption allows calculations on encrypted data, and secure multi-party computation lets several parties compute a result without revealing their inputs to each other. Both protect data in use, but both are still slow for large models. Federated learning is related: the model is trained where the data lives and only updates are shared, though those updates can still leak information."
+          }
+        ]
+      },
+      {
+        "heading": "Key management lifecycle",
+        "page": 64,
+        "blocks": [
+          {
+            "kind": "figure",
+            "caption": "Figure 3.4: Envelope encryption: a key hierarchy for AI data",
+            "steps": [
+              "A root key is held in a hardware security module (HSM). 2. It protects a key encryption key held in the key management service (KMS). 3. The key encryption key protects separate data keys for training datasets, model weights, the vector",
+              "store, and logs and backups.",
+              "Each data key is stored encrypted next to its data, so rotating the key encryption key does not require",
+              "re-encrypting the data."
+            ]
+          },
+          {
+            "kind": "list",
+            "items": [
+              "Lifecycle. Keys are generated, distributed, stored, used, rotated, revoked, and destroyed. Each step is logged.",
+              "KMS. A key management service holds keys and performs cryptographic operations without exposing them.",
+              "BYOK and HYOK. Bring your own key: you create the key and import it into the provider's KMS. Hold your own key: the key never leaves your control, so the provider cannot decrypt without you.",
+              "Secrets management. API keys for model providers, vector database passwords, and agent credentials belong in a secrets vault, never in code or prompts (see 4.5).",
+              "Rotation. Rotate keys on a schedule and immediately after suspected exposure."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Purpose-based and restricted data access",
+        "page": 64,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "AI agents need data, but should get only what their current task needs. In an agentic AI data catalog, each dataset is tagged with its permitted purposes, and an agent's request is granted only when its declared task matches. This is purpose-based access control (PBAC). Velu, answering a billing question, can read that customer's billing record, but not the outage engineering archive. Chapter 4 covers the access control models in detail (see 4.6)."
+          }
+        ]
+      },
+      {
+        "heading": "Media sanitization on high-density AI storage",
+        "page": 64,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "AI servers hold large volumes of sensitive data on solid-state drives. NIST SP 800-88 defines three levels: clear (overwrite, protects against simple recovery), purge (protects against laboratory recovery), and destroy. On solid-state drives, overwriting and degaussing are unreliable. Cryptographic erase, which destroys the encryption key so the data becomes unreadable, is a fast purge method if the data was encrypted from the start. Physical destruction"
+          },
+          {
+            "kind": "p",
+            "text": "of flash media needs fine shredding (micro-shredding), because data chips are small enough to survive a normal shredder intact."
+          }
+        ]
+      }
+    ]
+  },
+  "3.5": {
+    "slides": [
+      {
+        "page": 172,
+        "title": "Model governance basics",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Independent checks",
+            "body": "Developers should not be the only judges of their models."
+          },
+          {
+            "title": "SR 11-7",
+            "body": "US bank model risk guidance: inventory, soundness, monitoring, challenge."
+          },
+          {
+            "title": "Approval by risk",
+            "body": "Higher-risk models need more senior, independent approval."
+          }
+        ],
+        "scene": 0
+      },
+      {
+        "page": 173,
+        "title": "Registry vs catalog",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "Model registry",
+            "bullets": [
+              "Models you build or adapt",
+              "Versions, lineage, tests, approvals, signatures",
+              "Register, approve and promote are separate permissions"
+            ]
+          },
+          {
+            "title": "Approved model catalog",
+            "bullets": [
+              "Third-party models you use",
+              "Approved for which uses and data",
+              "Conditions, such as no customer data"
+            ]
+          }
+        ],
+        "keyPoint": "Admission control enforces the registry: unsigned or unapproved models cannot run.",
+        "scene": 2
+      },
+      {
+        "page": 174,
+        "title": "Secure the deployment pipeline",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Never expose dashboards",
+            "body": "ShadowRay: AI job dashboards left on the internet were taken over."
+          },
+          {
+            "title": "No secrets in images",
+            "body": "Use workload identity and least privilege for each stage."
+          },
+          {
+            "title": "Gates",
+            "body": "Tests, scans and approvals before every promotion."
+          },
+          {
+            "title": "Harden serving",
+            "body": "Authentication, TLS, input limits, no debug endpoints, non-root."
+          }
+        ],
+        "scene": 3
+      },
+      {
+        "page": 175,
+        "title": "Updates and rollback",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Version everything",
+            "body": "Prompts and guardrails are versioned and rolled back like code."
+          },
+          {
+            "title": "Roll back the set",
+            "body": "Model, prompt, guardrails and index snapshot together."
+          },
+          {
+            "title": "Rollback risk",
+            "body": "An older version may bring back a fixed weakness."
+          }
+        ],
+        "keyPoint": "If rollback reintroduces a known flaw, add compensating controls or fix forward.",
+        "scene": 1
+      },
+      {
+        "page": 176,
+        "title": "Watch models in production",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Integrity",
+            "body": "Is the running model's hash the same as the registry's?"
+          },
+          {
+            "title": "Bias",
+            "body": "Bias can appear after launch, so track fairness in production."
+          },
+          {
+            "title": "Drift and quality",
+            "body": "Watch accuracy, drift and unusual behavior."
+          },
+          {
+            "title": "Private logs",
+            "body": "Use pseudonymized IDs, masking, hashes, short retention, tamper evidence."
+          }
+        ],
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "Independent validation: developers should not be the only judges.",
+      "SR 11-7: inventory, soundness, monitoring, outcomes analysis, effective challenge.",
+      "Registry = models you build; catalog = third-party models you approve.",
+      "Admission control stops unsigned or unapproved models.",
+      "Never expose AI dashboards to the internet (ShadowRay).",
+      "Roll back the whole configuration; watch for reintroduced weaknesses."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 66,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. The data science team has a new version of the transformer health model ready and wants to copy it straight into production on Friday afternoon. Victor asks three questions: who approved it, what changed, and how would we go back if it is wrong? Nobody can answer all three.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Model governance",
+        "page": 66,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Models need the same discipline as any critical system, plus more. Each model has a named owner (see 2.1), a risk tier (see 2.3), and an approval workflow matched to that tier. Approval rests on evidence: accuracy, fairness, safety, and security results. A model that skips a gate does not reach production."
+          },
+          {
+            "kind": "figure",
+            "caption": "Figure 3.5: Governance gates in the model lifecycle",
+            "steps": [
+              "Propose: register the use case in the inventory.",
+              "Develop: build using pinned, versioned data.",
+              "Validate: test accuracy, fairness, safety, and security. This is a gate.",
+              "Approve: approval at the level the risk tier requires. This is a gate.",
+              "Register: store the signed model with its model card in the registry.",
+              "Deploy: release to a small share of traffic first (canary).",
+              "Monitor: watch drift, bias, and anomalies.",
+              "Any retraining, rollback, or retirement re-enters the cycle at Propose or Validate."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Model documentation and the approved model registry",
+        "page": 66,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "A model card is a short document that travels with a model. It states the intended use and out-ofscope uses, the training data and its lineage, evaluation results overall and by group, known limitations, and the owner. Datasheets for datasets do the same for data. The approved model registry is the single source of truth: only signed, approved models with complete cards are stored there, and production systems may load models only from the registry."
+          }
+        ]
+      },
+      {
+        "heading": "Securing the deployment pipeline",
+        "page": 66,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Between registry and production, the pipeline must validate the model's signature, package it in a known, scanned container, serve it with least privilege, and keep credentials in a secrets vault, never in the package. Chapter 4 covers pipeline engineering in depth (see 4.3). Governance here means one rule: nothing reaches production except through the pipeline."
+          }
+        ]
+      },
+      {
+        "heading": "Sanitization, updates, and rollback",
+        "page": 66,
+        "blocks": [
+          {
+            "kind": "list",
+            "items": [
+              "Input and output sanitization is part of the release, not an afterthought: guardrail versions are recorded alongside the model version (see 1.6).",
+              "Updates go through the same gates. A fine-tuned version gets its safety tests rerun, because fine-tuning can weaken safety behavior (see 1.2).",
+              "Rollback requires the previous approved version to stay in the registry, ready to redeploy in minutes, with its matching data and guardrail versions."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Lifecycle monitoring and audit trails",
+        "page": 67,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Once deployed, models are monitored for drift (see 1.3), bias across groups (see 2.2), and anomalies such as unusual input patterns or sudden changes in output distribution, which can signal an attack. Every significant event, such as an approval, a deployment, a rollback, or a data access, is recorded in an audit trail. That trail must itself protect privacy: identify customers with keyed hashes rather than names, restrict who can read it, and make it tamper-evident, for example by chaining record hashes."
+          }
+        ]
+      }
+    ]
+  },
+  "3.6": {
+    "slides": [
+      {
+        "page": 180,
+        "title": "Weights are the crown jewels",
+        "layout": "bullets",
+        "bullets": [
+          "Once model weights leak, they can never be recalled. Prevention is the only real protection.",
+          "What is secret",
+          "How it leaks",
+          "Protect",
+          "Weights, architecture, training data, prompts and settings.",
+          "Insiders, stolen keys, exposed storage, or copying through the API.",
+          "Least access, encryption, attestation, monitoring of downloads."
+        ],
+        "scene": 1
+      },
+      {
+        "page": 181,
+        "title": "Make model copying expensive",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Know the caller",
+            "body": "Authentication and per-user quotas"
+          },
+          {
+            "title": "Rate limits",
+            "body": "Slow down mass querying"
+          },
+          {
+            "title": "Show less",
+            "body": "No detailed scores or probabilities"
+          },
+          {
+            "title": "Spot patterns",
+            "body": "Flag systematic, unusual queries"
+          },
+          {
+            "title": "Add noise",
+            "body": "Small changes that spoil copying"
+          },
+          {
+            "title": "Legal terms",
+            "body": "Terms of service forbid copying"
+          }
+        ],
+        "keyPoint": "No single control stops extraction. Make it expensive, slow and easy to detect.",
+        "scene": 0
+      },
+      {
+        "page": 182,
+        "title": "Watermarks and fingerprints",
+        "layout": "table",
+        "headers": [
+          "Method",
+          "What it marks",
+          "How it works"
+        ],
+        "rows": [
+          [
+            "Model watermark",
+            "The model itself",
+            "Secret trigger inputs give answers only the owner knows"
+          ],
+          [
+            "Output watermark",
+            "Generated content",
+            "Hidden patterns in text, images or audio"
+          ],
+          [
+            "Fingerprinting",
+            "Nothing is added",
+            "Identifies a model by its natural behavior"
+          ]
+        ],
+        "keyPoint": "Watermarks prove ownership after the fact. Fine-tuning or distillation can weaken them.",
+        "scene": 2
+      },
+      {
+        "page": 183,
+        "title": "Prove the model has not changed",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Hash",
+            "body": "Proves the file is unchanged."
+          },
+          {
+            "title": "Signature",
+            "body": "Proves it is unchanged and from a trusted signer."
+          },
+          {
+            "title": "Look-alike names",
+            "body": "PoisonGPT used a fake lookalike repository name."
+          }
+        ],
+        "keyPoint": "Verify signatures from allow-listed publishers. Protect prompts, guardrails and tool settings too.",
+        "scene": 3
+      },
+      {
+        "page": 184,
+        "title": "Keep the model available",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Sponge inputs",
+            "body": "Inputs designed to burn compute and slow everything down."
+          },
+          {
+            "title": "Denial of wallet",
+            "body": "Huge requests that run up your bill."
+          },
+          {
+            "title": "Limits",
+            "body": "Cap input and output size; enforce quotas on the server."
+          },
+          {
+            "title": "Agent limits",
+            "body": "Step, budget and time limits, with circuit breakers."
+          }
+        ],
+        "keyPoint": "When security controls fail, fail closed, not open.",
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "Leaked weights cannot be recalled; prevention is everything.",
+      "Extraction: make it expensive, slow and detectable; no single fix.",
+      "Model watermark marks the model; output watermark marks content; fingerprint adds nothing.",
+      "Hash = unchanged; signature = unchanged and from a trusted signer.",
+      "Watch for look-alike model names (PoisonGPT).",
+      "Cap inputs and outputs, enforce quotas server-side, and fail closed."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 68,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. On a Saturday, Velu's monitoring shows one customer account asking more than 600 questions an hour, all night, in a steady pattern of slight variations. It is not a person having a conversation. It looks like someone systematically mapping how Velu answers, or trying to copy it.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Confidentiality: protecting weights, algorithms, and IP",
+        "page": 68,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "A model's weights are its knowledge (see 1.1). Mannaru & Co.'s transformer health model represents years of engineering data, and Velu's tuning adapter, trained by the provider from the synthetic and opted-in conversations, represents company knowledge too. Protect weights like source code and trade secrets: encrypted at rest (see 3.4), stored only in the registry, accessible to few people, with every download logged. Training data deserves the same care, because membership inference attacks can reveal whether a specific record was in the training set."
+          }
+        ]
+      },
+      {
+        "heading": "Preventing model extraction",
+        "page": 68,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Model extraction, also called model stealing, copies a model's behavior by sending many queries and training a substitute on the answers. The attacker never touches the weights. Defenses:"
+          },
+          {
+            "kind": "list",
+            "items": [
+              "Rate limits and quotas per account and per source, so mass querying is slow and expensive.",
+              "Query monitoring for patterns: high volume, systematic variation, and unusual coverage of the input space.",
+              "Reduced output detail. Return the answer, not detailed confidence scores, which make copying easier.",
+              "Authentication so every query is tied to an account that can be suspended.",
+              "Terms of use that forbid extraction, giving a legal basis to act."
+            ]
+          },
+          {
+            "kind": "table",
+            "caption": "Figure 3.6: A suspected extraction attempt against Velu (illustrative data)",
+            "headers": [
+              "Account",
+              "Questions per hour",
+              "Pattern"
+            ],
+            "rows": [
+              [
+                "Busiest normal customer",
+                "About 15 to 65",
+                "Daily rhythm, varied questions"
+              ],
+              [
+                "Suspect account",
+                "About 620 to 650, hours 20 to 44",
+                "Constant rate, systematic variations of similar questions"
+              ],
+              [
+                "Account",
+                "Questions per hour",
+                "Pattern"
+              ],
+              [
+                "New quota",
+                "200 per account",
+                "Applied after the event"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Watermarking and fingerprinting",
+        "page": 69,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Model watermarking embeds a hidden, verifiable signal in a model, for example specific answers to secret trigger inputs, so that a stolen copy can be proven to be yours. Fingerprinting identifies a model from its characteristic behavior without changing it. Output watermarking is different: it marks generated content as AI-made (see 2.6). Neither prevents theft. Both help you detect it and prove it."
+          }
+        ]
+      },
+      {
+        "heading": "Integrity: signing, hashing, and version control",
+        "page": 69,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Each model file is hashed and digitally signed when it is approved. Before loading, the serving system verifies the signature against a trusted key and refuses anything that does not match. Version control links each model version to its code, data, and configuration, so any change is visible and attributable. Open-source tools, including Sigstore-based model signing, make this practical. This is the control Victor required in 1.6."
+          }
+        ]
+      },
+      {
+        "heading": "Availability: rate limiting, quotas, and graceful degradation",
+        "page": 69,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "AI is expensive to run, so it is easy to exhaust. Availability controls include rate limits, token and cost quotas (see unbounded consumption in 1.2), timeouts, and graceful degradation. Graceful degradation means a planned, safe fallback when the AI is unavailable or must be switched off: Velu's fallback routes customers to a simple outage status page and human agents. A kill switch (see 2.6) is only safe to use if there is somewhere to fall back to."
+          }
+        ]
+      }
+    ]
+  },
+  "3.7": {
+    "slides": [
+      {
+        "page": 188,
+        "title": "Outside datasets can be risky",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Popular is not safe",
+            "body": "LAION-5B, a huge public dataset, was found to contain links to illegal content (2023)."
+          },
+          {
+            "title": "Mirror and pin",
+            "body": "Keep your own copy, pinned by hash. Store content, not just links."
+          },
+          {
+            "title": "Check licenses upstream",
+            "body": "A dataset's license may hide restricted sources (license laundering)."
+          },
+          {
+            "title": "Score the risk",
+            "body": "Source, legal, privacy, safety, quality, bias and poisoning exposure."
+          }
+        ],
+        "scene": 0
+      },
+      {
+        "page": 189,
+        "title": "Verifying vendor data and models",
+        "layout": "steps",
+        "items": [
+          {
+            "num": "1",
+            "title": "Authentic",
+            "body": "Is it really from them? Signed manifests"
+          },
+          {
+            "num": "2",
+            "title": "Provenance",
+            "body": "Where did they get it? Collection evidence"
+          },
+          {
+            "num": "3",
+            "title": "Fit",
+            "body": "Does it suit our use? Sample audits and tests"
+          },
+          {
+            "num": "4",
+            "title": "Contract",
+            "body": "Warranties of lawful sourcing, indemnity, audit rights"
+          }
+        ],
+        "keyPoint": "Hosted models: check versions with golden tests and fingerprints; pin in the contract.",
+        "scene": 2
+      },
+      {
+        "page": 190,
+        "title": "What you inherit from a foundation model",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Bias",
+            "body": "From its training data"
+          },
+          {
+            "title": "Memorized data",
+            "body": "Personal or copyrighted text"
+          },
+          {
+            "title": "IP exposure",
+            "body": "Unclear rights to training data"
+          },
+          {
+            "title": "Safety gaps",
+            "body": "Weak spots in its guardrails"
+          },
+          {
+            "title": "Backdoors",
+            "body": "Can survive your fine-tuning"
+          },
+          {
+            "title": "Jurisdiction",
+            "body": "Who made it and which laws apply"
+          }
+        ],
+        "keyPoint": "Pin models by verified publisher and hash, never by name. Re-test safety after fine-tuning.",
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "Popular does not mean safe (LAION-5B).",
+      "Mirror and pin datasets by hash; store fetched content, not URLs.",
+      "Check licenses upstream to avoid license laundering.",
+      "Vendor checks = authenticity + provenance + fitness, backed by contract.",
+      "Base model backdoors can survive fine-tuning; re-run safety tests.",
+      "Pin by verified publisher and hash; monitor and match alerts to the AIBOM."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 71,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. For a new project to predict outages from weather, a data scientist downloads a popular open-weight model from a public model hub and a public weather dataset. The model file is in a format that can run code when loaded. Neither the model nor the dataset is in the AIBOM, and nobody has checked who published them.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Third-party, open, and public datasets",
+        "page": 71,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 3.8: Supply chain risk assessment for external datasets",
+            "headers": [
+              "Question",
+              "Why it matters"
+            ],
+            "rows": [
+              [
+                "Who created it, and can we verify that?",
+                "Anonymous or unverifiable sources are a poisoning risk"
+              ],
+              [
+                "What license applies?",
+                "Some forbid commercial use or AI training (see 2.4)"
+              ],
+              [
+                "What personal or sensitive data does it contain?",
+                "Obligations travel with the data"
+              ],
+              [
+                "How was it collected and labeled?",
+                "Collection and labeling bias carries into the model (see 2.2)"
+              ],
+              [
+                "Is it pinned to a version with a hash?",
+                "Public datasets change. Pin and verify what you used"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Provenance and authenticity verification",
+        "page": 71,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Verify that a dataset or model really comes from who it claims to come from, and that it has not been changed since. Check publisher identity on the hosting platform, compare cryptographic hashes against those the publisher announces, verify digital signatures where they exist, and prefer sources that publish an AIBOM, model card, or datasheet. For commercial vendors, require these in the contract (see 2.5). Chapter 6 covers procurement and provenance in more depth (see 6.3)."
+          }
+        ]
+      },
+      {
+        "heading": "Risks of foundation and pretrained models",
+        "page": 71,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 3.9: Risks inherited from pretrained models",
+            "headers": [
+              "Risk",
+              "Example",
+              "Control"
+            ],
+            "rows": [
+              [
+                "Malicious model files",
+                "Formats such as Python pickle can execute code when loaded",
+                "Use safe formats such as safetensors. Scan files. Load in a sandbox"
+              ],
+              [
+                "Impersonation",
+                "A look-alike name on a model hub (typosquatting)",
+                "Verify the publisher. Pin by hash, not by name"
+              ],
+              [
+                "Hidden backdoors",
+                "Poisoned behavior planted before release",
+                "Evaluate on your own tests, including unusual inputs (see 3.3)"
+              ],
+              [
+                "Unknown training data",
+                "Copyrighted, personal, or biased data inside the model",
+                "Prefer documented models. Assess license and data statements"
+              ],
+              [
+                "Inherited weaknesses",
+                "Jailbreaks and biases of the base model carry into anything built on it",
+                "Test after adaptation. Track the base model version in the AIBOM"
+              ]
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Fine-tuning does not remove what a pretrained model already learned, including backdoors. Every model built on a foundation model inherits its strengths and its flaws, so the base model's version and provenance must be recorded and monitored for new vulnerability reports (see 2.3)."
+          }
+        ]
+      }
+    ]
+  }
+}

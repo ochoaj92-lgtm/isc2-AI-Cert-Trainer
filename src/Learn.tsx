@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import {
   ArrowRight,
   Award,
@@ -15,7 +15,6 @@ import {
   LayoutGrid,
   List,
   LockKeyhole,
-  Milestone,
   RotateCcw,
   Swords,
   Target,
@@ -36,6 +35,8 @@ import {
 } from './engine'
 import { Back, Sigil, Title, Source, Options, Guess, accent, code, useStore } from './ui'
 import { Emblem } from './Emblem'
+
+const Briefing = lazy(() => import('./films/Briefing'))
 
 function Ring({ pct }: { pct: number }) {
   return (
@@ -343,48 +344,33 @@ export function Quest({ topic: t }: { topic: Section }) {
       )
     }
   }
+  const watching = !step || briefing
+  function revisit(show:boolean) {
+    readAgain(show)
+    window.scrollTo(0,0)
+  }
   return (
-    <div className="narrow" style={accent(domains[n - 1].color)}>
+    <div className={watching?'lesson-page':'narrow'} style={accent(domains[n - 1].color)}>
       <Back to={'domain/' + n}>Domain {n}</Back>
       <Title title={t.title} kicker={'Quest ' + ref + (done ? ' · Complete' : '')} />
       <div className="steps">
         {['Briefing', 'Decision', 'Quick check', 'Debrief'].map((l, i) => (
-          <div key={l} className={step >= i ? 'on' : ''}>
-            {step > i ? <Check size={16} /> : i + 1} {l}
+          <div key={l} className={(watching ? i===0 : step >= i) ? 'on' : ''}>
+            {i===0 && !watching ?
+              <button className="revisit" onClick={()=>revisit(true)}><Check size={16}/>{l}</button> :
+              <>{!watching && step>i?<Check size={16}/>:i+1} {l}</>}
           </div>
         ))}
       </div>
-      {step === 0 || briefing ? (
-        <article className="panel pad stack">
-          <div className="callout">
-            <div className="kicker row">
-              <Milestone size={17} />
-              Victor’s mission
-            </div>
-            <p>{t.brief}</p>
-          </div>
-          {t.lesson.map((l) => (
-            <div key={l.title}>
-              <h3>{l.title}</h3>
-              <p>{l.text}</p>
-            </div>
-          ))}
-          <div className="between wraprow">
-            <div className="row">
-              <Source page={t.book} />
-              <Source source="slides" page={t.slide} />
-            </div>
-            <button className="btn" onClick={() => (briefing ? readAgain(false) : change(1))}>
-              {briefing ? 'Return' : 'Make a decision'}
-              <ArrowRight />
-            </button>
-          </div>
-        </article>
+      {watching ? (
+        <Suspense fallback={<div role="status" className="panel pad">Loading briefing…</div>}>
+          <Briefing key={ref} topic={t} review={briefing} onNext={()=>briefing?revisit(false):change(1)}/>
+        </Suspense>
       ) : step < 3 ? (
         <article className="panel pad stack">
           <div className="between">
             <div className="kicker">{step === 1 ? 'What would you do?' : 'Quick check'}</div>
-            <button className="link" onClick={() => readAgain(true)}>
+            <button className="link" onClick={() => revisit(true)}>
               View lesson
             </button>
           </div>
@@ -440,7 +426,7 @@ export function Quest({ topic: t }: { topic: Section }) {
             Quest complete
           </h2>
           <div>
-            <button className="link mb-4" onClick={() => readAgain(true)}>
+            <button className="link mb-4" onClick={() => revisit(true)}>
               Review lesson
             </button>
             <h3>Exam trap</h3>

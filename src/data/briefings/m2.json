@@ -1,0 +1,2508 @@
+{
+  "2.1": {
+    "slides": [
+      {
+        "page": 73,
+        "title": "The main rules at a glance",
+        "layout": "table",
+        "headers": [
+          "Name",
+          "Type",
+          "What to remember"
+        ],
+        "rows": [
+          [
+            "EU AI Act",
+            "EU law with fines",
+            "Sorts AI by risk level; strict duties for high-risk systems"
+          ],
+          [
+            "NIST AI RMF",
+            "Voluntary US framework",
+            "Four functions: Govern, Map, Measure, Manage"
+          ],
+          [
+            "ISO/IEC 42001",
+            "Certifiable standard",
+            "AI management system; 38 Annex A controls"
+          ],
+          [
+            "GDPR",
+            "EU privacy law",
+            "Personal data rules; Article 22 limits fully automated decisions"
+          ],
+          [
+            "Other places",
+            "Laws and guidance",
+            "US states, UK, China, Canada and others add their own rules"
+          ]
+        ],
+        "scene": 0
+      },
+      {
+        "page": 74,
+        "title": "EU AI Act: four risk levels",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Prohibited",
+            "body": "Banned uses, such as social scoring and most real-time face ID in public by police."
+          },
+          {
+            "title": "High risk",
+            "body": "Hiring, credit, education, critical infrastructure. Strict duties apply."
+          },
+          {
+            "title": "Limited risk",
+            "body": "Chatbots and deepfakes. People must be told it is AI."
+          },
+          {
+            "title": "Minimal risk",
+            "body": "Spam filters, games. No extra duties."
+          }
+        ],
+        "keyPoint": "General-purpose AI models have separate rules (systemic risk from 10^25 FLOPs).",
+        "scene": 1
+      },
+      {
+        "page": 75,
+        "title": "EU AI Act: provider or deployer?",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "Provider",
+            "bullets": [
+              "Builds the AI system or has it built",
+              "Puts it on the market under its own name",
+              "Carries most duties: risk management, documentation, conformity assessment"
+            ]
+          },
+          {
+            "title": "Deployer",
+            "bullets": [
+              "Uses the AI system under its own authority",
+              "Follows instructions, assigns human oversight, keeps logs",
+              "Becomes a provider if it rebrands or substantially changes a high-risk system"
+            ]
+          }
+        ],
+        "scene": 1
+      },
+      {
+        "page": 76,
+        "title": "EU AI Act: maximum fines",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "EUR 35M",
+            "body": "or 7% of turnover: using prohibited AI practices"
+          },
+          {
+            "title": "EUR 15M",
+            "body": "or 3% of turnover: most other breaches"
+          },
+          {
+            "title": "EUR 7.5M",
+            "body": "or 1% of turnover: wrong or misleading information"
+          }
+        ],
+        "lead": "Fines are the higher of a fixed amount or a share of worldwide yearly turnover.",
+        "keyPoint": "Key dates: Annex III high-risk duties apply from 2 December 2027; Annex I from 2 August 2028.",
+        "scene": 2
+      },
+      {
+        "page": 77,
+        "title": "NIST AI RMF: four functions",
+        "layout": "steps",
+        "items": [
+          {
+            "num": "1",
+            "title": "Govern",
+            "body": "Set policies, roles, culture and accountability"
+          },
+          {
+            "num": "2",
+            "title": "Map",
+            "body": "Understand the context, uses and possible harms"
+          },
+          {
+            "num": "3",
+            "title": "Measure",
+            "body": "Test and track risks with metrics"
+          },
+          {
+            "num": "4",
+            "title": "Manage",
+            "body": "Prioritize, treat and monitor risks"
+          }
+        ],
+        "lead": "A voluntary US framework for managing AI risk. Govern runs through everything.",
+        "keyPoint": "NIST AI 600-1 adds a profile for generative AI with 12 specific risks.",
+        "scene": 2
+      },
+      {
+        "page": 78,
+        "title": "From policy to daily practice",
+        "layout": "steps",
+        "items": [
+          {
+            "num": "1",
+            "title": "Policy",
+            "body": "Why and what: high-level rules and intent, approved by leaders"
+          },
+          {
+            "num": "2",
+            "title": "Standard",
+            "body": "Specific, measurable rules, for example 'all high-risk AI is red teamed'"
+          },
+          {
+            "num": "3",
+            "title": "Procedure",
+            "body": "Step-by-step instructions to follow the standard"
+          },
+          {
+            "num": "4",
+            "title": "Guideline",
+            "body": "Helpful advice; recommended, not required"
+          }
+        ],
+        "keyPoint": "Core AI policies: acceptable use, development, data, procurement and incident response.",
+        "scene": 3
+      },
+      {
+        "page": 79,
+        "title": "The AI inventory: know your AI",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "What to record",
+            "bullets": [
+              "Use case, owner and purpose",
+              "Model, version and vendor",
+              "Data used, including personal data",
+              "Risk tier and EU AI Act category"
+            ]
+          },
+          {
+            "title": "How to find hidden AI",
+            "bullets": [
+              "Ask teams and run surveys",
+              "Check purchasing and expense records",
+              "Watch network traffic to AI services",
+              "Review AI features inside existing SaaS tools"
+            ]
+          }
+        ],
+        "scene": 3
+      },
+      {
+        "page": 80,
+        "title": "Who does what",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Board",
+            "body": "Sets risk appetite and oversees AI strategy"
+          },
+          {
+            "title": "Chief AI Officer",
+            "body": "Leads AI strategy and the governance program"
+          },
+          {
+            "title": "Governance committee",
+            "body": "Approves high-risk uses, policies and exceptions"
+          },
+          {
+            "title": "CISO",
+            "body": "Security standards, testing and incident response"
+          },
+          {
+            "title": "Privacy officer (DPO)",
+            "body": "Privacy rules, DPIAs and data rights"
+          },
+          {
+            "title": "Model owner",
+            "body": "Accountable for one AI system end to end"
+          }
+        ],
+        "keyPoint": "Three lines: business owns risk; risk teams oversee; internal audit assures.",
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "Provider builds and markets; deployer uses. Rebranding or big changes make a deployer a provider.",
+      "EU AI Act levels: prohibited, high, limited (transparency), minimal.",
+      "Fines: EUR 35M / 7% for prohibited uses; 15M / 3% most others; 7.5M / 1% wrong information.",
+      "Annex III high-risk duties from 2 December 2027; Annex I from 2 August 2028.",
+      "NIST AI RMF: Govern runs across Map, Measure and Manage. ISO/IEC 42001 is certifiable.",
+      "Policy = intent; standard = measurable rules; procedure = steps."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 30,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. Victor starts with three questions from the CEO: which rules apply to us, who is accountable, and what will we require of every AI system? He drafts a governance charter, an AI policy, and a plan to turn his register of AI systems into a company-wide inventory.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Core regulations and standards",
+        "page": 30,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 2.2: The four anchors of AI governance",
+            "headers": [
+              "Instrument",
+              "What it is",
+              "Binding?",
+              "Core idea"
+            ],
+            "rows": [
+              [
+                "EU AI Act (Regulation (EU) 2024/1689)",
+                "European law regulating AI systems by risk level",
+                "Yes, for AI placed on the EU market or used in the EU",
+                "The higher the risk to health, safety, or rights, the stricter the rules"
+              ],
+              [
+                "NIST AI RMF 1.0",
+                "United States voluntary risk framework",
+                "No",
+                "Govern, Map, Measure, Manage. Govern runs through all the others"
+              ],
+              [
+                "ISO/IEC 42001:2023",
+                "International standard for an AI management system (AIMS)",
+                "No, but certifiable",
+                "Plan, Do, Check, Act, with Annex A controls. Structured like ISO/IEC 27001"
+              ],
+              [
+                "GDPR",
+                "European data protection law",
+                "Yes, for personal data in its scope",
+                "Lawful basis, purpose limitation, rights, and impact assessments for high-risk processing"
+              ]
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "The EU AI Act sorts AI into four risk levels. Unacceptable-risk practices are prohibited, for example social scoring by public authorities and manipulation that exploits vulnerabilities. High-risk systems face strict duties covering risk management, data quality, logging, human oversight, accuracy, and cybersecurity. They include AI listed in Annex III, such as critical infrastructure, employment, and credit scoring, and AI that is a safety component of products listed in Annex I. Limited-risk systems carry transparency duties, such as telling people they are talking to a chatbot. Minimal-risk systems, such as spam filters, carry no specific duties. Separate rules apply to providers of general-purpose AI (GPAI) models. The Act also distinguishes the provider, who develops an AI system or places it on the market, from the deployer, who uses it."
+          },
+          {
+            "kind": "table",
+            "caption": "Table 2.3: EU AI Act key dates, as amended by Regulation (EU) 2026/1744",
+            "headers": [
+              "Date",
+              "What applies"
+            ],
+            "rows": [
+              [
+                "1 August 2024",
+                "The Act enters into force"
+              ],
+              [
+                "2 February 2025",
+                "Prohibited practices banned. AI literacy duty begins"
+              ],
+              [
+                "2 August 2025",
+                "Obligations for general-purpose AI model providers"
+              ],
+              [
+                "2 August 2026",
+                "Transparency obligations (Article 50). Enforcement powers begin"
+              ],
+              [
+                "2 December 2027",
+                "High-risk obligations for Annex III systems, including critical infrastructure"
+              ],
+              [
+                "2 August 2028",
+                "High-risk obligations for AI in products covered by Annex I"
+              ]
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "The 2026 amendment, often called the AI Omnibus, postponed the high-risk dates shown above and narrowed what counts as a safety component. The risk-based structure of the Act did not change. Fines for prohibited practices can reach EUR 35 million or 7% of worldwide annual turnover, whichever is higher."
+          },
+          {
+            "kind": "p",
+            "text": "The NIST AI Risk Management Framework describes seven characteristics of trustworthy AI: valid and reliable; safe; secure and resilient; accountable and transparent; explainable and interpretable; privacy-enhanced; and fair, with harmful bias managed. ISO/IEC 42001 has companion standards worth knowing by number: ISO/IEC 22989 (concepts and terms), ISO/IEC 23894 (AI risk management guidance), and ISO/IEC 42005 (AI system impact assessment)."
+          }
+        ]
+      },
+      {
+        "heading": "How AI governance differs from IT governance",
+        "page": 31,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 2.4: IT governance versus AI governance",
+            "headers": [
+              "Topic",
+              "Traditional IT",
+              "AI"
+            ],
+            "rows": [
+              [
+                "Behavior",
+                "Deterministic: the same input gives the same output",
+                "Probabilistic, and can change without a code change"
+              ],
+              [
+                "Change",
+                "Changes happen through releases",
+                "Drift, provider updates, and new data change behavior continuously"
+              ],
+              [
+                "Testing",
+                "Pass or fail against a specification",
+                "Statistical evaluation, bias testing, and red teaming"
+              ],
+              [
+                "Harm",
+                "Mostly confidentiality, integrity, and availability",
+                "Also fairness, safety, rights, and societal impact"
+              ],
+              [
+                "Ownership",
+                "System owner and IT",
+                "Model owner, data owner, legal, ethics, and the business together"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Policies, standards, and procedures",
+        "page": 31,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 2.5: The AI governance document hierarchy at Mannaru & Co.",
+            "headers": [
+              "Document",
+              "Mandatory?",
+              "Example"
+            ],
+            "rows": [
+              [
+                "Policy",
+                "Yes",
+                "AI policy, approved by the board: every AI system must be registered, risk-tiered, and owned"
+              ],
+              [
+                "Standard",
+                "Yes",
+                "Approved model providers list; logging requirements for every Tier 2 and above system"
+              ],
+              [
+                "Procedure",
+                "Yes",
+                "Step-by-step AI use-case intake: request, register, tier, assess, approve"
+              ],
+              [
+                "Guideline",
+                "No, recommended",
+                "Prompting tips for staff using the approved assistant"
+              ]
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Policies set intent and are approved at the top. Standards make policy measurable. Procedures make standards repeatable. Guidelines advise. The exam often asks which document a requirement belongs in."
+          }
+        ]
+      },
+      {
+        "heading": "The centralized AI use-case inventory",
+        "page": 31,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "You cannot govern what you cannot see. A centralized inventory records every AI system and use case, including AI features inside purchased software. Victor's register from 1.1 becomes the core of it. Each entry holds:"
+          },
+          {
+            "kind": "list",
+            "items": [
+              "Name, purpose, and business owner",
+              "Model type and provider, with version",
+              "Data used, its classification, and its owner",
+              "Risk tier and the date of the last assessment (see 2.3)",
+              "Autonomy level and human oversight mode (see 2.6)",
+              "Status: proposed, approved, in production, paused, or retired"
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Entries arrive two ways: through the intake procedure, and through discovery of systems nobody registered (see shadow AI in 2.6)."
+          }
+        ]
+      },
+      {
+        "heading": "Organizational roles",
+        "page": 32,
+        "blocks": [
+          {
+            "kind": "figure",
+            "caption": "Figure 2.1: AI governance structure at Mannaru & Co.",
+            "steps": [
+              "The board of directors oversees AI risk and approves the AI policy. 2. The CEO sponsors the program. 3. The AI Governance Council, chaired by the Chief Operating Officer, approves Tier 3 systems and",
+              "sets standards.",
+              "Council members: CISO, AI security lead, legal and privacy, head of data science, head of OT",
+              "operations, head of customer service.",
+              "Model owners (one per AI system), data owners (one per dataset), and AI champions (one per",
+              "department) carry out the work.",
+              "Internal audit reports independently to the board."
+            ]
+          },
+          {
+            "kind": "table",
+            "caption": "Table 2.6: AI governance roles",
+            "headers": [
+              "Role",
+              "Responsibility"
+            ],
+            "rows": [
+              [
+                "Chief AI Officer (CAIO)",
+                "Executive accountable for AI strategy and risk. Smaller firms often give this duty to an existing executive"
+              ],
+              [
+                "AI governance council or committee",
+                "Cross-functional body that sets standards and approves higher-risk systems"
+              ],
+              [
+                "AI Ethics Officer",
+                "Raises and tracks ethical concerns, such as fairness and societal impact"
+              ],
+              [
+                "AI Champions",
+                "Trained staff in each department who spread good practice and spot unregistered AI"
+              ],
+              [
+                "Model owner",
+                "Business person accountable for one AI system's purpose, performance, and risk"
+              ],
+              [
+                "Data owner",
+                "Accountable for a dataset's classification, use, and access"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "2.2": {
+    "slides": [
+      {
+        "page": 84,
+        "title": "Six responsible AI principles",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Fairness",
+            "body": "Treat people equitably across groups"
+          },
+          {
+            "title": "Reliability",
+            "body": "Work consistently, as intended"
+          },
+          {
+            "title": "Safety",
+            "body": "Do not cause unacceptable harm"
+          },
+          {
+            "title": "Privacy",
+            "body": "Protect personal data and resist attack"
+          },
+          {
+            "title": "Inclusiveness",
+            "body": "Serve all backgrounds, languages and abilities"
+          },
+          {
+            "title": "Transparency",
+            "body": "Be clear when AI is used and how it works"
+          }
+        ],
+        "keyPoint": "Accountability is always implied: a named person answers for each AI system.",
+        "scene": 1
+      },
+      {
+        "page": 85,
+        "title": "Two kinds of unfair treatment",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "Disparate treatment",
+            "bullets": [
+              "A protected trait is used on purpose",
+              "Example: rejecting applicants because of their age",
+              "Usually clearly illegal"
+            ]
+          },
+          {
+            "title": "Disparate impact",
+            "bullets": [
+              "A neutral-looking rule hurts one group more",
+              "Example: using neighborhood data that tracks ethnicity",
+              "Common with AI, because of proxies in data"
+            ]
+          }
+        ],
+        "scene": 1
+      },
+      {
+        "page": 86,
+        "title": "The four-fifths rule",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "60%",
+            "body": "Group A selection rate (60 of 100)"
+          },
+          {
+            "title": "40%",
+            "body": "Group B selection rate (30 of 75)"
+          },
+          {
+            "title": "0.67",
+            "body": "Impact ratio (40 / 60): below 0.8, so investigate"
+          }
+        ],
+        "lead": "Compare selection rates. A ratio below 0.8 means: look closer.",
+        "keyPoint": "It is a screening rule of thumb, not proof. Above 0.8 does not prove fairness.",
+        "scene": 2
+      },
+      {
+        "page": 87,
+        "title": "Fixing bias across the lifecycle",
+        "layout": "steps",
+        "items": [
+          {
+            "num": "1",
+            "title": "Before training",
+            "body": "Fix the data: better sampling, labels and features"
+          },
+          {
+            "num": "2",
+            "title": "During training",
+            "body": "Add fairness goals to how the model learns"
+          },
+          {
+            "num": "3",
+            "title": "After training",
+            "body": "Adjust outputs or thresholds, with legal advice"
+          },
+          {
+            "num": "4",
+            "title": "In production",
+            "body": "Keep testing by group, including combinations"
+          }
+        ],
+        "keyPoint": "Test combinations of groups too (intersectional testing). Single-group tests can miss bias.",
+        "scene": 3
+      },
+      {
+        "page": 88,
+        "title": "Three types of harm",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Allocation harm",
+            "body": "Withholds jobs, loans, housing or care from a group."
+          },
+          {
+            "title": "Representation harm",
+            "body": "Reinforces stereotypes, like showing all nurses as women."
+          },
+          {
+            "title": "Quality-ofservice harm",
+            "body": "Simply works worse for some people, like some accents."
+          }
+        ],
+        "scene": 0
+      },
+      {
+        "page": 89,
+        "title": "Explain it to the right person",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Affected people",
+            "body": "Plain reasons, what they can do, and how to ask for human review."
+          },
+          {
+            "title": "Operators and reviewers",
+            "body": "The evidence behind each recommendation and its confidence."
+          },
+          {
+            "title": "Regulators and auditors",
+            "body": "Full documentation, test results and logs."
+          },
+          {
+            "title": "Developers",
+            "body": "Detailed attributions and error analysis by group."
+          }
+        ],
+        "scene": 4
+      },
+      {
+        "page": 90,
+        "title": "The bigger picture",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Energy",
+            "body": "Running a popular model often uses more energy than training it."
+          },
+          {
+            "title": "Jobs",
+            "body": "Tasks change; plan for reskilling."
+          },
+          {
+            "title": "Information",
+            "body": "Fake content can harm trust and democracy."
+          },
+          {
+            "title": "Concentration",
+            "body": "Everyone using one model creates shared failure points."
+          }
+        ],
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "Disparate treatment = using a protected trait on purpose; disparate impact = neutral rule, unequal effect.",
+      "Impact ratio below 0.8 flags possible bias; it is a screen, not proof.",
+      "Fix bias before, during and after training; test combinations of groups.",
+      "Biased labels (cost as a stand-in for need) are a hidden but serious form of bias.",
+      "Fit explanations to the audience; affected people need plain reasons and a way to contest.",
+      "Ethics washing = principles with no mechanisms behind them."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 35,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. During a pilot, the head of customer service notices that Velu's answers to customers who write in languages other than English are shorter and less accurate. Nobody intended this. Victor realizes that the principles in 1.6 need to become testable requirements.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "From principles to requirements",
+        "page": 35,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 2.8: Responsible AI principles turned into requirements",
+            "headers": [
+              "Principle",
+              "Requirement",
+              "Evidence"
+            ],
+            "rows": [
+              [
+                "Fairness",
+                "Measure performance across relevant groups before release",
+                "Fairness test results in the release record"
+              ],
+              [
+                "Reliability and safety",
+                "Define safe failure. Test against misuse and edge cases",
+                "Test suite results and fail-safe design review"
+              ],
+              [
+                "Privacy and security",
+                "Apply data minimization and security controls by tier",
+                "Impact assessment and control checklist"
+              ],
+              [
+                "Inclusiveness",
+                "Serve all intended users, including languages and accessibility needs",
+                "Evaluation by language and accessibility testing"
+              ],
+              [
+                "Transparency",
+                "Disclose AI use and document how the system works",
+                "User notice and model documentation"
+              ],
+              [
+                "Accountability",
+                "Name an owner and an escalation path",
+                "Inventory entry and approval record"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Algorithmic bias and fairness",
+        "page": 35,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Algorithmic bias is systematic error that disadvantages some groups. It rarely comes from intent. It enters at every stage of the lifecycle."
+          },
+          {
+            "kind": "figure",
+            "caption": "Figure 2.2: Where bias enters the AI lifecycle",
+            "steps": [
+              "Problem framing: the question asked can build in bias (framing bias). 2. Data collection: the past may be unfair, or some groups may be missing (historical and",
+              "representation bias).",
+              "Labeling: labels may reflect human prejudice or a poor proxy (label and measurement bias). 4. Training: one model for very different groups can serve some badly (aggregation and algorithmic",
+              "bias).",
+              "Evaluation: test data that does not represent all users hides problems. 6. Deployment and use: use in a new context, or outputs that feed back into future data, can create or",
+              "amplify bias."
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Mitigation can happen at three points. Before training, rebalance or reweight the data. During training, add fairness constraints. After training, adjust decision thresholds per group or review outcomes. Protected groups are defined by law and vary by country, but usually include sex,"
+          },
+          {
+            "kind": "p",
+            "text": "age, race or ethnicity, religion, and disability. Watch for proxies: a postcode can stand in for income or ethnicity even when those fields are removed."
+          },
+          {
+            "kind": "table",
+            "caption": "Table 2.9: Common fairness measures",
+            "headers": [
+              "Measure",
+              "Asks whether"
+            ],
+            "rows": [
+              [
+                "Demographic parity",
+                "Each group receives positive outcomes at the same rate"
+              ],
+              [
+                "Equal opportunity",
+                "Each group's real positive cases are caught at the same rate (equal recall)"
+              ],
+              [
+                "Equalized odds",
+                "Each group has the same true positive rate and the same false positive rate"
+              ]
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "These measures can conflict, and in most real cases you cannot satisfy all of them at once. Choosing which one applies is a governance decision, documented and owned, not a purely technical one."
+          }
+        ]
+      },
+      {
+        "heading": "Transparency and explainability",
+        "page": 36,
+        "blocks": [
+          {
+            "kind": "list",
+            "items": [
+              "Global explanations describe how a model behaves overall, such as which features matter most.",
+              "Local explanations explain one decision. Tools such as SHAP and LIME estimate each input's contribution.",
+              "For LLMs, true explanations are hard. Citations to retrieved sources (see 1.2) are the most practical form of transparency. A model's own account of its reasoning may not reflect how it actually reached the answer.",
+              "Documentation such as model cards and transparency notes tells readers what a system is for, how it was tested, and its known limits (see 3.5)."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Systemic impacts, sustainability, and trade-offs",
+        "page": 36,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "AI affects more than its users. Training and running large models consume significant electricity and, through data center cooling, water, which a power and water utility notices directly. Over-reliance can erode human skills. Generated content can spread misinformation at scale. Responsible AI means weighing these effects when deciding whether to deploy at all."
+          },
+          {
+            "kind": "p",
+            "text": "Trade-offs are unavoidable. A more accurate model may be harder to explain. Measuring fairness may require sensitive data about protected groups, which privacy law restricts. The 2026 amendment to the EU AI Act widened the legal basis for processing such data to detect and correct bias, under safeguards. Record each trade-off and who accepted it."
+          }
+        ]
+      }
+    ]
+  },
+  "2.3": {
+    "slides": [
+      {
+        "page": 94,
+        "title": "Putting a number on risk",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "$2M",
+            "body": "Cost of one leak (SLE)"
+          },
+          {
+            "title": "0.1",
+            "body": "Expected times per year (ARO): once in ten years"
+          },
+          {
+            "title": "$200K",
+            "body": "Expected yearly loss (ALE = SLE x ARO)"
+          }
+        ],
+        "lead": "Example: a prompt injection attack leaks customer data from an assistant.",
+        "keyPoint": "A $60K/year control cuts ARO to 0.02: ALE falls to $40K, so the control saves $100K a year.",
+        "scene": 1
+      },
+      {
+        "page": 95,
+        "title": "AI error rates become risk",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "50,000",
+            "body": "Conversations per month"
+          },
+          {
+            "title": "0.4%",
+            "body": "Error rate from testing"
+          },
+          {
+            "title": "200",
+            "body": "Wrong answers every month"
+          }
+        ],
+        "lead": "A chatbot has 50,000 conversations a month. Testing shows 0.4% contain a wrong policy answer.",
+        "keyPoint": "Volume x error rate x cost per error turns an AI metric into business risk.",
+        "scene": 2
+      },
+      {
+        "page": 96,
+        "title": "Assessments to know",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "AI impact assessment",
+            "body": "Effects on people, groups and society"
+          },
+          {
+            "title": "DPIA",
+            "body": "Privacy risk when personal data is used (GDPR)"
+          },
+          {
+            "title": "FRIA",
+            "body": "Fundamental rights check for some high-risk deployers"
+          },
+          {
+            "title": "Blast radius",
+            "body": "How far damage spreads: access, reach, speed"
+          },
+          {
+            "title": "Autonomous action",
+            "body": "Which agent actions need approval"
+          },
+          {
+            "title": "Threat model",
+            "body": "How attackers could abuse the system"
+          }
+        ],
+        "keyPoint": "Do assessments before building or deploying, and update them through the lifecycle.",
+        "scene": 0
+      },
+      {
+        "page": 97,
+        "title": "Risk tiers: stronger controls for bigger risks",
+        "layout": "table",
+        "headers": [
+          "Control",
+          "Tier 1 (low)",
+          "Tier 2",
+          "Tier 3 (high)",
+          "Tier 4 (critical)"
+        ],
+        "rows": [
+          [
+            "Who approves",
+            "Team lead",
+            "Business owner",
+            "Governance committee",
+            "Committee plus executive"
+          ],
+          [
+            "Assessments",
+            "Basic checklist",
+            "Light impact check",
+            "Full impact assessment, DPIA, threat model",
+            "All of Tier 3 plus independent review"
+          ],
+          [
+            "Testing",
+            "Basic tests",
+            "Evaluation suite",
+            "Red team and bias tests",
+            "Independent red team"
+          ],
+          [
+            "Human oversight",
+            "Optional",
+            "Sample reviews",
+            "Human in the loop",
+            "Human in the loop plus kill switch"
+          ]
+        ],
+        "keyPoint": "Tiers combine two things: impact on people and technical complexity.",
+        "scene": 3
+      },
+      {
+        "page": 98,
+        "title": "Four ways to treat a risk",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Avoid",
+            "body": "Do not do it, or remove the risky feature or tool."
+          },
+          {
+            "title": "Reduce",
+            "body": "Add controls to lower likelihood or impact."
+          },
+          {
+            "title": "Transfer",
+            "body": "Insurance or contracts. Moves money, not accountability."
+          },
+          {
+            "title": "Accept",
+            "body": "A person with authority accepts what is left."
+          }
+        ],
+        "keyPoint": "Residual risk is what remains after controls. It must be accepted by someone with authority.",
+        "scene": 3
+      },
+      {
+        "page": 99,
+        "title": "When to reassess",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Model changes",
+            "body": "New version, fine-tune, new prompt or guardrail"
+          },
+          {
+            "title": "Data changes",
+            "body": "New sources or new kinds of personal data"
+          },
+          {
+            "title": "New threats",
+            "body": "New jailbreak techniques or CVEs"
+          },
+          {
+            "title": "Incidents",
+            "body": "Incidents and near misses"
+          },
+          {
+            "title": "New use",
+            "body": "New users, regions, tools or purposes"
+          },
+          {
+            "title": "Vendor changes",
+            "body": "Provider updates, terms or ownership"
+          }
+        ],
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "ALE = SLE x ARO; control value = ALE before - ALE after - control cost.",
+      "AI failure rates become risk: volume x error rate x cost per error.",
+      "Residual risk must be accepted by someone with authority.",
+      "Transfer moves money, not accountability. Avoid can mean removing a risky tool.",
+      "Blast radius depends on permissions, reach, speed and reversibility.",
+      "Provider updates and new attack techniques trigger reassessment."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 38,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. The council wants one consistent way to rank AI risk, so that a coding assistant and a model that predicts transformer failures are not argued about from scratch. Victor turns the two questions he used in 1.7, \"how much harm if it is wrong?\" and \"how much does it do on its own?\", into risk tiers.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "AI-specific risk quantification and mapping",
+        "page": 38,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Classic risk is likelihood times impact. For AI, the impact side needs more factors:"
+          },
+          {
+            "kind": "list",
+            "items": [
+              "Severity of harm: safety, rights, financial, and reputational.",
+              "Autonomy: how much the system acts without a person.",
+              "Scale: how many people or decisions it touches.",
+              "Reversibility: whether a wrong outcome can be undone.",
+              "Opacity: how hard it is to tell when it is wrong.",
+              "Exposure: whether untrusted users or content can reach it."
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Quantitative methods such as annualized loss expectancy (single loss expectancy times annual rate of occurrence) work poorly for AI because there is little incident history. Most programs use scenario-based, semi-quantitative scoring instead. Risk mapping, the Map function of the NIST AI RMF, links each AI system to its context: purpose, users, affected people, data, and the harms that could follow."
+          }
+        ]
+      },
+      {
+        "heading": "Impact assessments",
+        "page": 38,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 2.10: Impact assessments used for AI",
+            "headers": [
+              "Assessment",
+              "Focus",
+              "Where it comes from"
+            ],
+            "rows": [
+              [
+                "Data protection impact assessment (DPIA)",
+                "Risks to people from processing their personal data",
+                "GDPR, for high-risk processing"
+              ],
+              [
+                "Fundamental rights impact assessment (FRIA)",
+                "Effects of a high-risk AI system on people's rights",
+                "EU AI Act, for certain deployers, including some providing public services"
+              ],
+              [
+                "Algorithmic or AI system impact assessment",
+                "Benefits and harms of an AI system to individuals and society",
+                "ISO/IEC 42005 and ISO/IEC 42001"
+              ],
+              [
+                "Blast radius analysis",
+                "How far harm spreads if the system fails or is compromised",
+                "Security practice"
+              ],
+              [
+                "Autonomous action review",
+                "The worst action the system can take without a person",
+                "Security practice, essential for agents"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Use-case risk tiers",
+        "page": 39,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Figure 2.3: Mannaru & Co. risk tiers: harm if wrong against autonomy",
+            "headers": [
+              "Harm if wrong",
+              "Informs a person",
+              "Acts after approval",
+              "Acts, person monitors",
+              "Acts alone"
+            ],
+            "rows": [
+              [
+                "High",
+                "Tier 3: transformer health model, water quality monitor",
+                "Tier 3",
+                "Tier 4",
+                "Tier 4: any AI operating OT equipment"
+              ],
+              [
+                "Medium",
+                "Tier 2: line inspection, coding assistant",
+                "Tier 2: Velu work orders",
+                "Tier 3: Velu customer answers, SOC alert triage",
+                "Tier 3"
+              ],
+              [
+                "Low",
+                "Tier 1",
+                "Tier 1",
+                "Tier 2",
+                "Tier 2"
+              ]
+            ]
+          },
+          {
+            "kind": "table",
+            "caption": "Table 2.11: What each tier requires",
+            "headers": [
+              "Tier",
+              "Approval",
+              "Minimum controls"
+            ],
+            "rows": [
+              [
+                "1",
+                "Register in the inventory",
+                "Approved tool, acceptable use rules"
+              ],
+              [
+                "2",
+                "Model owner and AI security lead",
+                "Testing before release, logging, annual review"
+              ],
+              [
+                "3",
+                "AI Governance Council",
+                "Impact assessment, fairness and security testing, monitoring, named human oversight"
+              ],
+              [
+                "4",
+                "CEO and board, on council advice",
+                "All Tier 3 controls plus independent review, kill switch, and a safety case. None approved today"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Risk treatment for AI components",
+        "page": 39,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 2.12: Risk treatment options with AI examples",
+            "headers": [
+              "Treatment",
+              "Meaning",
+              "AI example"
+            ],
+            "rows": [
+              [
+                "Avoid",
+                "Do not do the risky activity",
+                "Do not let any AI operate OT equipment"
+              ],
+              [
+                "Mitigate",
+                "Reduce likelihood or impact with controls",
+                "Guardrails, human approval, and rate limits on Velu"
+              ],
+              [
+                "Transfer",
+                "Share the impact with another party",
+                "Contract terms and IP indemnity from the model provider; cyber insurance"
+              ],
+              [
+                "Accept",
+                "Knowingly carry the residual risk",
+                "Accept Velu's occasional wrong answer about billing, with an owner and an expiry date"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Reassessment triggers",
+        "page": 40,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "An AI risk assessment goes out of date faster than most. Reassess when any of these occur:"
+          },
+          {
+            "kind": "list",
+            "items": [
+              "A model update, a new provider model version, or a new fine-tuned adapter",
+              "A new data source, user group, or use of the system",
+              "Drift beyond a threshold, such as the recall alert set in 1.3",
+              "A new vulnerability disclosure, such as a new jailbreak technique or a flaw in an AI framework",
+              "An incident or near miss",
+              "A change in law or regulation",
+              "The scheduled periodic review"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "2.4": {
+    "slides": [
+      {
+        "page": 103,
+        "title": "Data that needs extra care",
+        "layout": "table",
+        "headers": [
+          "Data type",
+          "What to remember"
+        ],
+        "rows": [
+          [
+            "Personal data",
+            "GDPR applies, even in models and embeddings trained on it"
+          ],
+          [
+            "Special category data",
+            "Health, religion and similar; AI inferences can create it"
+          ],
+          [
+            "Health data (PHI)",
+            "HIPAA in the US; de-identify by Safe Harbor or expert review"
+          ],
+          [
+            "Payment card data",
+            "PCI DSS; never keep authentication data in prompts, logs or training"
+          ],
+          [
+            "Biometric data",
+            "Illinois BIPA needs written consent and allows lawsuits"
+          ],
+          [
+            "Export-controlled data",
+            "Fine-tuning on it can make the model weights controlled too"
+          ]
+        ],
+        "scene": 0
+      },
+      {
+        "page": 104,
+        "title": "Public data is not free data",
+        "layout": "bullets",
+        "bullets": [
+          "Data being public does not make it free to use for AI. Privacy law, copyright and website terms still apply.",
+          "Privacy",
+          "Copyright",
+          "Terms of service",
+          "Public personal data is still personal data under GDPR.",
+          "Published works are still protected by copyright.",
+          "Websites can forbid scraping or AI training."
+        ],
+        "scene": 1
+      },
+      {
+        "page": 105,
+        "title": "Copyright: going in and coming out",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "Training data (input)",
+            "bullets": [
+              "Courts are still deciding when training is fair use",
+              "How data was obtained matters: lawful copies vs pirated ones",
+              "Bartz v. Anthropic settled for $1.5 billion over pirated books"
+            ]
+          },
+          {
+            "title": "AI outputs",
+            "bullets": [
+              "Outputs can copy protected works",
+              "In the US, copyright needs a human author",
+              "AI cannot be named as an inventor",
+              "Vendor IP indemnity can help, with conditions"
+            ]
+          }
+        ],
+        "scene": 2
+      },
+      {
+        "page": 106,
+        "title": "Derived data keeps the rules",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Rules travel",
+            "body": "Embeddings, summaries and models made from regulated data keep its obligations."
+          },
+          {
+            "title": "Contamination",
+            "body": "Mixing regulated data into a shared model or index spreads the rules to all of it."
+          },
+          {
+            "title": "Prevention",
+            "body": "Separate data by rules, label it, and check before training or indexing."
+          }
+        ],
+        "scene": 3
+      },
+      {
+        "page": 107,
+        "title": "Deleting data in AI is harder",
+        "layout": "steps",
+        "items": [
+          {
+            "num": "1",
+            "title": "Sources",
+            "body": "Original data and training sets"
+          },
+          {
+            "num": "2",
+            "title": "Indexes",
+            "body": "Embeddings and vector databases"
+          },
+          {
+            "num": "3",
+            "title": "Logs and caches",
+            "body": "Prompts, outputs, agent memory"
+          },
+          {
+            "num": "4",
+            "title": "Vendors and backups",
+            "body": "Copies held by providers and backups"
+          },
+          {
+            "num": "5",
+            "title": "The model",
+            "body": "May need retraining or unlearning"
+          }
+        ],
+        "lead": "Deleting the original file is not enough. Copies live in many places.",
+        "keyPoint": "The FTC has ordered companies to delete models built on unlawful data.",
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "Public data is still regulated by privacy, copyright and terms of service.",
+      "Models and embeddings trained on personal data are not automatically anonymous.",
+      "AI inferences can create special category data.",
+      "US copyright needs human authorship; AI cannot be an inventor.",
+      "Deletion covers indexes, caches, logs, memory, vendor copies and backups; models may need retraining.",
+      "FTC algorithmic disgorgement can require deleting models."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 41,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. The legal team answers the question Victor asked in 1.4. Mannaru & Co.'s privacy notice told customers their chats would be used to resolve their issues and improve service. It said nothing about training AI models. The extract of chat logs, already tokenized and masked, is still waiting to be sent to the vendor.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Regulated and sensitive data types",
+        "page": 41,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 2.13: Sensitive data types an AI system may touch",
+            "headers": [
+              "Type",
+              "Examples",
+              "Typical rules"
+            ],
+            "rows": [
+              [
+                "Personally identifiable information (PII)",
+                "Names, addresses, account numbers",
+                "Data protection law such as the GDPR"
+              ],
+              [
+                "Special category or health data",
+                "Health conditions, such as home medical equipment needing power",
+                "Stricter conditions under the GDPR. Protected health information (PHI) rules such as HIPAA in healthcare"
+              ],
+              [
+                "Financial and payment data",
+                "Card numbers, bank details",
+                "PCI DSS and financial regulation"
+              ],
+              [
+                "Export-controlled data",
+                "Controlled technical data; in some countries, advanced chips and model weights",
+                "Export control law"
+              ],
+              [
+                "Critical infrastructure information",
+                "Grid diagrams, substation details, OT configurations",
+                "National security and infrastructure protection rules"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Intellectual property, copyright, and training data",
+        "page": 41,
+        "blocks": [
+          {
+            "kind": "list",
+            "items": [
+              "Training on copyrighted works is legally unsettled. In the United States the question is argued under fair use. The EU allows text and data mining unless the rights holder has opted out, and the EU AI Act requires providers of general-purpose models to have a copyright policy and publish a summary of training content.",
+              "Licenses matter. Datasets and open-weight models often come with conditions, such as non-commercial use only or restrictions on certain uses. Breaking them is a legal risk even when the model is free.",
+              "Outputs may not be protected by copyright where there was no human authorship, and they may resemble protected works. Many vendors offer indemnities against IP claims; read their conditions."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Data derivation and regulatory contamination",
+        "page": 41,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Data that enters an AI system is copied and transformed into many derived artifacts. Each one inherits the obligations of the source. Regulatory contamination happens when regulated data is mixed into a general-purpose asset, so the whole asset becomes subject to the strictest rule: it can no longer cross a border, or it cannot honor a deletion request."
+          },
+          {
+            "kind": "figure",
+            "caption": "Figure 2.4: Derived artifacts inherit the obligations of their source data",
+            "steps": [
+              "Source data, here customer chat logs, can produce six kinds of derived artifacts. 2. Embeddings in the vector store. 3. Fine-tuned weights or a LoRA adapter. These are the hardest to delete from: removing data needs",
+              "retraining or machine unlearning.",
+              "Prompt and output logs.",
+              "Evaluation and test sets.",
+              "Backups.",
+              "Copies held by the provider.",
+              "Purpose limits, residency rules, retention periods, and deletion requests apply to all of them."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Retention and deletion",
+        "page": 42,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Set retention periods for prompts, outputs, logs, vector stores, and backups, and make sure the provider's retention is in the contract (see 2.5). The right to erasure under the GDPR is easy to honor in a database and hard to honor in trained weights. Removing a person's data from a model may require retraining from a clean dataset or machine unlearning, covered in 4.3 and 5.7. The simplest control is to keep personal data out of training wherever RAG can do the job, because a document can be deleted from a vector store in seconds."
+          }
+        ]
+      },
+      {
+        "heading": "Consent and the use of public data",
+        "page": 42,
+        "blocks": [
+          {
+            "kind": "list",
+            "items": [
+              "Lawful basis. The GDPR offers six: consent, contract, legal obligation, vital interests, public task, and legitimate interests. Consent is only one, and it must be freely given, specific, informed, and as easy to withdraw as to give.",
+              "Purpose limitation. Data collected for one purpose may be reused only for a compatible one. Training a model is often a new purpose.",
+              "Public data is still personal data. Information scraped from the web does not lose its protection because it was public. Respect opt-outs and site terms."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "2.5": {
+    "slides": [
+      {
+        "page": 111,
+        "title": "Questions to ask every AI vendor",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Your data",
+            "body": "Is our data used to train your models? How long do you keep it?"
+          },
+          {
+            "title": "Model changes",
+            "body": "Will you tell us before changing the model? Can we pin a version?"
+          },
+          {
+            "title": "Security",
+            "body": "How do you test for prompt injection and data leaks?"
+          },
+          {
+            "title": "Others involved",
+            "body": "Which other providers process our data, and where?"
+          }
+        ],
+        "keyPoint": "Check deeper for critical vendors. Certificates help, but they rarely cover AI-specific risks.",
+        "scene": 0
+      },
+      {
+        "page": 112,
+        "title": "Contract must-haves for AI",
+        "layout": "table",
+        "headers": [
+          "Clause",
+          "Why it matters"
+        ],
+        "rows": [
+          [
+            "No training on our data",
+            "Protects confidential data and IP"
+          ],
+          [
+            "Retention and deletion",
+            "Limits how long data is kept and proves deletion"
+          ],
+          [
+            "Model change notice",
+            "Lets you test before behavior changes"
+          ],
+          [
+            "Incident notification",
+            "Fast notice of AI and security incidents"
+          ],
+          [
+            "Audit rights",
+            "Lets you check controls and get reports"
+          ],
+          [
+            "IP indemnity and exit help",
+            "Protects against claims and eases switching vendors"
+          ]
+        ],
+        "scene": 2
+      },
+      {
+        "page": 113,
+        "title": "SBOM vs AIBOM",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "SBOM",
+            "bullets": [
+              "Software Bill of Materials",
+              "Lists software libraries and versions",
+              "Helps find who uses a vulnerable library"
+            ]
+          },
+          {
+            "title": "AIBOM",
+            "bullets": [
+              "SBOM plus models and datasets",
+              "Adds sources, licenses, hashes and tools",
+              "Tracks base model lineage to find fine-tuned copies",
+              "Formats: CycloneDX ML-BOM, SPDX 3.0 AI"
+            ]
+          }
+        ],
+        "scene": 1
+      },
+      {
+        "page": 114,
+        "title": "Shared responsibility: who does what",
+        "layout": "table",
+        "headers": [
+          "Responsibility",
+          "AI SaaS",
+          "Model API",
+          "Self-hosted"
+        ],
+        "rows": [
+          [
+            "Data centers and hardware",
+            "Provider",
+            "Provider",
+            "You"
+          ],
+          [
+            "Base model safety",
+            "Provider",
+            "Provider",
+            "You, after download"
+          ],
+          [
+            "Prompts, app logic, RAG",
+            "Provider",
+            "You",
+            "You"
+          ],
+          [
+            "Tool and agent permissions",
+            "Shared",
+            "You",
+            "You"
+          ],
+          [
+            "What data you send",
+            "You",
+            "You",
+            "You"
+          ],
+          [
+            "Use of outputs and compliance",
+            "You",
+            "You",
+            "You"
+          ]
+        ],
+        "keyPoint": "You always own your data, your users, how you use outputs and your compliance.",
+        "scene": 3
+      },
+      {
+        "page": 115,
+        "title": "Data center basics",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Physical security",
+            "body": "Guards, badges, cameras and locked racks"
+          },
+          {
+            "title": "Power and cooling",
+            "body": "AI racks need much more power and cooling"
+          },
+          {
+            "title": "Hardware integrity",
+            "body": "Trusted firmware and genuine parts"
+          },
+          {
+            "title": "Media sanitization",
+            "body": "Wipe or destroy drives before disposal"
+          },
+          {
+            "title": "Confidential computing",
+            "body": "TEEs protect data while in use"
+          },
+          {
+            "title": "Uptime tiers",
+            "body": "Tier III maintainable; Tier IV fault tolerant"
+          }
+        ],
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "Due diligence depth follows criticality and data sensitivity.",
+      "First AI vendor question: is our data used for training, and how long is it kept?",
+      "Contracts: no training, retention, change notice with version pinning, incident notice, audit, indemnity, exit.",
+      "AIBOM = SBOM + models, datasets, lineage, tools and licenses.",
+      "You always own your data, identities, use of outputs and compliance.",
+      "Provider filters do not stop prompt injection in your app; open-weight models are fully yours to secure."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 44,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. Procurement is ready to sign the contract for the large language model behind Velu. The draft is the provider's standard terms. Victor asks for two weeks to review what Mannaru & Co. would be depending on, and what the provider would be allowed to do with company data.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Third-party AI due diligence",
+        "page": 44,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 2.14: Due diligence on an AI provider",
+            "headers": [
+              "Area",
+              "Ask for",
+              "Red flag"
+            ],
+            "rows": [
+              [
+                "Security assurance",
+                "Independent reports and certifications, such as SOC 2 Type II, ISO/IEC 27001, and ISO/IEC 42001",
+                "Only self-assessment"
+              ],
+              [
+                "Data handling",
+                "Where data is stored, how long, who can see it, whether it trains models",
+                "Training on customer data by default"
+              ],
+              [
+                "Model documentation",
+                "Model card, evaluation and red team results, known limitations",
+                "No information on safety testing"
+              ],
+              [
+                "Subprocessors",
+                "List of other companies that handle the data",
+                "Undisclosed or unlimited subprocessors"
+              ],
+              [
+                "Change management",
+                "How and when model versions change",
+                "Silent model updates"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Procurement controls and contract terms",
+        "page": 44,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 2.15: Contract clauses for AI services",
+            "headers": [
+              "Clause",
+              "Why it matters"
+            ],
+            "rows": [
+              [
+                "No training on customer data",
+                "Keeps company data out of the provider's future models"
+              ],
+              [
+                "Retention limits and data location",
+                "Supports privacy duties and residency rules (see 2.4)"
+              ],
+              [
+                "Security service-level agreement (SLA)",
+                "Commits to availability and response times for security issues"
+              ],
+              [
+                "Incident notification rights",
+                "Requires prompt notice of breaches or AI incidents affecting you"
+              ],
+              [
+                "Model change notice",
+                "Prevents surprise behavioral drift (see 1.3) by giving time to retest"
+              ],
+              [
+                "Audit and assessment rights",
+                "Lets you verify, not just trust"
+              ],
+              [
+                "Exit and deletion",
+                "Data returned or deleted, with confirmation, when the contract ends"
+              ],
+              [
+                "IP indemnity",
+                "Transfers some risk of copyright claims about outputs (see 2.4)"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Tracking dependencies: SBOM and AIBOM",
+        "page": 44,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "A software bill of materials (SBOM) lists the software components in a product. An AI bill of materials (AIBOM) extends it to the parts that make AI work: base models and versions, adapters, datasets and their sources, licenses, training methods, and key hardware or services. CycloneDX and SPDX 3.0 both support AI and dataset information. When a flaw is found in a model or dataset, the AIBOM answers \"are we affected?\" in minutes instead of weeks."
+          },
+          {
+            "kind": "table",
+            "caption": "Table 2.16: Extract from Velu's AIBOM",
+            "headers": [
+              "Component",
+              "Entry"
+            ],
+            "rows": [
+              [
+                "Base model",
+                "Provider's large language model, pinned to a named version"
+              ],
+              [
+                "Embedding model",
+                "Provider's embedding model, pinned version"
+              ],
+              [
+                "Knowledge sources",
+                "Company manuals and customer knowledge base, with owners and dates"
+              ],
+              [
+                "Guardrails",
+                "Input and output classifiers, with versions"
+              ],
+              [
+                "Orchestration",
+                "Agent framework and libraries, from the SBOM"
+              ],
+              [
+                "Hosting",
+                "Provider's managed service in the company's chosen region"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Shared responsibility",
+        "page": 45,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "As with cloud computing, responsibility for AI security is split between provider and customer, and the split depends on the service model."
+          },
+          {
+            "kind": "table",
+            "caption": "Figure 2.5: Shared responsibility for three ways of consuming AI",
+            "headers": [
+              "Layer",
+              "Self-hosted model",
+              "Managed model API",
+              "AI SaaS application"
+            ],
+            "rows": [
+              [
+                "Usage, identities, and access",
+                "Customer",
+                "Customer",
+                "Shared"
+              ],
+              [
+                "Data supplied, prompts, guardrails",
+                "Customer",
+                "Customer",
+                "Shared"
+              ],
+              [
+                "Application and integrations",
+                "Customer",
+                "Customer",
+                "Provider"
+              ],
+              [
+                "Model safety training and evaluation",
+                "Customer",
+                "Provider",
+                "Provider"
+              ],
+              [
+                "Model weights and serving",
+                "Customer",
+                "Provider",
+                "Provider"
+              ],
+              [
+                "Compute, accelerators, network",
+                "Provider",
+                "Provider",
+                "Provider"
+              ],
+              [
+                "Data center and physical security",
+                "Provider",
+                "Provider",
+                "Provider"
+              ]
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "In every model, the customer stays accountable for how the AI is used and for the data it is given. Accountability cannot be outsourced."
+          }
+        ]
+      },
+      {
+        "heading": "Data center security and confidential computing",
+        "page": 46,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Confidential computing protects data while it is being processed, which encryption at rest and in transit cannot do. A trusted execution environment (TEE) is a hardware-isolated area of a processor, now available on some GPUs as well as CPUs, that keeps code and data hidden even from the cloud operator. Remote attestation lets the customer verify that the environment is genuine before sending data or keys into it. Physical security of the provider's data centers is covered by their assurance reports, which is one more reason to ask for them."
+          }
+        ]
+      }
+    ]
+  },
+  "2.6": {
+    "slides": [
+      {
+        "page": 119,
+        "title": "Human oversight that actually works",
+        "layout": "steps",
+        "items": [
+          {
+            "num": "1",
+            "title": "Understand",
+            "body": "Know what the system can and cannot do"
+          },
+          {
+            "num": "2",
+            "title": "Stay alert",
+            "body": "Watch for over-trusting the AI (automation bias)"
+          },
+          {
+            "num": "3",
+            "title": "Interpret",
+            "body": "Read and question its outputs"
+          },
+          {
+            "num": "4",
+            "title": "Override",
+            "body": "Ignore or reverse its decision"
+          },
+          {
+            "num": "5",
+            "title": "Stop",
+            "body": "Halt the system safely"
+          }
+        ],
+        "lead": "EU AI Act Article 14: people overseeing high-risk AI must be able to:",
+        "keyPoint": "Rubber-stamp approvals are not real human involvement under GDPR Article 22.",
+        "scene": 0
+      },
+      {
+        "page": 120,
+        "title": "Who can stop or change the AI?",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Kill switch",
+            "body": "Pre-assigned to on-call staff; act first, review after."
+          },
+          {
+            "title": "Overrides",
+            "body": "Logged with a reason code, then analyzed for patterns."
+          },
+          {
+            "title": "Sign-off gates",
+            "body": "Named approvers at design, release and major changes."
+          }
+        ],
+        "scene": 1
+      },
+      {
+        "page": 121,
+        "title": "Shadow AI: find it and manage it",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "How to find it",
+            "bullets": [
+              "Network and DNS logs to AI services",
+              "Expense and purchasing records",
+              "OAuth grants to AI apps and agents",
+              "AI features switched on inside approved SaaS"
+            ]
+          },
+          {
+            "title": "How to manage it",
+            "bullets": [
+              "Offer approved, safe alternatives",
+              "Make approval fast and simple",
+              "Apply controls by risk, such as DLP",
+              "Bans alone push use underground"
+            ]
+          }
+        ],
+        "scene": 2
+      },
+      {
+        "page": 122,
+        "title": "Records that prove control",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Model and system cards",
+            "body": "What the AI is for, how it was tested, and its limits."
+          },
+          {
+            "title": "Decision logs",
+            "body": "Decisions made about the AI: approvals and risk acceptance."
+          },
+          {
+            "title": "AI event logs",
+            "body": "Decisions made by the AI. High-risk deployers keep them at least six months."
+          },
+          {
+            "title": "Exception records",
+            "body": "Approved departures from policy, with an end date and extra controls."
+          }
+        ],
+        "scene": 3
+      },
+      {
+        "page": 123,
+        "title": "Label AI content (EU AI Act Article 50)",
+        "layout": "table",
+        "headers": [
+          "Duty",
+          "What it means"
+        ],
+        "rows": [
+          [
+            "Chatbot disclosure",
+            "Tell people they are talking to AI, unless obvious"
+          ],
+          [
+            "Machine-readable marking",
+            "Generated images, audio, video and text carry a detectable mark"
+          ],
+          [
+            "Deepfake disclosure",
+            "Say when content is AI-made or altered"
+          ],
+          [
+            "Emotion recognition notice",
+            "Tell people when such a system is in use"
+          ]
+        ],
+        "keyPoint": "Applies from 2 August 2026; marking for existing systems from 2 December 2026.",
+        "scene": 3
+      },
+      {
+        "page": 124,
+        "title": "AI audits",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "Internal audit",
+            "bullets": [
+              "Third line of defense",
+              "Independent of the teams being audited",
+              "Checks governance, controls and compliance"
+            ]
+          },
+          {
+            "title": "External audit",
+            "bullets": [
+              "Certification, regulators or customers",
+              "Example: ISO/IEC 42001 certification",
+              "NYC Local Law 144: yearly independent bias audit of hiring AI"
+            ]
+          }
+        ],
+        "keyPoint": "AI audits are harder: behavior changes, evidence is technical, and testing is probabilistic.",
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "Article 14 oversight: understand, beware automation bias, interpret, override, stop.",
+      "Rubber-stamp review is not meaningful human involvement under GDPR Article 22.",
+      "Kill switch authority is pre-assigned and fast; review afterwards.",
+      "Shadow AI includes AI inside approved SaaS and OAuth-connected agents.",
+      "Decision log = decisions about AI; event log = decisions by AI; keep high-risk logs at least six months.",
+      "Exceptions need end dates and compensating controls."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 47,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. Two weeks before Velu's pilot, the CISO asks: \"If Velu starts giving dangerous advice at 2 a.m., who can switch it off, and do they need permission?\" In the same week, a review of network logs shows that more than 40 staff have been pasting work into public chatbots, including outage reports.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Human oversight that works",
+        "page": 47,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Section 1.3 defined human-in-the-loop (HITL) and human-on-the-loop (HOTL). Putting a person in the loop is not enough on its own. Oversight is meaningful only when the person has four things:"
+          },
+          {
+            "kind": "list",
+            "items": [
+              "Competence: they understand the system and its limits.",
+              "Authority: they are allowed to override or stop it.",
+              "Time: they can review properly, not just click approve.",
+              "Information: they see sources, confidence, and context."
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "The enemy of oversight is automation bias: the tendency to trust a machine's output over one's own judgment. A reviewer who approves 500 work orders a day without reading them is a rubber stamp. Counter it with sampling reviews, mandatory reasons for approval on high-impact items, and occasional test cases with known errors."
+          }
+        ]
+      },
+      {
+        "heading": "Intervention, override, and sign-off authorities",
+        "page": 47,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 2.17: Who may do what with Velu",
+            "headers": [
+              "Action",
+              "Who",
+              "Conditions"
+            ],
+            "rows": [
+              [
+                "Approve deployment",
+                "AI Governance Council (Tier 3)",
+                "After impact assessment and testing"
+              ],
+              [
+                "Technical sign-off",
+                "Model owner and AI security lead",
+                "Before each release"
+              ],
+              [
+                "Override a single output",
+                "The human reviewer",
+                "Any time, with a reason logged"
+              ],
+              [
+                "Pause Velu (kill switch)",
+                "On-duty SOC lead or control room supervisor",
+                "Any time, without prior approval"
+              ],
+              [
+                "Approve a risk exception",
+                "Model owner and council chair",
+                "Documented, maximum six months"
+              ],
+              [
+                "Retire the system",
+                "Model owner, with council approval",
+                "Following the decommissioning procedure (see 5.7)"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Shadow AI",
+        "page": 47,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Shadow AI is AI used without approval or registration. It creates data leakage, compliance, and quality risks. Find it through web proxy and DNS logs showing traffic to AI services, cloud access security brokers (CASBs), expense claims for AI subscriptions, browser extension inventories, API keys to AI services in code, and AI features switched on inside software you already own. Blocking alone pushes use further out of sight. The better response is an approved alternative, clear rules, and amnesty for those who come forward."
+          }
+        ]
+      },
+      {
+        "heading": "Governance artifacts",
+        "page": 48,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 2.18: Records that prove governance happened",
+            "headers": [
+              "Artifact",
+              "Purpose"
+            ],
+            "rows": [
+              [
+                "Model documentation (model card)",
+                "What the system is, how it was built and tested, and its limits"
+              ],
+              [
+                "Decision log",
+                "Significant decisions about the system, who made them, and why"
+              ],
+              [
+                "Exception record",
+                "Approved departures from standards, with owner and expiry"
+              ],
+              [
+                "Impact assessment",
+                "Expected benefits and harms, and how harms are reduced"
+              ],
+              [
+                "Approval record",
+                "Who approved release, at which tier, on what evidence"
+              ],
+              [
+                "AIBOM and test results",
+                "What the system contains and how it performed (see 2.5)"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "AI interaction labeling",
+        "page": 48,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "People have a right to know when they are dealing with AI. Under Article 50 of the EU AI Act, people must be told when they are interacting with an AI system unless it is obvious, providers of generative AI must mark synthetic content in a machine-readable way, and deployers must disclose deepfakes. Most of these duties apply from 2 August 2026, with a short extension to 2 December 2026 for marking by some systems already on the market. Methods include visible labels, content credentials in metadata (the C2PA standard), and watermarks (see 3.6)."
+          }
+        ]
+      },
+      {
+        "heading": "Internal and external audits",
+        "page": 48,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Audits check that governance works in practice. Internal audit tests the program on the board's behalf. External audits support certification, such as to ISO/IEC 42001, or regulatory checks. AI audits cover four areas: compliance with policy and law, bias, drift and performance, and business outcomes, meaning whether the system still delivers the value that justified its risk. Auditors must be independent of the teams they audit."
+          }
+        ]
+      }
+    ]
+  },
+  "2.7": {
+    "slides": [
+      {
+        "page": 128,
+        "title": "Competence is a control",
+        "layout": "bullets",
+        "bullets": [
+          "Human oversight only works if the humans know what they are doing. Training is part of the control, not an extra.",
+          "EU AI Act Article 4",
+          "Articles 14 and 26",
+          "ISO/IEC 42001",
+          "Take measures to support AI literacy of staff.",
+          "Oversight staff must be competent, trained and authorized.",
+          "Clauses 7.2 and 7.3 cover competence and awareness."
+        ],
+        "scene": 0
+      },
+      {
+        "page": 129,
+        "title": "Find the skill gaps",
+        "layout": "steps",
+        "items": [
+          {
+            "num": "1",
+            "title": "Define",
+            "body": "List the skills each role needs"
+          },
+          {
+            "num": "2",
+            "title": "Assess",
+            "body": "Test real skills; practical tests beat self-rating"
+          },
+          {
+            "num": "3",
+            "title": "Compare",
+            "body": "Find the gaps between needed and actual"
+          },
+          {
+            "num": "4",
+            "title": "Prioritize",
+            "body": "Fix gaps in high-risk roles first"
+          }
+        ],
+        "keyPoint": "Seeded test cases show whether reviewers really catch AI mistakes.",
+        "scene": 1
+      },
+      {
+        "page": 130,
+        "title": "Training by role",
+        "layout": "table",
+        "headers": [
+          "Role",
+          "Focus"
+        ],
+        "rows": [
+          [
+            "All staff",
+            "Approved tools, what data not to share, spotting deepfakes"
+          ],
+          [
+            "Developers",
+            "Prompt injection, output handling, secure AI coding"
+          ],
+          [
+            "Reviewers and operators",
+            "Automation bias, when to override, how to escalate"
+          ],
+          [
+            "Security team",
+            "AI attacks, AI incident response, red teaming"
+          ],
+          [
+            "Executives and board",
+            "Accountability, risk appetite and regulation"
+          ]
+        ],
+        "scene": 2
+      },
+      {
+        "page": 131,
+        "title": "Does training work? Four levels",
+        "layout": "steps",
+        "items": [
+          {
+            "num": "1",
+            "title": "1. Reaction",
+            "body": "Did people like it?"
+          },
+          {
+            "num": "2",
+            "title": "2. Learning",
+            "body": "Did they learn it? Test scores"
+          },
+          {
+            "num": "3",
+            "title": "3. Behavior",
+            "body": "Do they act differently at work?"
+          },
+          {
+            "num": "4",
+            "title": "4. Results",
+            "body": "Did incidents and losses go down?"
+          }
+        ],
+        "lead": "The Kirkpatrick model measures training at four levels.",
+        "keyPoint": "Completion rate alone is a weak, vanity metric. Measure behavior and results.",
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "Article 4: take measures to support AI literacy; oversight staff must be competent and authorized.",
+      "Gap analysis starts by defining the skills each role needs.",
+      "Practical tests beat self-assessment for high-risk roles.",
+      "Role-based, hands-on training (labs, deepfake drills) changes behavior.",
+      "Kirkpatrick: reaction, learning, behavior, results. Completion rate alone is weak.",
+      "More near-miss reports can signal a healthier culture."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 50,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. The shadow AI findings show that many staff simply did not know the risks. Control room engineers raise a different worry: if Velu is usually right, will people stop checking? Victor needs training that fits each role, and a way to tell whether it works.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Skills assessment and gap analysis",
+        "page": 50,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Start by defining what each role must be able to do with AI. Then measure where people are, through a short test, a self-assessment, or an observed exercise. The gap between the two is the training plan. Repeat the assessment, because the technology moves fast. The EU AI Act also requires providers and deployers to ensure a sufficient level of AI literacy among their staff."
+          }
+        ]
+      },
+      {
+        "heading": "Role-based training",
+        "page": 50,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 2.19: AI security training by role at Mannaru & Co.",
+            "headers": [
+              "Role",
+              "Must know",
+              "Format"
+            ],
+            "rows": [
+              [
+                "Board and executives",
+                "Accountability, risk appetite, regulation",
+                "Annual briefing"
+              ],
+              [
+                "Council and approvers",
+                "Risk tiers, impact assessments, what evidence to demand",
+                "Workshop"
+              ],
+              [
+                "Developers and data scientists",
+                "Secure AI development, OWASP risks, data handling",
+                "Hands-on course"
+              ],
+              [
+                "Operators (control room, SOC)",
+                "Automation bias, override and kill switch, reporting odd behavior",
+                "Scenario drills"
+              ],
+              [
+                "Customer service staff",
+                "What Velu can and cannot do, escalating its errors",
+                "Short modules"
+              ],
+              [
+                "All staff",
+                "Approved tools, what never to paste, AI-enabled phishing and deepfakes",
+                "Short modules"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Measuring effectiveness and culture",
+        "page": 50,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Completion rates show activity, not learning. Better measures look at knowledge and, above all, behavior."
+          },
+          {
+            "kind": "table",
+            "caption": "Table 2.20: Training measures from weakest to strongest",
+            "headers": [
+              "Level",
+              "Example measure"
+            ],
+            "rows": [
+              [
+                "Activity",
+                "Percentage of staff who completed the module"
+              ],
+              [
+                "Knowledge",
+                "Assessment scores before and after training"
+              ],
+              [
+                "Behavior",
+                "Shadow AI detections, staff reports of suspicious AI behavior, use of the approved assistant"
+              ],
+              [
+                "Outcome",
+                "Incidents caused by AI misuse; time from noticing to reporting a problem"
+              ]
+            ]
+          },
+          {
+            "kind": "table",
+            "caption": "Figure 2.6: Behavior measures before and after training (illustrative data)",
+            "headers": [
+              "Quarter",
+              "Shadow AI detections",
+              "Staff reports of suspicious AI behavior"
+            ],
+            "rows": [
+              [
+                "Q1",
+                "41",
+                "2"
+              ],
+              [
+                "Q2",
+                "37",
+                "3"
+              ],
+              [
+                "Q3 (after training)",
+                "22",
+                "11"
+              ],
+              [
+                "Q4",
+                "15",
+                "17"
+              ],
+              [
+                "Q5",
+                "11",
+                "21"
+              ],
+              [
+                "Q6",
+                "9",
+                "24"
+              ]
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Rising reports are good news. They are a leading indicator of a risk-aware culture: people notice problems and feel safe raising them. A falling number of reports after training would be a warning sign, not a success."
+          }
+        ]
+      },
+      {
+        "heading": "Exam traps",
+        "page": 51,
+        "blocks": [
+          {
+            "kind": "list",
+            "items": [
+              "Completion rate is the WEAKEST measure of training effectiveness. Look for behavior change.",
+              "An increase in reported issues after training usually means awareness has improved, not that risk has risen.",
+              "Training must be role-based. One generic module for everyone is rarely the BEST answer."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

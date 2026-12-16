@@ -144,6 +144,12 @@ const backup = z
   .strictObject({
     version: z.literal(1),
     practiceDays: z.array(count).optional(),
+    briefings: z.record(topic, z.strictObject({
+      time:z.number().nonnegative().max(3600),
+      answer:count.max(1).optional(),
+      checkpoint:z.boolean().optional(),
+      finished:z.boolean().optional(),
+    })).optional(),
     last: topic.optional(),
     completed: z.array(topic).max(topics.length).refine(unique),
     quests: z

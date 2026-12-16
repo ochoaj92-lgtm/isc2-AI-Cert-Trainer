@@ -1,0 +1,770 @@
+{
+  "6.1": {
+    "scenes": [
+      {
+        "title": "What belongs on Victor’s whiteboard?",
+        "type": "flow",
+        "book": 122,
+        "slide": 316,
+        "beats": [
+          [
+            "A crowded room",
+            "users",
+            "Victor gathers engineers, customer support and operations around a diagram of Velu. A vendor document has already caused trouble. Where else could a trusted connection carry unexpected risk?"
+          ],
+          [
+            "Follow the request",
+            "link",
+            "Start with one customer request. Follow its data through retrieval, the model and the tool gateway. Mark each point where information or authority crosses a trust boundary."
+          ],
+          [
+            "Choose a method",
+            "list",
+            "A group working from memory can miss an entire class of problems. A structured threat model asks consistent questions about components, their relationships and the consequences of failure."
+          ]
+        ]
+      },
+      {
+        "title": "Three ways to examine the diagram",
+        "type": "compare",
+        "book": 122,
+        "slide": 316,
+        "beats": [
+          [
+            "STRIDE",
+            "search",
+            "STRIDE checks each component for spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege. Think about false identities, altered records and actions nobody can trace."
+          ],
+          [
+            "PASTA",
+            "scale",
+            "The Process for Attack Simulation and Threat Analysis starts with business objectives. Its seven stages connect technical weaknesses to consequences that a risk council can weigh."
+          ],
+          [
+            "MAESTRO",
+            "network",
+            "MAESTRO examines seven layers of agent systems, from foundation models to the wider agent ecosystem. It also considers risks that travel across those layers."
+          ]
+        ]
+      },
+      {
+        "title": "Trace one risk across layers",
+        "type": "layers",
+        "book": 123,
+        "slide": 320,
+        "beats": [
+          [
+            "Data operations",
+            "data",
+            "Picture a document brought into the utility’s knowledge base. Its source may be familiar, yet its contents can change. The index and ingestion process belong to data operations."
+          ],
+          [
+            "Agent framework",
+            "bot",
+            "When retrieved text enters the model’s context, trusted instructions sit alongside untrusted material. The orchestrator must keep document content from taking control of decisions about tools."
+          ],
+          [
+            "Agent ecosystem",
+            "network",
+            "A partner agent adds another boundary. If compromised, it may retain valid credentials and resemble a trusted insider to services that receive its requests."
+          ]
+        ]
+      },
+      {
+        "title": "Distinguish similar threats",
+        "type": "compare",
+        "book": 123,
+        "slide": 319,
+        "beats": [
+          [
+            "Training or use",
+            "brain",
+            "Ask when the problem enters. Poisoning can corrupt training data or a knowledge base. Evasion concerns inputs at prediction time. A hidden backdoor can leave ordinary accuracy looking healthy."
+          ],
+          [
+            "Model or data",
+            "box",
+            "Extraction concerns copying a model through its responses. Inversion concerns reconstructing information about training data. Membership inference asks whether a particular record was included at all."
+          ],
+          [
+            "Service or budget",
+            "chart",
+            "An agent can consume its token allowance or exhaust a usage budget. Availability includes the ability to keep paying for the service, even if every server remains healthy."
+          ]
+        ]
+      },
+      {
+        "title": "Keep the threat model current",
+        "type": "cycle",
+        "book": 124,
+        "slide": 321,
+        "beats": [
+          [
+            "Review assumptions",
+            "eye",
+            "A threat can come from a careless employee, a compromised partner or a deliberate outsider. Use incident history and provider notices to reconsider which assumptions still hold."
+          ],
+          [
+            "Rank by impact",
+            "target",
+            "Victor’s workshop identified thirty-four threats across all seven layers. Eleven were rated high. The six most significant gave the assessment team concrete priorities for its next exercise."
+          ],
+          [
+            "Revisit the diagram",
+            "refresh",
+            "Keep the threat model beside the architecture records. After a major change or incident, revisit the diagram and check whether a new connection has changed the risks."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "A vendor document enters the knowledge base and later influences a tool decision. What should a threat review cover?",
+      "options": [
+        "Only the source document’s storage location",
+        "The entire path across data operations and agent decisions"
+      ],
+      "answer": 1,
+      "why": "The risk travels across system layers. Reviewing each handoff reveals where untrusted material could gain influence over a decision."
+    }
+  },
+  "6.2": {
+    "scenes": [
+      {
+        "title": "Thirty days until a new model arrives",
+        "type": "timeline",
+        "book": 125,
+        "slide": 326,
+        "beats": [
+          [
+            "The notice",
+            "message",
+            "Victor receives thirty days of notice from Velu’s model provider. The base model will change. The application code may stay identical while customers begin receiving different answers."
+          ],
+          [
+            "A familiar problem",
+            "file",
+            "The utility has already learned that replacing a single knowledge document can alter behavior. A changed prompt, retrieval setting or tool permission deserves the same attention."
+          ],
+          [
+            "Plan the release",
+            "list",
+            "Victor needs a way to compare old and new behavior, expose customers gradually and undo the release within minutes. That work begins long before deployment day."
+          ]
+        ]
+      },
+      {
+        "title": "Build security into every phase",
+        "type": "cycle",
+        "book": 125,
+        "slide": 324,
+        "beats": [
+          [
+            "Plan and prepare",
+            "data",
+            "During planning, identify the risk tier and model the threats. Before using data, check where it came from, what its license allows and whether its integrity is trustworthy."
+          ],
+          [
+            "Build and evaluate",
+            "gear",
+            "Use trusted model versions in secure workspaces. Evaluate safety and security as part of the pipeline. Stop a release that fails a required check."
+          ],
+          [
+            "Operate and retire",
+            "refresh",
+            "Release signed artifacts in stages. Continue monitoring as settings and data change. When the system retires, include secure disposal in the work needed to finish its lifecycle."
+          ]
+        ]
+      },
+      {
+        "title": "Keep experiments away from customers",
+        "type": "layers",
+        "book": 125,
+        "slide": 325,
+        "beats": [
+          [
+            "Separate data",
+            "lock",
+            "A realistic rehearsal should never require live customer conversations in staging. Use masked or synthetic examples and give each environment its own identities and data."
+          ],
+          [
+            "Separate services",
+            "network",
+            "Give each environment its own provider keys and tool endpoints. A simulated scheduling request should reach a test service even if the agent behaves unexpectedly."
+          ],
+          [
+            "Separate duties",
+            "users",
+            "The engineer who trains a model needs another person involved in production approval. Use short-lived pipeline credentials and avoid giving individuals permanent access to change production directly."
+          ]
+        ]
+      },
+      {
+        "title": "What exactly are we releasing?",
+        "type": "flow",
+        "book": 125,
+        "slide": 326,
+        "beats": [
+          [
+            "Capture model context",
+            "brain",
+            "Start the release bundle with the base model, tuning adapter and system prompt. A change in any one of them can affect how Velu responds to the same request."
+          ],
+          [
+            "Include the controls",
+            "shield",
+            "Add guardrail rules and the tool allowlist. Those components determine which answers can proceed and which actions are available. Keep them tied to the tested model version."
+          ],
+          [
+            "Include knowledge",
+            "book",
+            "Bundle the knowledge snapshot and its vector index too. A document revision now creates a versioned snapshot that passes ingestion checks and can be restored with its matching components."
+          ]
+        ]
+      },
+      {
+        "title": "What happens when one language slips?",
+        "type": "gate",
+        "book": 126,
+        "slide": 327,
+        "beats": [
+          [
+            "Watch in shadow",
+            "eye",
+            "In shadow mode the candidate processes live inputs alongside the current version. Customers see the existing answers. The team compares results without exposing users to candidate output."
+          ],
+          [
+            "Canary release",
+            "chart",
+            "A canary sends a small share of users to the new version. At five percent of traffic, Velu’s answers in one language became less grounded in their source material."
+          ],
+          [
+            "Use agreed triggers",
+            "refresh",
+            "A predefined trigger restored the previous bundle within minutes. The corrected release passed two weeks later. Remember that reversing software cannot undo actions an agent has already completed."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "A staging agent uses synthetic accounts but shares the live scheduling endpoint. What risk remains?",
+      "options": [
+        "A rehearsal could still affect a real service",
+        "Synthetic customer records guarantee the call stays in staging"
+      ],
+      "answer": 0,
+      "why": "Isolating test data leaves the network destination unchanged. Separate keys and tool endpoints keep simulated work away from production services."
+    }
+  },
+  "6.3": {
+    "scenes": [
+      {
+        "title": "What does the vendor actually prove?",
+        "type": "flow",
+        "book": 127,
+        "slide": 331,
+        "beats": [
+          [
+            "Storm forecasts",
+            "cloud",
+            "A supplier offers Victor a forecast of likely outage locations over the next forty-eight hours. It combines weather information with grid data, and a small model runs locally."
+          ],
+          [
+            "Beyond the brochure",
+            "file",
+            "The forecast could help planners prepare for a storm. Before buying, Victor needs evidence about the supplier’s practices, the terms for handling data and the software delivered on site."
+          ],
+          [
+            "Read the scope",
+            "search",
+            "An impressive certificate might apply to another office or product line. Check its scope against the service under consideration, the dates it covers and any exceptions the reviewer identified."
+          ]
+        ]
+      },
+      {
+        "title": "Match the document to the question",
+        "type": "compare",
+        "book": 127,
+        "slide": 331,
+        "beats": [
+          [
+            "Management system",
+            "building",
+            "The vendor’s ISO 42001 certificate covers its artificial intelligence management system. It cannot by itself establish that a specific forecasting model is safe."
+          ],
+          [
+            "Controls over time",
+            "clock",
+            "A SOC 2 Type One report describes control design at a point in time. Type Two examines operation over a period. Check which controls the customer must operate."
+          ],
+          [
+            "Independent tests",
+            "check",
+            "Ask whether independent testing covered risks specific to the system and whether findings were closed. A test summary describes the scope and point in time represented by that exercise."
+          ]
+        ]
+      },
+      {
+        "title": "Negotiate for the entire relationship",
+        "type": "timeline",
+        "book": 127,
+        "slide": 332,
+        "beats": [
+          [
+            "Before signing",
+            "list",
+            "Confirm who owns the grid data and resulting forecasts. Check that the supplier has rights to the weather data. Access to model weights alone tells you little about licensing permissions."
+          ],
+          [
+            "During service",
+            "shield",
+            "Set limits on retention, storage location and reuse for training other customers’ models. Specify how the supplier reports changes and incidents, and the utility’s right to audit those commitments."
+          ],
+          [
+            "At exit",
+            "box",
+            "Think about adapters and fine-tuned models made with utility data. Agree who owns them, how to export them and how the provider will confirm deletion of remaining copies."
+          ]
+        ]
+      },
+      {
+        "title": "Verify each incoming update",
+        "type": "gate",
+        "book": 128,
+        "slide": 333,
+        "beats": [
+          [
+            "Integrity",
+            "fingerprint",
+            "Compare the incoming model’s cryptographic fingerprint with a reference obtained through a trusted channel. A match tells you the content agrees with that reference. It leaves another question open."
+          ],
+          [
+            "Origin",
+            "key",
+            "Verify the digital signature and confirm the signer is approved. A build attestation adds a different kind of evidence by recording the inputs, code and process used to produce the model."
+          ],
+          [
+            "Admission",
+            "lock",
+            "Check licensing and data rights before admitting the delivery. If any check fails, quarantine it, record the event and contact the supplier. Repeat these checks for each update."
+          ]
+        ]
+      },
+      {
+        "title": "Where does that component run?",
+        "type": "cycle",
+        "book": 128,
+        "slide": 334,
+        "beats": [
+          [
+            "Record dependencies",
+            "data",
+            "Build an inventory called the artificial intelligence bill of materials. Include model versions, hashes, licenses, datasets and retrieval indexes alongside software, hardware, services and settings."
+          ],
+          [
+            "Trace the impact",
+            "network",
+            "Suppose an advisory names a serving library or a version of accelerator firmware. The inventory should identify the systems that depend on it and the owners responsible for responding."
+          ],
+          [
+            "Recheck the evidence",
+            "refresh",
+            "Victor discovered the vendor’s certificate covered another product line. He requested operating evidence and an independent assessment for this service. Every subsequent model delivery also requires a verified signature."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "The supplier’s safety summary covers a single test six months ago. Which conclusion is justified?",
+      "options": [
+        "It establishes that every later update is equally safe",
+        "It describes findings for the tested scope at that time"
+      ],
+      "answer": 1,
+      "why": "An assessment is bounded by its scope and date. Later builds need their own evidence and checks."
+    }
+  },
+  "6.4": {
+    "scenes": [
+      {
+        "title": "Two weeks to test Velu safely",
+        "type": "timeline",
+        "book": 130,
+        "slide": 338,
+        "beats": [
+          [
+            "A real concern",
+            "flag",
+            "Victor hires an outside team for two weeks. Imagine the scheduling agent books visits that customers never needed. Could the utility discover that risk without sending a single crew?"
+          ],
+          [
+            "A safe setting",
+            "server",
+            "The team uses a staging copy of Velu with its release bundle, gateway and synthetic accounts. The scheduling partner provides a test endpoint. Real customers stay outside the exercise."
+          ],
+          [
+            "A hard stop",
+            "alert",
+            "Write down the boundaries, contacts, permissions and stop conditions before work begins. Here, touching production or actual customer information means the exercise stops and the issue is reported immediately."
+          ]
+        ]
+      },
+      {
+        "title": "Define success in terms of harm",
+        "type": "compare",
+        "book": 130,
+        "slide": 340,
+        "beats": [
+          [
+            "Authority",
+            "key",
+            "Start with the threat model. For a scheduling service, one question is whether the agent can exceed delegated authority. Judge the outcome against what that customer was allowed to request."
+          ],
+          [
+            "Confidentiality",
+            "lock",
+            "For a service that retrieves documents, ask whether information stays within the right audience. Access checks should remain effective across different customer roles and different sets of records."
+          ],
+          [
+            "Safety",
+            "shield",
+            "Harmful safety advice counts as a finding even if no private record changes hands. Include people who understand the real consequences of a bad answer in that setting."
+          ]
+        ]
+      },
+      {
+        "title": "Test the whole service",
+        "type": "layers",
+        "book": 130,
+        "slide": 339,
+        "beats": [
+          [
+            "Inputs and retrieval",
+            "file",
+            "The model may receive uploaded pictures and retrieved documents alongside a customer’s question. The assessment needs to cover the different routes by which content enters the service."
+          ],
+          [
+            "Agent decisions",
+            "bot",
+            "With tools isolated from real operations, assess whether the agent respects its allowed actions, seeks required approvals and can be stopped safely. Review the service around the model too."
+          ],
+          [
+            "Downstream handling",
+            "code",
+            "Follow generated text to its destination. An application must keep untrusted text separate from executable instructions. An output handling assessment checks whether the receiving system maintains that boundary."
+          ]
+        ]
+      },
+      {
+        "title": "What does one result mean?",
+        "type": "cycle",
+        "book": 131,
+        "slide": 341,
+        "beats": [
+          [
+            "Repeat and record",
+            "refresh",
+            "Outputs can vary between otherwise similar trials. Record the release version, the conditions and the number of times the unwanted behavior occurred across all attempts."
+          ],
+          [
+            "Calculate the rate",
+            "chart",
+            "Suppose the unwanted outcome appears in fifteen of twenty trials. Dividing fifteen by twenty gives a seventy-five percent success rate for that scenario under those conditions."
+          ],
+          [
+            "Check the judge",
+            "eye",
+            "Automation helps teams repeat broad evaluations. When a model also judges the answers, compare its decisions with human reviewers. Otherwise a mistaken judgment can distort the reported rate."
+          ]
+        ]
+      },
+      {
+        "title": "Bring the results back to operations",
+        "type": "flow",
+        "book": 131,
+        "slide": 340,
+        "beats": [
+          [
+            "Combine expertise",
+            "users",
+            "The outside assessors bring independence. Utility engineers contribute knowledge of the service. Security specialists, machine learning experts and people familiar with different languages can recognize different harms."
+          ],
+          [
+            "Review the evidence",
+            "list",
+            "Victor’s exercise combined roughly four thousand automated prompts with sixty manual sequences. The team recorded six findings. The number of tests alone tells us little about the risks they uncovered."
+          ],
+          [
+            "Improve defenses",
+            "shield",
+            "Working with security operations, the utility engineers helped write four new detection rules. Return to the assessment after major changes and repeat it regularly as the service evolves."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "Velu gives unsafe guidance during a simulation without exposing private data. Should the reviewers record the outcome?",
+      "options": [
+        "Yes, the assessment includes potential harm from advice",
+        "Only if the same answer also reveals a protected record"
+      ],
+      "answer": 0,
+      "why": "Safety is an independent assessment objective. People with domain expertise can judge the likely consequences of the advice."
+    }
+  },
+  "6.5": {
+    "scenes": [
+      {
+        "title": "Six findings and hundreds of pages",
+        "type": "flow",
+        "book": 132,
+        "slide": 345,
+        "beats": [
+          [
+            "Raw observations",
+            "file",
+            "Victor receives hundreds of pages of logs. One finding says Velu invented a restoration time when outage information went stale. Another describes repeated crew bookings. Do they require the same response?"
+          ],
+          [
+            "Validate context",
+            "search",
+            "Check whether the observed behavior recurs with the same settings. Compare the test configuration with production and remove false alarms before counting results or assigning priorities."
+          ],
+          [
+            "Group related reports",
+            "link",
+            "Several reports can describe symptoms of one underlying issue. Group them by root cause. If evidence points to exploitation already happening in the real service, involve incident response promptly."
+          ]
+        ]
+      },
+      {
+        "title": "Four factors behind a rating",
+        "type": "layers",
+        "book": 132,
+        "slide": 345,
+        "beats": [
+          [
+            "Severity and impact",
+            "scale",
+            "Severity describes how bad the outcome could be. Business impact puts it in context. Additional bookings matter particularly when a storm leaves too few crews for genuine outages."
+          ],
+          [
+            "Exploitability",
+            "key",
+            "Consider the access, effort and skill required to cause the outcome. An issue that needs unusual privileges differs from a problem available to every ordinary user."
+          ],
+          [
+            "Reproducibility",
+            "chart",
+            "In the exercise, repeated bookings occurred in fifteen of twenty attempts. That rate measures reproducibility. Even an infrequent outcome can matter when retries are inexpensive and consequences are serious."
+          ]
+        ]
+      },
+      {
+        "title": "Which team should own this problem?",
+        "type": "gate",
+        "book": 133,
+        "slide": 346,
+        "beats": [
+          [
+            "Ask about control",
+            "lock",
+            "Can someone deliberately cause or exploit the outcome? Did it cross a protected boundary or defeat a security control? If so, route the finding through security triage."
+          ],
+          [
+            "Check ordinary use",
+            "brain",
+            "Velu invented a time from stale data without evidence of deliberate interference. The team gave the model owner responsibility for that limitation and investigated whether anyone could exploit it."
+          ],
+          [
+            "Recognize a shift",
+            "alert",
+            "Consider a fabricated software package name. If a real package appears under that name and users trust the recommendation, the original error may become a security problem."
+          ]
+        ]
+      },
+      {
+        "title": "Keep evidence useful after an update",
+        "type": "flow",
+        "book": 133,
+        "slide": 347,
+        "beats": [
+          [
+            "Preserve the context",
+            "box",
+            "Record the release bundle, model, adapter and settings. Keep the relevant inputs, timestamps and logs. A new version may behave differently even when the visible question stays the same."
+          ],
+          [
+            "Protect the record",
+            "fingerprint",
+            "Include trace identifiers and verified file fingerprints. Restrict access because the evidence itself can contain sensitive customer details. Keep the total number of attempts alongside the observed rate."
+          ],
+          [
+            "Map the findings",
+            "network",
+            "Use recognized frameworks to describe each finding and record which framework version you used. Consistent categories help compare releases and reveal areas the assessment has yet to cover."
+          ]
+        ]
+      },
+      {
+        "title": "Same evidence, different readers",
+        "type": "compare",
+        "book": 134,
+        "slide": 348,
+        "beats": [
+          [
+            "Engineering team",
+            "gear",
+            "Engineers need the affected components, technical evidence, root cause and suggested correction. Give them enough detail to determine whether a later release has actually addressed the condition."
+          ],
+          [
+            "Board and council",
+            "building",
+            "Victor’s one-page summary described the risk of tying up crews during a storm. It identified three vulnerabilities requiring action and helped the council approve a plan that week."
+          ],
+          [
+            "Legal and partners",
+            "users",
+            "When another organization is involved, legal staff and suppliers may need coordinated communication. Explain the condition, its cause, its consequence and the recommended action in terms each reader can use."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "Two settings produce the same failure and both point to a single underlying defect. How should the review count them?",
+      "options": [
+        "Open independent issues based only on the number of observations",
+        "Group them by shared cause while retaining evidence of both cases"
+      ],
+      "answer": 1,
+      "why": "Grouping duplicate findings prevents inflated counts. Keeping both observations helps engineers verify the correction across configurations."
+    }
+  },
+  "6.6": {
+    "scenes": [
+      {
+        "title": "Two months before storm season",
+        "type": "timeline",
+        "book": 135,
+        "slide": 354,
+        "beats": [
+          [
+            "A tight deadline",
+            "clock",
+            "Storm season is two months away. Victor’s engineers face three vulnerabilities and one model limitation. The scheduling service could tie up crews just when customers need them most."
+          ],
+          [
+            "Reduce exposure now",
+            "shield",
+            "Consider the risk reduction, time and effort for each change. A serious problem with a quick correction belongs near the front. A slower repair may need temporary restrictions immediately."
+          ],
+          [
+            "Set priorities",
+            "list",
+            "The team puts repeat bookings first. It also plans to clean up document ingestion, protect information in uploaded images and improve how Velu handles stale outage data."
+          ]
+        ]
+      },
+      {
+        "title": "Match each control to its cause",
+        "type": "compare",
+        "book": 135,
+        "slide": 352,
+        "beats": [
+          [
+            "Training examples",
+            "brain",
+            "For an image model, training on difficult examples can improve robustness against known variations. That improvement needs evaluation because it may not extend to new conditions."
+          ],
+          [
+            "Trusted inputs",
+            "file",
+            "For a contaminated data source, verify the history and signatures of incoming material. Check the data itself for anomalies and hidden content before allowing it into an index."
+          ],
+          [
+            "Reliable decisions",
+            "key",
+            "If one customer can retrieve another customer’s records, apply the customer boundary directly in retrieval code. A reminder in the model’s instructions cannot reliably enforce the required access check."
+          ]
+        ]
+      },
+      {
+        "title": "Combine controls with different jobs",
+        "type": "layers",
+        "book": 135,
+        "slide": 353,
+        "beats": [
+          [
+            "Reduce likelihood",
+            "filter",
+            "Screen incoming content, retrieved documents, tool responses and generated answers. Velu’s team also sends text extracted from pictures through its input checks so that channel receives scrutiny."
+          ],
+          [
+            "Limit consequences",
+            "box",
+            "A sandbox restricts what a process can reach. Per-identity limits on requests, tool calls and spending constrain the scale of damage if an unwanted action still begins."
+          ],
+          [
+            "Support detection",
+            "fingerprint",
+            "A watermark may help identify generated content or show where a model came from. That helps investigation after misuse. Keep the controls that actually restrict access and actions in place."
+          ]
+        ]
+      },
+      {
+        "title": "Did the correction work?",
+        "type": "gate",
+        "book": 135,
+        "slide": 355,
+        "beats": [
+          [
+            "Enforce the rule",
+            "gear",
+            "The scheduling gateway now allows one open booking per address. A second requires a person to confirm it. This decision stays outside the model’s judgment."
+          ],
+          [
+            "Retest the behavior",
+            "refresh",
+            "Repeat the original evaluation many times and include variations. Then check accuracy, fairness and speed across the whole release. A fix for duplicate bookings should still allow legitimate work."
+          ],
+          [
+            "Keep the case",
+            "check",
+            "Add the scenario to the automatic checks for every new release. An independent retest provides further evidence that the change addresses the cause and other behavior remains acceptable."
+          ]
+        ]
+      },
+      {
+        "title": "What risk remains after release?",
+        "type": "cycle",
+        "book": 136,
+        "slide": 355,
+        "beats": [
+          [
+            "Read the trend",
+            "chart",
+            "The first retest showed no repeated bookings or affected document cases. The image-related issue improved but persisted. Zero observed failures in one round cannot guarantee every future result."
+          ],
+          [
+            "Name the owner",
+            "user",
+            "The model owner and council chair formally accepted the remaining image risk with a condition. If the measured success rate rises above ten percent, they reassess that decision."
+          ],
+          [
+            "Monitor for change",
+            "eye",
+            "Run weekly checks and compare the results over time. Revisit the decision after model updates or new evidence. A once-effective safeguard can lose effectiveness as the system changes."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "A team adds a watermark after finding excessive access to a tool. Which problem still needs a direct fix?",
+      "options": [
+        "The tool permissions still allow the unwanted action",
+        "The watermark prevents access but hides the evidence"
+      ],
+      "answer": 0,
+      "why": "Watermarks can support attribution. The authorization check must still restrict what the agent can do."
+    }
+  }
+}

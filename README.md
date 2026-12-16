@@ -8,7 +8,7 @@ Study for the ISC2 AI Security pilot with Victor, an AI security architect, and 
 
 ## Play through the course
 
-1. **Start a quest.** Pick any of the six domains. Read the briefing, make Victor’s decision, then answer the slide check. Correct both challenges to finish. Retry with feedback as often as needed.
+1. **Start a quest.** Pick any of the six domains. Watch the interactive animated briefing (synced narration, live slide tables and diagrams, book deep dive, exam checklist and pause-and-predict check), make Victor’s decision, then answer the slide check. Correct both challenges to finish. Retry with feedback as often as needed.
 2. **Practice recall.** Review 299 flashcards, match terms to definitions or try a five-minute sprint. A missed flashcard returns the next day. Subsequent correct recalls move the interval to three days and then seven.
 3. **Check your progress.** Accuracy uses first attempts. Immediate corrections preserve the initial miss. Mark guesses even when you get the answer right. Progress shows weak sections and their study links.
 4. **Test yourself.** Try an optional ten-question domain boss or take either three-hour, 160-question practice exam. Timers continue if you leave. The trainer scores unanswered items as misses and reveals explanations after submission.
@@ -56,6 +56,6 @@ npm run preview
 
 The six authored quest files are in `src/data/d1.json` through `d6.json`. Each section has a Victor decision, a core boss item and four applied items. Preserve question IDs, option order and correct-answer indices when editing a published course because saved attempts reference them.
 
-Run `python3 scripts/extract.py` with Poppler’s `pdftotext` installed to rebuild flashcards, slide checks and practice exam data from this edition. The script checks page layout, answer keys, section coverage and the repeated exam chapter. The build uses the checked-in data.
+Run `python3 scripts/extract.py` with Poppler’s `pdftotext` installed to rebuild flashcards, slide checks and practice exam data from this edition. The script checks page layout, answer keys, section coverage and the repeated exam chapter. Run `python3 scripts/extract_material.py` to rebuild the structured slide visuals, exam checklists and book deep dives (`src/data/briefings/m1.json`–`m6.json`), and `python3 scripts/narrate.py` to render the local narration MP3s and `src/films/timing.json`. The build uses the checked-in data.
 
 The Pages workflow tests pull requests and deploys successful builds from `main`. For a fork, enable GitHub Actions in **Settings → Pages**, then update Vite’s base path, the Playwright URL and the launch links for the new repository.

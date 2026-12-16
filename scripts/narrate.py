@@ -1,0 +1,93 @@
+"""Render the PDF-derived scripts to local MP3s with frame-accurate cue boundaries.
+
+Run outside the website build. See README for model filenames and dependencies.
+"""
+
+from argparse import ArgumentParser
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import subprocess
+
+import numpy as np
+import onnxruntime as ort
+from kokoro_onnx import Kokoro
+
+ROOT = Path(__file__).resolve().parents[1]
+TIMES = ROOT / "src/films/timing.json"
+OUT = ROOT / "public/narration"
+RATE = 24000
+
+
+def spoken(text):
+    # Pronunciation adjustments only. The original text remains the caption.
+    pronunciations = {
+        "OWASP": "oh wasp", "MITRE": "myter", "ATLAS": "Atlas",
+        "NIST": "nist", "IAM": "I A M", "MFA": "M F A", "SIEM": "sim",
+        "API": "A P I", "EU": "European Union", "GDPR": "G D P R",
+        "ISO": "I S O", "42001": "forty two thousand and one", "Agent2Agent": "agent to agent", "STRIDE": "stride", "MAESTRO": "maestro", "MLOps": "M L ops", "RAG": "rag",
+    }
+    return re.sub(r"\b[A-Z][A-Za-z0-9]*\b", lambda m: pronunciations.get(m[0], m[0]), text)
+
+
+def render(model, ref, lines):
+    cues = [0]
+    parts = []
+    frames = 0
+    for i, text in enumerate(lines):
+        samples, rate = model.create(spoken(text), voice="af_heart", speed=1.04, lang="en-us")
+        rms = np.sqrt(np.mean(samples**2))
+        if rate != RATE or not (4 < len(samples) / rate < 25 and rms > 0.001):
+            raise ValueError(f"Unexpected audio for {ref} cue {i}: {len(samples)/rate}s, RMS {rms}")
+        samples = np.clip(samples * min(0.1/rms, 0.97/np.max(np.abs(samples))), -1, 1)
+        samples[:120] *= np.linspace(0, 1, 120)
+        samples[-120:] *= np.linspace(1, 0, 120)
+        pause = 0.75 if i % 3 == 2 else 0.38
+        clip = np.pad(samples, (int(RATE*0.11), int(RATE*pause)))
+        parts.append(clip)
+        frames += len(clip)
+        cues.append(round(frames / RATE, 3))
+    subprocess.run([
+        "ffmpeg", "-nostdin", "-y", "-v", "error", "-f", "f32le", "-ar", str(RATE),
+        "-ac", "1", "-i", "-", "-codec:a", "libmp3lame", "-b:a", "56k",
+        "-metadata", f"title=AI Security Trainer - Quest {ref}", str(OUT / f"{ref}.mp3"),
+    ], input=np.concatenate(parts).astype("<f4").tobytes(), check=True)
+    return cues
+
+
+def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("models", type=Path)
+    parser.add_argument("--cuda", action="store_true")
+    parser.add_argument("--force", action="store_true")
+    parser.add_argument("--only", nargs="+")
+    args = parser.parse_args()
+    opts = ort.SessionOptions()
+    opts.intra_op_num_threads = 2
+    providers = ["CPUExecutionProvider"]
+    if args.cuda:
+        providers.insert(0, ("CUDAExecutionProvider", {"cudnn_conv_algo_search": "HEURISTIC",
+                                                       "gpu_mem_limit": 3400000000}))
+    session = ort.InferenceSession(str(args.models / "kokoro-v1.0.onnx"), opts, providers=providers)
+    model = Kokoro.from_session(session, str(args.models / "voices-v1.0.bin"))
+    print("Rendering with", session.get_providers(), flush=True)
+    OUT.mkdir(parents=True, exist_ok=True)
+    known = json.loads(TIMES.read_text()) if TIMES.exists() else {}
+    for file in sorted((ROOT / "src/data/briefings").glob("d*.json")):
+        for ref, section in json.loads(file.read_text()).items():
+            if args.only and ref not in args.only:
+                continue
+            lines = [beat[2] for scene in section["scenes"] for beat in scene["beats"]]
+            digest = sha256("\n".join(lines).encode()).hexdigest()
+            if (not args.force and known.get(ref, {}).get("hash") == digest
+                    and (OUT / f"{ref}.mp3").is_file()):
+                continue
+            cues = render(model, ref, lines)
+            known[ref] = {"hash": digest, "cues": cues}
+            TIMES.write_text(json.dumps(known, sort_keys=True, indent=2) + "\n")
+            print(f"{ref}  {cues[-1]:.1f}s", flush=True)
+
+
+if __name__ == "__main__":
+    main()

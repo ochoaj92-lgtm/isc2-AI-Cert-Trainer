@@ -1,0 +1,898 @@
+{
+  "3.1": {
+    "scenes": [
+      {
+        "title": "A model with a missing history",
+        "type": "timeline",
+        "book": 54,
+        "slide": 141,
+        "beats": [
+          [
+            "The live forecast",
+            "chart",
+            "Victor needs to retrain the utility’s transformer health model. He asks which sensor readings taught the current version to recognize a failing transformer."
+          ],
+          [
+            "The missing link",
+            "search",
+            "The team can find several extracts and several collections of labels. Nobody can connect the right pair to the model making decisions today."
+          ],
+          [
+            "Three managers",
+            "users",
+            "Then three managers each point to someone else when Victor asks who owns the maintenance records. Rebuilding this history starts with assigning clear responsibilities."
+          ]
+        ]
+      },
+      {
+        "title": "Who makes each decision?",
+        "type": "compare",
+        "book": 54,
+        "slide": 141,
+        "beats": [
+          [
+            "The owner",
+            "user",
+            "At the utility, the head of operations owns the sensor data. That person decides its classification, which uses are appropriate and who gets access."
+          ],
+          [
+            "The steward",
+            "list",
+            "A reliability engineer looks after the maintenance records day by day. When two crews use different definitions of failure, the steward sorts out the discrepancy."
+          ],
+          [
+            "The custodian",
+            "server",
+            "The platform team implements those decisions. Its custodians configure storage, encryption, backups and technical permissions so the approved rules hold where the records actually live."
+          ]
+        ]
+      },
+      {
+        "title": "One extract crosses borders",
+        "type": "compare",
+        "book": 54,
+        "slide": 142,
+        "beats": [
+          [
+            "Residency",
+            "globe",
+            "Follow an extract into the cloud. Where the provider stores and processes it determines residency. Check the locations of training jobs, prediction services, logs and backups."
+          ],
+          [
+            "Sovereignty",
+            "scale",
+            "Now ask whose laws can reach those records. The guide explains that the provider’s home jurisdiction can matter even when storage remains elsewhere."
+          ],
+          [
+            "Localization",
+            "building",
+            "Finally, check whether a rule requires the records to stay within a country. A local training server alone tells you little about an overseas backup."
+          ]
+        ]
+      },
+      {
+        "title": "From sensor readings to version seven",
+        "type": "flow",
+        "book": 55,
+        "slide": 144,
+        "beats": [
+          [
+            "Record the sources",
+            "file",
+            "Trace the guide’s example. Equipment readings and maintenance records enter one cleaning job. Licensed and synthetic examples enter a separate labeling and quality review job."
+          ],
+          [
+            "Follow the jobs",
+            "link",
+            "Each job produces a versioned dataset with a cryptographic hash. Recording which two versions trained model seven gives Victor a path back through the transformations."
+          ],
+          [
+            "Verify the handoffs",
+            "fingerprint",
+            "Along that path, custody records identify who handled each artifact, when and how. Checking the hash and signature at each transfer supplies evidence of integrity."
+          ]
+        ]
+      },
+      {
+        "title": "Make the next run traceable",
+        "type": "cycle",
+        "book": 55,
+        "slide": 145,
+        "beats": [
+          [
+            "Check the intake",
+            "filter",
+            "Before accepting the next extract, check the approved source, the expected fields and the allowed ranges. Reject unexpected values before they reach training."
+          ],
+          [
+            "Pass the rules on",
+            "data",
+            "Carry the owner, purpose and retention tags through processing. When an index combines several sources, protect it according to the highest classification among them."
+          ],
+          [
+            "Keep the evidence",
+            "box",
+            "Record each run automatically and archive read-only snapshots for the approved period. If a bad extract surfaces, Victor can identify exactly which models need attention."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "A training job runs locally but its logs go overseas. Which part of the review needs another look?",
+      "options": [
+        "The location of every processing and storage step",
+        "The definition of a sensor failure"
+      ],
+      "answer": 0,
+      "why": "Logs are part of the data’s path. Reviewing only the training server would miss a location where records actually live."
+    }
+  },
+  "3.2": {
+    "scenes": [
+      {
+        "title": "What a meter reveals",
+        "type": "timeline",
+        "book": 57,
+        "slide": 149,
+        "beats": [
+          [
+            "A useful request",
+            "building",
+            "A university asks Victor for two years of smart meter readings. Better demand forecasts could help the utility plan its water and electricity services."
+          ],
+          [
+            "A private routine",
+            "clock",
+            "Imagine watching one household’s readings rise every morning, drop when everyone leaves and climb when they return. A simple time series can describe a private routine."
+          ],
+          [
+            "A sharper question",
+            "target",
+            "The researchers want to forecast demand across neighborhoods. Victor asks how much of that question they can answer without ever seeing an individual household’s history."
+          ]
+        ]
+      },
+      {
+        "title": "Start with privacy",
+        "type": "layers",
+        "book": 57,
+        "slide": 149,
+        "beats": [
+          [
+            "Purpose",
+            "flag",
+            "Start by writing down the approved purpose. A later request to train a different model needs its own review of whether that purpose still fits."
+          ],
+          [
+            "Minimum data",
+            "filter",
+            "Choose the smallest set of fields and shortest history the forecast actually needs. Every extra record creates another place where household activity might surface."
+          ],
+          [
+            "Protective defaults",
+            "shield",
+            "Now imagine a customer who never opens a settings page. Short retention and training switched off until opt-in protect that customer from the start."
+          ]
+        ]
+      },
+      {
+        "title": "Follow an identifier through a gateway",
+        "type": "flow",
+        "book": 57,
+        "slide": 150,
+        "beats": [
+          [
+            "Spot the detail",
+            "message",
+            "Consider the same customer asking about a bill. A gateway can detect a name or account number before the message reaches a language model."
+          ],
+          [
+            "Swap the value",
+            "key",
+            "The gateway substitutes a token, lets the model work on the cleaned request, and restores the original value only where the recipient has permission."
+          ],
+          [
+            "Test the link",
+            "search",
+            "A recoverable mapping leaves the information pseudonymized. To claim anonymity, test whether combining the remaining clues could still single out a household or reconnect its records."
+          ]
+        ]
+      },
+      {
+        "title": "How much noise is enough?",
+        "type": "compare",
+        "book": 58,
+        "slide": 151,
+        "beats": [
+          [
+            "Two possible results",
+            "chart",
+            "Imagine comparing a neighborhood total with and without one family. Differential privacy adds carefully calibrated randomness so those two results become difficult to distinguish."
+          ],
+          [
+            "Smaller epsilon",
+            "shield",
+            "The privacy budget uses a parameter called epsilon. Lowering it increases protection but generally adds error. In the guide’s illustration, epsilon one yields roughly five percent error."
+          ],
+          [
+            "Larger epsilon",
+            "scale",
+            "At epsilon two, the illustrated error falls to about two and a half percent. That extra precision costs privacy, and repeated queries spend more of the budget."
+          ]
+        ]
+      },
+      {
+        "title": "Protect the release and its aftermath",
+        "type": "gate",
+        "book": 59,
+        "slide": 152,
+        "beats": [
+          [
+            "Approved release",
+            "check",
+            "Victor arranges neighborhood statistics with a privacy budget approved by the data owner. The university agrees to avoid attempts to identify individual households."
+          ],
+          [
+            "Protect training",
+            "brain",
+            "If a later project trains on sensitive records, privacy protection during training can reduce memorization. Still check whether predictions reveal private facts people never supplied."
+          ],
+          [
+            "Follow every copy",
+            "refresh",
+            "When someone requests deletion, trace the source into indexes, logs, backups and trained artifacts. Removing a row may leave information in several downstream systems."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "A gateway can restore a customer’s name for an authorized employee. How should the transformed request be described?",
+      "options": [
+        "Anonymous because the model never saw a name",
+        "Pseudonymized because the link can be restored"
+      ],
+      "answer": 1,
+      "why": "A reversible substitution leaves a path back to the person. The cleaned request still deserves protection."
+    }
+  },
+  "3.3": {
+    "scenes": [
+      {
+        "title": "Cracks hidden in plain sight",
+        "type": "timeline",
+        "book": 60,
+        "slide": 159,
+        "beats": [
+          [
+            "Inspection photos",
+            "eye",
+            "Victor examines a drone photo of a cracked insulator. Beside it sits a reassuring label saying there is no damage. The photo and its label disagree."
+          ],
+          [
+            "One batch stands out",
+            "chart",
+            "Roughly two percent of the photos show this problem. Most of those errors trace back to a single batch from the outside labeling company."
+          ],
+          [
+            "Missing attribution",
+            "user",
+            "The batch records cannot tell Victor who labeled each image. He needs a process that catches mistakes early and preserves enough evidence to investigate their cause."
+          ]
+        ]
+      },
+      {
+        "title": "Give every label a history",
+        "type": "layers",
+        "book": 60,
+        "slide": 159,
+        "beats": [
+          [
+            "Individual records",
+            "fingerprint",
+            "Attach the labeler’s identity to every decision. Let people submit new labels while keeping approved labels and training sets beyond their editing permissions."
+          ],
+          [
+            "Independent judgment",
+            "users",
+            "Have two reviewers classify the same damage independently. If one sees a crack and the other sees an intact insulator, resolve the disagreement before acceptance."
+          ],
+          [
+            "Known examples",
+            "check",
+            "Mix verified examples into each batch to measure individual accuracy. Ask experts to check a random sample too, especially when someone works unusually fast."
+          ]
+        ]
+      },
+      {
+        "title": "Keep approved data intact",
+        "type": "gate",
+        "book": 60,
+        "slide": 156,
+        "beats": [
+          [
+            "Pin the version",
+            "file",
+            "Once a batch passes review, assign a version and record its cryptographic hash. Keep accepted versions in storage that prevents someone silently replacing yesterday’s images."
+          ],
+          [
+            "One signed root",
+            "network",
+            "For a collection containing millions of files, a Merkle tree combines file hashes into one root. Signing that root gives reviewers a compact reference for verification."
+          ],
+          [
+            "Check before use",
+            "shield",
+            "At training time, compare the selected batch against its approved identity. A mismatch stops the run even if every filename and the total size look familiar."
+          ]
+        ]
+      },
+      {
+        "title": "Look beyond average accuracy",
+        "type": "flow",
+        "book": 61,
+        "slide": 157,
+        "beats": [
+          [
+            "Screen the inputs",
+            "filter",
+            "Start with an approved source, then check structure, ranges and unusual patterns in the images and labels. A failed check goes back to the data owner."
+          ],
+          [
+            "Look for exceptions",
+            "search",
+            "A model could perform well on ordinary photos and still miss damage whenever an unusual feature appears. Deliberately include uncommon cases in independent evaluation."
+          ],
+          [
+            "Protect the test",
+            "lock",
+            "Protect evaluation data especially carefully. If the same errors enter both training and testing, an apparently reassuring score can conceal exactly the weakness Victor needs to see."
+          ]
+        ]
+      },
+      {
+        "title": "Break the feedback loop",
+        "type": "cycle",
+        "book": 61,
+        "slide": 160,
+        "beats": [
+          [
+            "Label generated data",
+            "bot",
+            "Next season, someone proposes filling gaps with generated images. Record the generator and label those examples separately so the team knows how much synthetic material it uses."
+          ],
+          [
+            "Test on reality",
+            "eye",
+            "Limit the generated share and evaluate on independent real photographs. Check for copied training examples too. Repeatedly learning from earlier outputs can reinforce mistakes and erase rare cases."
+          ],
+          [
+            "Return to trust",
+            "refresh",
+            "For the original batch, Victor arranges fresh internal labels and retraining from the last trusted version. The investigation finds careless work, and the next contract requires traceable reviews."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "Two reviewers disagree about damage before a batch has been approved. Which step addresses the disagreement itself?",
+      "options": [
+        "Resolve the two judgments through consensus review",
+        "Calculate the hash of the disputed batch"
+      ],
+      "answer": 0,
+      "why": "The hash can preserve a label exactly as written, including an incorrect label. Consensus review addresses whether the label is right."
+    }
+  },
+  "3.4": {
+    "scenes": [
+      {
+        "title": "A forgotten copy of customer tickets",
+        "type": "timeline",
+        "book": 63,
+        "slide": 164,
+        "beats": [
+          [
+            "An old experiment",
+            "search",
+            "A cloud scan turns up a test database built months ago from support tickets. Victor finds customer account numbers still sitting inside its searchable collection."
+          ],
+          [
+            "A second exposure",
+            "server",
+            "Three retired servers that held training data are about to leave for recycling. Victor now has to account for forgotten copies and for the storage devices themselves."
+          ],
+          [
+            "Map the exposure",
+            "eye",
+            "Data security posture management tools locate sensitive records, classify them and show who can reach them. A configuration review alone might miss what those old tickets contain."
+          ]
+        ]
+      },
+      {
+        "title": "Watch data as it moves",
+        "type": "gate",
+        "book": 63,
+        "slide": 164,
+        "beats": [
+          [
+            "Visible patterns",
+            "message",
+            "A customer pastes a payment card number into a chat. A data loss prevention filter can recognize the familiar pattern before the message leaves the organization."
+          ],
+          [
+            "Hidden meaning",
+            "filter",
+            "Now the customer describes medical equipment that must keep running during a power cut. A filter searching only for number patterns could miss this sensitive detail."
+          ],
+          [
+            "Both directions",
+            "refresh",
+            "Add a semantic check that considers meaning. Apply it to outgoing prompts and returning answers because a generated summary can reveal sensitive facts in entirely different words."
+          ]
+        ]
+      },
+      {
+        "title": "Three moments of exposure",
+        "type": "compare",
+        "book": 63,
+        "slide": 165,
+        "beats": [
+          [
+            "At rest",
+            "data",
+            "While the model waits in storage, managed encryption keys protect the weight files. Apply the same discipline to datasets, search indexes, logs and backups."
+          ],
+          [
+            "In transit",
+            "network",
+            "During transfer between services, transport layer security protects the connection. Its mutual form also lets each service verify the identity of the other endpoint."
+          ],
+          [
+            "In use",
+            "chip",
+            "During inference the weights sit in memory. Confidential computing isolates this work in hardware. Verify the environment through remote attestation before releasing the keys it needs."
+          ]
+        ]
+      },
+      {
+        "title": "Rotate the keys efficiently",
+        "type": "flow",
+        "book": 64,
+        "slide": 166,
+        "beats": [
+          [
+            "Encrypt the dataset",
+            "key",
+            "Picture separate data keys for the training archive, the model, the search index and the logs. Each key protects the contents of its own collection."
+          ],
+          [
+            "Wrap the key",
+            "lock",
+            "A higher-level key encrypts those data keys. The wrapped keys can then sit beside the encrypted files while the higher-level key stays in a managed service."
+          ],
+          [
+            "Change the wrapper",
+            "refresh",
+            "When the higher-level key rotates, rewrap the small keys instead of encrypting the full archive again. Decide whether the provider holds your key or you retain control."
+          ]
+        ]
+      },
+      {
+        "title": "Close every remaining path",
+        "type": "timeline",
+        "book": 65,
+        "slide": 168,
+        "beats": [
+          [
+            "Trace the tickets",
+            "link",
+            "Victor removes the forgotten store and follows the tickets through recorded lineage to look for other copies. Weekly scans now cover every environment used for artificial intelligence."
+          ],
+          [
+            "Check the drives",
+            "search",
+            "Overwriting solid-state drives can leave information behind. Victor confirms the retired drives were encrypted from the beginning, so destroying the encryption keys can render existing data unreadable."
+          ],
+          [
+            "Document disposal",
+            "file",
+            "The team also uses fine shredding because tiny flash chips can survive ordinary shredding. It keeps destruction certificates so the utility can demonstrate how the drives were retired."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "A support summary omits every account number but still reveals medical details. What control addresses that gap?",
+      "options": [
+        "A more detailed list of numeric patterns",
+        "A filter that evaluates the meaning of the text"
+      ],
+      "answer": 1,
+      "why": "Sensitive information can survive a change of wording. A meaning-based check can detect details that do not follow a predictable number format."
+    }
+  },
+  "3.5": {
+    "scenes": [
+      {
+        "title": "The Friday release request",
+        "type": "timeline",
+        "book": 66,
+        "slide": 172,
+        "beats": [
+          [
+            "Ready to copy",
+            "clock",
+            "It is Friday afternoon. The data science team has a new transformer health model and wants to copy it straight into the service that watches the grid."
+          ],
+          [
+            "Three questions",
+            "message",
+            "Victor asks who approved the update, what changed and how quickly the team could return to the old version. Nobody can answer all three questions."
+          ],
+          [
+            "An independent view",
+            "users",
+            "Start with the people reviewing the evidence. Someone independent of development should challenge the model’s assumptions and results before the appropriate authority considers release."
+          ]
+        ]
+      },
+      {
+        "title": "Build a release record",
+        "type": "flow",
+        "book": 66,
+        "slide": 173,
+        "beats": [
+          [
+            "Identify the use",
+            "target",
+            "Register what the model is allowed to do, its owner and its risk tier. Build from pinned data so reviewers can connect results to a specific training history."
+          ],
+          [
+            "Document the limits",
+            "book",
+            "Capture intended uses, excluded uses, known limitations and evaluation results in a model card. Break results down by group so one strong average cannot hide uneven performance."
+          ],
+          [
+            "Authorize the version",
+            "check",
+            "After safety, security, accuracy and fairness checks, obtain approval at the required tier. Register the signed artifact alongside the evidence so production has a trusted source."
+          ]
+        ]
+      },
+      {
+        "title": "Which record does what?",
+        "type": "compare",
+        "book": 66,
+        "slide": 173,
+        "beats": [
+          [
+            "Registry",
+            "box",
+            "The registry holds specific versions the utility builds or adapts. A reviewer can trace an approved artifact back to tests, lineage, signatures and release decisions."
+          ],
+          [
+            "Catalog",
+            "list",
+            "For an external service, a catalog can record which uses the utility accepts. A tool approved for public documents might still be unsuitable for customer records."
+          ],
+          [
+            "Admission control",
+            "shield",
+            "The deployment gate checks that a candidate actually has the required signature and approval. Keeping registration, approval and promotion separate prevents one permission from granting all three."
+          ]
+        ]
+      },
+      {
+        "title": "Take a small first step",
+        "type": "gate",
+        "book": 66,
+        "slide": 174,
+        "beats": [
+          [
+            "Verify the package",
+            "fingerprint",
+            "The pipeline checks the signature and places the model in a scanned container. A signed file copied manually would still bypass the rest of these checks."
+          ],
+          [
+            "Restrict the service",
+            "key",
+            "Give each stage only the access it needs. Keep secrets in a vault, restrict administrative dashboards and require authentication on the service that handles requests."
+          ],
+          [
+            "Watch a small share",
+            "chart",
+            "A canary deployment sends a small share of live work to the candidate. Victor’s team starts with ten percent of the transformers before expanding coverage."
+          ]
+        ]
+      },
+      {
+        "title": "Make rollback a real option",
+        "type": "cycle",
+        "book": 67,
+        "slide": 175,
+        "beats": [
+          [
+            "Observe changes",
+            "eye",
+            "After launch, follow accuracy, drift, group differences and unusual inputs. Preserve evidence with restricted, tamper-evident audit records using protected identifiers in place of customer names."
+          ],
+          [
+            "Restore a tested set",
+            "refresh",
+            "If quality falls, retrieve the earlier approved package with its matching data, prompts, filters and index. Restoring only the weights can recreate a combination nobody tested."
+          ],
+          [
+            "Recheck the risk",
+            "alert",
+            "Check whether the older release brings back a known weakness. Apply compensating measures or correct the new version, then put the resulting change through validation again."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "A service is approved for public materials but a team wants to upload billing histories. Which record should they check first?",
+      "options": [
+        "The catalog entry specifying approved uses and data",
+        "The latest internal training job’s file hash"
+      ],
+      "answer": 0,
+      "why": "The catalog records use restrictions for external services. A training hash identifies a file but says little about permitted customer data."
+    }
+  },
+  "3.6": {
+    "scenes": [
+      {
+        "title": "Six hundred questions an hour",
+        "type": "timeline",
+        "book": 68,
+        "slide": 181,
+        "beats": [
+          [
+            "An unusual night",
+            "clock",
+            "One Saturday night, a single customer account sends Velu more than six hundred questions an hour. The busiest ordinary customers usually ask fewer than seventy."
+          ],
+          [
+            "A repeated pattern",
+            "chart",
+            "Look at the rhythm. Each question differs slightly from the last, and the stream continues overnight. Victor sees a pattern that deserves closer investigation."
+          ],
+          [
+            "An unexpected copy",
+            "brain",
+            "Someone could collect the responses and train another model to imitate Velu. The original weight files could remain encrypted in their registry throughout the entire incident."
+          ]
+        ]
+      },
+      {
+        "title": "Protect both routes to model knowledge",
+        "type": "layers",
+        "book": 68,
+        "slide": 180,
+        "beats": [
+          [
+            "Guard the files",
+            "lock",
+            "The utility’s model weights represent years of engineering knowledge. Encrypt them, restrict who can retrieve them and log every download, including copies of specialized adapters."
+          ],
+          [
+            "Know the caller",
+            "user",
+            "Authenticate each request and connect it to an account. Limits per account and source make sustained collection slower and give the team a way to suspend suspect activity."
+          ],
+          [
+            "Reveal less",
+            "filter",
+            "Ask what an ordinary customer needs. A useful answer can stand on its own. Detailed confidence scores supply extra information to someone trying to imitate the service."
+          ]
+        ]
+      },
+      {
+        "title": "Three kinds of identifying evidence",
+        "type": "compare",
+        "book": 69,
+        "slide": 182,
+        "beats": [
+          [
+            "Model watermark",
+            "fingerprint",
+            "A model owner can embed a distinctive response to a private set of inputs. Finding the same unusual responses in a suspected copy provides evidence of shared origin."
+          ],
+          [
+            "Output watermark",
+            "file",
+            "An output watermark marks generated text, images or audio. It helps identify the content as machine generated, a different question from who owns the model behind it."
+          ],
+          [
+            "Fingerprint",
+            "eye",
+            "Fingerprinting observes characteristic behavior already present in a model. These identification methods can support an investigation after copying, while preventive controls still need to protect access."
+          ]
+        ]
+      },
+      {
+        "title": "Check what is about to run",
+        "type": "gate",
+        "book": 69,
+        "slide": 183,
+        "beats": [
+          [
+            "Familiar names",
+            "box",
+            "Imagine an update with exactly the name the operators expect. A familiar name alone says little about who supplied the file or whether its contents changed."
+          ],
+          [
+            "Verify identity",
+            "key",
+            "Compare the file with a trusted hash to detect changes. Verify the digital signature against an approved key to establish that the expected signer endorsed those contents."
+          ],
+          [
+            "Enforce the result",
+            "shield",
+            "Refuse to load a package that fails verification. Keep the version linked to its code, data and configuration so investigators can identify what actually changed."
+          ]
+        ]
+      },
+      {
+        "title": "Keep service available",
+        "type": "cycle",
+        "book": 69,
+        "slide": 184,
+        "beats": [
+          [
+            "Set bounds",
+            "clock",
+            "A few expensive requests can consume the capacity other customers need. Enforce limits on input size, generated output, processing time and cost at the service itself."
+          ],
+          [
+            "Watch the pattern",
+            "alert",
+            "After the suspicious night, Victor’s team combines an hourly account quota with alerts for systematic variations and less detail in responses. Each measure covers a different weakness."
+          ],
+          [
+            "Offer a fallback",
+            "users",
+            "Plan what happens when Velu must be paused. Customers can still reach the outage status page or a person, keeping essential support available while the team investigates."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "Investigators need to recognize an existing model without altering its behavior. Which method fits?",
+      "options": [
+        "Add a signal to every new answer",
+        "Observe an existing behavioral fingerprint"
+      ],
+      "answer": 1,
+      "why": "Fingerprinting uses behavior the model already exhibits. Adding a signal would change the system or its output."
+    }
+  },
+  "3.7": {
+    "scenes": [
+      {
+        "title": "A popular download arrives",
+        "type": "timeline",
+        "book": 71,
+        "slide": 188,
+        "beats": [
+          [
+            "A weather project",
+            "cloud",
+            "A data scientist wants to predict outages from weather. Victor discovers that a popular model and a public dataset have already arrived on the scientist’s workstation."
+          ],
+          [
+            "An early warning",
+            "alert",
+            "The model file uses a format capable of running code during loading. The workstation could face a problem before the team ever asks for a forecast."
+          ],
+          [
+            "Two unknowns",
+            "search",
+            "Neither item appears in the utility’s inventory of artificial intelligence components. The team still needs to establish who published each one and whether it belongs in this project."
+          ]
+        ]
+      },
+      {
+        "title": "Verify the supplier’s evidence",
+        "type": "compare",
+        "book": 71,
+        "slide": 189,
+        "beats": [
+          [
+            "Authenticity",
+            "fingerprint",
+            "First check publisher identity and compare the download with a trusted published hash. Verify available signatures so a convincing name cannot stand in for a genuine release."
+          ],
+          [
+            "Provenance",
+            "link",
+            "Then follow the dataset upstream. Ask how it was gathered, who labeled it, which permissions apply and whether its advertised license overlooks restrictions on earlier sources."
+          ],
+          [
+            "Fitness",
+            "target",
+            "Finally examine samples and run tests for the intended task. Even a genuine collection with clear rights could contain biased labels or data poorly suited to outage prediction."
+          ]
+        ]
+      },
+      {
+        "title": "Turn promises into evidence",
+        "type": "layers",
+        "book": 71,
+        "slide": 189,
+        "beats": [
+          [
+            "Written commitments",
+            "file",
+            "For purchased data, ask the supplier to warrant lawful collection. A written commitment makes the provider’s claim specific enough to evaluate against its collection records."
+          ],
+          [
+            "Right to verify",
+            "eye",
+            "Include audit rights so the utility can examine supporting evidence. Ask for a dataset description, a model card and a signed inventory of supplied components where appropriate."
+          ],
+          [
+            "Allocation of loss",
+            "scale",
+            "Indemnity terms can allocate responsibility for covered losses if a supplier’s assurances fail. Read those terms alongside the verification rights and the results of your own tests."
+          ]
+        ]
+      },
+      {
+        "title": "A safer first load",
+        "type": "gate",
+        "book": 72,
+        "slide": 191,
+        "beats": [
+          [
+            "Isolate the download",
+            "shield",
+            "Victor quarantines the original download and has the workstation checked. A file that might execute code belongs in an isolated inspection environment while the team establishes trust."
+          ],
+          [
+            "Choose a safer format",
+            "box",
+            "The team obtains a replacement from the verified publisher in a format called safetensors. It stores numerical weights without executable code, reducing risk during loading."
+          ],
+          [
+            "Keep the exact copy",
+            "data",
+            "Pin the verified hash and record both the model and the weather dataset with their licenses. Preserve the actual approved content because a public link can change."
+          ]
+        ]
+      },
+      {
+        "title": "Revisit what the model inherited",
+        "type": "cycle",
+        "book": 71,
+        "slide": 190,
+        "beats": [
+          [
+            "Know the base",
+            "brain",
+            "The forecasting team adapts an existing model. Earlier training can leave behind biases, memorized material or hidden behavior that remains after the team adjusts the weights."
+          ],
+          [
+            "Recheck behavior",
+            "check",
+            "Repeat safety evaluations after adaptation. Include unusual inputs alongside typical weather conditions, since an average score can conceal a weakness that appears only under particular circumstances."
+          ],
+          [
+            "Connect new findings",
+            "refresh",
+            "Track the exact base version in the component inventory. When a new finding appears, use those links to identify which forecasting services need another review."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "A supplier proves a download is genuine. What remains necessary before relying on it for outage forecasting?",
+      "options": [
+        "Check how it was collected and test its fitness for the task",
+        "Treat authenticity as sufficient evidence of forecasting quality"
+      ],
+      "answer": 0,
+      "why": "Authenticity identifies the release. Collection history and tests on the intended use address separate questions about rights, bias and practical suitability."
+    }
+  }
+}

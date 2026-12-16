@@ -1,0 +1,898 @@
+{
+  "4.1": {
+    "scenes": [
+      {
+        "title": "Redraw the vendor’s diagram",
+        "type": "timeline",
+        "book": 76,
+        "slide": 201,
+        "beats": [
+          [
+            "A box full of arrows",
+            "network",
+            "The vendor gives Victor one box labeled Velu, with arrows reaching almost every utility service. One of those arrows leads straight toward billing records."
+          ],
+          [
+            "A customer request",
+            "message",
+            "Follow a customer asking about an outage. Which components will see that request, and which ones might turn a line of text into a real action?"
+          ],
+          [
+            "Draw the boundaries",
+            "list",
+            "Victor separates the portal, gateway, orchestrator, model, search index and tools. Wherever information crosses into a different level of trust, he marks a boundary to examine."
+          ]
+        ]
+      },
+      {
+        "title": "Trace a request through Velu",
+        "type": "flow",
+        "book": 76,
+        "slide": 200,
+        "beats": [
+          [
+            "At the entrance",
+            "user",
+            "The first gateway authenticates the caller and limits request rates. A customer, an engineer and a partner agent each arrive with different needs and different permissions."
+          ],
+          [
+            "Inside the application",
+            "gear",
+            "The orchestrator coordinates the steps, calls the guardrails and retrieves supporting material. Each search follows the requesting person’s permissions before any document enters the model’s context."
+          ],
+          [
+            "Before an action",
+            "shield",
+            "Every proposed action goes through a dedicated tool gateway. It checks permission, supplies credentials and records the call, even if the model has already approved its own plan."
+          ]
+        ]
+      },
+      {
+        "title": "Choose who runs each part",
+        "type": "compare",
+        "book": 77,
+        "slide": 202,
+        "beats": [
+          [
+            "Hosted model",
+            "cloud",
+            "A hosted language model can get the utility started quickly. The provider runs the infrastructure, while the contract shapes control over versions, data use and processing locations."
+          ],
+          [
+            "Local controls",
+            "server",
+            "Victor wants direct control of the orchestrator, guardrails, search database and tool gateway. His team must supply the skills to maintain, monitor and secure those components."
+          ],
+          [
+            "Record the tradeoffs",
+            "scale",
+            "Extra checks can slow a response. Source citations use more tokens but make answers easier to verify. Record each tradeoff with an owner who can defend that choice."
+          ]
+        ]
+      },
+      {
+        "title": "What changes after approval?",
+        "type": "gate",
+        "book": 78,
+        "slide": 203,
+        "beats": [
+          [
+            "Review the connection",
+            "link",
+            "The Model Context Protocol connects applications to tools and data. Review each tool description before approval because the model reads that description when choosing what to do."
+          ],
+          [
+            "Pin the definition",
+            "lock",
+            "An approved tool can change later. Pin its approved version, watch for changes and review the replacement before allowing it to run with the original permissions."
+          ],
+          [
+            "Verify the partner",
+            "fingerprint",
+            "The Agent2Agent protocol lets systems discover partners and delegate work. Victor verifies the scheduling partner’s identity and published agent card before enabling the connection through his gateway."
+          ]
+        ]
+      },
+      {
+        "title": "Carry the design into operation",
+        "type": "cycle",
+        "book": 77,
+        "slide": 205,
+        "beats": [
+          [
+            "Design securely",
+            "target",
+            "The slides organize secure development guidance into four stages. Start with secure design by deciding which trust boundaries matter and what an error could expose."
+          ],
+          [
+            "Build and deploy",
+            "code",
+            "During secure development, implement the checks in ordinary application code. At secure deployment, keep new tools disabled until approval and verify that every connection follows the intended path."
+          ],
+          [
+            "Operate and maintain",
+            "refresh",
+            "During operation and maintenance, revisit decisions when tools or providers change. Velu can read a separate copy of outage data while the control network stays unreachable."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "The provider runs the model, but the utility operates document search. Where should customer document permissions be checked?",
+      "options": [
+        "Only when a generated answer reaches the customer",
+        "During each search before the material enters the model"
+      ],
+      "answer": 1,
+      "why": "Checking the search itself keeps unauthorized passages out of the context where they could influence or appear in an answer."
+    }
+  },
+  "4.2": {
+    "scenes": [
+      {
+        "title": "When training crowds out predictions",
+        "type": "timeline",
+        "book": 79,
+        "slide": 209,
+        "beats": [
+          [
+            "One slow hour",
+            "clock",
+            "A training experiment starts on the same graphics processors that watch transformer health. For the next hour, the live service takes longer to deliver every prediction."
+          ],
+          [
+            "A competing demand",
+            "chip",
+            "The training team wants more computing time. Operations needs predictable capacity, even during a busy experiment. Victor has to decide which workloads can safely share hardware."
+          ],
+          [
+            "Two more racks",
+            "server",
+            "Facilities adds another question. Can the existing server room support two dense racks of new processors? Keeping predictions available will require decisions about software and the building."
+          ]
+        ]
+      },
+      {
+        "title": "Harden the whole platform",
+        "type": "layers",
+        "book": 79,
+        "slide": 207,
+        "beats": [
+          [
+            "Patch every layer",
+            "gear",
+            "Start with small, patched system images. Include accelerator drivers and container tools in the software inventory because a model server depends on more than its application code."
+          ],
+          [
+            "Segment the network",
+            "network",
+            "The utility runs a hosted model, private application services and local training machines. Connect them through private links and keep model servers and search databases away from public endpoints."
+          ],
+          [
+            "Separate experiments",
+            "code",
+            "Give experimental notebooks their own environment and credentials. When an agent generates code, run it inside a short-lived isolated machine with tightly restricted network access."
+          ]
+        ]
+      },
+      {
+        "title": "How strong is the separation?",
+        "type": "compare",
+        "book": 79,
+        "slide": 210,
+        "beats": [
+          [
+            "Dedicated hardware",
+            "server",
+            "A dedicated host gives critical predictions the strongest separation. Reserving machines costs more, but other teams cannot consume those processors during a large training run."
+          ],
+          [
+            "Hardware partitions",
+            "chip",
+            "For workloads with similar trust requirements, hardware partitions divide a processor into isolated slices. Clear accelerator memory between users because information can remain after a job ends."
+          ],
+          [
+            "Taking turns",
+            "clock",
+            "Time sharing gives different workloads turns on one processor. It offers weaker separation than dedicated hardware, and a plain container supplies little protection for unfamiliar code."
+          ]
+        ]
+      },
+      {
+        "title": "Let short bursts through safely",
+        "type": "flow",
+        "book": 79,
+        "slide": 209,
+        "beats": [
+          [
+            "Start with a bucket",
+            "box",
+            "Picture a bucket of permission tokens at the service entrance. Tokens arrive at a steady rate, and the bucket has a fixed capacity when requests are quiet."
+          ],
+          [
+            "Absorb a surge",
+            "bolt",
+            "When several customers arrive together, stored tokens let the service handle a short burst. Once the reserve runs low, replenishment limits the sustained request rate."
+          ],
+          [
+            "Bound the bill",
+            "chart",
+            "Combine rate limits with budgets for each user and agent. Cap automatic expansion too, because a service can remain available while an unexpected surge drives costs beyond control."
+          ]
+        ]
+      },
+      {
+        "title": "Protect a prediction from end to end",
+        "type": "layers",
+        "book": 80,
+        "slide": 211,
+        "beats": [
+          [
+            "Reserve capacity",
+            "target",
+            "Victor assigns the live transformer service dedicated processors. Training moves into a separate pool with its own quota, so experiments can continue without taking capacity from predictions."
+          ],
+          [
+            "Supply and cool",
+            "bolt",
+            "Facilities installs dedicated electrical circuits and liquid cooling for the new racks. Temperature and leak sensors give operators warning before environmental problems interrupt the service."
+          ],
+          [
+            "Protect the room",
+            "lock",
+            "Lock and monitor access to the racks, and connect facility alarms to operations. Early fire detection and suitable suppression help protect valuable equipment holding sensitive information."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "Two workloads alternate on one processor. How does this compare with assigning each a hardware-isolated slice?",
+      "options": [
+        "Taking turns provides weaker isolation",
+        "Taking turns provides stronger isolation"
+      ],
+      "answer": 0,
+      "why": "A schedule shares time. Hardware partitioning creates isolated slices, which the guide ranks above time sharing for separation."
+    }
+  },
+  "4.3": {
+    "scenes": [
+      {
+        "title": "A customer changes their mind",
+        "type": "timeline",
+        "book": 81,
+        "slide": 217,
+        "beats": [
+          [
+            "A request to remove",
+            "message",
+            "A customer who agreed to share support chats now withdraws consent. Victor finds that the conversations have already helped train a small adapter used by Velu."
+          ],
+          [
+            "Find the version",
+            "search",
+            "Deleting the chat transcript leaves a second question. Which exact training run used those conversations, and which deployed adapter still reflects what that run learned?"
+          ],
+          [
+            "Four linked records",
+            "link",
+            "Link every adapter to its base model version, tuning dataset version, training settings and evaluation results. Those records let Victor trace a customer request into a specific release."
+          ]
+        ]
+      },
+      {
+        "title": "Give incoming data a controlled path",
+        "type": "flow",
+        "book": 81,
+        "slide": 216,
+        "beats": [
+          [
+            "Quarantine arrivals",
+            "box",
+            "Accept incoming files from authenticated sources over encrypted connections. Hold new material for checks before it joins the datasets that training jobs are allowed to use."
+          ],
+          [
+            "Preserve the raw copy",
+            "file",
+            "Keep the original intake unchanged in a read-only zone. Versioned jobs then check the expected structure, investigate unexpected changes and remove duplicates from the working collection."
+          ],
+          [
+            "Approve the result",
+            "check",
+            "Record which job transformed which input. Move only approved material into the ready collection, checking its purpose tags before releasing it for training or retrieval."
+          ]
+        ]
+      },
+      {
+        "title": "Give each stage its own identity",
+        "type": "layers",
+        "book": 81,
+        "slide": 215,
+        "beats": [
+          [
+            "Clean build workers",
+            "server",
+            "Start each build on a fresh isolated worker. Temporary files, changed settings or leftover software from the previous job should have no opportunity to influence the next one."
+          ],
+          [
+            "Limit each stage",
+            "key",
+            "Use short-lived credentials for each stage. A training job can read approved data and produce a candidate, while writing to the registry remains a separate permission."
+          ],
+          [
+            "Sign the history",
+            "fingerprint",
+            "Review changes to build instructions and pin dependencies. Record a signed statement of how the package was built and which inputs produced it, keeping credentials outside the package."
+          ]
+        ]
+      },
+      {
+        "title": "A release must pass every gate",
+        "type": "gate",
+        "book": 82,
+        "slide": 218,
+        "beats": [
+          [
+            "Quality and fairness",
+            "chart",
+            "A quality gate could require transformer recall of at least eighty-five percent. A fairness gate could separately require adequate accuracy in each language Velu supports."
+          ],
+          [
+            "Security and policy",
+            "shield",
+            "Scan the package, check signatures and enforce permitted data uses automatically. A dataset marked against training should stop the job before the model learns from it."
+          ],
+          [
+            "Approval and release",
+            "flag",
+            "When a required check cannot run, pause the release. After the required human approval, package and sign the candidate, verify it at deployment and start with limited traffic."
+          ]
+        ]
+      },
+      {
+        "title": "Remove influence where it lives",
+        "type": "compare",
+        "book": 82,
+        "slide": 219,
+        "beats": [
+          [
+            "Search index",
+            "search",
+            "If personal information lives in a searchable document, remove that document and rebuild the affected index. Future searches can then work from the revised collection."
+          ],
+          [
+            "Trained adapter",
+            "brain",
+            "For Velu, lineage identifies the affected tuning dataset. The provider rebuilds just the small adapter without the customer’s chats and sends it through the release checks again."
+          ],
+          [
+            "Larger model",
+            "scale",
+            "Full retraining offers strong assurance at higher cost. Designing separate training shards can reduce that cost. Approximate unlearning is harder to verify, and suppressing an answer only hides it temporarily."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "A training job completes successfully. Should its own identity have permission to publish the model immediately?",
+      "options": [
+        "Yes, its access should continue through release",
+        "No, publication belongs to a separate stage after evaluation"
+      ],
+      "answer": 1,
+      "why": "Separating the training and packaging identities prevents a candidate from bypassing the evaluation and approval gates."
+    }
+  },
+  "4.4": {
+    "scenes": [
+      {
+        "title": "A storm exposes a dangerous shortcut",
+        "type": "timeline",
+        "book": 84,
+        "slide": 226,
+        "beats": [
+          [
+            "Ten times the traffic",
+            "cloud",
+            "Two weeks before launch, Victor simulates a major storm. Ten times the usual number of conversations arrive as customers across the region ask about outages."
+          ],
+          [
+            "A dependency stalls",
+            "clock",
+            "Response times climb. Then the service responsible for checking messages stops answering. The engineers expect the assistant to slow down, but something more serious happens."
+          ],
+          [
+            "Unchecked messages",
+            "alert",
+            "Velu keeps replying because its orchestrator skips the checks whenever they take too long. A performance problem has quietly changed which safety rules the system enforces."
+          ]
+        ]
+      },
+      {
+        "title": "Keep outside information in its place",
+        "type": "flow",
+        "book": 84,
+        "slide": 223,
+        "beats": [
+          [
+            "Clean the input",
+            "filter",
+            "Begin with the incoming message and any supporting documents. Normalize text and remove hidden material that a customer cannot see but a model might still interpret."
+          ],
+          [
+            "Identify each source",
+            "file",
+            "Label retrieved passages and tool results as untrusted data. Use clear templates and protect the boundaries between sections so outside text stays separate from application instructions."
+          ],
+          [
+            "Limit the context",
+            "shield",
+            "Verify access before retrieval and limit how much content enters the context. Clear labeling helps the model distinguish sources, but the application must still enforce permissions independently."
+          ]
+        ]
+      },
+      {
+        "title": "Validate what comes out",
+        "type": "gate",
+        "book": 84,
+        "slide": 224,
+        "beats": [
+          [
+            "Request a structure",
+            "list",
+            "Suppose Velu drafts an outage ticket. Ask for a fixed set of fields so the application can check them individually before passing anything to the ticket service."
+          ],
+          [
+            "Inspect the response",
+            "search",
+            "Reject unexpected fields or invalid values. Check for sensitive content and make sure a plausible-looking response is also suitable for the destination where it will appear."
+          ],
+          [
+            "Protect each output",
+            "code",
+            "Encode text for display on a web page. Use parameterized database operations for stored values. If generated code must run, give it an isolated environment."
+          ]
+        ]
+      },
+      {
+        "title": "Keep control in the harness",
+        "type": "layers",
+        "book": 84,
+        "slide": 225,
+        "beats": [
+          [
+            "Review the plan",
+            "gear",
+            "The harness is ordinary application code surrounding the model. It checks the proposed plan against policy and verifies allowed tools and parameters before every individual action."
+          ],
+          [
+            "Bound the work",
+            "clock",
+            "Give the task a maximum number of steps, a time limit and a budget. A second reviewing model can add advice while the harness retains the final enforcement role."
+          ],
+          [
+            "Prefer a draft",
+            "user",
+            "Let Velu prepare a work order or simulate a change first. A person can inspect the proposal and reverse course before an irreversible action requires explicit approval."
+          ]
+        ]
+      },
+      {
+        "title": "Repeat the storm test",
+        "type": "cycle",
+        "book": 85,
+        "slide": 227,
+        "beats": [
+          [
+            "Test different loads",
+            "chart",
+            "Check correctness on known addresses, then measure normal response time. Load testing reaches the expected peak. Stress testing deliberately goes beyond it to expose failure behavior."
+          ],
+          [
+            "Fail safely",
+            "shield",
+            "When the guardrail times out, stop unchecked responses and route customers to the status page or a person. Limit retries so a busy service can recover."
+          ],
+          [
+            "Verify the repair",
+            "check",
+            "Victor removes the bypass and expands guardrail capacity. In the retest, Velu handles one hundred sixty conversations per minute in under four seconds, with the safety checks still active."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "The model returns a well-formed ticket with an unexpected extra field. What should happen before the ticket service receives it?",
+      "options": [
+        "Reject the unexpected structure",
+        "Forward it because the sender authenticated"
+      ],
+      "answer": 0,
+      "why": "Authentication identifies a caller. Output validation separately checks that a proposed record matches the destination’s expected fields."
+    }
+  },
+  "4.5": {
+    "scenes": [
+      {
+        "title": "Who opened this outage ticket?",
+        "type": "timeline",
+        "book": 87,
+        "slide": 231,
+        "beats": [
+          [
+            "One service name",
+            "file",
+            "An outage ticket appears under a shared service account. Victor asks which customer requested the report and whether Velu actually submitted it. The entry cannot answer either question."
+          ],
+          [
+            "A shared problem",
+            "users",
+            "If multiple processes borrow one identity, their actions blend together. Suspending one misbehaving agent could also interrupt unrelated services that depend on those same credentials."
+          ],
+          [
+            "An accountable agent",
+            "bot",
+            "Give Velu a unique identity, an accountable human owner and a recorded purpose. Now its permissions, activity and shutdown decisions can follow the agent itself."
+          ]
+        ]
+      },
+      {
+        "title": "Choose an identity for the task",
+        "type": "compare",
+        "book": 88,
+        "slide": 233,
+        "beats": [
+          [
+            "A person signs in",
+            "user",
+            "Staff use one managed sign-in across services, with additional authentication factors. Engineers approving work orders use security keys that resist attempts to capture their sign-in through an imitation site."
+          ],
+          [
+            "A service runs alone",
+            "server",
+            "A background service acting for itself can use a machine credential flow. Short-lived workload certificates let software prove its identity without embedding a permanent secret in the application."
+          ],
+          [
+            "Your agent acts",
+            "bot",
+            "A billing lookup has two participants. The customer authorizes a limited task and Velu performs it. A delegated token lets the receiving service distinguish both participants."
+          ]
+        ]
+      },
+      {
+        "title": "Follow a billing lookup",
+        "type": "flow",
+        "book": 87,
+        "slide": 232,
+        "beats": [
+          [
+            "Customer session",
+            "user",
+            "The customer signs in through the portal. The portal retains the customer’s session, while the orchestrator proves that it is running under Velu’s own workload identity."
+          ],
+          [
+            "Exchange the token",
+            "key",
+            "A token exchange creates a new credential for this lookup. The subject identifies the customer, and the actor claim records Velu as the agent representing that person."
+          ],
+          [
+            "Narrow the authority",
+            "clock",
+            "In the guide’s example, the delegated credential lasts five minutes, permits billing reads and names only the billing service as its intended recipient. It also binds to the gateway’s certificate."
+          ]
+        ]
+      },
+      {
+        "title": "Check the credential at the destination",
+        "type": "gate",
+        "book": 88,
+        "slide": 233,
+        "beats": [
+          [
+            "Verify the sender",
+            "fingerprint",
+            "Both ends of a connection can use certificates to authenticate each other. Binding a token to a sender’s key adds another requirement beyond simply presenting the token."
+          ],
+          [
+            "Verify the token",
+            "search",
+            "Check the signature, issuer, intended audience, expiration and permitted operations. A valid credential issued for billing should fail when presented to a different service."
+          ],
+          [
+            "Return one record",
+            "data",
+            "The gateway applies policy, then the billing service returns that customer’s record. A signed activity entry connects the person, the acting agent and the operation that actually occurred."
+          ]
+        ]
+      },
+      {
+        "title": "Keep secrets out of conversations",
+        "type": "layers",
+        "book": 88,
+        "slide": 235,
+        "beats": [
+          [
+            "Store securely",
+            "lock",
+            "Place provider keys, partner credentials and database passwords in a managed vault. Rotate them automatically where possible and prefer temporary credentials for individual tasks."
+          ],
+          [
+            "Attach at execution",
+            "gear",
+            "Velu can propose a billing lookup without reading the secret that authorizes it. The gateway retrieves and attaches the credential after checking the requested operation."
+          ],
+          [
+            "Verify actions",
+            "file",
+            "Victor retires the shared account and requires signed records for delegated calls. If a secret is exposed, revoke it, rotate it and inspect what the agent did."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "A nightly maintenance service performs its own scheduled work with no customer involved. Which identity flow fits?",
+      "options": [
+        "Request customer delegation for every run",
+        "Authenticate the service as itself"
+      ],
+      "answer": 1,
+      "why": "The service is acting in its own capacity. A delegated token is appropriate when a person has authorized an agent to act on their behalf."
+    }
+  },
+  "4.6": {
+    "scenes": [
+      {
+        "title": "A partner asks to borrow permissions",
+        "type": "timeline",
+        "book": 90,
+        "slide": 239,
+        "beats": [
+          [
+            "A booking request",
+            "message",
+            "The utility’s field-service partner wants to check whether a customer is in good standing before booking a visit. Its scheduling agent asks Velu for billing access."
+          ],
+          [
+            "Two different tasks",
+            "list",
+            "Victor separates the jobs. Arranging a visit requires an address, a contact window and the type of visit. Reading a customer’s financial history serves a different purpose."
+          ],
+          [
+            "Three decisions",
+            "scale",
+            "Ask which information the partner needs, how much authority it needs to act and who must approve a consequential change. Each question limits a different kind of exposure."
+          ]
+        ]
+      },
+      {
+        "title": "Separate access from autonomy",
+        "type": "compare",
+        "book": 90,
+        "slide": 239,
+        "beats": [
+          [
+            "Least privilege",
+            "key",
+            "Give an identity only the permissions required for its current task. A billing lookup can read the customer’s record without having permission to change the bill."
+          ],
+          [
+            "Least agency",
+            "bot",
+            "Now limit what the agent can decide independently. Velu can prepare a work order while an engineer retains the decision to authorize it for execution."
+          ],
+          [
+            "Separate duties",
+            "users",
+            "Make preparation and approval belong to different parties. Even an agent with every field needed to draft a valid order must wait for the designated reviewer."
+          ]
+        ]
+      },
+      {
+        "title": "How does the gateway decide?",
+        "type": "layers",
+        "book": 90,
+        "slide": 240,
+        "beats": [
+          [
+            "Role and attributes",
+            "user",
+            "A customer assistant role may allow billing lookups generally. An attribute check narrows that permission by comparing the authenticated customer with the owner of the requested record."
+          ],
+          [
+            "Relationships",
+            "link",
+            "For document retrieval, a relationship check can follow existing sharing permissions. A document shared with one engineer should stay outside a different engineer’s search results unless separately authorized."
+          ],
+          [
+            "Policy and purpose",
+            "target",
+            "A central policy engine can combine role, attributes, time and risk. Purpose restrictions add another question about whether the intended task matches the dataset’s approved use."
+          ]
+        ]
+      },
+      {
+        "title": "Set boundaries around each action",
+        "type": "gate",
+        "book": 90,
+        "slide": 241,
+        "beats": [
+          [
+            "Limit the tool",
+            "filter",
+            "Offer a tool that retrieves a specific order’s status instead of a general database command. Separate reading from writing and expose only the fields necessary for the task."
+          ],
+          [
+            "Check the values",
+            "list",
+            "An outage ticket belongs to the customer’s own address. Scheduling can reach only fourteen days ahead. Check these values on every request, alongside per-tool rate limits."
+          ],
+          [
+            "Contain execution",
+            "box",
+            "If a tool runs code, isolate it in a sandbox. Restrict commands, file paths, network destinations, resources and running time so even an unexpected request stays within bounds."
+          ]
+        ]
+      },
+      {
+        "title": "Complete the booking safely",
+        "type": "flow",
+        "book": 91,
+        "slide": 242,
+        "beats": [
+          [
+            "Check delegation",
+            "fingerprint",
+            "A confused deputy uses its own privileges for someone who lacks them. Prevent that mistake by verifying the customer’s delegated authority every time a tool is requested."
+          ],
+          [
+            "Issue narrower access",
+            "key",
+            "Victor declines to lend Velu’s billing credentials. The partner receives only the details required for the visit, with fresh authority that expires once the booking is complete."
+          ],
+          [
+            "Record the outcome",
+            "file",
+            "The gateway verifies policy, parameters and approval requirements before execution. Any failed check denies the call safely, and the logged decision lets Victor explain what happened afterward."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "An assistant’s role permits billing lookups. What additional check limits the result to the current customer?",
+      "options": [
+        "Compare the record owner with the signed-in customer",
+        "Confirm the assistant has previously used the billing tool"
+      ],
+      "answer": 0,
+      "why": "The role permits a category of work. Comparing the two identities applies that permission to the specific record under review."
+    }
+  },
+  "4.7": {
+    "scenes": [
+      {
+        "title": "The identities left behind",
+        "type": "timeline",
+        "book": 93,
+        "slide": 246,
+        "beats": [
+          [
+            "A prelaunch review",
+            "search",
+            "Victor expects a short, tidy access list before Velu launches. Instead he finds model provider keys in old project repositories and pilot accounts that can still write data."
+          ],
+          [
+            "Departed employees",
+            "user",
+            "Three keys belong to people who have already left the utility. Their staff accounts may be gone, but these separate credentials still appear in the review."
+          ],
+          [
+            "Forgotten software",
+            "bot",
+            "An agent can keep working long after its pilot ends. Victor needs a way to discover lingering access even when no employee thinks to report it."
+          ]
+        ]
+      },
+      {
+        "title": "Create a living inventory",
+        "type": "flow",
+        "book": 93,
+        "slide": 246,
+        "beats": [
+          [
+            "Discover identities",
+            "network",
+            "Compare records from the identity provider, cloud permissions, secrets vault, deployment systems, gateways and billing reports. Each source can reveal an identity missing from another list."
+          ],
+          [
+            "Link the records",
+            "link",
+            "For each person, agent, service account or delegated credential, identify a named owner and registered system. Record reachable services, permissions, last use and most recent review."
+          ],
+          [
+            "Address missing owners",
+            "shield",
+            "If nobody owns an active identity, disable it while investigating. A verified need and an accountable owner can support a later decision about restoring appropriate access."
+          ]
+        ]
+      },
+      {
+        "title": "Access should follow the job",
+        "type": "cycle",
+        "book": 93,
+        "slide": 247,
+        "beats": [
+          [
+            "Joining a role",
+            "key",
+            "When an engineer joins the control room, grant only what that assignment requires. Apply the same rule when a new agent begins work on a registered project."
+          ],
+          [
+            "Moving to new work",
+            "refresh",
+            "If that engineer moves into customer service, remove old permissions and approve the new ones. Otherwise access accumulates across jobs, including previously delegated authority over agents."
+          ],
+          [
+            "Leaving or retiring",
+            "clock",
+            "When a person leaves, revoke keys, delegated tokens and tool connections, then reassign any agents still needed. Apply equivalent cleanup when a pilot ends or an agent version retires."
+          ]
+        ]
+      },
+      {
+        "title": "Review access at different speeds",
+        "type": "compare",
+        "book": 93,
+        "slide": 248,
+        "beats": [
+          [
+            "Periodic review",
+            "list",
+            "The utility reviews its higher-risk tier three systems quarterly and other systems yearly. Show owners actual usage and ask for a reason to retain each permission."
+          ],
+          [
+            "Continuous checks",
+            "eye",
+            "Between reviews, identity security posture management tools look for excessive permissions, old credentials, missing authentication factors and accounts with no recent activity. These checks can surface problems immediately."
+          ],
+          [
+            "Active response",
+            "alert",
+            "When activity suggests an identity is already being misused, detection and response take over. Compare the suspicious behavior with expected use instead of waiting for the next scheduled review."
+          ]
+        ]
+      },
+      {
+        "title": "Read the bill as security evidence",
+        "type": "cycle",
+        "book": 94,
+        "slide": 249,
+        "beats": [
+          [
+            "Measure consumption",
+            "chart",
+            "Track language model tokens by person, agent and task. Compare local records with the provider’s invoice and investigate unusual charges, repeated rate limits or unexpected tool calls."
+          ],
+          [
+            "Explain the spike",
+            "search",
+            "An unexpected cost increase might come from a runaway loop, a stolen key or systematic copying attempts. Check the responsible identity’s activity before drawing a conclusion."
+          ],
+          [
+            "Close the gaps",
+            "check",
+            "Victor disables eleven ownerless identities and three departed staff keys, replaces fourteen old keys and narrows nine accounts. Operations now receives usage data for ongoing monitoring."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "An active pilot account has no identifiable owner. What should the review team do while investigating?",
+      "options": [
+        "Keep its permissions active until the annual review",
+        "Disable the account while establishing whether it is needed"
+      ],
+      "answer": 1,
+      "why": "An ownerless identity provides access without accountability. Disabling it limits exposure while the team verifies its purpose."
+    }
+  }
+}

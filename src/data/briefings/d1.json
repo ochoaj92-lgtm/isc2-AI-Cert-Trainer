@@ -1,0 +1,898 @@
+{
+  "1.1": {
+    "scenes": [
+      {
+        "title": "What does each system actually do?",
+        "type": "compare",
+        "book": 6,
+        "slide": 5,
+        "beats": [
+          [
+            "Power forecast",
+            "bolt",
+            "A transformer could fail without warning. Victor needs to understand why one system predicts trouble, another flags unusual water readings, and a third writes customer replies."
+          ],
+          [
+            "Written rules",
+            "code",
+            "An expert system follows rules someone wrote. Machine learning finds patterns in examples instead. Both belong to artificial intelligence, but only one requires those examples to learn."
+          ],
+          [
+            "Different jobs",
+            "brain",
+            "A prediction estimates what might happen. Generative models create new content, like a reply about an outage. Both still perform narrow tasks, however fluent that reply sounds."
+          ]
+        ]
+      },
+      {
+        "title": "Follow one temperature reading",
+        "type": "flow",
+        "book": 7,
+        "slide": 6,
+        "beats": [
+          [
+            "Feature",
+            "data",
+            "Follow a reading from the transformer's oil temperature sensor. That temperature is a feature, an input the model can use alongside other readings to make a prediction."
+          ],
+          [
+            "Label",
+            "flag",
+            "Now add the eventual outcome. Did the transformer fail or stay healthy? Pairing readings with known answers gives a supervised model examples to learn from."
+          ],
+          [
+            "Learned weights",
+            "brain",
+            "A neural network measures its prediction error and adjusts the strengths of connections across layers. Those learned numbers, called weights, can preserve mistakes in the original labels."
+          ]
+        ]
+      },
+      {
+        "title": "Where does the lesson come from?",
+        "type": "compare",
+        "book": 7,
+        "slide": 6,
+        "beats": [
+          [
+            "Find the unusual",
+            "search",
+            "The water monitor learns patterns without failure labels. Unsupervised learning can spot an outlier, but gradual changes can shift what the monitor considers normal."
+          ],
+          [
+            "Fill in the gap",
+            "file",
+            "A few labeled examples alongside many unlabeled ones support semi-supervised learning. In self-supervised learning, the material itself supplies targets, like a hidden word in a sentence."
+          ],
+          [
+            "Earn a reward",
+            "target",
+            "Imagine rewarding a system for balancing grid load. Reinforcement learning favors actions that earn rewards. A poorly chosen reward can encourage shortcuts that defeat the purpose."
+          ]
+        ]
+      },
+      {
+        "title": "Which pattern matters?",
+        "type": "compare",
+        "book": 7,
+        "slide": 7,
+        "beats": [
+          [
+            "Drone images",
+            "eye",
+            "For line inspections, a convolutional network picks up spatial patterns in drone images. A small visual change can interfere with recognizing damage to an insulator."
+          ],
+          [
+            "Sensor sequences",
+            "clock",
+            "A recurrent network processes a sequence one step at a time. That makes it a candidate for readings or logs where the order of events carries information."
+          ],
+          [
+            "Language context",
+            "message",
+            "The transformer inside Velu is a neural architecture, unlike the electrical equipment outside. Its attention mechanism weighs relationships across the input, including both instructions and supplied text."
+          ]
+        ]
+      },
+      {
+        "title": "Trace a prediction back to its owner",
+        "type": "layers",
+        "book": 8,
+        "slide": 9,
+        "beats": [
+          [
+            "Training",
+            "chip",
+            "Training adjusts weights using substantial computing power. Graphics processing units handle many calculations in parallel. Protect the resulting weight file because it holds the model's learned behavior."
+          ],
+          [
+            "Inference",
+            "server",
+            "Running those weights on new readings is inference. It consumes resources continuously. Shared accelerators need workload isolation, and demand limits help keep computing capacity available."
+          ],
+          [
+            "Ownership",
+            "list",
+            "Trace the next warning backward. Which machine produced it, what examples shaped its behavior, and who can investigate an incorrect result? Victor needs those connections before trouble strikes."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "A reviewer discovers that several failed units were marked healthy. Which system needs the most direct investigation?",
+      "options": [
+        "The supervised failure predictor",
+        "The unlabeled water monitor"
+      ],
+      "answer": 0,
+      "why": "The failure predictor learned from those labels. Incorrect outcomes could have changed its learned weights."
+    }
+  },
+  "1.2": {
+    "scenes": [
+      {
+        "title": "An outage question reaches Velu",
+        "type": "flow",
+        "book": 9,
+        "slide": 14,
+        "beats": [
+          [
+            "Customer message",
+            "message",
+            "A customer wants an outage update. Victor needs Velu to draw on current company information, yet the language model starts with a very different task."
+          ],
+          [
+            "Text pieces",
+            "file",
+            "The model breaks text into tokens, sometimes just pieces of words. It considers the instructions, the conversation and any supporting passages together within a limited context window."
+          ],
+          [
+            "Next prediction",
+            "brain",
+            "It scores possible next tokens, chooses one and repeats. Temperature affects how varied those choices are. A fluent response still needs evidence about the actual outage."
+          ]
+        ]
+      },
+      {
+        "title": "What enters the context window?",
+        "type": "layers",
+        "book": 9,
+        "slide": 15,
+        "beats": [
+          [
+            "Standing instructions",
+            "code",
+            "Developers can specify Velu's role, demonstrate the desired tone and request a fixed format. These instructions guide the response, but the model can reveal or ignore them."
+          ],
+          [
+            "Outside material",
+            "eye",
+            "A multimodal model also reads images. A customer photo, a question or a passage from a supplier's manual could introduce instructions the developer never intended."
+          ],
+          [
+            "Enforced limits",
+            "shield",
+            "Keep secrets out of prompts. Enforce permissions in application code and set token limits so long conversations cannot exhaust resources or displace essential instructions."
+          ]
+        ]
+      },
+      {
+        "title": "Find evidence without retraining",
+        "type": "flow",
+        "book": 10,
+        "slide": 16,
+        "beats": [
+          [
+            "Prepare passages",
+            "book",
+            "With retrieval augmented generation, the utility divides manuals into short passages ahead of time. An embedding model represents each passage's meaning as a list of numbers."
+          ],
+          [
+            "Match meaning",
+            "search",
+            "Store those vectors alongside their text and metadata. When a question arrives, represent it the same way and search for nearby vectors, even when the wording differs."
+          ],
+          [
+            "Cite evidence",
+            "link",
+            "Only authorized passages belong in the prompt. Velu can use them to compose a response and cite supporting text. Updating a manual needn't change the model's weights."
+          ]
+        ]
+      },
+      {
+        "title": "Choose what needs to change",
+        "type": "compare",
+        "book": 11,
+        "slide": 17,
+        "beats": [
+          [
+            "Current facts",
+            "refresh",
+            "A revised manual calls for fresh retrieval. Protect the searchable store with encryption and access filters, since someone could reconstruct parts of sensitive text from vectors."
+          ],
+          [
+            "Lasting behavior",
+            "gear",
+            "If Velu needs a specialized writing skill, full fine-tuning changes the model's weights. That takes substantial resources and can weaken safety behavior, even with harmless training examples."
+          ],
+          [
+            "Small adapters",
+            "box",
+            "Low rank adaptation freezes existing weights and trains a small addition. It's cheaper to customize, but a swapped adapter can change behavior. Sign it and repeat safety tests."
+          ]
+        ]
+      },
+      {
+        "title": "When an answer becomes an action",
+        "type": "cycle",
+        "book": 11,
+        "slide": 18,
+        "beats": [
+          [
+            "Plan",
+            "bot",
+            "Now give Velu a goal, like drafting a work order. An agent plans a next step, perhaps looking up outage status, before deciding what to write."
+          ],
+          [
+            "Call a tool",
+            "key",
+            "Every available tool adds privileges. Check permission on each call. Combining private records, outside instructions and an unrestricted way to send information creates a dangerous path."
+          ],
+          [
+            "Observe and repeat",
+            "refresh",
+            "Velu observes the result and revises its plan. Stored memories can carry errors into future sessions. Stop the loop when the goal or a resource limit is reached."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "An internal manual is the closest match to a customer's question. What determines whether it enters the prompt?",
+      "options": [
+        "The similarity score alone",
+        "The customer's permission to read it"
+      ],
+      "answer": 1,
+      "why": "Similarity identifies relevant passages. Access controls decide which passages the customer may receive."
+    }
+  },
+  "1.3": {
+    "scenes": [
+      {
+        "title": "Two failures nobody saw coming",
+        "type": "timeline",
+        "book": 13,
+        "slide": 26,
+        "beats": [
+          [
+            "Eight steady months",
+            "chart",
+            "Two electrical transformers fail without a warning from Victor's prediction system. It worked well for eight months. Why would a model that passed testing suddenly miss trouble?"
+          ],
+          [
+            "New equipment",
+            "gear",
+            "The utility added new transformer designs. Their sensors behave differently from those in the training examples. That change in the distribution of inputs is data drift."
+          ],
+          [
+            "New failure pattern",
+            "alert",
+            "Now imagine familiar readings no longer predict a new kind of failure. When the relationship between inputs and outcomes changes, that's concept drift. Check against actual results."
+          ]
+        ]
+      },
+      {
+        "title": "The misleading comfort of 99 percent",
+        "type": "compare",
+        "book": 14,
+        "slide": 28,
+        "beats": [
+          [
+            "All predictions",
+            "list",
+            "Imagine a thousand transformers with ten failures. Calling every unit healthy gets nine hundred ninety predictions right, yet leaves the utility with absolutely no warning."
+          ],
+          [
+            "Alerts raised",
+            "flag",
+            "Precision asks about the warnings the model actually issued. How many pointed to genuine trouble? Low precision means crews spend more time investigating false alarms."
+          ],
+          [
+            "Failures caught",
+            "target",
+            "Recall starts with the ten real failures. Catching nine would mean ninety percent recall. The F one score balances precision and recall when both kinds of error matter."
+          ]
+        ]
+      },
+      {
+        "title": "Build an early warning",
+        "type": "cycle",
+        "book": 14,
+        "slide": 27,
+        "beats": [
+          [
+            "Compare inputs",
+            "data",
+            "The Population Stability Index compares current inputs with training data. The slides describe readings below one tenth as stable, and one tenth through one quarter as worth investigating."
+          ],
+          [
+            "Check performance",
+            "chart",
+            "Above one quarter, the shift is substantial enough to consider retraining. Look at real outcomes too. A change in sensor statistics alone doesn't establish an attack."
+          ],
+          [
+            "Retest",
+            "refresh",
+            "In the guide's example, recall drops below eighty five percent in month ten. Retraining with recent data eventually restores it to roughly ninety percent. Keep measuring afterward."
+          ]
+        ]
+      },
+      {
+        "title": "Test more than one confident answer",
+        "type": "layers",
+        "book": 13,
+        "slide": 25,
+        "beats": [
+          [
+            "Check the evidence",
+            "search",
+            "Velu has a different failure mode. A plausible policy statement could be invented. Check whether the retrieved source actually supports the claim before trusting the answer."
+          ],
+          [
+            "Repeat the request",
+            "message",
+            "Sending an identical question again may produce different wording or facts. Even the lowest temperature setting offers no guarantee. Run repeated tests and record inputs and outputs."
+          ],
+          [
+            "Track versions",
+            "clock",
+            "If the provider updates the model and Velu changes tone or content, that's behavioral drift. Recording versions and settings helps distinguish an update from ordinary variation."
+          ]
+        ]
+      },
+      {
+        "title": "Who gets the final say?",
+        "type": "gate",
+        "book": 15,
+        "slide": 29,
+        "beats": [
+          [
+            "Assess impact",
+            "scale",
+            "Victor has two very different jobs to supervise. A simple, thoroughly tested task with little downside might run automatically. A maintenance order carries greater consequences."
+          ],
+          [
+            "Choose oversight",
+            "eye",
+            "With a human on the loop, the system acts while someone watches and can intervene. That arrangement still allows the first action to take effect."
+          ],
+          [
+            "Approve before action",
+            "user",
+            "Putting a human in the loop gives an engineer a chance to inspect each draft before approval. The reviewer needs time, supporting evidence and authority to say no."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "The crews investigate dozens of alerts that turn out to be false. Which measure directly describes that concern?",
+      "options": [
+        "Recall across confirmed failures",
+        "Precision among alerts raised"
+      ],
+      "answer": 1,
+      "why": "Precision uses all raised alerts as its denominator. False alarms reduce the share that represent actual failures."
+    }
+  },
+  "1.4": {
+    "scenes": [
+      {
+        "title": "What hides in three years of chats?",
+        "type": "compare",
+        "book": 16,
+        "slide": 33,
+        "beats": [
+          [
+            "Billing records",
+            "list",
+            "Velu's vendor asks for three years of customer conversations. Victor starts with the easy part. In a billing table, account numbers occupy a predictable column that scanners can check."
+          ],
+          [
+            "Flexible logs",
+            "file",
+            "A sensor message or chat log can carry named fields without following a rigid table. Those tags help locate values, but the contents can vary between records."
+          ],
+          [
+            "Free text",
+            "message",
+            "Now read a customer's plea for uninterrupted electricity because medical equipment runs at home. A sensitive health detail just appeared in an ordinary conversation, far from any medical field."
+          ]
+        ]
+      },
+      {
+        "title": "Follow the extract",
+        "type": "flow",
+        "book": 16,
+        "slide": 34,
+        "beats": [
+          [
+            "Collect less",
+            "filter",
+            "Ask what the proposed task requires. Decide which sources, how much history and which fields serve that purpose. Leaving unnecessary material behind removes opportunities for disclosure."
+          ],
+          [
+            "Prepare examples",
+            "gear",
+            "Extract relevant passages, correct errors, remove duplicates and transform the text into the expected format. If people assign labels, review their work before those answers shape training."
+          ],
+          [
+            "Track changes",
+            "link",
+            "Separate training examples from test examples. Record who handled each version and what changed. Protect stored copies through use and delete them securely when their purpose ends."
+          ]
+        ]
+      },
+      {
+        "title": "Does this batch belong here?",
+        "type": "gate",
+        "book": 16,
+        "slide": 35,
+        "beats": [
+          [
+            "Origin and rights",
+            "fingerprint",
+            "Before judging quality, establish provenance. Who collected these records, who owns them, and which permissions cover them? Lineage then connects the source to each derived dataset and model."
+          ],
+          [
+            "Check the values",
+            "search",
+            "An incorrect country value raises an accuracy concern. A blank required field raises a completeness concern. Recording the same place in incompatible formats introduces a consistency problem."
+          ],
+          [
+            "Check the population",
+            "users",
+            "Even clean records can mislead. Are these conversations recent enough and representative of the customers Velu will serve? A flawless sample from one group may overlook another."
+          ]
+        ]
+      },
+      {
+        "title": "Can the original value come back?",
+        "type": "compare",
+        "book": 17,
+        "slide": 37,
+        "beats": [
+          [
+            "Masking",
+            "eye",
+            "Hiding part of an account number may be enough for a display. Think about what remains visible. A few digits alongside other clues could identify someone."
+          ],
+          [
+            "Tokenization",
+            "key",
+            "Where the business needs a reversible link, replace the value with a random substitute. A secure vault holds the mapping. Whoever can reverse it can reconnect the record."
+          ],
+          [
+            "Group privacy",
+            "users",
+            "A postal code and birth date can single someone out together. Generalizing fields helps people blend into a group, yet shared sensitive traits can still reveal private information."
+          ]
+        ]
+      },
+      {
+        "title": "Protect what the model might remember",
+        "type": "layers",
+        "book": 18,
+        "slide": 38,
+        "beats": [
+          [
+            "Hidden exposure",
+            "brain",
+            "A trained model may repeat a private detail. Its answers might also reveal whether a person appeared in training, even if the full conversation never resurfaces."
+          ],
+          [
+            "Synthetic examples",
+            "box",
+            "Artificial conversations can preserve useful patterns. Check whether the generator copied real records or missed rare cases, including the exceptional needs of a customer relying on medical equipment."
+          ],
+          [
+            "Release review",
+            "shield",
+            "Victor needs to inspect both fixed identifiers and sensitive phrases hidden in prose. Document what leaves the utility, then ask whether customers agreed to this additional use."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "Two applications recorded the same country with incompatible codes. What needs attention first?",
+      "options": [
+        "Consistency across sources",
+        "Age of the records"
+      ],
+      "answer": 0,
+      "why": "Different formats for the same value create a consistency issue. The records might both be current."
+    }
+  },
+  "1.5": {
+    "scenes": [
+      {
+        "title": "A manual asks for the wrong thing",
+        "type": "gate",
+        "book": 19,
+        "slide": 42,
+        "beats": [
+          [
+            "Unexpected request",
+            "book",
+            "While helping a customer, Velu reads a supplier manual containing an instruction to send documents elsewhere. Victor has to decide what the assistant could actually do next."
+          ],
+          [
+            "Verify the caller",
+            "key",
+            "Zero trust means a location inside the company grants no automatic confidence. Give Velu a distinct identity and verify each request it makes to another service."
+          ],
+          [
+            "Contain the effect",
+            "shield",
+            "Suppose the model follows the unexpected instruction. Reading outage status requires limited access. Keeping control systems unreachable and validating responses reduces the consequences of a bad decision."
+          ]
+        ]
+      },
+      {
+        "title": "When did the behavior change?",
+        "type": "timeline",
+        "book": 19,
+        "slide": 43,
+        "beats": [
+          [
+            "During training",
+            "data",
+            "Start with the transformer's history. If incorrect examples teach the model to treat failing units as healthy, the problem entered through training. That's data poisoning."
+          ],
+          [
+            "A hidden condition",
+            "alert",
+            "A backdoor can leave ordinary predictions looking accurate until a particular condition appears. Review data sources and unusual behavior because a good average score can hide a serious problem."
+          ],
+          [
+            "During inference",
+            "eye",
+            "Now consider a trained inspection model that misclassifies a changed image. The error occurs when it processes the input. That's evasion, with no change to training required."
+          ]
+        ]
+      },
+      {
+        "title": "Which instruction took over?",
+        "type": "compare",
+        "book": 19,
+        "slide": 49,
+        "beats": [
+          [
+            "Direct instruction",
+            "user",
+            "A customer asks Velu to disregard the application's rules and disclose someone else's bill. The request comes straight from the person interacting with the assistant."
+          ],
+          [
+            "Indirect instruction",
+            "file",
+            "In the manual example, a document carries the unwanted instruction. Even an ordinary customer question could bring that passage into context when the system retrieves it."
+          ],
+          [
+            "Safety rules",
+            "lock",
+            "A jailbreak targets the model's own safety training. An adversarial suffix is an unusual string attached to a request. Recognizing the pattern helps defenders investigate unexpected responses."
+          ]
+        ]
+      },
+      {
+        "title": "Three different kinds of loss",
+        "type": "compare",
+        "book": 20,
+        "slide": 45,
+        "beats": [
+          [
+            "Membership",
+            "users",
+            "Imagine a confidential chat about medical equipment. Discovering that this customer's record appeared in the training set is a privacy loss, even without reconstructing their words."
+          ],
+          [
+            "Inversion",
+            "search",
+            "Model inversion concerns the contents themselves. Sensitive details about training examples become recoverable from model responses. That's a deeper disclosure than simply confirming someone's inclusion."
+          ],
+          [
+            "Extraction",
+            "brain",
+            "Extraction threatens a different asset. Someone could reproduce the model's behavior from its outputs. The utility risks losing valuable intellectual property even when customer records remain confidential."
+          ]
+        ]
+      },
+      {
+        "title": "Turn a concern into a shared finding",
+        "type": "flow",
+        "book": 21,
+        "slide": 47,
+        "beats": [
+          [
+            "Name the risk",
+            "list",
+            "Victor can use the OWASP application risk list to name prompt injection, sensitive information disclosure or excessive agency. Each describes a different concern for the development team."
+          ],
+          [
+            "Connect the evidence",
+            "link",
+            "MITRE ATLAS organizes observed tactics, techniques and cases. Link the supplier document to the behavior it could cause so security analysts know which scenario deserves attention."
+          ],
+          [
+            "Manage the risk",
+            "scale",
+            "The National Institute of Standards and Technology offers a framework to govern, map, measure and manage risk. Victor can explain where controls should intervene."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "A customer asks an ordinary question and a retrieved document redirects Velu. What makes this indirect?",
+      "options": [
+        "The customer used a chat interface",
+        "The unwanted instruction came from the document"
+      ],
+      "answer": 1,
+      "why": "The retrieved passage introduced the instruction. The customer did not need to supply it or even see it."
+    }
+  },
+  "1.6": {
+    "scenes": [
+      {
+        "title": "A guardrail fails. What happens next?",
+        "type": "flow",
+        "book": 22,
+        "slide": 52,
+        "beats": [
+          [
+            "Check incoming text",
+            "filter",
+            "Velu's vendor promises built-in guardrails. Victor imagines a supplier document carrying a misleading instruction. File checks and input filters might catch it, but what if they miss?"
+          ],
+          [
+            "Check outgoing text",
+            "search",
+            "Before displaying an answer, compare its claims with supporting passages. Look for personal information and harmful content. Check the expected format and encode text safely for display."
+          ],
+          [
+            "Control actions",
+            "key",
+            "Suppose the reply proposes a maintenance order. Application code can restrict available tools, allowed parameters and request rates. Require human approval before consequential actions take effect."
+          ]
+        ]
+      },
+      {
+        "title": "Make responsibility visible",
+        "type": "layers",
+        "book": 22,
+        "slide": 53,
+        "beats": [
+          [
+            "Transparency",
+            "message",
+            "When Velu introduces itself as an artificial intelligence assistant, customers learn who is handling their question. They should also understand how the utility uses the system."
+          ],
+          [
+            "Accountability",
+            "user",
+            "Who takes responsibility if an answer harms someone? A named business owner gives each system a person responsible for its decisions and for addressing failures."
+          ],
+          [
+            "Fairness",
+            "scale",
+            "Imagine restoration advice repeatedly favoring wealthier neighborhoods. Compare outcomes across groups. Removing a sensitive field alone may leave other inputs that stand in for it."
+          ]
+        ]
+      },
+      {
+        "title": "Explain a particular result",
+        "type": "compare",
+        "book": 22,
+        "slide": 54,
+        "beats": [
+          [
+            "Influential inputs",
+            "chart",
+            "A transformer receives a high failure score. An engineer wants to see which sensor readings influenced that result. Feature explanations can direct attention toward an unexpected input."
+          ],
+          [
+            "Changed outcome",
+            "refresh",
+            "Consider a second question. What's the smallest change to the inputs that would have produced a different outcome? A counterfactual explanation explores precisely that alternative."
+          ],
+          [
+            "Choose a measure",
+            "target",
+            "Explanations can expose bias, but fairness measures sometimes conflict. Pick a measure appropriate to the decision, record why it fits and compare results across affected groups."
+          ]
+        ]
+      },
+      {
+        "title": "Can this model file enter service?",
+        "type": "gate",
+        "book": 23,
+        "slide": 55,
+        "beats": [
+          [
+            "Verify the file",
+            "fingerprint",
+            "A cryptographic hash lets Victor compare a file with a trusted reference. A verified digital signature adds evidence about its origin. Small customization files deserve the same scrutiny."
+          ],
+          [
+            "Test behavior",
+            "check",
+            "Run a fixed suite after changes to the model, prompts, guardrails or retrieval data. Compare results with the previous version and check performance on challenging inputs."
+          ],
+          [
+            "Know the limits",
+            "alert",
+            "A genuine file can still behave poorly. Mathematical verification offers proof for some narrow properties of small models. Most operational decisions still need behavioral evidence and monitoring."
+          ]
+        ]
+      },
+      {
+        "title": "Limit what Velu can reach",
+        "type": "layers",
+        "book": 23,
+        "slide": 56,
+        "beats": [
+          [
+            "Separate environments",
+            "server",
+            "Use separate credentials for training, testing and production. If Velu opens files or runs generated code, contain that work in a temporary sandbox with tightly limited resources."
+          ],
+          [
+            "Protect active data",
+            "chip",
+            "Shared accelerators need isolation between workloads. A trusted execution environment can also shield sensitive data and code during processing, including from the operator of the surrounding cloud."
+          ],
+          [
+            "Separate networks",
+            "network",
+            "The operations team publishes a copy of outage information outward. Velu can read that copy without a route back to equipment. Ask operations to verify that separation before launch."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "An engineer needs to understand a single high failure score. Which evidence helps most?",
+      "options": [
+        "The sensor readings that influenced this prediction",
+        "A notice saying the utility uses artificial intelligence"
+      ],
+      "answer": 0,
+      "why": "A notice provides transparency. Identifying influential readings explains why the model produced this particular result."
+    }
+  },
+  "1.7": {
+    "scenes": [
+      {
+        "title": "Twelve requests arrive in one week",
+        "type": "compare",
+        "book": 25,
+        "slide": 60,
+        "beats": [
+          [
+            "An internal draft",
+            "file",
+            "Victor receives twelve proposals in a week. Picture the same language model drafting internal meeting notes and advising customers. A colleague can usually catch a mistake in a draft."
+          ],
+          [
+            "A customer answer",
+            "message",
+            "Now that mistake reaches someone relying on the utility for service. A false answer can affect the customer and the company's reputation before a reviewer notices."
+          ],
+          [
+            "An automatic action",
+            "bolt",
+            "Give the system power to act on operational equipment and the consequences change again. Consider both the harm a mistake could cause and the independence the system has."
+          ]
+        ]
+      },
+      {
+        "title": "A coding suggestion reaches review",
+        "type": "gate",
+        "book": 25,
+        "slide": 61,
+        "beats": [
+          [
+            "Unexpected dependency",
+            "code",
+            "An engineer accepts a plausible suggestion from a coding assistant. It references a package the model invented. Someone else might have registered that name with harmful code."
+          ],
+          [
+            "Check the package",
+            "search",
+            "That risk is called slopsquatting. Verify the dependency exists and belongs on the approved list. A convincing name tells the reviewer very little about its origin."
+          ],
+          [
+            "Protect company code",
+            "lock",
+            "Keep proprietary material inside approved tools with agreed training restrictions. Have coding agents propose changes from a sandbox and put their work through normal review and scanning."
+          ]
+        ]
+      },
+      {
+        "title": "Follow an alert to the analyst",
+        "type": "flow",
+        "book": 25,
+        "slide": 63,
+        "beats": [
+          [
+            "Reduce the queue",
+            "list",
+            "The security operations team wants help with alert fatigue. An assistant can group reports, summarize intelligence and rank alerts so an analyst knows where to begin."
+          ],
+          [
+            "Question the summary",
+            "alert",
+            "Logs and emails can carry misleading instructions. A summary can also contain invented details. Analysts need to check proposed indicators against evidence before blocking anything."
+          ],
+          [
+            "Review the response",
+            "user",
+            "A mistaken priority could leave a serious issue unresolved. Keep critical alerts open for human review and require approval before disruptive actions, especially around operational systems."
+          ]
+        ]
+      },
+      {
+        "title": "Why the same error matters differently",
+        "type": "compare",
+        "book": 25,
+        "slide": 62,
+        "beats": [
+          [
+            "Healthcare",
+            "shield",
+            "A medical imaging assistant might influence diagnosis. Patient safety, protection of health information and unequal error rates across groups all matter when deciding how to supervise it."
+          ],
+          [
+            "Finance",
+            "scale",
+            "A credit recommendation can affect someone's opportunities. Reviewers need to consider fair lending and how they will explain the result. A fraud alert brings its own review requirements."
+          ],
+          [
+            "Public services",
+            "building",
+            "A face match in a public safety investigation is a lead requiring verification. At a utility, a mistaken recommendation can affect physical safety. Advisory use limits that exposure."
+          ]
+        ]
+      },
+      {
+        "title": "Make a decision on each proposal",
+        "type": "gate",
+        "book": 26,
+        "slide": 64,
+        "beats": [
+          [
+            "Define the data",
+            "data",
+            "Finance wants to check vendor invoices. Before Victor can judge the exposure, he needs to know what records the tool would receive and how it would use them."
+          ],
+          [
+            "Set boundaries",
+            "key",
+            "For engineering, a practical alternative to public chatbots matters. Give people an approved service, teach them which information belongs there and apply controls to prevent data loss."
+          ],
+          [
+            "Match the oversight",
+            "eye",
+            "For alert triage, an analyst can watch the queue and intervene. Separately restrict automatic action on the operational network. Faster sorting doesn't require granting control over equipment."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "An assistant flags a suspicious indicator from an email summary. What should happen before a block?",
+      "options": [
+        "Block immediately because the queue is long",
+        "Check the indicator against the original evidence"
+      ],
+      "answer": 1,
+      "why": "Summaries can contain invented details, and the email itself may contain misleading instructions. A reviewer needs to verify the finding."
+    }
+  }
+}

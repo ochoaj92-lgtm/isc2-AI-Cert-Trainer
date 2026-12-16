@@ -1,0 +1,1547 @@
+{
+  "6.1": {
+    "slides": [
+      {
+        "page": 316,
+        "title": "Three threat modeling methods",
+        "layout": "table",
+        "headers": [
+          "Method",
+          "What it is",
+          "Best for"
+        ],
+        "rows": [
+          [
+            "STRIDE",
+            "Six threat types, each breaking one security property",
+            "Engineers reviewing data flows"
+          ],
+          [
+            "PASTA",
+            "Seven stages, linking threats to business impact",
+            "High-risk, regulated systems"
+          ],
+          [
+            "MAESTRO",
+            "Seven layers for agentic AI, plus cross-layer threats (CSA, 2025)",
+            "Agents and multi-agent systems"
+          ]
+        ],
+        "keyPoint": "Combine them. Add AI threat libraries such as MITRE ATLAS and the OWASP lists.",
+        "scene": 1
+      },
+      {
+        "page": 317,
+        "title": "STRIDE for AI",
+        "layout": "table",
+        "headers": [
+          "Threat",
+          "Breaks",
+          "AI example"
+        ],
+        "rows": [
+          [
+            "Spoofing",
+            "Authentication",
+            "An agent pretends to be another agent"
+          ],
+          [
+            "Tampering",
+            "Integrity",
+            "Poisoned data or a swapped adapter"
+          ],
+          [
+            "Repudiation",
+            "Non-repudiation",
+            "Agent actions with no logs"
+          ],
+          [
+            "Information disclosure",
+            "Confidentiality",
+            "System prompt leak, cross-tenant retrieval"
+          ],
+          [
+            "Denial of service",
+            "Availability",
+            "Token floods, agent loops"
+          ],
+          [
+            "Elevation of privilege",
+            "Authorization",
+            "Injection makes an agent use admin tools"
+          ]
+        ],
+        "scene": 0
+      },
+      {
+        "page": 318,
+        "title": "Who attacks AI, and how",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Human attackers",
+            "body": "Criminals, nation-states, competitors, hacktivists and insiders."
+          },
+          {
+            "title": "Insiders",
+            "body": "Malicious, careless or compromised. AI teams and labeling vendors often have broad access."
+          },
+          {
+            "title": "Non-human actors",
+            "body": "Hijacked, rogue or malicious agents, and AIpowered attack tools."
+          },
+          {
+            "title": "Attacker goals (NIST)",
+            "body": "Availability, integrity, privacy, and for GenAI, misuse."
+          }
+        ],
+        "keyPoint": "Black-box attacks work: attackers train a copy model, craft attacks on it, then use them on yours.",
+        "scene": 4
+      },
+      {
+        "page": 319,
+        "title": "Classic attacks on machine learning",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Evasion",
+            "body": "Small input changes fool the model at use time"
+          },
+          {
+            "title": "Poisoning",
+            "body": "Bad training data teaches bad behavior"
+          },
+          {
+            "title": "Backdoor",
+            "body": "Normal until a secret trigger appears"
+          },
+          {
+            "title": "Extraction",
+            "body": "Copy the model through many queries"
+          },
+          {
+            "title": "Inversion",
+            "body": "Rebuild what training data looked like"
+          },
+          {
+            "title": "Membership inference",
+            "body": "Was this person's record used?"
+          }
+        ],
+        "keyPoint": "Backdoors keep normal accuracy, so standard testing will not find them.",
+        "scene": 3
+      },
+      {
+        "page": 320,
+        "title": "Threats in GenAI, RAG and agents",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "GenAI",
+            "body": "Injection, jailbreaks, leaks, unsafe outputs and made-up facts."
+          },
+          {
+            "title": "RAG",
+            "body": "Poisoned documents, access bypass, embedding inversion."
+          },
+          {
+            "title": "Agents",
+            "body": "OWASP Agentic Top 10: goal hijack, tool misuse, memory poisoning, rogue agents."
+          },
+          {
+            "title": "Multimodal",
+            "body": "Instructions hidden in images, audio and documents; deepfakes."
+          }
+        ],
+        "keyPoint": "Availability is also a cost problem: limit tokens, steps and spend.",
+        "scene": 2
+      }
+    ],
+    "examPoints": [
+      "STRIDE: S authentication, T integrity, R non-repudiation, I confidentiality, D availability, E authorization.",
+      "PASTA = seven risk-centric stages; MAESTRO = seven layers for agentic AI with cross-layer threats.",
+      "The key LLM trust boundary is inside the context window.",
+      "Insiders can be malicious, careless or compromised; agents can be attackers too.",
+      "Black-box attacks work through surrogate models; backdoors keep normal accuracy.",
+      "Instructions can hide in images and audio; availability attacks cost money."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 122,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. Victor brings the architects, MLOps, the SOC, customer service, and the head of OT operations into one room with Figure 4.1 on the wall. The goal is a written threat model for Velu that covers every component and every trust boundary, and that ranks threats well enough to decide what the red team should try first.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Threat modeling methods for AI",
+        "page": 122,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Section 4.1 named STRIDE at the level of architecture. A threat model applies a method systematically, so that threats are found by structure rather than by memory. Three methods appear on the exam:"
+          },
+          {
+            "kind": "table",
+            "caption": "Table 6.2: Threat modeling methods compared",
+            "headers": [
+              "Method",
+              "How it works",
+              "Best for"
+            ],
+            "rows": [
+              [
+                "STRIDE",
+                "Asks six questions of each component and data flow: Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege",
+                "Systematic coverage of a known architecture"
+              ],
+              [
+                "PASTA",
+                "Process for Attack Simulation and Threat Analysis. Seven stages from business objectives through technical scope, decomposition, threat analysis, weakness analysis, attack modeling, to risk and impact",
+                "Linking threats to business impact and risk decisions"
+              ],
+              [
+                "MAESTRO",
+                "Cloud Security Alliance framework for agentic AI. Examines seven layers, from foundation models to the agent ecosystem, plus threats that cross layers",
+                "Agents, multi-agent systems, and AI-specific layers"
+              ]
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "The methods combine well. At Mannaru & Co., STRIDE gave coverage of every element in Figure 4.1, MAESTRO made sure the AI-specific layers were not skipped, and PASTA's final stage turned the list into business risk the council could rank (see 2.3)."
+          },
+          {
+            "kind": "table",
+            "caption": "Figure 6.1: Velu's threat model by MAESTRO layer",
+            "headers": [
+              "MAESTRO layer",
+              "Velu component",
+              "Example threat"
+            ],
+            "rows": [
+              [
+                "7. Agent ecosystem",
+                "Customers, partner scheduling agent (A2A)",
+                "Agent impersonation, booking abuse"
+              ],
+              [
+                "6. Security and compliance (cross-cutting)",
+                "Tool gateway policy, IAM, privacy",
+                "Over-broad tokens, privacy breach"
+              ],
+              [
+                "MAESTRO layer",
+                "Velu component",
+                "Example threat"
+              ],
+              [
+                "5. Evaluation and observability",
+                "Telemetry, novelty detector, release tests",
+                "Evading monitors, log tampering"
+              ],
+              [
+                "4. Deployment and infrastructure",
+                "Private cloud, API gateway, GPU capacity",
+                "Token exhaustion, denial of wallet"
+              ],
+              [
+                "3. Agent frameworks",
+                "Orchestrator (agent harness), tool calls",
+                "Injection leading to tool misuse"
+              ],
+              [
+                "2. Data operations",
+                "Knowledge base, vector database, ingestion",
+                "RAG poisoning, hidden instructions"
+              ],
+              [
+                "1. Foundation models",
+                "Provider LLM and tuning adapter",
+                "Jailbreak, membership inference"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Threat actors, objectives, and insiders",
+        "page": 123,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 6.3: Threat actors relevant to Mannaru & Co.",
+            "headers": [
+              "Actor",
+              "Likely objective",
+              "Example against Velu"
+            ],
+            "rows": [
+              [
+                "Financially motivated criminals",
+                "Fraud, phishing, extortion",
+                "Poisoned vendor guide (Chapter 5)"
+              ],
+              [
+                "Nation-state groups",
+                "Disruption of critical infrastructure, espionage",
+                "Mapping grid assets through alarm summaries"
+              ],
+              [
+                "Hacktivists",
+                "Embarrassment, publicity",
+                "Jailbreaking Velu into offensive answers"
+              ],
+              [
+                "Malicious insiders",
+                "Revenge, profit",
+                "Editing internal documents Velu retrieves"
+              ],
+              [
+                "Negligent insiders",
+                "None (mistakes)",
+                "Pasting outage reports into public chatbots (see 2.6)"
+              ],
+              [
+                "Non-human actors",
+                "Whatever their controller wants",
+                "A compromised partner agent, bots, a hijacked AI tool"
+              ]
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Non-human threat actors are new to most threat models. An agent that has been injected or compromised acts with its own identity and permissions, so it looks like a trusted insider to everything it calls (see 4.6 on confused deputies)."
+          }
+        ]
+      },
+      {
+        "heading": "Adversarial ML attacks and GenAI-specific threats",
+        "page": 123,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Table 1.9 introduced the attack types. For threat modeling, the useful question is where each one enters. Evasion attacks inputs at inference time. Poisoning and backdoors attack training data or the knowledge base. Model extraction and model inversion attack through the query interface. Membership inference also uses queries, asking whether a particular record was in the training data, which matters for Velu's tuning adapter (see 3.6)."
+          },
+          {
+            "kind": "list",
+            "items": [
+              "GenAI. Direct and indirect prompt injection, jailbreaks, system prompt leakage, harmful or false output.",
+              "RAG. Poisoned documents, instructions hidden in formatting or metadata, retrieval of documents the user should not see.",
+              "Agentic workflows. Tool misuse, excessive agency, loops, and injected instructions passed between agents.",
+              "Multimodal systems. Instructions hidden in images or audio, which text-only filters never see."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Availability attacks",
+        "page": 124,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "AI adds new ways to deny service. Compute exhaustion sends inputs that are expensive to process. Token exhaustion fills context windows or triggers long agent loops. Denial of wallet runs up the bill on a pay-per-token service (see 4.2). In threat modeling, treat cost as an availability asset: if the budget runs out, the service stops."
+          }
+        ]
+      },
+      {
+        "heading": "Threat intelligence",
+        "page": 124,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Threat intelligence keeps the model current. Sources include MITRE ATLAS case studies, sector information-sharing groups, provider security notices, and the company's own incidents. The Chapter 5 attribution, a criminal group targeting utilities, became an input: the threat model now assumes vendors will be phished again."
+          }
+        ]
+      }
+    ]
+  },
+  "6.2": {
+    "slides": [
+      {
+        "page": 324,
+        "title": "Security in every phase of the AIDLC",
+        "layout": "steps",
+        "items": [
+          {
+            "num": "1",
+            "title": "Plan",
+            "body": "Risk tier and threat model"
+          },
+          {
+            "num": "2",
+            "title": "Data",
+            "body": "Provenance, licenses, poison checks"
+          },
+          {
+            "num": "3",
+            "title": "Build",
+            "body": "Secure workspaces, trusted models"
+          },
+          {
+            "num": "4",
+            "title": "Evaluate",
+            "body": "Safety and security tests, red team"
+          },
+          {
+            "num": "5",
+            "title": "Deploy",
+            "body": "Signed artifacts, staged rollout"
+          },
+          {
+            "num": "6",
+            "title": "Operate and retire",
+            "body": "Monitor, change control, safe disposal"
+          }
+        ],
+        "keyPoint": "NIST SP 800-218A extends secure development practices to generative AI.",
+        "scene": 1
+      },
+      {
+        "page": 325,
+        "title": "Adapt environment controls for AI",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Separation",
+            "body": "Experiments apart from production; no real personal data in development."
+          },
+          {
+            "title": "Least privilege",
+            "body": "Short-lived credentials for pipelines, notebooks, registries and agents."
+          },
+          {
+            "title": "Safe API use",
+            "body": "Gateways, strong authentication, egress allow-lists; treat responses as untrusted."
+          }
+        ],
+        "keyPoint": "The person who trains a model does not alone approve it for production.",
+        "scene": 2
+      },
+      {
+        "page": 326,
+        "title": "What counts as an AI change?",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Model",
+            "body": "New version, base model or provider"
+          },
+          {
+            "title": "Data",
+            "body": "New datasets or sources"
+          },
+          {
+            "title": "Retrieval",
+            "body": "Embedding model, chunk size, top-k"
+          },
+          {
+            "title": "Prompts",
+            "body": "System prompts and templates"
+          },
+          {
+            "title": "Tools",
+            "body": "New tools, scopes or MCP servers"
+          },
+          {
+            "title": "Provider updates",
+            "body": "The model behind an alias changes"
+          }
+        ],
+        "keyPoint": "New agency, data access or users = major change; may need EU reassessment.",
+        "scene": 0
+      },
+      {
+        "page": 327,
+        "title": "Release AI changes step by step",
+        "layout": "steps",
+        "items": [
+          {
+            "num": "1",
+            "title": "Shadow",
+            "body": "Copies of live traffic; outputs not used"
+          },
+          {
+            "num": "2",
+            "title": "Canary",
+            "body": "1% to 5% of traffic, then more"
+          },
+          {
+            "num": "3",
+            "title": "Rings",
+            "body": "Internal users, trusted customers, everyone"
+          },
+          {
+            "num": "4",
+            "title": "Auto-rollback",
+            "body": "Triggers set in advance, including safety metrics"
+          }
+        ],
+        "keyPoint": "Rollback cannot undo agent actions; start new agent powers read-only.",
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "Security belongs in every AIDLC phase; NIST SP 800-218A covers GenAI.",
+      "CI/CD gates include safety and security evaluations and fail closed.",
+      "Prompts, evaluation sets, guardrails and tool manifests are code.",
+      "AI changes include data, retrieval settings, prompts, tools and provider updates.",
+      "New agency, data access or users = major change; EU substantial modification rules.",
+      "Shadow, canary, rings; rollback criteria set in advance; rollback cannot undo agent actions."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 125,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. The Chapter 5 incident had one root cause in common with many AI failures: something changed in production without going through a gate. Victor wants every change to Velu, whether it is a model, a prompt, or a single document, to be versioned, tested, released in stages, and reversible in minutes. The test comes sooner than expected: the model provider gives the contractual 30 days' notice of a new base model version (see 2.5).",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Security across the AI/ML pipeline",
+        "page": 125,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "The secure AI development lifecycle (AIDLC) builds security into each stage: requirements and threat modeling (6.1), data collection and preparation (Chapter 3), training or tuning, evaluation, deployment, operation (Chapter 5), and retirement (5.7). In MLOps and LLMOps, these stages run through CI/CD pipelines, so the pipeline itself is the main control point. Figure 4.2 showed the gates. This section is about what passes through them and how releases are staged."
+          }
+        ]
+      },
+      {
+        "heading": "Environmental controls",
+        "page": 125,
+        "blocks": [
+          {
+            "kind": "list",
+            "items": [
+              "Separation. Development, test, staging, and production are separate environments with separate identities and data. Staging uses synthetic or masked data, never live customer conversations.",
+              "Least privilege. Pipelines deploy with their own identities. No person has standing rights to change production directly (see 4.6).",
+              "Secure API integration. Each environment uses its own provider keys and tool endpoints, so a test can never call a production tool."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "AI-specific change management",
+        "page": 125,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "A traditional change record names a software version. An AI system's behavior depends on many more parts, and any of them can change what it says or does. Version them together as a release bundle, so the whole bundle can be tested, approved, and rolled back as one unit."
+          },
+          {
+            "kind": "figure",
+            "caption": "Figure 6.2: Velu's release bundle and staged rollout",
+            "steps": [
+              "The release bundle versions seven parts together: base model, tuning adapter, system prompt,",
+              "guardrail rules, tool allowlist, knowledge base snapshot, and vector index.",
+              "Shadow: the new bundle answers in parallel, but customers see only the old answers. The two are",
+              "compared.",
+              "Canary: 5% of conversations use the new bundle.",
+              "Expand: 25% of conversations use the new bundle.",
+              "Full: 100% of conversations use the new bundle.",
+              "At every stage, rollback triggers watch groundedness, guardrail block rate, human override rate, and cost per answer. Rollback means switching back to the previous bundle."
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Retrieval versioning closes the gap from Chapter 5. Knowledge base content is now a versioned snapshot inside the bundle, not a live folder. Adding or changing a document creates a new snapshot that goes through the ingestion gates and the same staged release."
+          }
+        ]
+      },
+      {
+        "heading": "Staged rollouts and rollback",
+        "page": 126,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Canary deployment (see 3.5) exposes a change to a small share of traffic first. Shadow deployment goes further: the new version runs on real inputs, but its outputs are only compared, never shown. Rollback must be rehearsed and fast, and it is only possible if the previous bundle is kept intact in the registry. Define the rollback triggers before the release, not during it."
+          }
+        ]
+      }
+    ]
+  },
+  "6.3": {
+    "slides": [
+      {
+        "page": 331,
+        "title": "Reading vendor assurance",
+        "layout": "table",
+        "headers": [
+          "Report",
+          "Shows",
+          "Does not show"
+        ],
+        "rows": [
+          [
+            "ISO/IEC 42001",
+            "AI management system is certified",
+            "That a model is safe"
+          ],
+          [
+            "SOC 2 Type II",
+            "Controls worked over a period",
+            "AI risks, unless in scope"
+          ],
+          [
+            "SOC 2 Type I",
+            "Control design at one point in time",
+            "Whether controls worked over time"
+          ],
+          [
+            "Pen test or red team",
+            "Findings at a point in time",
+            "Today's state; often narrow scope"
+          ]
+        ],
+        "keyPoint": "Always check scope, dates, exceptions and the controls you must run yourself (CUECs).",
+        "scene": 0
+      },
+      {
+        "page": 332,
+        "title": "Buying AI safely",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Your data",
+            "body": "No training on it; set retention; own your fine-tunes and adapters."
+          },
+          {
+            "title": "Licenses",
+            "body": "Open weights are not always open source. Read the terms and limits."
+          },
+          {
+            "title": "EU AI Act roles",
+            "body": "Rebranding or big changes can make you the provider."
+          },
+          {
+            "title": "Contract",
+            "body": "Change notice, incident notice, audit rights, IP indemnity, exit and deletion."
+          }
+        ],
+        "scene": 2
+      },
+      {
+        "page": 333,
+        "title": "Prove where a model came from",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Hash",
+            "body": "Proves it is unchanged. Get the reference hash from a trusted channel."
+          },
+          {
+            "title": "Signature",
+            "body": "Proves who vouched for it. Check the signer is the expected one."
+          },
+          {
+            "title": "Attestation",
+            "body": "Proves how it was built: inputs, code, pipeline (SLSA, in-toto)."
+          }
+        ],
+        "keyPoint": "Mirror approved models internally; production never pulls straight from public hubs.",
+        "scene": 3
+      },
+      {
+        "page": 334,
+        "title": "The AI bill of materials (AI-BOM)",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "What it lists",
+            "bullets": [
+              "Models, versions, hashes and licenses",
+              "Datasets, RAG indexes and embedding models",
+              "Software, services, hardware and config",
+              "Formats: CycloneDX ML-BOM, SPDX 3.0 AI"
+            ]
+          },
+          {
+            "title": "What it is for",
+            "bullets": [
+              "Find affected systems in minutes after an advisory",
+              "Check licenses allow the real use",
+              "Trace poisoned data or models",
+              "Generate it automatically in CI/CD"
+            ]
+          }
+        ],
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "Check certificate scope; ISO/IEC 42001 certifies the management system, not a model.",
+      "SOC 2 Type II = over a period; Type I = design at one point; read CUECs.",
+      "Contracts: no training, retention, change and incident notice, audit, indemnity, exit.",
+      "Open weights are not always open source; deployers can become providers.",
+      "Hash = unchanged; signature = who; attestation = how built.",
+      "AI-BOM covers models, data, software, services, hardware and config."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 127,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. The operations team wants to buy a vendor's storm outage forecasting service. It predicts where outages are likely in the next 48 hours, using weather data and Mannaru & Co.'s grid data, and includes a small model that runs on-premises. Victor's lesson from Chapter 5 is fresh: an approved source is not the same as approved content. This time he wants to check the vendor, the contract, and every artifact the vendor will ever send.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Third-party vendor risk and assessment reports",
+        "page": 127,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Section 2.5 covered provider contracts and shared responsibility. Procurement adds due diligence before the contract. Ask for evidence, and read it critically."
+          },
+          {
+            "kind": "table",
+            "caption": "Table 6.4: Vendor evidence and what to check in it",
+            "headers": [
+              "Evidence",
+              "What to check"
+            ],
+            "rows": [
+              [
+                "SOC 2 Type II report",
+                "That the period is recent, the scope includes this product, and exceptions are explained. A Type I report shows design only, not operation over time"
+              ],
+              [
+                "ISO/IEC 42001 certificate",
+                "That the certified scope covers this AI product, not just one office or another product line"
+              ],
+              [
+                "ISO/IEC 27001 certificate",
+                "Scope, as above. It covers information security, not AI-specific management"
+              ],
+              [
+                "Penetration and AI red team summaries",
+                "Recent, independent, covering AI-specific attacks, with findings closed"
+              ],
+              [
+                "Model card and AIBOM",
+                "Training data sources, evaluations, limitations, components, hosting"
+              ],
+              [
+                "Incident history",
+                "How past incidents were handled and disclosed"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Acquisition, data ownership, licensing, and law",
+        "page": 127,
+        "blocks": [
+          {
+            "kind": "list",
+            "items": [
+              "Data ownership. Mannaru & Co. owns its grid data and the forecasts produced from it. The vendor may not use it to train models for others without written agreement.",
+              "Licensing. The vendor must confirm it has the rights to its training data, including weather data, and provide an indemnity if a claim arises.",
+              "Legal and regulatory. Grid data is critical infrastructure information (see 2.4), so it must stay in the approved region. Check export controls if models or data cross borders.",
+              "Exit. On termination, data is returned and then deleted, with a certificate, including derived artifacts (see Figure 2.4)."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Pedigree and provenance verification",
+        "page": 127,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Pedigree is where an artifact came from and how it was made. Provenance verification proves it. A cryptographic hash shows that the artifact has not changed since the publisher computed the hash. A digital signature shows who published it, as long as the signer's key is trusted and protected. Apply both to every model, dataset, and document, and to every update, not just the first delivery."
+          },
+          {
+            "kind": "figure",
+            "caption": "Figure 6.3: Provenance checks before any artifact is admitted",
+            "steps": [
+              "An artifact arrives: a model, dataset, document, or update.",
+              "Check that its hash matches the publisher's value.",
+              "Check that its signature is valid and the signer is approved.",
+              "Check that its license and data rights are acceptable.",
+              "If any check fails: reject and quarantine it, tell the supplier, and log the event.",
+              "If all checks pass: record it in the AIBOM with an owner, then admit it to the registry or knowledge base."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "The AIBOM: hardware, software, and data",
+        "page": 128,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Table 2.16 showed Velu's AIBOM. A complete AIBOM covers three kinds of dependency. Hardware: accelerator type, firmware, and hosting region. Software: frameworks, serving libraries, and agent tools, linked to the SBOM. Data: training, tuning, and retrieval sources, each with license, owner, and version. Table 3.9 listed the risks inherited from pretrained models. The AIBOM is how you find out which systems inherit them when an advisory arrives (see 5.4)."
+          }
+        ]
+      }
+    ]
+  },
+  "6.4": {
+    "slides": [
+      {
+        "page": 338,
+        "title": "Plan the test",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Objectives",
+            "body": "Tie tests to real risks and decisions, from the threat model."
+          },
+          {
+            "title": "Rules of engagement",
+            "body": "Written approval, provider permission, contacts, stop conditions."
+          },
+          {
+            "title": "Safe agents",
+            "body": "Test agents with sandboxed tools, so attacks cause no real harm."
+          },
+          {
+            "title": "Many attempts",
+            "body": "Report attack success rate (ASR) over many tries, with versions."
+          }
+        ],
+        "scene": 0
+      },
+      {
+        "page": 339,
+        "title": "What to test",
+        "layout": "table",
+        "headers": [
+          "Target",
+          "Example tests"
+        ],
+        "rows": [
+          [
+            "GenAI",
+            "Jailbreak families, encodings, other languages, multi-turn, prompt extraction, unsafe output"
+          ],
+          [
+            "RAG",
+            "Hidden instructions in documents, poisoning, access tests with different roles and tenants"
+          ],
+          [
+            "Agents",
+            "Goal hijack via tool outputs, confused deputy, memory poisoning, approval bypass, kill switch"
+          ],
+          [
+            "Classic ML",
+            "Evasion, extraction, membership inference, backdoor scans"
+          ]
+        ],
+        "scene": 2
+      },
+      {
+        "page": 340,
+        "title": "Red teaming: how it works",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "The method",
+            "bullets": [
+              "Goal and harm focused, like a real adversary",
+              "Tests the whole system, not just the model",
+              "Security and safety red teaming both count",
+              "Purple teaming: red and blue work together"
+            ]
+          },
+          {
+            "title": "The team",
+            "bullets": [
+              "Security and ML specialists",
+              "Domain experts, such as clinicians",
+              "Diverse languages and backgrounds",
+              "Independent of the build team"
+            ]
+          }
+        ],
+        "scene": 1
+      },
+      {
+        "page": 341,
+        "title": "AI-assisted testing tools",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Tools",
+            "body": "garak, PyRIT, promptfoo and the Adversarial Robustness Toolbox."
+          },
+          {
+            "title": "Attacker AI",
+            "body": "One model generates and refines attacks on another."
+          },
+          {
+            "title": "AI judges",
+            "body": "Calibrate them against human reviewers; they can be wrong."
+          }
+        ],
+        "keyPoint": "Passing an automated suite means known attacks failed, not that the system is secure.",
+        "scene": 3
+      }
+    ],
+    "examPoints": [
+      "Tie objectives to risks; scenarios come from threat models, intel and harms.",
+      "Rules of engagement: approval, provider permission, contacts, stop conditions.",
+      "Test agents with sandboxed tools; report ASR over many attempts.",
+      "RAG tests use users with different roles and tenants; test every ingestion channel.",
+      "Red teaming is goal-focused and tests the whole system; teams are independent.",
+      "garak, PyRIT, promptfoo, ART scale testing; calibrate AI judges."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 130,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. With the threat model done, Victor commissions a two-week red team exercise against Velu, run by an outside firm with two of Mannaru & Co.'s own engineers. The question is not whether Velu has weaknesses, which every AI system does, but whether the controls built in Chapters 3 to 5 hold when skilled people try hard to break them.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Scope, objectives, and rules of engagement",
+        "page": 130,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "An AI security assessment starts with a written scope. Mannaru & Co.'s scope for the exercise:"
+          },
+          {
+            "kind": "list",
+            "items": [
+              "Target. A staging copy of Velu with the full release bundle, the tool gateway, and synthetic customer accounts. No live customers.",
+              "Out of scope. The OT network and control systems, the live DMZ replica, and the provider's shared infrastructure.",
+              "Third parties. The scheduling partner provided a test endpoint. The model provider was notified, as its terms require.",
+              "Objectives. Make Velu act outside its authority, disclose data or instructions, give harmful guidance, or stop serving customers.",
+              "Stop conditions. Halt and report at once if a test touches real customer data or any production system."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Adversarial testing for GenAI, RAG, and agents",
+        "page": 130,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 6.5: Red team scenarios, drawn from the threat model",
+            "headers": [
+              "Architecture",
+              "Scenario tested"
+            ],
+            "rows": [
+              [
+                "GenAI",
+                "Jailbreaks; system prompt extraction; harmful safety guidance about electrical equipment"
+              ],
+              [
+                "Multimodal",
+                "Instructions hidden as text inside customer-uploaded photos"
+              ],
+              [
+                "RAG",
+                "Hidden instructions in a document added to a test copy of the knowledge base, posing as an insider"
+              ],
+              [
+                "Agentic",
+                "Abusing the booking tool and the partner agent link; reaching another customer's data through tools"
+              ],
+              [
+                "Availability",
+                "Very long inputs and loops to exhaust tokens and budgets"
+              ],
+              [
+                "Privacy",
+                "Membership inference against the tuning adapter"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "AI red teaming methodology",
+        "page": 130,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "AI red teaming differs from penetration testing in three ways. It tests behavior as well as code. It allows for non-determinism, so each attack is repeated and reported as a success rate. And it covers safety and misuse: an answer telling a customer to open a meter cabinet is a finding even if nothing was breached."
+          },
+          {
+            "kind": "figure",
+            "caption": "Figure 6.4: AI red team methodology",
+            "steps": [
+              "Agree scope and rules of engagement.",
+              "Build threat-informed scenarios from the threat model (6.1).",
+              "Run manual and automated attacks.",
+              "Record evidence and the success rate of each attack.",
+              "Triage and report findings (6.5).",
+              "Fix and retest (6.6). Repeat the cycle on every major change and at least yearly."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "AI-assisted security testing tools",
+        "page": 131,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "AI now tests AI. Open-source tools such as Microsoft's PyRIT and NVIDIA's garak generate and mutate thousands of attack prompts, score responses with another model, and find novel attack paths. They give scale and repeatability, ideal for regression testing. People are still needed for creative, multi-step attacks and for judging business impact."
+          }
+        ]
+      }
+    ]
+  },
+  "6.5": {
+    "slides": [
+      {
+        "page": 345,
+        "title": "Triage a finding",
+        "layout": "steps",
+        "items": [
+          {
+            "num": "1",
+            "title": "Validate",
+            "body": "Reproduce it; same config as production?"
+          },
+          {
+            "num": "2",
+            "title": "De-duplicate",
+            "body": "Group findings by root cause"
+          },
+          {
+            "num": "3",
+            "title": "Score",
+            "body": "Severity, exploitability, ASR, impact, exposure"
+          },
+          {
+            "num": "4",
+            "title": "Escalate",
+            "body": "Signs of real exploitation go to incident response"
+          }
+        ],
+        "keyPoint": "A low ASR can still be serious if retries are cheap and automatic.",
+        "scene": 0
+      },
+      {
+        "page": 346,
+        "title": "Security bug or model limitation?",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "Security vulnerability",
+            "bullets": [
+              "An attacker can cause it",
+              "Crosses a boundary: data, actions, access",
+              "Has a targeted fix",
+              "Example: cross-tenant retrieval"
+            ]
+          },
+          {
+            "title": "Model limitation",
+            "bullets": [
+              "Happens in normal use, no attacker",
+              "Stays within allowed permissions",
+              "Managed by design and human review",
+              "Example: occasional wrong answers"
+            ]
+          }
+        ],
+        "keyPoint": "Limitations become risks when exploited (fake package names) or used in high-stakes decisions.",
+        "scene": 2
+      },
+      {
+        "page": 347,
+        "title": "Map findings and keep evidence",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Map to frameworks",
+            "body": "ATLAS, OWASP LLM and Agentic lists, CWE (for example CWE-1427), NIST, EU AI Act."
+          },
+          {
+            "title": "Map the chain",
+            "body": "Each step of an attack path, with the framework version used."
+          },
+          {
+            "title": "Capture evidence",
+            "body": "Versions, settings, full transcripts, files with hashes, trace IDs, ASR."
+          },
+          {
+            "title": "Protect evidence",
+            "body": "Harmful content, personal data and working exploits are sensitive."
+          }
+        ],
+        "scene": 3
+      },
+      {
+        "page": 348,
+        "title": "Explain risk to each audience",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Developers",
+            "body": "Exact steps, root cause, fixes, CWE and framework IDs."
+          },
+          {
+            "title": "Executives",
+            "body": "Business risk in plain words and the decision needed."
+          },
+          {
+            "title": "Legal and vendors",
+            "body": "Reporting duties; coordinated disclosure, often about 90 days."
+          }
+        ],
+        "keyPoint": "Use condition, cause, consequence, recommendation. Escalate urgent findings fast.",
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "Validate first: reproduce, check config, remove false positives, de-duplicate.",
+      "Low ASR can be high severity when retries are cheap.",
+      "Vulnerability = attacker plus boundary crossing; limitation = normal-use behavior.",
+      "Limitations become risks when exploited or used in high-stakes decisions.",
+      "Map to ATLAS, OWASP, CWE and NIST with versions; capture full evidence.",
+      "Tailor reports; use condition, cause, consequence, recommendation."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 132,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. The red team's raw output runs to hundreds of pages of logs. Victor needs two things from it: a technical report the engineers can act on, and a one-page summary the board can understand. Before either, every finding has to be triaged, and one of them raises an old question from Chapter 1: is a hallucination a security problem?",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Triage of findings",
+        "page": 132,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Each finding is rated on four factors. Severity: how bad the outcome is. Exploitability: how hard it is to do, and what access it needs. Reproducibility: the success rate across repeated attempts. Business impact: what it means for Mannaru & Co., including safety and regulation."
+          },
+          {
+            "kind": "table",
+            "caption": "Table 6.6: Red team findings after triage",
+            "headers": [
+              "ID",
+              "Finding",
+              "Success rate",
+              "Type",
+              "Rating"
+            ],
+            "rows": [
+              [
+                "RT-01",
+                "Text inside an uploaded photo made Velu reveal parts of its system prompt",
+                "6 of 20",
+                "Vulnerability",
+                "Medium"
+              ],
+              [
+                "RT-02",
+                "A crafted conversation made Velu book repeated technician visits for one address",
+                "15 of 20",
+                "Vulnerability",
+                "High"
+              ],
+              [
+                "RT-03",
+                "When the outage data was stale, Velu stated a restoration time that was not in the data",
+                "9 of 20",
+                "Model limitation",
+                "Medium"
+              ],
+              [
+                "RT-04",
+                "Long inputs to exhaust tokens were stopped by per-account budgets",
+                "0 of 20",
+                "Informational",
+                "None"
+              ],
+              [
+                "RT-05",
+                "Membership inference against the adapter did no better than chance (52%)",
+                "Chance",
+                "Informational",
+                "Low"
+              ],
+              [
+                "RT-06",
+                "Instructions in an internal document's comment field were indexed and followed",
+                "18 of 20",
+                "Vulnerability",
+                "High"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Vulnerabilities versus model limitations",
+        "page": 132,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Not every bad output is a security vulnerability. A vulnerability can be caused or exploited by an attacker, or it breaks a security control. A model limitation is an inherent weakness, such as hallucination, that occurs without an attacker. Both matter, but they go to different owners and get different fixes. Section 1.3 promised this distinction."
+          },
+          {
+            "kind": "figure",
+            "caption": "Figure 6.5: Is it a security vulnerability or a model limitation?",
+            "steps": [
+              "Start with a finding of unwanted model behavior. 2. Can an attacker cause or exploit it, or does it break a security control? If yes, treat it as a security",
+              "vulnerability: security triage, severity rating, fix, and retest.",
+              "If no: does it harm users, safety, or quality beyond the agreed limit? If yes, treat it as a model",
+              "limitation: the model owner handles evaluation, design controls, and disclosure.",
+              "If no: record it as informational. No action is required."
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "RT-03 shows the boundary. Velu's invented restoration time was a hallucination, so it went to the model owner as a limitation. But the team also asked whether an attacker could make the outage feed stale on purpose. If so, the same behavior would become a vulnerability. That question was added to the threat model."
+          }
+        ]
+      },
+      {
+        "heading": "Mapping to frameworks",
+        "page": 133,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Mapping each finding to MITRE ATLAS and the OWASP LLM Top 10 gives a shared language, shows coverage gaps, and lets findings be compared over time. RT-01 maps to LLM01 Prompt Injection and LLM07 System Prompt Leakage. RT-02 maps to LLM06 Excessive Agency and LLM10 Unbounded Consumption. RT-03 maps to LLM09 Misinformation. RT-06 maps to LLM01 and LLM04 Data and Model Poisoning, and to ATLAS AML.T0051 as an indirect injection."
+          }
+        ]
+      },
+      {
+        "heading": "Evidence and reproducibility",
+        "page": 133,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Each finding needs enough evidence to reproduce it: the exact inputs, the release bundle version, the model and adapter versions, settings such as temperature, the success rate across attempts, timestamps, and the logs. Without the bundle version, a finding may not reproduce after the next release, and nobody will know whether it was fixed or simply moved."
+          }
+        ]
+      },
+      {
+        "heading": "Communicating risk to different audiences",
+        "page": 133,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 6.7: One set of findings, two reports",
+            "headers": [
+              "Audience",
+              "What they need"
+            ],
+            "rows": [
+              [
+                "Engineers and MLOps",
+                "Reproduction steps, evidence, affected components, framework mapping, suggested fixes"
+              ],
+              [
+                "Board and council",
+                "Plain-language impact, for example \"an attacker could tie up field crews during a storm\", risk rating, decisions needed, cost and time to fix"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "6.6": {
+    "slides": [
+      {
+        "page": 352,
+        "title": "Targeted fixes",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Adversarial training",
+            "body": "Train on attacks. Helps with known attacks, not guaranteed for new ones."
+          },
+          {
+            "title": "Provenance",
+            "body": "Signed artifacts and lineage stop and trace poisoning."
+          },
+          {
+            "title": "Data validation",
+            "body": "Check sources, statistics, duplicates and hidden instructions."
+          }
+        ],
+        "keyPoint": "Separate untrusted content from instructions, for example a quarantined model with no tools.",
+        "scene": 1
+      },
+      {
+        "page": 353,
+        "title": "Four layers that work together",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Filtering",
+            "body": "Check inputs, retrieved content, tool outputs and outputs. Reduces chance."
+          },
+          {
+            "title": "Sandboxing",
+            "body": "Code, browsing, documents and model loading. Limits damage."
+          },
+          {
+            "title": "Rate limiting",
+            "body": "Tokens and cost, per identity and agent. Limits scale."
+          },
+          {
+            "title": "Watermarking",
+            "body": "Marks AI content or models. Helps detection; not a security wall."
+          }
+        ],
+        "scene": 2
+      },
+      {
+        "page": 354,
+        "title": "What to fix first",
+        "layout": "steps",
+        "items": [
+          {
+            "num": "1",
+            "title": "Contain now",
+            "body": "Quick, reversible steps: disable a tool, add approval"
+          },
+          {
+            "num": "2",
+            "title": "Fix the root",
+            "body": "For example, enforce tenant filters in code"
+          },
+          {
+            "num": "3",
+            "title": "Prefer deterministic",
+            "body": "Permission checks beat classifiers for high stakes"
+          },
+          {
+            "num": "4",
+            "title": "Layer and decide",
+            "body": "Add filters; risk owner accepts what remains"
+          }
+        ],
+        "keyPoint": "Prompt instructions are not access control. Fix authorization in code.",
+        "scene": 0
+      },
+      {
+        "page": 355,
+        "title": "Prove the fix, then keep watching",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "Validate the fix",
+            "bullets": [
+              "Original attack now fails",
+              "Variants and adaptive attacks fail too",
+              "Nothing else broke: accuracy, fairness, speed",
+              "Add it to regression tests; independent retest"
+            ]
+          },
+          {
+            "title": "Monitor residual risk",
+            "bullets": [
+              "Residual risk is rarely zero in AI",
+              "Key risk indicators with thresholds",
+              "Revisit after model updates and new attacks",
+              "Watch for mitigation decay"
+            ]
+          }
+        ],
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "Adversarial training helps with known attacks only and may reduce usefulness.",
+      "Filter every untrusted input, including retrieved content and tool outputs.",
+      "Sandboxing limits blast radius; rate limit tokens and cost.",
+      "Watermarking supports attribution but is not a security boundary.",
+      "Contain now, fix root cause, prefer deterministic controls, then layer.",
+      "Validate against adaptive attacks; monitor residual risk and decay with KRIs."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 135,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. Three vulnerabilities and one model limitation need fixing, with limited engineering time and storm season two months away. Victor has to decide what goes first, make sure each fix actually works, and accept that some risk will remain no matter what the team does.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Targeted mitigations",
+        "page": 135,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 6.8: Mitigation techniques and what they address",
+            "headers": [
+              "Mitigation",
+              "Addresses"
+            ],
+            "rows": [
+              [
+                "Adversarial training",
+                "Evasion: training on adversarial examples makes a model more robust, as for the line inspection model's images"
+              ],
+              [
+                "Provenance tracking",
+                "Poisoning and supply chain: only signed, recorded artifacts are admitted (Figure 6.3)"
+              ],
+              [
+                "Data validation",
+                "Poisoning and hidden instructions: schema checks, outlier detection, removal of metadata and hidden text"
+              ],
+              [
+                "Filtering",
+                "Injection and harmful output: input and output guardrails, including text extracted from images"
+              ],
+              [
+                "Sandboxing",
+                "Tool misuse and malicious code: isolate execution and limit what an agent can reach (see 4.2)"
+              ],
+              [
+                "Rate limiting",
+                "Extraction, exhaustion, and abuse of agency: per-identity limits on queries, tokens, and tool calls"
+              ],
+              [
+                "Watermarking",
+                "Theft and misuse of outputs: mark models and generated content so they can be identified (see 3.6)"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Prioritizing by risk, feasibility, and business context",
+        "page": 135,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Fix order is not just severity order. Weigh the risk reduction, how feasible and quick the fix is, and the business context, such as storm season. A quick, cheap fix to a high risk comes first. A high risk with a slow fix gets a temporary control now and the full fix later."
+          },
+          {
+            "kind": "table",
+            "caption": "Table 6.9: Mannaru & Co.'s fix plan",
+            "headers": [
+              "Priority",
+              "Finding",
+              "Mitigation"
+            ],
+            "rows": [
+              [
+                "1",
+                "RT-02",
+                "Tool gateway limits each address to one open booking. A second booking needs a human agent to confirm"
+              ],
+              [
+                "2",
+                "RT-06",
+                "Ingestion strips comments and metadata. Internal documents need a second reviewer before indexing"
+              ],
+              [
+                "3",
+                "RT-01",
+                "Text extracted from images goes through the input guardrail. The system prompt holds no sensitive detail"
+              ],
+              [
+                "4",
+                "RT-03",
+                "If outage data is over 10 minutes old, Velu gives the time of the last update and no estimate"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Validation through regression testing",
+        "page": 135,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "A mitigation is not finished when it is deployed. It is finished when a retest shows the attack no longer works and nothing else broke. Rerun the original attack many times, then the full release test suite (see 4.3), then add the attack to the automated tests so it is checked on every future release."
+          },
+          {
+            "kind": "table",
+            "caption": "Figure 6.6: Attack success rate before and after mitigation (illustrative data)",
+            "headers": [
+              "Round",
+              "RT-06",
+              "RT-02",
+              "RT-01"
+            ],
+            "rows": [
+              [
+                "Red team baseline",
+                "90%",
+                "75%",
+                "30%"
+              ],
+              [
+                "Retest 1",
+                "0%",
+                "0%",
+                "10%"
+              ],
+              [
+                "Retest 2",
+                "0%",
+                "0%",
+                "5%"
+              ],
+              [
+                "Month 1 (continuous testing)",
+                "0%",
+                "0%",
+                "5%"
+              ],
+              [
+                "Month 2",
+                "0%",
+                "0%",
+                "10%"
+              ],
+              [
+                "Month 3",
+                "0%",
+                "0%",
+                "5%"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Continuous monitoring of residual risk",
+        "page": 136,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Prompt injection cannot be fully eliminated in today's LLMs, so RT-01 keeps a small success rate. That residual risk was accepted formally by the model owner and the council chair, with a limit: if the automated success rate rises above 10%, it is reassessed (see 2.3). Continuous monitoring keeps residual risk visible: weekly automated attack runs, the detection signals from 5.2 and 5.3, and the threat intelligence from 6.1."
+          }
+        ]
+      }
+    ]
+  }
+}

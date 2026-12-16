@@ -1,0 +1,1692 @@
+{
+  "5.1": {
+    "slides": [
+      {
+        "page": 259,
+        "title": "Security principles in AI operations",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Least privilege",
+            "body": "The SOC can run containment steps but cannot change models."
+          },
+          {
+            "title": "Separation of duties",
+            "body": "Responders cannot edit logs; the incident lead approves emergency changes."
+          },
+          {
+            "title": "Break-glass",
+            "body": "Emergency access is logged, alerted, timelimited and reviewed."
+          }
+        ],
+        "keyPoint": "On-call for high-risk AI needs ML skills as well as security and operations staff.",
+        "scene": 3
+      },
+      {
+        "page": 260,
+        "title": "Release rules: read the warning signs",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "Human override rate",
+            "bullets": [
+              "Far above normal: the model may have a problem",
+              "Far below normal: reviewers may be rubber-stamping",
+              "Or the review screen is broken"
+            ]
+          },
+          {
+            "title": "Guardrail reject rate",
+            "bullets": [
+              "Sudden spike: possible attack or over-blocking",
+              "Sudden drop: the guardrail may have failed",
+              "Set baselines before launch"
+            ]
+          }
+        ],
+        "keyPoint": "Readiness review checks: monitoring, logs, runbooks, rollback, kill switch, on-call.",
+        "scene": 1
+      },
+      {
+        "page": 261,
+        "title": "Playbooks, runbooks and tabletops",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "Playbook vs runbook",
+            "bullets": [
+              "Playbook: what to decide and who does it",
+              "Runbook: exact steps for one technical task",
+              "AI examples: prompt injection, poisoning, model theft, agent misuse"
+            ]
+          },
+          {
+            "title": "Tabletop exercises",
+            "bullets": [
+              "A discussion-based walkthrough of a scenario",
+              "Injects add surprises as the scenario unfolds",
+              "Ends with an after-action report"
+            ]
+          }
+        ],
+        "scene": 0
+      },
+      {
+        "page": 262,
+        "title": "Control AI configuration",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "What counts as config",
+            "body": "Prompts, model settings, guardrails, tool scopes and RAG index versions."
+          },
+          {
+            "title": "Pin versions",
+            "body": "Pin provider model versions; gate automatic retraining and index refreshes."
+          },
+          {
+            "title": "Configuration drift",
+            "body": "Settings changed without approval. Not the same as model drift."
+          },
+          {
+            "title": "Detect it",
+            "body": "GitOps and hash comparison against the approved baseline."
+          }
+        ],
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "SOC runs containment runbooks but cannot change models; break-glass is logged and reviewed.",
+      "The model owner is accountable for operational model decisions, including rollbacks.",
+      "Override rate far above baseline: model problem; far below: rubber-stamping.",
+      "Reject rate spike: attack or over-blocking; sudden drop: guardrail failure.",
+      "Playbook = what and who; runbook = how. Tabletops use injects.",
+      "Configuration drift (settings) is not model drift (performance)."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 98,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. A month after launch, Victor runs a tabletop exercise with the SOC, the data science team, and customer service. The scenario: \"A data scientist says the transformer health model has been predicting nonsense since last night's update.\" Within ten minutes it is clear that nobody knows who may roll back a model, or where the previous version's configuration is kept.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Core security principles in AI operations",
+        "page": 98,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Least privilege and separation of duties apply to operations as much as to design (see 4.6). The person who deploys a model should not be the only one who can approve it. Operators who can pause Velu should not be able to change its guardrail rules. Break-glass access for emergencies is logged, time-limited, and reviewed afterwards."
+          }
+        ]
+      },
+      {
+        "heading": "Operational roles and responsibilities",
+        "page": 98,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 5.2: Who does what when an AI system misbehaves",
+            "headers": [
+              "Role",
+              "Operational responsibility"
+            ],
+            "rows": [
+              [
+                "Model owner",
+                "Decides on rollback or retirement; accepts residual risk (see 2.1)"
+              ],
+              [
+                "Data owner",
+                "Decides whether a dataset or knowledge source may stay in use"
+              ],
+              [
+                "SOC lead on duty",
+                "Detects, triages, and may use the kill switch without approval (see 2.6)"
+              ],
+              [
+                "MLOps engineer",
+                "Executes rollback, pipeline suspension, and restoration"
+              ],
+              [
+                "Data scientist",
+                "Analyzes model behavior, data, and retraining"
+              ],
+              [
+                "AI security lead",
+                "Coordinates AI incidents and owns AI playbooks"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Release requirements",
+        "page": 98,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Before an AI system goes live, define the operating limits that tell you something is wrong. Two the outline names explicitly:"
+          },
+          {
+            "kind": "list",
+            "items": [
+              "Human override baseline. How often reviewers normally reject or change AI output. Engineers reject about 8% of Velu's draft work orders. A sustained jump suggests drift or manipulation.",
+              "Reject rate threshold. How often guardrails normally block input or output. Velu's output guardrail blocks under 0.5% of answers. A spike triggers investigation."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Playbooks, runbooks, and tabletop exercises",
+        "page": 98,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "A playbook describes the overall response to a type of incident: who is involved, what decisions must be made, and when to escalate. A runbook gives the step-by-step technical actions, such as how to roll back Velu's adapter. A tabletop exercise walks a team through a realistic scenario to find gaps before a real incident does. AI tabletops should cover at least data poisoning, model tampering, prompt injection, and loss of a model provider."
+          }
+        ]
+      },
+      {
+        "heading": "Configuration management and drift tracking",
+        "page": 98,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "For AI, configuration is much more than server settings. System prompts, guardrail rules, tool allowlists, retrieval sources, model and adapter versions, and rate limits all change behavior. Keep all of them in version control, change them only through the pipeline (see 4.3), and run a"
+          },
+          {
+            "kind": "p",
+            "text": "drift check that compares live configuration against the approved version. Automated model updates, including a provider's new model version, must pass the same gates (see 2.5)."
+          }
+        ]
+      }
+    ]
+  },
+  "5.2": {
+    "slides": [
+      {
+        "page": 266,
+        "title": "What to collect",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Prompts and answers",
+            "body": "Masked or sampled, with the guardrail decision"
+          },
+          {
+            "title": "Retrieval",
+            "body": "Which documents were pulled, and the index version"
+          },
+          {
+            "title": "Tool calls",
+            "body": "Tool, arguments, result, and who it acted for"
+          },
+          {
+            "title": "Agent traces",
+            "body": "Plans, steps and approvals"
+          },
+          {
+            "title": "Version and config",
+            "body": "Model version and config hash on every request"
+          },
+          {
+            "title": "Trace IDs",
+            "body": "Link one request across every component"
+          }
+        ],
+        "keyPoint": "Never log secrets. For restricted content, log IDs and hashes, not the text.",
+        "scene": 0
+      },
+      {
+        "page": 267,
+        "title": "Connect the dots: SIEM, SOAR and threat intel",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "Why correlate",
+            "bullets": [
+              "One signal alone often looks harmless",
+              "Example: injection flag, then external email, then odd login",
+              "Join AI logs with identity, network and cloud logs"
+            ]
+          },
+          {
+            "title": "SOAR and intel",
+            "bullets": [
+              "SOAR adds context and runs safe automatic steps",
+              "Humans approve big actions, like disabling a service",
+              "Intel: jailbreak patterns, bad model hashes, LLMjacking IPs"
+            ]
+          }
+        ],
+        "keyPoint": "Too much text for the SIEM? Log metadata first, use derived scores, and sample full content.",
+        "scene": 2
+      },
+      {
+        "page": 268,
+        "title": "Keep logs trustworthy as evidence",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Ship off-host fast",
+            "body": "An attacker on the server cannot erase logs already sent."
+          },
+          {
+            "title": "Write-once storage",
+            "body": "WORM or append-only, plus hash chaining."
+          },
+          {
+            "title": "Trusted time",
+            "body": "Synced clocks and trusted timestamps."
+          }
+        ],
+        "keyPoint": "Alert when a log source goes quiet. Silence can mean tampering.",
+        "scene": 3
+      },
+      {
+        "page": 269,
+        "title": "Privacy-friendly telemetry",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Mask at the source",
+            "body": "Remove personal data before telemetry leaves the app."
+          },
+          {
+            "title": "Pseudonymize IDs",
+            "body": "Keyed hashes; re-identify only for approved investigations."
+          },
+          {
+            "title": "Encrypt sensitive fields",
+            "body": "Only investigators hold the keys, through break-glass."
+          },
+          {
+            "title": "Employee monitoring",
+            "body": "Be transparent; in some EU countries, consult works councils."
+          }
+        ],
+        "scene": 1
+      },
+      {
+        "page": 270,
+        "title": "Watch AI behavior live",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Behavior",
+            "body": "Refusal, reject and toxicity rates; groundedness"
+          },
+          {
+            "title": "Drift",
+            "body": "Input and embedding drift; golden-set canary prompts"
+          },
+          {
+            "title": "Agents",
+            "body": "Live action feed, budget burn rate, kill switch link"
+          }
+        ],
+        "keyPoint": "Avoid alert fatigue: baselines, correlation, de-duplication and priority by risk tier.",
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "Log model version and config hash with each request; link events with trace IDs.",
+      "Never log secrets; log IDs and hashes for restricted content.",
+      "Correlate AI telemetry with identity, endpoint, network and cloud logs.",
+      "Log integrity: off-host fast, WORM, hash chains, time sync, trusted timestamps.",
+      "Mask at the source; pseudonymize IDs; consult works councils where required.",
+      "Live monitoring: refusal and reject rates, drift, canaries, agent actions, burn rate."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 100,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. Velu produces a great deal of data: every question, every answer, every document it retrieves, and every tool it calls. Victor's challenge is to collect enough to detect and investigate an attack, without building a store of customers' conversations that becomes a privacy risk in its own right.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "AI telemetry",
+        "page": 100,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 5.3: AI telemetry Velu records",
+            "headers": [
+              "Telemetry",
+              "What it shows",
+              "Why it matters"
+            ],
+            "rows": [
+              [
+                "Prompts (masked)",
+                "What users asked",
+                "Detects injection attempts and misuse"
+              ],
+              [
+                "Completions (masked)",
+                "What Velu answered",
+                "Detects leakage and manipulated output"
+              ],
+              [
+                "Retrieval records",
+                "Which document chunks were used, by ID",
+                "Links bad answers to their source"
+              ],
+              [
+                "Embeddings activity",
+                "Index updates and unusual queries",
+                "Detects knowledge base tampering"
+              ],
+              [
+                "Tool calls",
+                "Tool, parameters, on-behalf-of identity, result",
+                "Detects misuse of agency (see 4.5)"
+              ],
+              [
+                "Guardrail verdicts",
+                "What was blocked and why",
+                "Shows attack attempts and reject rates"
+              ],
+              [
+                "API traffic",
+                "Volumes, sources, tokens, cost",
+                "Detects extraction and denial of wallet"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Correlation across SIEM, SOAR, and threat intelligence",
+        "page": 100,
+        "blocks": [
+          {
+            "kind": "figure",
+            "caption": "Figure 5.1: How Velu's telemetry reaches the SOC",
+            "steps": [
+              "The API gateway, orchestrator, guardrails, retrieval, and tool gateway send telemetry to collectors. 2. Collectors mask personal data, sign and timestamp each record, and write it to write-once storage. 3. The SIEM correlates this telemetry with threat intelligence and identity provider logs, using rules,",
+              "UEBA, and AI-assisted triage.",
+              "Model monitoring adds drift and output novelty signals to the SIEM. 5. SOAR playbooks take automated containment and notification steps. 6. The SOC analyst decides and escalates."
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "AI events become useful when joined with others. A spike in guardrail blocks means more when the same identity also failed MFA twice. A run of odd answers means more when they all cite the"
+          },
+          {
+            "kind": "p",
+            "text": "same document. Security information and event management (SIEM) provides the correlation. Security orchestration, automation, and response (SOAR) runs the agreed first steps automatically."
+          }
+        ]
+      },
+      {
+        "heading": "Log integrity and evidence",
+        "page": 101,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Logs that may become evidence must be protected from change: sign or hash each record, write to storage that cannot be altered, synchronize clocks, and control who can read them. Record the model version, adapter version, configuration version, and retrieved chunk IDs with every answer, because non-determinism (see 1.3) means you cannot simply rerun the question later and expect the same result."
+          }
+        ]
+      },
+      {
+        "heading": "Privacy-preserving telemetry masking",
+        "page": 101,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Mask personal data before it is stored: replace names, addresses, and account numbers with tokens or keyed hashes, keep the mapping in a separate, tightly controlled vault, and set short retention for full-text logs. Investigators can then follow one customer's session without everyone who reads the logs seeing who that customer is (see 3.5)."
+          }
+        ]
+      },
+      {
+        "heading": "Real-time monitoring of behavior, drift, and agent actions",
+        "page": 101,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Beyond security events, watch behavior: drift in answer topics and lengths, the rate of tool calls per conversation, new phrases or links appearing across unrelated conversations (output novelty), and agent actions outside their usual pattern. These signals catch manipulation that no single rule anticipated."
+          }
+        ]
+      }
+    ]
+  },
+  "5.3": {
+    "slides": [
+      {
+        "page": 274,
+        "title": "Spot attacks in the request path",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Prompts",
+            "body": "Score whole conversations and users, not just single messages."
+          },
+          {
+            "title": "Retrieval",
+            "body": "Scan retrieved content too. Poisoned docs show up for unrelated questions."
+          },
+          {
+            "title": "Outputs",
+            "body": "Canary strings reveal system prompt leaks; watch external links."
+          },
+          {
+            "title": "Costs",
+            "body": "Token spikes reveal denial of wallet, loops, extraction, LLMjacking."
+          }
+        ],
+        "scene": 0
+      },
+      {
+        "page": 275,
+        "title": "Agents, secrets and tools",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Confused deputy",
+            "body": "Compare what the requester could do with what the agent did."
+          },
+          {
+            "title": "First-time use",
+            "body": "An agent using a tool or permission for the first time is a strong signal."
+          },
+          {
+            "title": "Exposed secrets",
+            "body": "Rotate them, do not just delete the log line. Honeytokens catch theft."
+          },
+          {
+            "title": "Odd tool calls",
+            "body": "Shell symbols, path tricks, new destinations; MCP tool changes."
+          }
+        ],
+        "scene": 2
+      },
+      {
+        "page": 276,
+        "title": "Watch integrity, and the SOC's own AI",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Integrity checks",
+            "body": "Dataset hashes, ingestion monitoring, model signatures at load, pipeline gates."
+          },
+          {
+            "title": "UEBA",
+            "body": "Baselines for users and agents; flag unusual behavior."
+          },
+          {
+            "title": "AI in the SOC",
+            "body": "Can be injected through alert data, can be wrong, and can be over-trusted."
+          }
+        ],
+        "keyPoint": "Every successful threat hunt should become a new automatic detection.",
+        "scene": 3
+      }
+    ],
+    "examPoints": [
+      "Score at conversation and identity level; scan retrieved content and tool results.",
+      "Poisoned documents appear for unusually many unrelated queries.",
+      "Canary strings catch prompt leaks; honeytokens catch credential theft.",
+      "Confused deputy: compare requester permissions with the agent's action.",
+      "Rotate exposed secrets; monitor MCP tool definitions after approval.",
+      "SOC AI is an attack surface; every hunt should produce a detection."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 103,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. Tuesday, 10:40. The output novelty detector raises an alert: since early morning, a phrase has appeared in Velu's answers to many unrelated customers. Each answer tells the customer they can \"speed up restoration by verifying your account at restoremannaru dot net\". Mannaru & Co. owns no such website. At the same moment, a customer service agent reports a caller asking whether the site is genuine.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Where runtime threats appear",
+        "page": 103,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 5.4: Runtime detection points",
+            "headers": [
+              "Point",
+              "What to look for"
+            ],
+            "rows": [
+              [
+                "Inputs and prompts",
+                "Injection patterns, jailbreak attempts, unusual languages or encodings"
+              ],
+              [
+                "Retrieval chains",
+                "Answers that suddenly depend on a new or changed document"
+              ],
+              [
+                "Outputs",
+                "New links or addresses, sensitive data, unusual tone, policy violations"
+              ],
+              [
+                "Resource consumption",
+                "Token spikes, cost spikes, long agent loops (see 4.7)"
+              ],
+              [
+                "Tool calls",
+                "Calls outside an identity's normal pattern, failed authorizations"
+              ]
+            ]
+          },
+          {
+            "kind": "table",
+            "caption": "Figure 5.2: Velu answers citing the replaced guide, Monday night to Tuesday morning (illustrative data)",
+            "headers": [
+              "Time",
+              "Answers citing the guide (per 30 min)",
+              "Answers with the phrase (per 30 min)"
+            ],
+            "rows": [
+              [
+                "23:10 Monday",
+                "Auto-sync replaces the guide",
+                "0"
+              ],
+              [
+                "Midnight to 05:00",
+                "0 to 1",
+                "0 to 1"
+              ],
+              [
+                "06:00",
+                "3",
+                "3"
+              ],
+              [
+                "08:00",
+                "11",
+                "9"
+              ],
+              [
+                "10:00 to 10:40",
+                "15",
+                "13"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Misuse of access and agency",
+        "page": 103,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Watch for identities using AI in ways they never have: an engineer account suddenly asking Velu for billing data, a partner agent calling tools outside its scope, or failed authorization checks at"
+          },
+          {
+            "kind": "p",
+            "text": "the tool gateway (Figure 4.5). Over-privileged agents (see 4.6) show up as tool calls that succeed but should not have been possible."
+          }
+        ]
+      },
+      {
+        "heading": "Secret exposure and tool execution anomalies",
+        "page": 104,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Scan outputs and logs for anything that looks like a key, token, or password, and alert at once. Even though Velu never sees credentials (see 4.5), other AI tools might. Tool execution anomalies include unusual parameters, calls to tools in an odd order, sudden bursts of calls, and tool errors that suggest probing."
+          }
+        ]
+      },
+      {
+        "heading": "Integrity of AI assets",
+        "page": 104,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Attacks also target what the AI relies on. Monitor for unexpected changes to datasets, knowledge bases, vector indexes, model and adapter files, and pipeline definitions. Signatures and hashes (see 3.6) turn these into simple checks: anything that changed without an approved change record is an incident until proven otherwise."
+          }
+        ]
+      },
+      {
+        "heading": "AI-driven security operations",
+        "page": 104,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Section 1.7 introduced AI in the SOC. Here it earns its place. User and entity behavior analytics (UEBA) learns normal patterns for users, agents, and services and flags deviations. AI-assisted alert triage groups related alerts and summarizes them for analysts. AI-assisted threat hunting searches telemetry for patterns no rule describes. At Mannaru & Co., the SOC's triage assistant runs human-on-the-loop and never closes critical alerts or takes action in the OT network on its own (see 1.7)."
+          }
+        ]
+      }
+    ]
+  },
+  "5.4": {
+    "slides": [
+      {
+        "page": 280,
+        "title": "Two kinds of AI weakness",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "Software flaws",
+            "bullets": [
+              "CVEs in frameworks, loaders, inference servers",
+              "Fixed by patching or configuration",
+              "Example: PyTorch model-loading flaw CVE-2025-32434"
+            ]
+          },
+          {
+            "title": "AI-specific weaknesses",
+            "bullets": [
+              "Jailbreaks, injection, memorization, excessive agency",
+              "Often no CVE and no patch",
+              "Fixed by guardrails, design changes or retraining"
+            ]
+          }
+        ],
+        "keyPoint": "Both go in the register, plus exposures such as public serving APIs (ShadowRay).",
+        "scene": 0
+      },
+      {
+        "page": 281,
+        "title": "Prioritize by context, not CVSS alone",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Exploited?",
+            "body": "CISA KEV list and EPSS probability"
+          },
+          {
+            "title": "Exposed?",
+            "body": "Internet, customers or untrusted content"
+          },
+          {
+            "title": "Agency?",
+            "body": "Can it send money, email or run code?"
+          },
+          {
+            "title": "Data?",
+            "body": "Restricted or regulated data"
+          },
+          {
+            "title": "Consequence?",
+            "body": "Customers, safety, money, law"
+          },
+          {
+            "title": "Retry cost?",
+            "body": "A 5% attack still works at scale"
+          }
+        ],
+        "scene": 2
+      },
+      {
+        "page": 282,
+        "title": "Patching AI stacks",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Pinned and updated",
+            "body": "Pin versions for repeatability, but update them on a schedule."
+          },
+          {
+            "title": "Test behavior",
+            "body": "Upgrades can change answers, so run model tests, not just unit tests."
+          },
+          {
+            "title": "Models are different",
+            "body": "Fixes may mean guardrails, fine-tuning, retraining or replacement."
+          }
+        ],
+        "scene": 3
+      },
+      {
+        "page": 283,
+        "title": "Legacy models: contain what you cannot fix",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Isolate",
+            "body": "Restricted network, access only through a gateway."
+          },
+          {
+            "title": "Filter and remove agency",
+            "body": "Stronger input and output checks; no write tools."
+          },
+          {
+            "title": "Human review",
+            "body": "People check decisions that affect others."
+          },
+          {
+            "title": "Restrict and sunset",
+            "body": "Named use case and users, signed risk acceptance, retirement date."
+          }
+        ],
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "Registers cover AI weaknesses and exposures, not just CVEs; link to the AIBOM.",
+      "Prioritize with KEV, EPSS, exposure, agency, data and consequence, not CVSS alone.",
+      "A low-success attack is still exploitable when retries are automatic.",
+      "Pinned and regularly updated; patches need model evaluation.",
+      "Legacy models: isolate, filter, remove agency, human review, restrict, sunset.",
+      "Measure outcomes: attack success rate trends, MTTR within SLA, exposure counts."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 105,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. In the same week, two notices arrive. A security advisory describes a serious flaw in the agent framework library inside Velu's orchestrator. And the vendor of the old water quality monitor confirms it will never update the model's software, which runs on a framework version with known weaknesses.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Model vulnerability and exposure registers",
+        "page": 105,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Traditional vulnerability management tracks software flaws. AI adds weaknesses that have no patch number: a model's susceptibility to a jailbreak technique, a known bias, a dependency on a deprecated model version, or a tool that grants more than it should. Keep a register for AI systems that records each weakness, the affected systems from the AIBOM (see 2.5), its exposure, owner, treatment, and due date."
+          }
+        ]
+      },
+      {
+        "heading": "Prioritizing by context and consequence",
+        "page": 105,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "A severity score alone does not tell you what to fix first. Combine it with context and consequence:"
+          },
+          {
+            "kind": "table",
+            "caption": "Table 5.5: Prioritization factors for AI vulnerabilities",
+            "headers": [
+              "Factor",
+              "Question"
+            ],
+            "rows": [
+              [
+                "Severity",
+                "How bad is the flaw in general, for example its CVSS score?"
+              ],
+              [
+                "Exposure",
+                "Can untrusted users or content reach it? Velu is internet-facing"
+              ],
+              [
+                "Reachability",
+                "Is the vulnerable code or capability actually used in our system?"
+              ],
+              [
+                "Consequence",
+                "What could happen here? Safety and OT consequences rank highest"
+              ],
+              [
+                "Risk tier",
+                "What tier is the affected system (see 2.3)?"
+              ],
+              [
+                "Exploitation",
+                "Is it being exploited in the wild?"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Patch management for AI pipelines and dependencies",
+        "page": 105,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "AI systems depend on many open-source components: agent frameworks, model-serving libraries, data tools, and accelerator drivers. Keep them in the SBOM, watch advisories, and patch through the pipeline so every patched build passes the same gates, including safety regression tests (see 5.6). Patching a model-serving library can change model behavior, so test before you trust."
+          }
+        ]
+      },
+      {
+        "heading": "Compensating controls for legacy models",
+        "page": 105,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Some AI systems cannot be patched: the vendor is gone, the framework is obsolete, or retraining is not yet possible. Apply compensating controls and strict usage restrictions until the system can be replaced: isolate it on its own network segment, allow only known, validated inputs, remove internet access, increase monitoring, restrict who can use its output, and set a retirement date."
+          }
+        ]
+      },
+      {
+        "heading": "Continuous security reviews and posture metrics",
+        "page": 105,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 5.6: AI security posture metrics",
+            "headers": [
+              "Metric",
+              "What it tells you"
+            ],
+            "rows": [
+              [
+                "Mean time to patch AI dependencies, by severity",
+                "Whether known flaws are closed fast enough"
+              ],
+              [
+                "Share of AI systems with current risk assessment",
+                "Whether governance keeps pace (see 2.3)"
+              ],
+              [
+                "Share of models with signed artifacts and current model cards",
+                "Integrity and documentation coverage"
+              ],
+              [
+                "Open register items past due date",
+                "Accumulating risk"
+              ],
+              [
+                "Injection test pass rate in the release gate",
+                "Resistance to the most common attack"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "5.5": {
+    "slides": [
+      {
+        "page": 287,
+        "title": "AI incident types",
+        "layout": "table",
+        "headers": [
+          "Type",
+          "Example"
+        ],
+        "rows": [
+          [
+            "Prompt injection (direct or indirect)",
+            "Hidden text in an email makes the assistant send data out"
+          ],
+          [
+            "Jailbreak",
+            "Role-play gets prohibited content from a public bot"
+          ],
+          [
+            "Data disclosure or prompt leakage",
+            "An assistant shows another customer's records"
+          ],
+          [
+            "Poisoning or backdoor",
+            "Bad training data plants a hidden trigger"
+          ],
+          [
+            "Model theft or extraction",
+            "Weights stolen, or copied through the API"
+          ],
+          [
+            "Agent misuse or resource abuse",
+            "Agent sends payments; stolen keys run up costs"
+          ],
+          [
+            "Harmful output (safety)",
+            "Dangerous advice with no attacker involved"
+          ]
+        ],
+        "keyPoint": "Also ask: is this security, safety or quality? Link the right teams.",
+        "scene": 0
+      },
+      {
+        "page": 288,
+        "title": "Escalation and reporting",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Planned escalation",
+            "body": "Who joins depends on type and severity, decided in advance."
+          },
+          {
+            "title": "Right experts early",
+            "body": "Poisoning: data science. Personal data: the DPO."
+          },
+          {
+            "title": "Several clocks",
+            "body": "GDPR 72 hours; NIS2 24 and 72 hours; SEC four business days; EU AI Act serious incidents."
+          },
+          {
+            "title": "Communication",
+            "body": "Need-to-know channels; out-of-band if tools may be compromised."
+          }
+        ],
+        "scene": 1
+      },
+      {
+        "page": 289,
+        "title": "Contain narrowly first",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Roll back",
+            "body": "Model or config to a knowngood version"
+          },
+          {
+            "title": "Revoke",
+            "body": "Stolen keys or agent tokens"
+          },
+          {
+            "title": "Throttle",
+            "body": "Rate limits against extraction or abuse"
+          },
+          {
+            "title": "Disable a tool",
+            "body": "Stop the risky capability only"
+          },
+          {
+            "title": "Quarantine",
+            "body": "Remove a poisoned document; roll back the index"
+          },
+          {
+            "title": "Isolate a tenant",
+            "body": "Keep other customers running"
+          }
+        ],
+        "keyPoint": "Snapshot evidence before containing, where safe. Widen only if harm is severe or spreading.",
+        "scene": 2
+      },
+      {
+        "page": 290,
+        "title": "Stopping pipelines and agents",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "Pipeline suspension",
+            "bullets": [
+              "Freeze training and data ingestion",
+              "Freeze model promotions and deployments",
+              "Revoke pipeline credentials if compromised"
+            ]
+          },
+          {
+            "title": "Agent termination",
+            "bullets": [
+              "Kill switch and revoke tokens",
+              "Cancel queued actions",
+              "Snapshot, then quarantine memory",
+              "Reverse completed actions; halt linked agents"
+            ]
+          }
+        ],
+        "scene": 3
+      },
+      {
+        "page": 291,
+        "title": "Preserve evidence: most fragile first",
+        "layout": "steps",
+        "items": [
+          {
+            "num": "1",
+            "title": "Memory",
+            "body": "Running state, sessions, agent memory"
+          },
+          {
+            "num": "2",
+            "title": "Short logs",
+            "body": "Provider logs and buffers; request them early"
+          },
+          {
+            "num": "3",
+            "title": "Config",
+            "body": "Prompts, guardrails, tools, versions"
+          },
+          {
+            "num": "4",
+            "title": "Storage",
+            "body": "Weights, datasets, vector stores"
+          },
+          {
+            "num": "5",
+            "title": "Archives",
+            "body": "Older logs and backups"
+          }
+        ],
+        "lead": "AI evidence includes the model, its settings, its data and its memory.",
+        "keyPoint": "Hash everything, keep chain of custody, and apply legal hold.",
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "Use an AI incident taxonomy; separate security, safety and quality.",
+      "Escalation is pre-defined; poisoning needs data science early, personal data needs the DPO.",
+      "Several reporting clocks may run: GDPR, NIS2, SEC, EU AI Act.",
+      "Contain narrowly first; snapshot before containment where safe.",
+      "Agents: kill switch, revoke tokens, cancel queues, quarantine memory, reverse actions.",
+      "Preserve weights, configs, data, memory and provider logs, most fragile first."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 107,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. Tuesday, 10:50. The team suspects a poisoned document, but cannot yet be sure it is the only cause. Every minute, more customers may be pointed at the fake website. The on-duty SOC lead must decide how much of Velu to switch off.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "AI-specific triage taxonomy",
+        "page": 107,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 5.7: Triage categories for AI incidents",
+            "headers": [
+              "Category",
+              "Typical signs",
+              "First question"
+            ],
+            "rows": [
+              [
+                "Prompt injection (direct or indirect)",
+                "Instructions followed from user input or retrieved content",
+                "Which source carried the instructions?"
+              ],
+              [
+                "Jailbreaking",
+                "Safety rules bypassed through role-play or tricks",
+                "Is it one user or a technique spreading?"
+              ],
+              [
+                "Data poisoning",
+                "Behavior shift traced to training or knowledge data",
+                "Which datasets and models are affected (lineage)?"
+              ],
+              [
+                "Model theft or extraction",
+                "Unusual downloads or query patterns (see 3.6)",
+                "What was taken, and by whom?"
+              ],
+              [
+                "Model tampering",
+                "Changed weights or configuration without approval",
+                "When did it change, and through which path?"
+              ],
+              [
+                "Agency misuse",
+                "Tools used outside scope",
+                "Which identity, and on whose behalf?"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Multi-disciplinary escalation",
+        "page": 107,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "AI incidents cross team boundaries. The playbook names who joins and when: SecOps leads; MLOps and data science analyze and restore; the data or model owner decides on risk; legal and privacy assess notification duties; compliance checks regulatory reporting; customer service and communications handle customers; and third parties, such as the model provider or a vendor, are contacted under their contracts (see 2.5)."
+          }
+        ]
+      },
+      {
+        "heading": "AI-specific containment actions",
+        "page": 107,
+        "blocks": [
+          {
+            "kind": "figure",
+            "caption": "Figure 5.3: Containment options, from narrowest to broadest",
+            "steps": [
+              "Block one output (narrowest). 2. Quarantine a source document. 3. Disable one tool.",
+              "Tighten rate limits.",
+              "Roll back a model or configuration.",
+              "Pause the agent with the kill switch.",
+              "Isolate endpoints and suspend pipelines (broadest).",
+              "Narrow options cause less disruption but give less certainty that the threat is contained. Broad options cause more disruption but give more certainty."
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "When the cause is uncertain and harm is ongoing, contain broadly first and narrow later. Pausing an agent is safe only if a fallback exists (see 3.6 and 4.4)."
+          }
+        ]
+      },
+      {
+        "heading": "Pipeline suspension and agent termination",
+        "page": 108,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Stop anything that could reintroduce or spread the problem: suspend data syncs, training jobs, and deployments that touch the affected assets. Terminating an agent means stopping its running tasks and revoking its tokens, not just hiding its user interface. An agent mid-task with live tokens can keep acting after the screen goes dark."
+          }
+        ]
+      },
+      {
+        "heading": "Preserving investigative artifacts",
+        "page": 108,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Before restoring anything, preserve what investigators will need: model and adapter versions and hashes, live configuration, the knowledge base and vector index (snapshot them before removing anything), dataset snapshots, signed logs, and the tool gateway's records. Record chain of custody for each (see 3.1). Restoring first and preserving later destroys evidence."
+          }
+        ]
+      }
+    ]
+  },
+  "5.6": {
+    "slides": [
+      {
+        "page": 295,
+        "title": "Rebuilding the attack chain",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "Poisoning: long and slow",
+            "bullets": [
+              "Source, then ingestion, then training",
+              "Then promoted model, deployment, impact",
+              "Can take months; trace every derived model"
+            ]
+          },
+          {
+            "title": "Indirect injection: short and fast",
+            "bullets": [
+              "Planted content, then retrieval or tool call",
+              "Then the model obeys and the agent acts",
+              "Often seconds; trace IDs link every step"
+            ]
+          }
+        ],
+        "keyPoint": "Map each step to MITRE ATLAS tactics, from reconnaissance to impact.",
+        "scene": 0
+      },
+      {
+        "page": 296,
+        "title": "Root cause, forensics and timelines",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Root cause",
+            "body": "Five whys reach process causes, often change management. Blameless."
+          },
+          {
+            "title": "Replay carefully",
+            "body": "Exact versions and settings; run many times; note hosted model limits."
+          },
+          {
+            "title": "Timeline",
+            "body": "Use UTC; record the source and confidence of each entry."
+          }
+        ],
+        "scene": 2
+      },
+      {
+        "page": 297,
+        "title": "Attribution and eradication",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Attribution",
+            "body": "State confidence levels. Public jailbreaks and AI-written text make it harder."
+          },
+          {
+            "title": "Priorities",
+            "body": "Containment and eradication come first; attribution can wait."
+          },
+          {
+            "title": "Follow lineage",
+            "body": "Retrain or restore every model built on poisoned data, including distilled ones."
+          },
+          {
+            "title": "Rebuild clean",
+            "body": "Rebuild from trusted images; rotate every credential touched."
+          }
+        ],
+        "scene": 3
+      },
+      {
+        "page": 298,
+        "title": "Safety re-testing before going live again",
+        "layout": "steps",
+        "items": [
+          {
+            "num": "1",
+            "title": "Replay attack",
+            "body": "The original attack must now fail"
+          },
+          {
+            "num": "2",
+            "title": "Variants",
+            "body": "Paraphrases, languages, adaptive attacks"
+          },
+          {
+            "num": "3",
+            "title": "Full suites",
+            "body": "Safety, golden sets, fairness, privacy, agents"
+          },
+          {
+            "num": "4",
+            "title": "Shadow",
+            "body": "Live traffic, outputs not used"
+          },
+          {
+            "num": "5",
+            "title": "Canary",
+            "body": "Small share of users, extra monitoring"
+          }
+        ],
+        "keyPoint": "Set acceptance criteria before testing, and have owners sign off.",
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "Reconstruct the full chain with ATLAS tactics, including persistence.",
+      "Poisoning chains are long; injection chains are short and linked by trace IDs.",
+      "Root cause is usually process or design; keep it blameless.",
+      "Replay with exact configuration, many runs; normalize timelines to UTC.",
+      "Attribution has confidence levels and comes after containment.",
+      "Eradication follows lineage; rebuild from trusted images; re-test before reintroduction."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 110,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. Velu is back, but Victor needs answers before he can say the incident is over. How did the document get in? Why did the guardrails not stop it? Who did it? And is there anything else like it in the knowledge base?",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Reconstructing the attack kill chain",
+        "page": 110,
+        "blocks": [
+          {
+            "kind": "figure",
+            "caption": "Figure 5.4: Kill chain of the Velu incident, with control gaps",
+            "steps": [
+              "An attacker phished a staff member at the smart meter vendor. 2. The attacker replaced the customer guide on the vendor's document portal with a version containing",
+              "hidden white text.",
+              "Mannaru & Co.'s automatic sync ingested the new version at 23:10 Monday. Control gap: the sync",
+              "job bypassed the sanitization applied to other documents.",
+              "When customers asked about restoring power, retrieval returned the poisoned chunk.",
+              "The hidden text told Velu to give the fake address, written in words.",
+              "Control gap: the output filter blocked unknown links, but not addresses written as words.",
+              "Control that worked: the output novelty monitor flagged the repeated phrase at 10:40 Tuesday."
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Kill chain reconstruction lays out each step an attacker took and marks where controls failed or held. For AI, the chain often runs through data rather than systems: a poisoned training record, a document in a knowledge base, or an untrusted tool output that an agent trusted."
+          }
+        ]
+      },
+      {
+        "heading": "Root cause analysis and timeline",
+        "page": 110,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 5.8: Timeline of the Velu incident",
+            "headers": [
+              "Time",
+              "Event"
+            ],
+            "rows": [
+              [
+                "Monday 23:10",
+                "Auto-sync replaces the vendor guide in the knowledge base"
+              ],
+              [
+                "Tuesday 00:00 to 10:40",
+                "212 answers include the fake address, most after 06:00"
+              ],
+              [
+                "Tuesday 10:40",
+                "Output novelty alert; customer service report"
+              ],
+              [
+                "Tuesday 10:44",
+                "Incident opened by the SOC lead"
+              ],
+              [
+                "Tuesday 10:52",
+                "Kill switch; fallback active; evidence preserved"
+              ],
+              [
+                "Tuesday 11:39",
+                "Velu restored without the guide; auto-sync suspended"
+              ],
+              [
+                "Tuesday 15:00",
+                "Vendor confirms its document portal was compromised"
+              ]
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Root cause: the vendor auto-sync was set up during the pilot as a convenience and never went through the ingestion gates. Contributing causes: the output filter matched only links, and no one had defined a novelty threshold before launch week. Root cause analysis looks for the conditions that allowed the incident, not for someone to blame."
+          }
+        ]
+      },
+      {
+        "heading": "Threat actor attribution",
+        "page": 111,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Attribution asks who was behind the attack and why. The fake domain had been registered three days earlier and matched a pattern seen in phishing campaigns against other utilities, which the threat intelligence feed linked to a financially motivated criminal group. Attribution is usually expressed with a confidence level and rarely certain. Its practical value is in predicting what the attacker may try next, not in naming them."
+          }
+        ]
+      },
+      {
+        "heading": "Threat eradication",
+        "page": 111,
+        "blocks": [
+          {
+            "kind": "list",
+            "items": [
+              "Data sanitization. The poisoned guide was removed. Every document in the knowledge base was rescanned for hidden text, zero-width characters, and embedded instructions. None was found.",
+              "Retraining. Not needed here, because Velu's model and adapter never trained on the guide. Lineage confirmed it (see 3.1).",
+              "Fixing the vulnerabilities. The auto-sync was rebuilt to pass every document through the ingestion gates. The output filter now detects addresses in any form, not only links.",
+              "External action. The fake domain was reported for takedown, and all 212 affected customers were contacted."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Safety regression testing before reintroduction",
+        "page": 111,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Before any fixed component returns to production, rerun the full test suite: functional, safety, security, and fairness (see 4.3), plus new test cases built from this incident. A fix that stops one attack can break something else, so the earlier release results do not carry over."
+          }
+        ]
+      }
+    ]
+  },
+  "5.7": {
+    "slides": [
+      {
+        "page": 302,
+        "title": "Recover to a trusted state",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Trusted rollback",
+            "body": "Verified version from before the compromise. Roll back the whole set."
+          },
+          {
+            "title": "Clean checkpoints",
+            "body": "Saved model states from before the poison; protect them like production."
+          },
+          {
+            "title": "Vector stores",
+            "body": "Restore or rebuild with the same embedding model and the access labels."
+          }
+        ],
+        "keyPoint": "Check the rollback target was not trained on the same poisoned data.",
+        "scene": 0
+      },
+      {
+        "page": 303,
+        "title": "Circuit breakers vs kill switches",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "Circuit breaker",
+            "bullets": [
+              "Automatic, trips on thresholds",
+              "Examples: cost spike, toxicity spike, tool failures",
+              "Closed, open, then half-open to test recovery"
+            ]
+          },
+          {
+            "title": "Kill switch",
+            "bullets": [
+              "Human-triggered, immediate stop",
+              "Works even when the AI system is failing",
+              "Fail safe, logged and drilled regularly"
+            ]
+          }
+        ],
+        "keyPoint": "EU AI Act Article 14 expects people to be able to stop high-risk systems safely.",
+        "scene": 2
+      },
+      {
+        "page": 304,
+        "title": "Business continuity for AI",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Map dependencies",
+            "body": "Model providers, embedding models, GPUs, vector DBs, guardrails, identity, tools."
+          },
+          {
+            "title": "Hidden single points",
+            "body": "Many apps on one provider or gateway is concentration risk."
+          },
+          {
+            "title": "Fallback models",
+            "body": "Test and guard them like the main model; they serve real users."
+          },
+          {
+            "title": "Fail open or closed?",
+            "body": "Decide per use case. High-risk agents fail closed."
+          }
+        ],
+        "scene": 1
+      },
+      {
+        "page": 305,
+        "title": "Learn from every incident",
+        "layout": "cards",
+        "cards": [
+          {
+            "title": "Blameless review",
+            "body": "Focus on systems and process, not people."
+          },
+          {
+            "title": "Owned actions",
+            "body": "Update risks, threat models, detections, playbooks and tests."
+          },
+          {
+            "title": "TTP register",
+            "body": "Links attacker techniques to detections, controls and tests."
+          }
+        ],
+        "keyPoint": "Share lessons through ISACs, MITRE ATLAS case studies and the AI Incident Database.",
+        "scene": 3
+      },
+      {
+        "page": 306,
+        "title": "Retire AI systems completely",
+        "layout": "columns",
+        "columns": [
+          {
+            "title": "Model termination",
+            "bullets": [
+              "Remove routes, endpoints and aliases",
+              "Revoke keys and agent identities",
+              "Remove copies: caches, providers, backups, derived models"
+            ]
+          },
+          {
+            "title": "Disposal and remediation",
+            "bullets": [
+              "Weights and embeddings are sensitive data",
+              "Output filters are not unlearning; retraining is most reliable",
+              "Re-review decisions the faulty model already made"
+            ]
+          }
+        ],
+        "scene": 4
+      }
+    ],
+    "examPoints": [
+      "Roll back only to a trusted, unaffected version; roll back the whole set.",
+      "Vector stores: same embedding model; restore access labels.",
+      "Circuit breakers are automatic; kill switches are human; both fail safe and are drilled.",
+      "Map dependencies; test and guard fallback models.",
+      "Blameless reviews with owned actions; maintain the TTP register.",
+      "Decommission all copies; output filters are not unlearning; fix past decisions."
+    ],
+    "book": [
+      {
+        "heading": "Overview",
+        "page": 113,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Victor's situation. The immediate danger has passed. Victor now has three jobs: make sure Velu is running from a state the team can trust, make sure the company can cope if Velu or something it depends on fails again, and capture the lessons before everyone moves on.",
+            "callout": "victor"
+          }
+        ]
+      },
+      {
+        "heading": "Recovery strategies",
+        "page": 113,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Table 5.9: Recovery options for AI systems",
+            "headers": [
+              "Strategy",
+              "When to use it"
+            ],
+            "rows": [
+              [
+                "Trusted model rollback",
+                "A model or adapter changed for the worse. Redeploy the last signed, approved version from the registry (see 3.5)"
+              ],
+              [
+                "Clean checkpoint restoration",
+                "Training was compromised. Resume from the last checkpoint created before the bad data entered"
+              ],
+              [
+                "Vector store recovery",
+                "The knowledge base was poisoned. Restore the last clean snapshot, or rebuild the index from verified source documents"
+              ],
+              [
+                "Configuration rollback",
+                "Prompts, guardrails, or tool settings changed. Restore the approved version from version control (see 5.1)"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "AI circuit breakers and kill switches",
+        "page": 113,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "A kill switch is a manual stop (see 2.6). A circuit breaker is an automatic one: when a measured signal crosses a threshold, the system trips into its safe state without waiting for a person. Examples include a guardrail block rate spike, an output novelty alert, a sudden jump in tool calls, or a cost surge. Circuit breakers buy time in the minutes before a human can respond. They must trip to the same fallback as the kill switch."
+          }
+        ]
+      },
+      {
+        "heading": "Business continuity, disaster recovery, and dependency mapping",
+        "page": 113,
+        "blocks": [
+          {
+            "kind": "table",
+            "caption": "Figure 5.5: Velu's critical dependencies, with recovery time objectives",
+            "headers": [
+              "Dependency",
+              "Recovery time objective (RTO)",
+              "Note"
+            ],
+            "rows": [
+              [
+                "Model provider",
+                "4 hours",
+                "No local fallback model"
+              ],
+              [
+                "Dependency",
+                "Recovery time objective (RTO)",
+                "Note"
+              ],
+              [
+                "Identity provider",
+                "1 hour",
+                ""
+              ],
+              [
+                "Guardrail service",
+                "1 hour",
+                "Fails closed"
+              ],
+              [
+                "Vector database",
+                "4 hours",
+                "Restored from snapshot"
+              ],
+              [
+                "Tool gateway",
+                "1 hour",
+                ""
+              ],
+              [
+                "DMZ replica",
+                "2 hours",
+                "The status page reads it directly"
+              ],
+              [
+                "Any outage",
+                "",
+                "Fallback: status page and human agents"
+              ]
+            ]
+          },
+          {
+            "kind": "p",
+            "text": "Business continuity planning asks how the business keeps working when AI is unavailable. Disaster recovery asks how the AI itself is restored. Both need a map of AI dependencies, each with a recovery time objective (RTO) and a recovery point objective (RPO). A hidden single point of failure, such as one model provider with no fallback, should be a documented, accepted risk, not a surprise."
+          }
+        ]
+      },
+      {
+        "heading": "Post-incident review and the TTP register",
+        "page": 114,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "A post-incident review, held within days and without blame, records what happened, what worked, what did not, and what will change, each with an owner and a date. The tactics, techniques, and procedures (TTPs) seen are added to an internal register, mapped to MITRE ATLAS and the OWASP list, so detections and tests can be built for them."
+          }
+        ]
+      },
+      {
+        "heading": "Secure decommissioning, disposal, and remediation",
+        "page": 114,
+        "blocks": [
+          {
+            "kind": "p",
+            "text": "Retiring an AI system is a security process, not just switching it off. Remove its endpoints and integrations. Deprovision every identity, key, and token it used (see 4.7). Delete or crypto-erase weights, datasets, indexes, and logs according to retention rules, including derived artifacts (see Figure 2.4) and copies held by providers. Where data must be removed from a model that stays in use, apply the unlearning options in 4.3. Update the inventory and AIBOM, and keep the model card and decision log as records."
+          }
+        ]
+      }
+    ]
+  }
+}

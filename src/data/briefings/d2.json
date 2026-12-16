@@ -1,0 +1,898 @@
+{
+  "2.1": {
+    "scenes": [
+      {
+        "title": "Who can authorize Velu?",
+        "type": "compare",
+        "book": 30,
+        "slide": 73,
+        "beats": [
+          [
+            "Legal duties",
+            "scale",
+            "The chief executive asks Victor who can approve Velu and which rules apply. Start with the intended use. European rules in the guide distinguish system risks from personal data obligations."
+          ],
+          [
+            "Voluntary practice",
+            "list",
+            "The American risk management framework from NIST helps organize the work. It gives the utility a way to assign responsibilities and manage uncertainty as the system changes."
+          ],
+          [
+            "Auditable management",
+            "check",
+            "For independent certification, the guide points to international standard forty two thousand and one. Its management system asks organizations to plan, implement, check results and improve continually."
+          ]
+        ]
+      },
+      {
+        "title": "Classify the use before the software",
+        "type": "layers",
+        "book": 30,
+        "slide": 74,
+        "beats": [
+          [
+            "Prohibited practices",
+            "lock",
+            "The guide describes four levels in the European Union's Artificial Intelligence Act. Start with prohibited uses, such as public authorities assigning people social scores. A review cannot authorize those practices."
+          ],
+          [
+            "High risk",
+            "alert",
+            "Some critical infrastructure uses carry strict duties covering data quality, records, oversight and security. A utility should examine the actual function, especially when a system contributes to safety."
+          ],
+          [
+            "Lighter obligations",
+            "message",
+            "Limited risk can mean telling someone they're interacting with a chatbot. A simple spam filter illustrates minimal risk. Separate provisions address providers of general purpose models."
+          ]
+        ]
+      },
+      {
+        "title": "Read the schedule carefully",
+        "type": "timeline",
+        "book": 30,
+        "slide": 76,
+        "beats": [
+          [
+            "Find the role",
+            "building",
+            "First identify who supplies the system under its name and who operates it. Rebranding or substantially changing a high risk system can shift provider responsibilities to the operator."
+          ],
+          [
+            "Separate milestones",
+            "clock",
+            "The guide places transparency obligations in August of twenty twenty six. Its revised schedule gives listed high risk uses in Annex Three a separate December milestone the following year."
+          ],
+          [
+            "Check the category",
+            "book",
+            "Look at Table two point three for the exact day. Safety components in covered Annex One products follow later, in August of twenty twenty eight. The category determines which date matters."
+          ]
+        ]
+      },
+      {
+        "title": "From board intent to daily work",
+        "type": "flow",
+        "book": 31,
+        "slide": 78,
+        "beats": [
+          [
+            "Policy",
+            "file",
+            "A board policy can require every system to have an owner, a risk tier and a registration entry. Include purchased software features that might otherwise escape review."
+          ],
+          [
+            "Standard",
+            "target",
+            "A standard makes the obligation measurable. It might specify approved providers or which systems must keep logs. A guideline offers practical advice, such as tips for writing prompts."
+          ],
+          [
+            "Procedure",
+            "list",
+            "A procedure tells staff how to submit, register, classify and assess a proposal. Record the model version, data owner, oversight arrangements and status so the next reviewer can reconstruct it."
+          ]
+        ]
+      },
+      {
+        "title": "Keep accountability in the loop",
+        "type": "cycle",
+        "book": 32,
+        "slide": 80,
+        "beats": [
+          [
+            "Assign authority",
+            "users",
+            "A charter gives a council its membership and authority. Operations, security, legal, customer service and data science bring different perspectives. One executive remains accountable for the program."
+          ],
+          [
+            "Map and measure",
+            "chart",
+            "The model owner follows performance and risk for one system. Data owners control use of their datasets. Together they map who could be harmed and measure how often problems arise."
+          ],
+          [
+            "Manage and review",
+            "refresh",
+            "The council prioritizes treatment and revisits results. Internal audit reports independently to the board. Governance runs through mapping, measuring and managing as new data or provider updates change behavior."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "Which obligation appears first in the guide's schedule?",
+      "options": [
+        "Annex One product requirements",
+        "Transparency obligations"
+      ],
+      "answer": 1,
+      "why": "The guide places transparency in 2026 and the Annex One product milestone in 2028. The two categories have separate schedules."
+    }
+  },
+  "2.2": {
+    "scenes": [
+      {
+        "title": "One service, unequal answers",
+        "type": "compare",
+        "book": 35,
+        "slide": 88,
+        "beats": [
+          [
+            "Quality of service",
+            "message",
+            "A customer asks Velu for help in another language. The answer is shorter and less accurate than the English version. Victor has uncovered a difference in service quality."
+          ],
+          [
+            "Allocation",
+            "scale",
+            "Imagine that difference influenced which customers received help. When a system withholds opportunities or services from a group, the harm concerns allocation. Look at who receives the benefit."
+          ],
+          [
+            "Representation",
+            "users",
+            "Generated content can also reinforce stereotypes about a group. That representation harm can occur without a single denied service. Each concern calls for evidence about a different outcome."
+          ]
+        ]
+      },
+      {
+        "title": "Trace an unfair outcome backward",
+        "type": "flow",
+        "book": 35,
+        "slide": 85,
+        "beats": [
+          [
+            "Framing and data",
+            "data",
+            "Start with the question the model was trained to answer. Historical records may preserve unequal treatment, while missing examples leave some customers poorly represented in training."
+          ],
+          [
+            "Labels and proxies",
+            "flag",
+            "People can assign biased labels. A seemingly neutral measurement can also stand in for something sensitive. A postal code, for example, may reveal information about income or ethnicity."
+          ],
+          [
+            "Intent and effect",
+            "search",
+            "Deliberately using a protected trait to disadvantage people is disparate treatment. An apparently neutral rule can still produce an unjustified unequal effect, known as disparate impact."
+          ]
+        ]
+      },
+      {
+        "title": "Work through a fairness screen",
+        "type": "gate",
+        "book": 36,
+        "slide": 86,
+        "beats": [
+          [
+            "Compare rates",
+            "chart",
+            "Take the selection example from the slides. Sixty people out of a hundred in one group receive a positive outcome. In another, thirty out of seventy five do."
+          ],
+          [
+            "Calculate the ratio",
+            "scale",
+            "Those rates are sixty percent and forty percent. Divide the lower rate by the higher and you get roughly two thirds, below the four fifths screening threshold."
+          ],
+          [
+            "Investigate further",
+            "eye",
+            "That result calls for investigation. It doesn't prove unfairness, and a higher ratio wouldn't establish fairness either. The relevant measure depends on which harm the team is trying to detect."
+          ]
+        ]
+      },
+      {
+        "title": "Which outcome should match?",
+        "type": "compare",
+        "book": 36,
+        "slide": 87,
+        "beats": [
+          [
+            "Positive outcomes",
+            "target",
+            "Demographic parity asks whether each group receives positive outcomes at the same rate. It compares overall decisions without asking how many people in each group genuinely qualified."
+          ],
+          [
+            "Real cases caught",
+            "check",
+            "Equal opportunity looks specifically at the real positive cases. Among those who genuinely qualify in each group, what proportion did the system correctly identify? That's recall by group."
+          ],
+          [
+            "False alarms too",
+            "alert",
+            "Equalized odds also compares false positive rates. The measures can conflict. Document the choice, consider limits on sensitive data and test combinations of groups that broader averages might conceal."
+          ]
+        ]
+      },
+      {
+        "title": "Bring the evidence back to Velu",
+        "type": "cycle",
+        "book": 37,
+        "slide": 89,
+        "beats": [
+          [
+            "Correct the cause",
+            "gear",
+            "Improve sampling and labels before training, add fairness constraints during learning or review outcomes afterward. Look for neighborhood information influencing restoration advice when grid conditions should drive the recommendation."
+          ],
+          [
+            "Test the release",
+            "list",
+            "Return to the customer who received a weaker answer. Set measurable service expectations for every language and check accessibility. An overall average can hide the original failure."
+          ],
+          [
+            "Explain and monitor",
+            "refresh",
+            "Give customers plain reasons and a path to human review. Give operators supporting citations and auditors the test records. Keep checking after launch because feedback can amplify past errors."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "A team's selection ratio rises above four fifths. What can the reviewer conclude?",
+      "options": [
+        "This screen alone cannot establish fairness",
+        "The team can end all fairness checks"
+      ],
+      "answer": 0,
+      "why": "The ratio is an initial screen. It cannot establish how error rates or other outcomes differ across groups."
+    }
+  },
+  "2.3": {
+    "scenes": [
+      {
+        "title": "Which failure deserves attention first?",
+        "type": "compare",
+        "book": 38,
+        "slide": 96,
+        "beats": [
+          [
+            "Harm",
+            "alert",
+            "Victor's council must compare a coding suggestion with a missed transformer failure. Start with the consequence. A wrong answer can affect physical safety, people's rights, money or public trust."
+          ],
+          [
+            "Reach",
+            "network",
+            "Trace how far one mistake could spread. How many people would see it, how quickly could it travel, and could the utility undo the damage? That's the blast radius."
+          ],
+          [
+            "Independence",
+            "bot",
+            "Now ask what the system can do without anyone intervening. Add exposure to outside content and the difficulty of detecting an error. Together these factors change the seriousness of a failure."
+          ]
+        ]
+      },
+      {
+        "title": "Put a price on one scenario",
+        "type": "flow",
+        "book": 38,
+        "slide": 94,
+        "beats": [
+          [
+            "Single loss",
+            "data",
+            "The slides imagine a customer data leak costing two million dollars. Suppose it happens once every ten years on average. Its estimated annual frequency is one tenth."
+          ],
+          [
+            "Annual loss",
+            "chart",
+            "Multiply the cost of one event by that annual frequency. The expected yearly loss is two hundred thousand dollars. A proposed control cuts the frequency to two hundredths."
+          ],
+          [
+            "Control value",
+            "scale",
+            "Expected loss falls to forty thousand dollars. Subtract that and the control's sixty thousand dollar annual cost from the original estimate. The expected saving is a hundred thousand dollars each year."
+          ]
+        ]
+      },
+      {
+        "title": "Translate error rates into impact",
+        "type": "layers",
+        "book": 38,
+        "slide": 95,
+        "beats": [
+          [
+            "Count the exposure",
+            "users",
+            "Victor can apply similar reasoning to Velu. Start with the number of customer conversations in a month. A small error rate can matter when the volume is large."
+          ],
+          [
+            "Estimate mistakes",
+            "target",
+            "Convert the percentage of incorrect policy answers into a fraction by dividing by one hundred. Multiply that fraction by monthly conversations to estimate how many customers might receive wrong information."
+          ],
+          [
+            "Assess consequences",
+            "search",
+            "Multiply expected mistakes by the estimated cost per mistake. When incident history is thin, compare plausible scenarios and record assumptions. Numbers alone can hide serious harms to individuals."
+          ]
+        ]
+      },
+      {
+        "title": "Choose the review level",
+        "type": "gate",
+        "book": 39,
+        "slide": 97,
+        "beats": [
+          [
+            "Lower tiers",
+            "list",
+            "At Victor's utility, tier one uses approved tools and basic rules. Tier two adds testing, logs and regular review. A work order drafted for human approval belongs here."
+          ],
+          [
+            "Council review",
+            "users",
+            "Replies delivered directly to customers increase autonomy. Tier three brings council review, impact assessment, fairness and security testing, monitoring and an identified person who can intervene."
+          ],
+          [
+            "Critical uses",
+            "shield",
+            "A system operating equipment independently would enter tier four. The utility would require independent review, a way to stop the system and a documented safety case before executive approval."
+          ]
+        ]
+      },
+      {
+        "title": "Reopen decisions as conditions change",
+        "type": "cycle",
+        "book": 40,
+        "slide": 99,
+        "beats": [
+          [
+            "Choose the assessment",
+            "book",
+            "A data protection assessment looks at risks from personal information. A fundamental rights assessment examines effects on rights. A broader system assessment can include benefits and harms to society."
+          ],
+          [
+            "Treat the risk",
+            "key",
+            "Remove a risky feature, reduce exposure through controls or share financial consequences by contract. An authorized business owner can accept remaining risk with a documented expiry date."
+          ],
+          [
+            "Reassess",
+            "refresh",
+            "What if transformer recall falls below its agreed threshold? Revisit the original assumptions. A new model, data source, incident or change in law can also reopen an earlier approval."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "A control reduces expected annual losses by $160,000 and costs $60,000 yearly. Which figure describes the net annual benefit?",
+      "options": [
+        "$160,000",
+        "$100,000"
+      ],
+      "answer": 1,
+      "why": "The loss reduction is the gross benefit. Subtracting the annual cost leaves $100,000 in expected savings."
+    }
+  },
+  "2.4": {
+    "scenes": [
+      {
+        "title": "A masked conversation is ready to leave",
+        "type": "gate",
+        "book": 41,
+        "slide": 103,
+        "beats": [
+          [
+            "Waiting extract",
+            "file",
+            "Three years of customer chats sit ready for transfer to Velu's vendor. Victor's team has already hidden names and replaced account numbers. Then legal reads the original privacy notice."
+          ],
+          [
+            "Original purpose",
+            "search",
+            "Customers were told their messages would help resolve issues and improve service. The notice never mentioned training a language model. A change in purpose deserves a separate review."
+          ],
+          [
+            "Sensitive details",
+            "shield",
+            "Consider a customer asking about electricity for home medical equipment. Ordinary service language may disclose a health condition. Changing the account number leaves that detail in the message."
+          ]
+        ]
+      },
+      {
+        "title": "Different records, different questions",
+        "type": "compare",
+        "book": 41,
+        "slide": 103,
+        "beats": [
+          [
+            "Personal information",
+            "user",
+            "A name, address or account number can identify a customer. The guide distinguishes ordinary personal information from sensitive categories such as health, which call for additional safeguards."
+          ],
+          [
+            "Biometric identifiers",
+            "fingerprint",
+            "The slides use Illinois as a biometric privacy example. They connect its biometric information law with written consent and the ability of individuals to bring a claim."
+          ],
+          [
+            "Restricted material",
+            "lock",
+            "Payment credentials, technical information subject to export controls and diagrams of critical infrastructure raise separate concerns. A dataset can contain several categories, each with its own handling restrictions."
+          ]
+        ]
+      },
+      {
+        "title": "Check permission from three angles",
+        "type": "layers",
+        "book": 42,
+        "slide": 104,
+        "beats": [
+          [
+            "Lawful basis",
+            "scale",
+            "European data protection rules in the guide describe several lawful bases, including contract and consent. When relying on consent, make it informed, specific, freely given and easy to withdraw."
+          ],
+          [
+            "Public sources",
+            "globe",
+            "A page being visible online tells Victor where he can read it. Personal information on that page can still carry protections, and site terms may restrict collection or training."
+          ],
+          [
+            "Copyright and license",
+            "book",
+            "Check copyright and license terms separately. A free model may restrict commercial use. Generated text can resemble protected material, and a provider's promise to cover claims may have conditions."
+          ]
+        ]
+      },
+      {
+        "title": "Trace every copy of one chat",
+        "type": "flow",
+        "book": 42,
+        "slide": 106,
+        "beats": [
+          [
+            "Derived records",
+            "network",
+            "Follow one conversation after ingestion. It may become a numerical representation in a search index, an evaluation example or part of a tuning dataset. Each copy needs tracking."
+          ],
+          [
+            "Shared restrictions",
+            "box",
+            "Mix restricted data into a shared index and the strictest requirement may affect the entire collection. Separate records by handling rules and label them before indexing or training."
+          ],
+          [
+            "Retention plan",
+            "clock",
+            "Set retention periods for prompts, responses, logs and backups. Include the vendor's copies in the agreement. Otherwise a deletion request could stop at the utility's own systems."
+          ]
+        ]
+      },
+      {
+        "title": "Design for the day someone withdraws",
+        "type": "compare",
+        "book": 43,
+        "slide": 107,
+        "beats": [
+          [
+            "Trained weights",
+            "brain",
+            "Deleting the original transcript won't remove its influence from a trained model. Removing that influence could require training again from clean data or using machine unlearning."
+          ],
+          [
+            "Retrieval",
+            "search",
+            "A knowledge base allows Velu to retrieve a passage at question time. Removing a document from retrieval is much simpler, although related indexes and logs still need attention."
+          ],
+          [
+            "Safer examples",
+            "message",
+            "Separate the need for service knowledge from the need for practice conversations. Victor can consider synthetic examples and newly authorized chats while keeping sensitive health details outside the exercise."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "A dataset is free to download but carries a research-only license. What does the price establish about commercial use?",
+      "options": [
+        "Nothing about permission for commercial use",
+        "Permission for all uses without further review"
+      ],
+      "answer": 0,
+      "why": "The price and permitted uses are separate. The license still controls whether the proposed use is allowed."
+    }
+  },
+  "2.5": {
+    "scenes": [
+      {
+        "title": "Two weeks before a signature",
+        "type": "timeline",
+        "book": 44,
+        "slide": 111,
+        "beats": [
+          [
+            "Standard contract",
+            "file",
+            "Procurement is ready to sign Velu's model contract. Victor asks for two weeks. A standard agreement could let a supplier keep the utility's customer messages for purposes nobody considered."
+          ],
+          [
+            "Data route",
+            "network",
+            "Trace a prompt from the utility to the provider. Which region receives it? Who else handles it? Ask how long it remains available and whether it enters future training."
+          ],
+          [
+            "Changing service",
+            "refresh",
+            "Now imagine the supplier updates the model overnight. Velu could respond differently tomorrow even though the utility changed nothing. Establish whether the team can hold a specific version."
+          ]
+        ]
+      },
+      {
+        "title": "Ask for evidence at each layer",
+        "type": "layers",
+        "book": 44,
+        "slide": 111,
+        "beats": [
+          [
+            "Independent assurance",
+            "shield",
+            "Begin with independent assurance reports and certifications. Check the services they actually cover. A broad security certificate may leave important questions about model behavior unanswered."
+          ],
+          [
+            "Model evidence",
+            "brain",
+            "Request model documentation, known limitations and evaluation results. Look for evidence of testing against misleading instructions and private data disclosure. A supplier's own assurances alone offer limited confidence."
+          ],
+          [
+            "Other suppliers",
+            "building",
+            "Request the list of companies that also process utility data. Undisclosed subcontractors make it difficult to establish where customer information goes. Investigate more deeply when consequences are serious."
+          ]
+        ]
+      },
+      {
+        "title": "Translate promises into contract terms",
+        "type": "gate",
+        "book": 44,
+        "slide": 112,
+        "beats": [
+          [
+            "Data restrictions",
+            "lock",
+            "Specify whether the supplier may train on prompts. Define the permitted purpose, storage region and retention period, then require confirmation when data is returned or deleted at exit."
+          ],
+          [
+            "Notice periods",
+            "clock",
+            "Advance notice of a model change gives Victor time to repeat safety tests. Incident notification serves a different purpose, giving responders time to act when something has already happened."
+          ],
+          [
+            "Verification rights",
+            "check",
+            "Include rights to assess controls and obtain independent reports. Agree on service commitments and examine intellectual property indemnity conditions. A contract can share financial exposure while operational accountability remains."
+          ]
+        ]
+      },
+      {
+        "title": "A flaw is reported. Are we affected?",
+        "type": "flow",
+        "book": 45,
+        "slide": 113,
+        "beats": [
+          [
+            "Software inventory",
+            "code",
+            "Suppose a library used by Velu needs review. A software bill of materials lists components and versions, helping the security team identify applications that depend on that library."
+          ],
+          [
+            "Model dependencies",
+            "link",
+            "A model problem calls for a wider inventory. Include the base model, customization files, embedding model, training sources, licenses and relevant services. Trace adapted versions back to their origin."
+          ],
+          [
+            "Find the owner",
+            "search",
+            "Velu also depends on company manuals and a knowledge base. Record their owners and dates alongside classifier versions. Now a reviewer can identify who must investigate a suspect source."
+          ]
+        ]
+      },
+      {
+        "title": "Where does responsibility land?",
+        "type": "compare",
+        "book": 46,
+        "slide": 115,
+        "beats": [
+          [
+            "Hosted services",
+            "cloud",
+            "With a managed model service, the provider may handle weights and infrastructure while Victor's team controls its application, supplied data and integrations. The utility remains responsible for how it uses answers."
+          ],
+          [
+            "Physical controls",
+            "server",
+            "Consider facility access, power and cooling, hardware integrity and the disposal of old drives. Independent reports help the utility examine protections it cannot observe from its own control room."
+          ],
+          [
+            "Active processing",
+            "chip",
+            "Stored and transmitted data can be encrypted, yet processing deserves separate protection. Hardware isolation protects active workloads. Remote attestation verifies that environment before the customer releases sensitive data or keys."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "A supplier offers rapid breach notification but can still change model versions silently. What gap remains?",
+      "options": [
+        "Confirmation that old backups were deleted",
+        "Advance warning for regression testing"
+      ],
+      "answer": 1,
+      "why": "An incident notice covers a problem already detected. A change notice lets the utility test a new version before it affects customers."
+    }
+  },
+  "2.6": {
+    "scenes": [
+      {
+        "title": "Dangerous advice at two in the morning",
+        "type": "gate",
+        "book": 47,
+        "slide": 119,
+        "beats": [
+          [
+            "Night shift",
+            "clock",
+            "It's two in the morning and Velu starts giving dangerous advice. Victor asks the control room who can stop it. A name on an approval chart answers only part of that question."
+          ],
+          [
+            "Interpret the signal",
+            "eye",
+            "Can the person on duty understand the system's limits and examine the evidence behind the answer? They need relevant sources, confidence information and enough time to challenge what they see."
+          ],
+          [
+            "Act on judgment",
+            "key",
+            "Knowing the answer is unsafe only helps if someone can intervene. Oversight combines skill, information, time and real authority to override an output or stop the system."
+          ]
+        ]
+      },
+      {
+        "title": "Three decisions, three kinds of authority",
+        "type": "compare",
+        "book": 47,
+        "slide": 120,
+        "beats": [
+          [
+            "Release approval",
+            "check",
+            "Before launch, the model owner and security lead provide technical signoff. A higher risk deployment can require council approval after impact assessment and testing. Those decisions concern release readiness."
+          ],
+          [
+            "One exception",
+            "message",
+            "A reviewer who spots a bad answer can override that individual output and record why. Repeated overrides may reveal a broader pattern that deserves investigation."
+          ],
+          [
+            "Emergency pause",
+            "alert",
+            "Stopping the whole service is a separate responsibility. Assign that authority to people available on duty, let them intervene immediately and review what happened afterward. Waiting for prior permission costs time."
+          ]
+        ]
+      },
+      {
+        "title": "Catch automatic approval",
+        "type": "cycle",
+        "book": 47,
+        "slide": 119,
+        "beats": [
+          [
+            "Spot the pattern",
+            "list",
+            "Picture a reviewer approving five hundred work orders every day. Even with an approval button on every order, a person who never reads the evidence provides little protection."
+          ],
+          [
+            "Challenge the habit",
+            "search",
+            "Automation bias means giving the system more credit than your own judgment. Sample completed reviews and ask for reasons on consequential approvals. Look for evidence of actual reasoning."
+          ],
+          [
+            "Test and learn",
+            "target",
+            "Occasionally include a case with a known error in a review exercise. If reviewers consistently miss it, examine workload, available information and training before trusting the approval process."
+          ]
+        ]
+      },
+      {
+        "title": "Bring unapproved tools into view",
+        "type": "flow",
+        "book": 47,
+        "slide": 121,
+        "beats": [
+          [
+            "Find hidden use",
+            "network",
+            "Victor's team finds more than forty staff using public chatbots, sometimes with outage reports. Network records, expense claims and browser extensions can reveal activity missing from the approved inventory."
+          ],
+          [
+            "Check permissions",
+            "key",
+            "Look inside software the company already owns. Newly enabled assistants or personal agents connected to email and calendars may appear in application permission grants, even without a new purchase."
+          ],
+          [
+            "Offer a safer route",
+            "shield",
+            "Ask what task employees were trying to complete. Provide an approved alternative with clear rules and a period for reporting prior use. Blocking every tool immediately can drive activity underground."
+          ]
+        ]
+      },
+      {
+        "title": "Show how accountability worked",
+        "type": "layers",
+        "book": 48,
+        "slide": 124,
+        "beats": [
+          [
+            "Decision evidence",
+            "file",
+            "Keep decisions about Velu separate from events produced by Velu. Approvals need a decision maker, reasons and supporting tests. Exceptions need an owner, an expiry date and additional safeguards."
+          ],
+          [
+            "Visible disclosure",
+            "message",
+            "Customers should understand when they're talking to an automated assistant. Visible notices and machine readable markings serve different audiences. Content credentials can also provide verifiable information about origin."
+          ],
+          [
+            "Independent audit",
+            "scale",
+            "An independent reviewer can compare policy with real behavior. Check fairness, performance drift and business outcomes alongside compliance. Internal audit serves the board, while external review can support certification."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "Everyone clicks approve, even on a practice order with a known error. What does the exercise reveal?",
+      "options": [
+        "The review process may be ineffective",
+        "The approval count proves effective oversight"
+      ],
+      "answer": 0,
+      "why": "An approval record shows an action occurred. Detecting a known mistake provides stronger evidence that people independently assessed the recommendation."
+    }
+  },
+  "2.7": {
+    "scenes": [
+      {
+        "title": "Would you challenge a familiar voice?",
+        "type": "compare",
+        "book": 50,
+        "slide": 128,
+        "beats": [
+          [
+            "The control room",
+            "eye",
+            "Velu is usually right. That's exactly what worries Victor's control room engineers. After weeks of good recommendations, will the next operator still notice a dangerous mistake?"
+          ],
+          [
+            "Customer service",
+            "message",
+            "A service representative faces a different choice. When Velu gives an answer outside its abilities, the representative must recognize the limit and know where to escalate the problem."
+          ],
+          [
+            "Finance",
+            "user",
+            "Now imagine a familiar executive voice requesting an urgent change to a supplier's bank details. The finance team needs a reliable verification routine even when the caller sounds completely convincing."
+          ]
+        ]
+      },
+      {
+        "title": "Build training from observed gaps",
+        "type": "flow",
+        "book": 50,
+        "slide": 129,
+        "beats": [
+          [
+            "Define the task",
+            "target",
+            "Start with what a person must actually do. An operator might need to question a recommendation, override it and report unusual behavior. Write down what successful performance would look like."
+          ],
+          [
+            "Observe the skill",
+            "search",
+            "Ask the operator to demonstrate that response in a practical exercise. Include an example with a known error. Compare the response with the required steps and record where it breaks down."
+          ],
+          [
+            "Prioritize practice",
+            "list",
+            "A self assessment can reveal uncertainty, but observed performance exposes gaps people may miss themselves. Address higher risk responsibilities first and repeat the assessment as tools change."
+          ]
+        ]
+      },
+      {
+        "title": "Fit the exercise to the job",
+        "type": "layers",
+        "book": 50,
+        "slide": 130,
+        "beats": [
+          [
+            "Shared foundation",
+            "users",
+            "Every employee needs to recognize approved tools, know which information must stay out of prompts and understand that a convincing message or voice may have been generated."
+          ],
+          [
+            "Specialist practice",
+            "code",
+            "Developers need practice handling untrusted inputs and outputs securely. Security teams rehearse how to recognize and respond to incidents. Operators practice overrides and safe shutdown decisions in realistic scenarios."
+          ],
+          [
+            "Leadership decisions",
+            "scale",
+            "Approvers need workshops on risk tiers and assessment evidence. Executive briefings cover accountability, appetite for risk and regulatory duties. Each group needs enough understanding to exercise its own authority."
+          ]
+        ]
+      },
+      {
+        "title": "Run the supplier payment drill",
+        "type": "gate",
+        "book": 51,
+        "slide": 132,
+        "beats": [
+          [
+            "Hear the request",
+            "message",
+            "Victor's simulated caller sounds like the chief financial officer. The urgency and familiar voice encourage quick action. The employee must decide whether the request has actually been verified."
+          ],
+          [
+            "Change the channel",
+            "link",
+            "A second conversation through a contact route the company already knows gives an independent check. Relying on details supplied during the suspicious request would leave verification inside that same interaction."
+          ],
+          [
+            "Observe the response",
+            "check",
+            "Watch what the employee actually does before any payment change. Someone might suspect a fake voice but still skip verification. Someone else might trust the voice and follow the process perfectly."
+          ]
+        ]
+      },
+      {
+        "title": "Read the results over six quarters",
+        "type": "timeline",
+        "book": 51,
+        "slide": 131,
+        "beats": [
+          [
+            "Before training",
+            "chart",
+            "Course attendance tells Victor who participated. A knowledge test helps show what they learned. Before training, the guide's example records forty one unapproved uses and only two staff reports."
+          ],
+          [
+            "After the drills",
+            "flag",
+            "Training begins after the second quarter. By quarter six, detected unapproved uses fall to nine while reports of suspicious behavior rise to twenty four. Those trends can fit together."
+          ],
+          [
+            "Check real outcomes",
+            "clock",
+            "More reports can mean people recognize problems and feel safe speaking up. Bring these measures to the council alongside incident counts and reporting delays, then choose what to rehearse next."
+          ]
+        ]
+      }
+    ],
+    "check": {
+      "prompt": "An operator reports high confidence but misses a known error during practice. Which result should guide the next exercise?",
+      "options": [
+        "The operator's confidence rating",
+        "The missed error in the observed exercise"
+      ],
+      "answer": 1,
+      "why": "The missed error identifies a concrete skill gap. The next drill can target and retest that action."
+    }
+  }
+}
