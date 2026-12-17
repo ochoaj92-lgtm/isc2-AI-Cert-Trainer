@@ -230,6 +230,7 @@ async function access(snapshot?: string) {
 }
 
 let pending = Promise.resolve()
+let latestValidSeq = 0
 
 export async function load(): Promise<State> {
   await pending
@@ -244,9 +245,17 @@ export async function load(): Promise<State> {
 export async function save(state: State): Promise<void> {
   // Snapshot now so a later UI update can't mutate a queued write.
   const snapshot = JSON.stringify(state)
-  const write = pending.then(async () => {
+  let seq = 0
+  let invalid: unknown
+  try {
     parseBackup(snapshot) // Never overwrite a readable profile with an invalid one.
-    await access(snapshot)
+    seq = ++latestValidSeq
+  } catch (err) {
+    invalid = err
+  }
+  const write = pending.then(async () => {
+    if (invalid !== undefined) throw invalid
+    if (seq === latestValidSeq) await access(snapshot)
   })
   pending = write.catch(() => {}) // Later saves can recover after a failed transaction.
   try {
