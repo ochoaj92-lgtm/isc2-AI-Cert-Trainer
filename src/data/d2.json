@@ -4,7 +4,7 @@
     "title": "Governance, frameworks, and policies",
     "book": 30,
     "slide": 72,
-    "brief": "The CEO wants to know which rules apply to the AI assistant, who owns its risk and what every AI team must do. The security architect has an inventory but needs authority to act on it.",
+    "brief": "Map global AI regulations and frameworks—including the EU AI Act, NIST AI RMF, ISO/IEC 42001, and GDPR—into policies, centralized AI inventories, and three-lines governance roles.",
     "lesson": [
       {
         "title": "Match the goal",
@@ -94,7 +94,7 @@
     "title": "Responsible AI and ethics in practice",
     "book": 35,
     "slide": 83,
-    "brief": "During the pilot, customer service notices that the AI assistant gives shorter, less accurate answers in languages other than English. The security architect must turn a fairness promise into a release test.",
+    "brief": "Operationalize Responsible AI principles, distinguish disparate treatment from disparate impact using the four-fifths screening rule, mitigate lifecycle bias and harms, and tailor explanations by audience.",
     "lesson": [
       {
         "title": "Look beyond intent",
@@ -184,7 +184,7 @@
     "title": "AI risk management and assessments",
     "book": 38,
     "slide": 93,
-    "brief": "The council wants a consistent way to rank AI uses. The AI assistant sends medium-impact customer replies while a human monitors. The transformer model alerts the team if recall drops below 0.85.",
+    "brief": "Quantify AI risk with SLE, ARO, ALE, and volume-weighted error rates, run impact and fundamental-rights assessments, assign risk tiers and treatments, and define reassessment triggers.",
     "lesson": [
       {
         "title": "Estimate the harm",
@@ -274,7 +274,7 @@
     "title": "Privacy, data protection, and intellectual property",
     "book": 41,
     "slide": 102,
-    "brief": "The original privacy notice covered resolving customer issues and improving service. It never mentioned training the AI assistant. The security architect’s team has already masked the proposed chat extract, but it is still inside the company.",
+    "brief": "Protect regulated personal, health, biometric, payment, and export-controlled data across AI pipelines, navigate copyright and public-data limits, prevent regulatory contamination, and execute full deletion.",
     "lesson": [
       {
         "title": "Check the purpose",
@@ -364,7 +364,7 @@
     "title": "Third-party and supply chain risk",
     "book": 44,
     "slide": 110,
-    "brief": "Procurement is ready to sign the model provider’s standard terms. The security architect asks for two weeks to examine how the provider will handle company data and what happens when the model changes.",
+    "brief": "Conduct risk-based AI vendor due diligence, negotiate no-training and change-notice contract clauses, track dependencies with AIBOMs, clarify shared responsibility, and verify data center controls.",
     "lesson": [
       {
         "title": "Review the provider",
@@ -454,7 +454,7 @@
     "title": "Accountability, human oversight, and audit",
     "book": 47,
     "slide": 118,
-    "brief": "Two weeks before the pilot, the CISO asks who can stop dangerous advice at 2 a.m. Meanwhile, more than 40 employees have used public chatbots for work, including outage reports.",
+    "brief": "Enforce meaningful EU AI Act Article 14 human oversight, assign kill-switch and override authorities, discover and govern shadow AI, maintain audit logs and Article 50 disclosures, and run independent AI audits.",
     "lesson": [
       {
         "title": "Make review meaningful",
@@ -544,7 +544,7 @@
     "title": "Security education and awareness",
     "book": 50,
     "slide": 127,
-    "brief": "Staff have used unapproved chatbots without recognizing the risk. Control room engineers worry that repeated correct answers will teach operators to trust the AI assistant too readily. The security architect needs evidence that staff can respond well.",
+    "brief": "Build role-based AI literacy and security competence through practical skill-gap testing, hands-on simulations, and Kirkpatrick behavioral and outcome metrics.",
     "lesson": [
       {
         "title": "Start with the job",

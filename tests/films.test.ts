@@ -135,10 +135,10 @@ describe('Animated briefing library',()=>{
   expect(totalTopics).toBeGreaterThanOrEqual(250)
   expect(JSON.stringify({guides,cards})).not.toMatch(/victor|velu|mannar/i)
  })
- it('aligns every Domain 1 scene with slides, includes interactive drag-and-drop labs, and omits story artifacts',()=>{
-  const d1Topics=topics.filter(t=>t.ref.startsWith('1.'))
-  expect(d1Topics).toHaveLength(7)
-  for(const topic of d1Topics){
+ it('aligns every Domain 1 and Domain 2 scene with slides, includes interactive drag-and-drop labs, and omits story artifacts',()=>{
+  const overhauled=topics.filter(t=>/^[12]\./.test(t.ref))
+  expect(overhauled).toHaveLength(14)
+  for(const topic of overhauled){
    const film=scripts[topic.ref]
    const mat=materials[topic.ref]
    expect(film.labs).toHaveLength(2)
@@ -158,7 +158,7 @@ describe('Animated briefing library',()=>{
     expect(mat.slides.some(sl=>sl.scene===sc)).toBe(true)
    }
    const raw=JSON.stringify({film,brief:topic.brief})
-   expect(raw).not.toMatch(/oil\s+temp|water\s+monitor|transformer\s+health|outage\s+update|insulator/i)
+   expect(raw).not.toMatch(/oil\s+temp|water\s+monitor|transformer\s+health|outage\s+update|insulator|supplier\s+payment\s+drill|work\s+orders\s+every\s+day|three\s+years\s+of\s+customer\s+chats/i)
   }
  })
 })

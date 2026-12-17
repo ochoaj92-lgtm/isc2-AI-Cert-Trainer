@@ -42,6 +42,14 @@ def spoken(text):
         "FP16": "F P sixteen", "INT8": "int eight", "INT4": "int four",
         "SSNs": "S S Ns", "ROC": "R O C", "AUC": "A U C", "PR": "P R", "RMF": "R M F",
         "HIPAA": "hippa", "HTTP": "H T T P", "IP": "I P", "PyPI": "pie P I",
+        "GPAI": "G P A I", "FLOPs": "flops", "EUR": "euros", "CAIO": "C A I O",
+        "CISO": "sisso", "DPO": "D P O", "SLE": "S L E", "ARO": "A R O", "ALE": "A L E",
+        "DPIA": "D P I A", "DPIAs": "D P I As", "FRIA": "F R I A", "FRIAs": "F R I As",
+        "CVE": "C V E", "CVEs": "C V Es", "PCI": "P C I", "DSS": "D S S",
+        "BIPA": "bippa", "FTC": "F T C", "SBOM": "S bom", "SBOMs": "S boms",
+        "AIBOM": "A I bom", "AIBOMs": "A I boms", "BOM": "bom", "SLA": "S L A", "SLAs": "S L As",
+        "TEEs": "T E Es", "DNS": "D N S", "OAuth": "oh auth", "SaaS": "sass",
+        "NYC": "New York City", "IEC": "I E C", "US": "U S", "UK": "U K", "ROI": "R O I",
     }
     return re.sub(r"\b[A-Z][A-Za-z0-9]*\b", lambda m: pronunciations.get(m[0], m[0]), text)
 

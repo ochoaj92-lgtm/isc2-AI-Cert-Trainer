@@ -5,6 +5,9 @@ import type { Section } from '../src/catalog'
 const d1: Section[] = JSON.parse(
   readFileSync(new URL('../src/data/d1.json', import.meta.url), 'utf8'),
 )
+const d2: Section[] = JSON.parse(
+  readFileSync(new URL('../src/data/d2.json', import.meta.url), 'utf8'),
+)
 
 test('briefing plays aligned Domain 1 slide visuals, drag-and-drop labs, checkpoint, and deep dive tabs', async ({
   page,
@@ -114,5 +117,56 @@ test('briefing plays aligned Domain 1 slide visuals, drag-and-drop labs, checkpo
     () => document.documentElement.scrollWidth > window.innerWidth,
   )
   expect(overflow).toBe(false)
+  expect(errors).toEqual([])
+})
+
+test('Domain 2 briefing renders aligned governance slides and orderable drag-and-drop labs', async ({
+  page,
+}) => {
+  const errors: string[] = []
+  page.on('pageerror', (err) => errors.push(err.message))
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') errors.push(msg.text())
+  })
+
+  await page.goto('./#quest/2.1')
+  const player = page.getByRole('region', { name: 'Animated lesson player' })
+  await expect(player).toBeVisible()
+  await expect(page.getByText(d2[0].brief)).toBeVisible()
+  await expect(player.getByRole('heading', { name: 'The main rules at a glance' })).toBeVisible()
+  await expect(player.locator('.film-art')).toHaveCount(0)
+  await expect(player.getByRole('cell', { name: 'EU AI Act', exact: true })).toBeVisible()
+  await expect(player.getByRole('cell', { name: 'NIST AI RMF', exact: true })).toBeVisible()
+
+  const orderBtn = page.getByRole('button', { name: /Order the AI Governance Document Hierarchy/ })
+  await orderBtn.click()
+  await expect(player.getByRole('heading', { name: 'Order the AI Governance Document Hierarchy' })).toBeVisible()
+  const checkBtn = player.getByRole('button', { name: 'Check answers' })
+  await expect(checkBtn).toBeDisabled()
+
+  await player
+    .getByRole('button', { name: '1. Policy: high-level leadership mandate and acceptable use rules', exact: true })
+    .dragTo(player.locator('.lab-slot', { hasText: 'Step 1' }))
+
+  for (const [step, target] of [
+    ['2. Standard: specific measurable controls for high-risk systems', 'Step 2'],
+    ['3. Procedure: mandatory step-by-step instructions for teams', 'Step 3'],
+    ['4. Guideline: recommended best practices allowing flexibility', 'Step 4'],
+  ]) {
+    await player.getByRole('button', { name: step, exact: true }).click()
+    await player.locator('.lab-slot', { hasText: target }).click()
+  }
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  const labOverflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > window.innerWidth,
+  )
+  expect(labOverflow).toBe(false)
+  await page.setViewportSize({ width: 1280, height: 800 })
+
+  await expect(checkBtn).toBeEnabled()
+  await checkBtn.click()
+  await expect(player.getByRole('status')).toContainText('Verified.')
+  await expect(orderBtn.locator('svg')).toHaveCount(2)
   expect(errors).toEqual([])
 })

@@ -2,897 +2,1349 @@
   "2.1": {
     "scenes": [
       {
-        "title": "Who can authorize the assistant?",
+        "title": "Global AI Laws and Standards at a Glance",
         "type": "compare",
         "book": 30,
         "slide": 73,
+        "slides": [
+          73
+        ],
         "beats": [
           [
-            "Legal duties",
-            "scale",
-            "The chief executive asks the security architect who can approve the AI assistant and which rules apply. Start with the intended use. European rules in the guide distinguish system risks from personal data obligations."
+            "Mandatory EU Laws",
+            "globe",
+            "The European Union AI Act imposes binding legal risk tiers, whereas GDPR regulates personal data and restricts solely automated profiling or credit decisions under Article twenty-two."
           ],
           [
-            "Voluntary practice",
-            "list",
-            "The American risk management framework from NIST helps organize the work. It gives the utility a way to assign responsibilities and manage uncertainty as the system changes."
-          ],
-          [
-            "Auditable management",
-            "check",
-            "For independent certification, the guide points to international standard forty two thousand and one. Its management system asks organizations to plan, implement, check results and improve continually."
-          ]
-        ]
-      },
-      {
-        "title": "Classify the use before the software",
-        "type": "layers",
-        "book": 30,
-        "slide": 74,
-        "beats": [
-          [
-            "Prohibited practices",
-            "lock",
-            "The guide describes four levels in the European Union's Artificial Intelligence Act. Start with prohibited uses, such as public authorities assigning people social scores. A review cannot authorize those practices."
-          ],
-          [
-            "High risk",
-            "alert",
-            "Some critical infrastructure uses carry strict duties covering data quality, records, oversight and security. A utility should examine the actual function, especially when a system contributes to safety."
-          ],
-          [
-            "Lighter obligations",
-            "message",
-            "Limited risk can mean telling someone they're interacting with a chatbot. A simple spam filter illustrates minimal risk. Separate provisions address providers of general purpose models."
-          ]
-        ]
-      },
-      {
-        "title": "Read the schedule carefully",
-        "type": "timeline",
-        "book": 30,
-        "slide": 76,
-        "beats": [
-          [
-            "Find the role",
-            "building",
-            "First identify who supplies the system under its name and who operates it. Rebranding or substantially changing a high risk system can shift provider responsibilities to the operator."
-          ],
-          [
-            "Separate milestones",
-            "clock",
-            "The guide places transparency obligations in August of twenty twenty six. Its revised schedule gives listed high risk uses in Annex Three a separate December milestone the following year."
-          ],
-          [
-            "Check the category",
+            "RMF and ISO 42001",
             "book",
-            "Look at Table two point three for the exact day. Safety components in covered Annex One products follow later, in August of twenty twenty eight. The category determines which date matters."
+            "The voluntary NIST AI Risk Management Framework pairs with ISO IEC forty-two thousand and one, a certifiable management standard featuring thirty-eight Annex A organizational controls."
+          ],
+          [
+            "Jurisdictional Mosaic",
+            "flag",
+            "Alongside European statutes, American states, the United Kingdom, Canada, and China enforce distinct transparency, bias audit, and sector compliance rules across shared enterprise AI deployments."
           ]
         ]
       },
       {
-        "title": "From board intent to daily work",
-        "type": "flow",
+        "title": "EU AI Act Tiers and Provider Roles",
+        "type": "layers",
         "book": 31,
-        "slide": 78,
+        "slide": 74,
+        "slides": [
+          74,
+          75
+        ],
         "beats": [
           [
-            "Policy",
-            "file",
-            "A board policy can require every system to have an owner, a risk tier and a registration entry. Include purchased software features that might otherwise escape review."
-          ],
-          [
-            "Standard",
-            "target",
-            "A standard makes the obligation measurable. It might specify approved providers or which systems must keep logs. A guideline offers practical advice, such as tips for writing prompts."
-          ],
-          [
-            "Procedure",
+            "Four Risk Tiers",
             "list",
-            "A procedure tells staff how to submit, register, classify and assess a proposal. Record the model version, data owner, oversight arrangements and status so the next reviewer can reconstruct it."
+            "Risk scales from banned social scoring down to high-risk hiring and infrastructure, limited-risk chatbot notices, and minimal-risk spam filters requiring no extra legal obligations."
+          ],
+          [
+            "GPAI Thresholds",
+            "chip",
+            "General-purpose foundation models face dedicated transparency obligations and systemic-risk testing whenever training compute exceeds ten to the twenty-fifth floating-point operations across clusters."
+          ],
+          [
+            "Provider or Deployer",
+            "users",
+            "Providers build and market AI with heaviest conformity duties, while deployers operate models under internal authority unless rebranding or major modifications legally convert them into providers."
           ]
         ]
       },
       {
-        "title": "Keep accountability in the loop",
-        "type": "cycle",
+        "title": "Fines, Deadlines, and NIST Functions",
+        "type": "timeline",
         "book": 32,
-        "slide": 80,
+        "slide": 76,
+        "slides": [
+          76,
+          77
+        ],
         "beats": [
           [
-            "Assign authority",
-            "users",
-            "A charter gives a council its membership and authority. Operations, security, legal, customer service and data science bring different perspectives. One executive remains accountable for the program."
+            "Escalating Penalties",
+            "alert",
+            "Penalties hit thirty-five million euros or seven percent turnover for prohibited practices, fifteen million or three percent for breaches, and seven point five million for misinformation."
           ],
           [
-            "Map and measure",
-            "chart",
-            "The model owner follows performance and risk for one system. Data owners control use of their datasets. Together they map who could be harmed and measure how often problems arise."
+            "Phased Enforcement",
+            "clock",
+            "Annex Three standalone high-risk rules apply on December second, twenty twenty-seven, while Annex One regulated product safety obligations follow on August second, twenty twenty-eight."
           ],
           [
-            "Manage and review",
+            "NIST AI RMF Loops",
             "refresh",
-            "The council prioritizes treatment and revisits results. Internal audit reports independently to the board. Governance runs through mapping, measuring and managing as new data or provider updates change behavior."
+            "Inside the voluntary NIST AI RMF, Govern shapes policy continuously across Map, Measure, and Manage, reinforced by the NIST AI six-hundred-one profile covering twelve generative risks."
+          ]
+        ]
+      },
+      {
+        "title": "Policy Hierarchy and AI Inventories",
+        "type": "flow",
+        "book": 33,
+        "slide": 78,
+        "slides": [
+          78,
+          79
+        ],
+        "beats": [
+          [
+            "Four Rule Layers",
+            "list",
+            "Leadership sets policy intent across acceptable use, data, procurement, and incidents, translated into measurable standards, step-by-step mandatory procedures, and optional implementation guidelines."
+          ],
+          [
+            "Know Your AI",
+            "data",
+            "An enterprise AI inventory tracks every approved and candidate use case, named risk owner, model version, third-party vendor, and sensitive personal datasets consumed in production."
+          ],
+          [
+            "Surface Hidden Tools",
+            "search",
+            "Teams uncover undocumented shadow AI tools by combining department surveys with corporate expense card audits and firewall inspection of outbound traffic toward public model hosts."
+          ]
+        ]
+      },
+      {
+        "title": "Governance Roles and Three Lines",
+        "type": "cycle",
+        "book": 34,
+        "slide": 80,
+        "slides": [
+          80
+        ],
+        "beats": [
+          [
+            "Board and Committee",
+            "building",
+            "The board defines enterprise risk appetite while the Chief AI Officer and cross-functional governance committee approve high-risk deployments, formal policies, and time-limited control exceptions."
+          ],
+          [
+            "Security and Privacy",
+            "shield",
+            "The Chief Information Security Officer leads security testing and incident response, the Data Protection Officer oversees privacy compliance, and the named model owner holds end-to-end accountability."
+          ],
+          [
+            "Three Defense Lines",
+            "scale",
+            "Following the three lines model, business units own operational risks, risk and compliance functions provide independent oversight, and internal audit delivers objective assurance to leadership."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "match",
+        "afterScene": 1,
+        "title": "Match Global AI Frameworks and Roles",
+        "prompt": "Drag each framework, role, or risk tier onto its defining rule.",
+        "pairs": [
+          {
+            "item": "ISO/IEC 42001",
+            "target": "Certifiable AI management system with 38 Annex A controls"
+          },
+          {
+            "item": "NIST AI RMF",
+            "target": "Voluntary four-function risk framework anchored by Govern"
+          },
+          {
+            "item": "EU AI Act Provider",
+            "target": "Builds or rebrands AI and owns conformity assessment"
+          },
+          {
+            "item": "EU AI Act Limited Risk",
+            "target": "Requires transparent disclosure for chatbots and deepfakes"
+          }
+        ],
+        "why": "Remember the legal triggers: ISO/IEC 42001 is certifiable, NIST AI RMF is voluntary with Govern overarching Map/Measure/Manage, and rebranding makes a deployer a provider."
+      },
+      {
+        "kind": "order",
+        "afterScene": 3,
+        "title": "Order the AI Governance Document Hierarchy",
+        "prompt": "Arrange the four governance layers from highest-level leadership intent down to flexible advice.",
+        "steps": [
+          "1. Policy: high-level leadership mandate and acceptable use rules",
+          "2. Standard: specific measurable controls for high-risk systems",
+          "3. Procedure: mandatory step-by-step instructions for teams",
+          "4. Guideline: recommended best practices allowing flexibility"
+        ],
+        "why": "Policies state intent, standards define testable requirements, procedures give exact execution steps, and guidelines share recommended advice without hard mandates."
+      }
+    ],
     "check": {
-      "prompt": "Which obligation appears first in the guide's schedule?",
+      "prompt": "A regional bank purchases a commercial third-party AI scoring model, alters its credit decision weights internally, and markets it to partner branches under the bank's own name. How does the EU AI Act classify the bank?",
       "options": [
-        "Annex One product requirements",
-        "Transparency obligations"
+        "As a provider carrying full conformity, documentation, and risk-management obligations",
+        "Strictly as a minimal-risk deployer exempt from technical documentation duties"
       ],
-      "answer": 1,
-      "why": "The guide places transparency in 2026 and the Annex One product milestone in 2028. The two categories have separate schedules."
+      "answer": 0,
+      "why": "Under the EU AI Act, putting your own trademark on a high-risk AI system or substantially modifying its intended behavior converts a deployer into a regulated provider."
     }
   },
   "2.2": {
     "scenes": [
       {
-        "title": "One service, unequal answers",
-        "type": "compare",
+        "title": "Operationalizing Responsible AI Principles",
+        "type": "layers",
         "book": 35,
-        "slide": 88,
+        "slide": 84,
+        "slides": [
+          84
+        ],
         "beats": [
           [
-            "Quality of service",
-            "message",
-            "A customer asks the AI assistant for help in another language. The answer is shorter and less accurate than the English version. The security architect has uncovered a difference in service quality."
+            "Six Core Principles",
+            "shield",
+            "Responsible AI rests on fairness across groups, consistent reliability, physical safety, strong privacy protections, inclusive multi-language coverage, and clear transparency whenever automated models act."
           ],
           [
-            "Allocation",
-            "scale",
-            "Imagine that difference influenced which customers received help. When a system withholds opportunities or services from a group, the harm concerns allocation. Look at who receives the benefit."
+            "Accountability Always",
+            "user",
+            "Every principle implies concrete human accountability: organizations must assign a named owner authorized and responsible for investigating harms rather than blaming neutral algorithms."
           ],
           [
-            "Representation",
-            "users",
-            "Generated content can also reinforce stereotypes about a group. That representation harm can occur without a single denied service. Each concern calls for evidence about a different outcome."
+            "Reject Ethics Washing",
+            "alert",
+            "Publishing lofty values without measurable release thresholds, testing budgets, or documented override procedures is ethics washing that fails audits and erodes customer trust rapidly."
           ]
         ]
       },
       {
-        "title": "Trace an unfair outcome backward",
-        "type": "flow",
+        "title": "Disparate Impact and Four-Fifths Rule",
+        "type": "compare",
         "book": 35,
         "slide": 85,
+        "slides": [
+          85,
+          86
+        ],
         "beats": [
           [
-            "Framing and data",
-            "data",
-            "Start with the question the model was trained to answer. Historical records may preserve unequal treatment, while missing examples leave some customers poorly represented in training."
-          ],
-          [
-            "Labels and proxies",
-            "flag",
-            "People can assign biased labels. A seemingly neutral measurement can also stand in for something sensitive. A postal code, for example, may reveal information about income or ethnicity."
-          ],
-          [
-            "Intent and effect",
-            "search",
-            "Deliberately using a protected trait to disadvantage people is disparate treatment. An apparently neutral rule can still produce an unjustified unequal effect, known as disparate impact."
-          ]
-        ]
-      },
-      {
-        "title": "Work through a fairness screen",
-        "type": "gate",
-        "book": 36,
-        "slide": 86,
-        "beats": [
-          [
-            "Compare rates",
-            "chart",
-            "Take the selection example from the slides. Sixty people out of a hundred in one group receive a positive outcome. In another, thirty out of seventy five do."
-          ],
-          [
-            "Calculate the ratio",
+            "Treatment vs Impact",
             "scale",
-            "Those rates are sixty percent and forty percent. Divide the lower rate by the higher and you get roughly two thirds, below the four fifths screening threshold."
+            "Disparate treatment deliberately filters candidates using a protected trait like age, whereas disparate impact arises when seemingly neutral inputs such as postal codes hurt one cohort disproportionately."
           ],
           [
-            "Investigate further",
+            "Four-Fifths Screening",
+            "chart",
+            "Divide the lower group selection rate by the highest group rate: forty percent divided by sixty percent yields zero point six seven, below the zero point eight trigger."
+          ],
+          [
+            "Screen Not Proof",
             "eye",
-            "That result calls for investigation. It doesn't prove unfairness, and a higher ratio wouldn't establish fairness either. The relevant measure depends on which harm the team is trying to detect."
+            "Treat the four-fifths metric purely as an early screening signal rather than legal proof, remembering that ratios above zero point eight never guarantee genuine fairness alone."
           ]
         ]
       },
       {
-        "title": "Which outcome should match?",
-        "type": "compare",
+        "title": "Fixing Bias Across the AI Lifecycle",
+        "type": "flow",
         "book": 36,
         "slide": 87,
+        "slides": [
+          87
+        ],
         "beats": [
           [
-            "Positive outcomes",
-            "target",
-            "Demographic parity asks whether each group receives positive outcomes at the same rate. It compares overall decisions without asking how many people in each group genuinely qualified."
+            "Pre and In Training",
+            "data",
+            "Before training begins, balance sampling and repair biased proxy labels such as healthcare spending standing in for clinical need, then add fairness constraints during optimization."
           ],
           [
-            "Real cases caught",
-            "check",
-            "Equal opportunity looks specifically at the real positive cases. Among those who genuinely qualify in each group, what proportion did the system correctly identify? That's recall by group."
+            "Post and Production",
+            "refresh",
+            "After training, calibrate decision thresholds carefully with legal counsel, then continuously audit live production error rates before demographic drift quietly recreates unequal outcomes."
           ],
           [
-            "False alarms too",
-            "alert",
-            "Equalized odds also compares false positive rates. The measures can conflict. Document the choice, consider limits on sensitive data and test combinations of groups that broader averages might conceal."
+            "Intersectional Checks",
+            "search",
+            "Always evaluate overlapping protected intersections like age combined with gender or accent, because single-attribute averages frequently hide severe disparities inside smaller subgroups."
           ]
         ]
       },
       {
-        "title": "Bring the evidence back to the assistant",
-        "type": "cycle",
-        "book": 37,
-        "slide": 89,
+        "title": "Three Categories of AI Harm",
+        "type": "compare",
+        "book": 36,
+        "slide": 88,
+        "slides": [
+          88
+        ],
         "beats": [
           [
-            "Correct the cause",
-            "gear",
-            "Improve sampling and labels before training, add fairness constraints during learning or review outcomes afterward. Look for neighborhood information influencing restoration advice when grid conditions should drive the recommendation."
+            "Allocation Harm",
+            "building",
+            "Allocation harm occurs when automated scoring unfairly withholds concrete opportunities or essential resources like employment interviews, mortgage approvals, housing leases, or hospital care."
           ],
           [
-            "Test the release",
-            "list",
-            "Return to the customer who received a weaker answer. Set measurable service expectations for every language and check accessibility. An overall average can hide the original failure."
+            "Representation Harm",
+            "users",
+            "Representation harm degrades social dignity by reinforcing demeaning stereotypes across generated images or text, such as consistently portraying nurses as female and executives as male."
           ],
           [
-            "Explain and monitor",
-            "refresh",
-            "Give customers plain reasons and a path to human review. Give operators supporting citations and auditors the test records. Keep checking after launch because feedback can amplify past errors."
+            "Quality of Service",
+            "alert",
+            "Quality-of-service harm arises when a model remains technically active for everyone yet delivers noticeably higher error rates for specific accents, languages, or skin tones."
+          ]
+        ]
+      },
+      {
+        "title": "Audience Explanations and Societal Scale",
+        "type": "compare",
+        "book": 37,
+        "slide": 89,
+        "slides": [
+          89,
+          90
+        ],
+        "beats": [
+          [
+            "Match the Audience",
+            "message",
+            "Affected customers need plain denial reasons and appeal channels, reviewers need confidence evidence, regulators inspect full audit logs, and engineers examine granular error attributions."
+          ],
+          [
+            "Compute and Labor",
+            "bolt",
+            "Responsible governance considers wider externalities including high inference energy consumption across popular deployed models alongside proactive workforce reskilling as automated workflows transform daily roles."
+          ],
+          [
+            "Info and Monoculture",
+            "network",
+            "Synthesizing realistic disinformation undermines public trust, while entire industries converging on identical foundation models introduces correlated systemic failures when one flaw strikes everywhere."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "match",
+        "afterScene": 1,
+        "title": "Distinguish Bias Types and Screening Rules",
+        "prompt": "Drag each fairness concept onto its exact definition or regulatory trigger.",
+        "pairs": [
+          {
+            "item": "Disparate treatment",
+            "target": "Intentionally applying a protected trait in decisions"
+          },
+          {
+            "item": "Disparate impact",
+            "target": "Neutral proxy rule causes unequal harm across groups"
+          },
+          {
+            "item": "Impact ratio below 0.8",
+            "target": "Four-fifths screening flag requiring deeper bias review"
+          },
+          {
+            "item": "Ethics washing",
+            "target": "Broad fairness pledges lacking real tests or controls"
+          }
+        ],
+        "why": "Neutral features like ZIP code can create illegal disparate impact; the four-fifths rule (< 0.8) screens for potential disparity while intersections verify subgroups."
+      },
+      {
+        "kind": "match",
+        "afterScene": 3,
+        "title": "Classify Three Types of AI Harm",
+        "prompt": "Match each real-world AI failure or fairness test to its harm category.",
+        "pairs": [
+          {
+            "item": "Allocation harm",
+            "target": "Unfairly denying jobs, credit, housing, or medical care"
+          },
+          {
+            "item": "Representation harm",
+            "target": "Generating stereotyped gender or cultural portrayals"
+          },
+          {
+            "item": "Quality-of-service harm",
+            "target": "Higher transcription errors on non-native speaker accents"
+          },
+          {
+            "item": "Intersectional testing",
+            "target": "Evaluating combined traits rather than one group at a time"
+          }
+        ],
+        "why": "Distinguish denied opportunities (allocation), stereotyping (representation), unequal accuracy across accents or languages (quality-of-service), and multi-trait intersectional audits."
+      }
+    ],
     "check": {
-      "prompt": "A team's selection ratio rises above four fifths. What can the reviewer conclude?",
+      "prompt": "A speech-to-text assistant performs at 98% accuracy on native Midwest speakers but drops to 74% accuracy on regional accents, causing frustrated callers to fail verification. Which harm is this?",
       "options": [
-        "This screen alone cannot establish fairness",
-        "The team can end all fairness checks"
+        "Quality-of-service harm, requiring subgroup testing and inclusive dataset remediation",
+        "Representation harm, resolved by removing protected accent metadata from logs"
       ],
       "answer": 0,
-      "why": "The ratio is an initial screen. It cannot establish how error rates or other outcomes differ across groups."
+      "why": "When an AI works substantially worse for particular groups—such as accents or non-English speakers—that unequal utility is quality-of-service harm."
     }
   },
   "2.3": {
     "scenes": [
       {
-        "title": "Which failure deserves attention first?",
-        "type": "compare",
-        "book": 38,
-        "slide": 96,
-        "beats": [
-          [
-            "Harm",
-            "alert",
-            "The security architect’s council must compare a coding suggestion with a missed transformer failure. Start with the consequence. A wrong answer can affect physical safety, people's rights, money or public trust."
-          ],
-          [
-            "Reach",
-            "network",
-            "Trace how far one mistake could spread. How many people would see it, how quickly could it travel, and could the utility undo the damage? That's the blast radius."
-          ],
-          [
-            "Independence",
-            "bot",
-            "Now ask what the system can do without anyone intervening. Add exposure to outside content and the difficulty of detecting an error. Together these factors change the seriousness of a failure."
-          ]
-        ]
-      },
-      {
-        "title": "Put a price on one scenario",
+        "title": "Quantifying AI Risk and Failure Costs",
         "type": "flow",
         "book": 38,
         "slide": 94,
+        "slides": [
+          94,
+          95
+        ],
         "beats": [
           [
-            "Single loss",
-            "data",
-            "The slides imagine a customer data leak costing two million dollars. Suppose it happens once every ten years on average. Its estimated annual frequency is one tenth."
-          ],
-          [
-            "Annual loss",
+            "Single and Annual Loss",
             "chart",
-            "Multiply the cost of one event by that annual frequency. The expected yearly loss is two hundred thousand dollars. A proposed control cuts the frequency to two hundredths."
+            "Multiply single loss expectancy by annualized occurrence rate: a two million dollar breach happening once per decade equals two hundred thousand dollars in expected yearly loss."
           ],
           [
-            "Control value",
+            "Evaluate Control ROI",
             "scale",
-            "Expected loss falls to forty thousand dollars. Subtract that and the control's sixty thousand dollar annual cost from the original estimate. The expected saving is a hundred thousand dollars each year."
+            "If a sixty thousand dollar guardrail lowers expected yearly breaches from one in ten to one in fifty, net savings exceed one hundred thousand annually."
+          ],
+          [
+            "Error Rates into Risk",
+            "alert",
+            "Convert model metrics into financial exposure by multiplying monthly volume by error rate and per-error cost: fifty thousand chats at zero point four percent yield two hundred failures."
           ]
         ]
       },
       {
-        "title": "Translate error rates into impact",
+        "title": "Pre-Build AI and Impact Assessments",
         "type": "layers",
         "book": 38,
-        "slide": 95,
+        "slide": 96,
+        "slides": [
+          96
+        ],
         "beats": [
           [
-            "Count the exposure",
-            "users",
-            "The security architect can apply similar reasoning to the AI assistant. Start with the number of customer conversations in a month. A small error rate can matter when the volume is large."
+            "AI DPIA and FRIA",
+            "book",
+            "Complete assessments prior to development: an AI impact assessment maps societal harm, GDPR requires a DPIA for personal data, and EU high-risk deployers complete fundamental-rights checks."
           ],
           [
-            "Estimate mistakes",
+            "Blast Radius Scope",
             "target",
-            "Convert the percentage of incorrect policy answers into a fraction by dividing by one hundred. Multiply that fraction by monthly conversations to estimate how many customers might receive wrong information."
+            "Estimate worst-case blast radius by examining what sensitive systems a model touches, how many users see outputs, execution speed, and whether external actions can reverse."
           ],
           [
-            "Assess consequences",
-            "search",
-            "Multiply expected mistakes by the estimated cost per mistake. When incident history is thin, compare plausible scenarios and record assumptions. Numbers alone can hide serious harms to individuals."
+            "Threats and Actions",
+            "shield",
+            "Pair threat modeling for prompt injection or poisoning with explicit review of every autonomous API call to decide where hard human approval gates belong."
           ]
         ]
       },
       {
-        "title": "Choose the review level",
-        "type": "gate",
+        "title": "Risk Tiers Based on Impact and Complexity",
+        "type": "layers",
         "book": 39,
         "slide": 97,
+        "slides": [
+          97
+        ],
         "beats": [
           [
-            "Lower tiers",
-            "list",
-            "At the security architect’s utility, tier one uses approved tools and basic rules. Tier two adds testing, logs and regular review. A work order drafted for human approval belongs here."
+            "Two Sizing Factors",
+            "scale",
+            "Risk tier classification combines human harm severity with technical complexity—such as autonomous tool use, opaque fine-tuning, or sensitive data integration—to scale governance controls proportionately."
           ],
           [
-            "Council review",
-            "users",
-            "Replies delivered directly to customers increase autonomy. Tier three brings council review, impact assessment, fairness and security testing, monitoring and an identified person who can intervene."
+            "Set Release Gates",
+            "lock",
+            "Low-risk internal tools clear lightweight team-lead checklists and basic smoke tests, whereas high-tier systems require executive governance sign-off, comprehensive evaluation suites, and rigorous oversight."
           ],
           [
-            "Critical uses",
-            "shield",
-            "A system operating equipment independently would enter tier four. The utility would require independent review, a way to stop the system and a documented safety case before executive approval."
+            "Avoid Uniform Overhead",
+            "gear",
+            "Tiered governance accelerates harmless productivity copilots while focusing mandatory red teaming, bias audits, and formal committee reviews on customer-facing or regulated decisions."
           ]
         ]
       },
       {
-        "title": "Reopen decisions as conditions change",
+        "title": "Four Risk Treatments and Residual Risk",
+        "type": "compare",
+        "book": 39,
+        "slide": 98,
+        "slides": [
+          98
+        ],
+        "beats": [
+          [
+            "Avoid and Reduce",
+            "shield",
+            "Avoid risk by rejecting a use case or stripping dangerous write tools; reduce likelihood and severity by adding access controls, guardrails, and output verification."
+          ],
+          [
+            "Transfer Financially",
+            "building",
+            "Transfer risk through cyber insurance or vendor contractual indemnities, remembering contracts can shift financial damages but never eliminate legal or regulatory accountability for your users."
+          ],
+          [
+            "Formal Risk Acceptance",
+            "check",
+            "Whatever risk survives mitigation is residual risk, which must be formally documented and signed off explicitly by a designated executive holding clear budget and risk authority."
+          ]
+        ]
+      },
+      {
+        "title": "Six Mandatory Reassessment Triggers",
         "type": "cycle",
         "book": 40,
         "slide": 99,
+        "slides": [
+          99
+        ],
         "beats": [
           [
-            "Choose the assessment",
-            "book",
-            "A data protection assessment looks at risks from personal information. A fundamental rights assessment examines effects on rights. A broader system assessment can include benefits and harms to society."
-          ],
-          [
-            "Treat the risk",
-            "key",
-            "Remove a risky feature, reduce exposure through controls or share financial consequences by contract. An authorized business owner can accept remaining risk with a documented expiry date."
-          ],
-          [
-            "Reassess",
+            "Models and Data Shift",
             "refresh",
-            "What if transformer recall falls below its agreed threshold? Revisit the original assumptions. A new model, data source, incident or change in law can also reopen an earlier approval."
+            "Any foundation weight upgrade, LoRA fine-tune, system prompt rewrite, or integration of new training or RAG data categories invalidates prior test sign-off and demands reassessment."
+          ],
+          [
+            "Threats and Incidents",
+            "alert",
+            "Emerging jailbreak techniques, newly disclosed software vulnerabilities, production near misses, or security incidents require teams to reopen threat models and re-verify existing guardrails."
+          ],
+          [
+            "Scope or Vendor Shifts",
+            "globe",
+            "Expanding into new countries, granting agents new write APIs, or vendor ownership or terms modifications trigger fresh governance, privacy, and contractual reviews immediately."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "match",
+        "afterScene": 1,
+        "title": "Match Risk Quantification & Assessment Terms",
+        "prompt": "Drag each risk metric or assessment onto its core purpose.",
+        "pairs": [
+          {
+            "item": "Annualized Loss Expectancy",
+            "target": "SLE multiplied by ARO to express yearly breach exposure"
+          },
+          {
+            "item": "DPIA",
+            "target": "GDPR assessment required for high-risk personal data processing"
+          },
+          {
+            "item": "FRIA",
+            "target": "Fundamental rights evaluation required for EU high-risk deployers"
+          },
+          {
+            "item": "Blast radius",
+            "target": "Maximum impact shaped by access scope, speed, and reversibility"
+          }
+        ],
+        "why": "Quantitative risk translates error rates and breach probability into yearly currency exposure, while DPIAs, FRIAs, and blast-radius modeling check rights and damage limits before launch."
+      },
+      {
+        "kind": "match",
+        "afterScene": 3,
+        "title": "Select the Right AI Risk Treatment",
+        "prompt": "Match each operational action to the risk treatment strategy it represents.",
+        "pairs": [
+          {
+            "item": "Remove outbound email tool from an untrusted agent",
+            "target": "Avoid"
+          },
+          {
+            "item": "Add retrieval ACLs and output schema filters",
+            "target": "Reduce"
+          },
+          {
+            "item": "Negotiate vendor indemnity and cyber insurance",
+            "target": "Transfer"
+          },
+          {
+            "item": "Authorized executive signs off remaining minor risk",
+            "target": "Accept"
+          }
+        ],
+        "why": "Avoid eliminates the hazardous capability, Reduce adds technical controls, Transfer shifts financial loss without removing accountability, and Accept requires formal executive sign-off."
+      }
+    ],
     "check": {
-      "prompt": "A control reduces expected annual losses by $160,000 and costs $60,000 yearly. Which figure describes the net annual benefit?",
+      "prompt": "A support bot handles 50,000 monthly chats with a 0.4% policy error rate costing $500 per bad reply, and a security team already spent $2M buying cyber insurance. Who holds legal accountability if customers sue?",
       "options": [
-        "$160,000",
-        "$100,000"
+        "The deploying organization retains accountability because risk transfer shifts financial costs, not legal ownership",
+        "The insurer absorbs full statutory accountability once policy limits exceed expected annual loss"
       ],
-      "answer": 1,
-      "why": "The loss reduction is the gross benefit. Subtracting the annual cost leaves $100,000 in expected savings."
+      "answer": 0,
+      "why": "Transferring risk via insurance or vendor contracts shifts monetary liability within coverage limits, never regulatory or customer accountability."
     }
   },
   "2.4": {
     "scenes": [
       {
-        "title": "A masked conversation is ready to leave",
+        "title": "Regulated and High-Sensitivity Data Types",
+        "type": "layers",
+        "book": 41,
+        "slide": 103,
+        "slides": [
+          103
+        ],
+        "beats": [
+          [
+            "Personal and Special",
+            "user",
+            "GDPR regulates personal identifiers anywhere they persist, including weights and embeddings, while predictive inferences about health, beliefs, or union status create regulated special category data."
+          ],
+          [
+            "PHI and Payment Rules",
+            "lock",
+            "Healthcare protected data requires HIPAA Safe Harbor or expert de-identification, and PCI rules strictly bar storing cardholder authentication codes inside prompts, model logs, or training sets."
+          ],
+          [
+            "Biometric and Export",
+            "fingerprint",
+            "Illinois BIPA mandates written consent for biometric faceprints or voiceprints with private lawsuits, while fine-tuning on export-controlled technical records can render resulting model weights export-controlled too."
+          ]
+        ]
+      },
+      {
+        "title": "Why Publicly Available Data Is Not Free Data",
         "type": "gate",
         "book": 41,
-        "slide": 103,
-        "beats": [
-          [
-            "Waiting extract",
-            "file",
-            "Three years of customer chats sit ready for transfer to the assistant’s vendor. The security architect’s team has already hidden names and replaced account numbers. Then legal reads the original privacy notice."
-          ],
-          [
-            "Original purpose",
-            "search",
-            "Customers were told their messages would help resolve issues and improve service. The notice never mentioned training a language model. A change in purpose deserves a separate review."
-          ],
-          [
-            "Sensitive details",
-            "shield",
-            "Consider a customer asking about electricity for home medical equipment. Ordinary service language may disclose a health condition. Changing the account number leaves that detail in the message."
-          ]
-        ]
-      },
-      {
-        "title": "Different records, different questions",
-        "type": "compare",
-        "book": 41,
-        "slide": 103,
-        "beats": [
-          [
-            "Personal information",
-            "user",
-            "A name, address or account number can identify a customer. The guide distinguishes ordinary personal information from sensitive categories such as health, which call for additional safeguards."
-          ],
-          [
-            "Biometric identifiers",
-            "fingerprint",
-            "The slides use Illinois as a biometric privacy example. They connect its biometric information law with written consent and the ability of individuals to bring a claim."
-          ],
-          [
-            "Restricted material",
-            "lock",
-            "Payment credentials, technical information subject to export controls and diagrams of critical infrastructure raise separate concerns. A dataset can contain several categories, each with its own handling restrictions."
-          ]
-        ]
-      },
-      {
-        "title": "Check permission from three angles",
-        "type": "layers",
-        "book": 42,
         "slide": 104,
+        "slides": [
+          104
+        ],
         "beats": [
           [
-            "Lawful basis",
-            "scale",
-            "European data protection rules in the guide describe several lawful bases, including contract and consent. When relying on consent, make it informed, specific, freely given and easy to withdraw."
+            "Privacy Remains Active",
+            "shield",
+            "Scraping public profiles or forum discussions does not strip away GDPR protections; individuals retain notice, erasure, and lawful-basis rights over publicly visible personal details."
           ],
           [
-            "Public sources",
-            "globe",
-            "A page being visible online only shows where anyone can read it. Personal information on that page can still carry protections, and site terms may restrict collection or training."
-          ],
-          [
-            "Copyright and license",
+            "Copyright Applies",
             "book",
-            "Check copyright and license terms separately. A free model may restrict commercial use. Generated text can resemble protected material, and a provider's promise to cover claims may have conditions."
+            "Publicly viewable articles, books, software repositories, and photographs remain governed by copyright owners rather than entering the public domain automatically upon open web publication."
+          ],
+          [
+            "Website Terms Apply",
+            "file",
+            "Review robots policies and platform terms before ingestion because bypassing paywalls or ignoring anti-scraping clauses creates immediate breach-of-contract and regulatory enforcement liability."
           ]
         ]
       },
       {
-        "title": "Trace every copy of one chat",
+        "title": "Copyright Going In and Coming Out",
+        "type": "compare",
+        "book": 42,
+        "slide": 105,
+        "slides": [
+          105
+        ],
+        "beats": [
+          [
+            "Lawful Copies Matter",
+            "scale",
+            "While courts weigh whether transformative training qualifies as fair use, source acquisition matters sharply: Anthropic settled Bartz litigation for one point five billion over pirated books."
+          ],
+          [
+            "Stop Output Copies",
+            "alert",
+            "Overfitted models can reproduce copyrighted text passages or licensed artwork nearly verbatim, forcing teams to apply output similarity filters alongside training data deduplication."
+          ],
+          [
+            "Human Author Rule",
+            "user",
+            "Under current United States rules, works generated autonomously without meaningful human creative authorship lack copyright protection, and AI systems cannot be named patent inventors."
+          ]
+        ]
+      },
+      {
+        "title": "Derived Data and Regulatory Contamination",
         "type": "flow",
         "book": 42,
         "slide": 106,
+        "slides": [
+          106
+        ],
         "beats": [
           [
-            "Derived records",
-            "network",
-            "Follow one conversation after ingestion. It may become a numerical representation in a search index, an evaluation example or part of a tuning dataset. Each copy needs tracking."
+            "Rules Follow Data",
+            "link",
+            "Legal obligations never vanish during preprocessing: embeddings, vector chunks, LLM summaries, and fine-tuned checkpoints inherit every privacy, residency, and export rule governing source rows."
           ],
           [
-            "Shared restrictions",
-            "box",
-            "Mix restricted data into a shared index and the strictest requirement may affect the entire collection. Separate records by handling rules and label them before indexing or training."
+            "Cross-Index Taint",
+            "alert",
+            "Blending a single export-controlled manual or European patient transcript into a general corporate index contaminates the shared artifact, forcing costly quarantine or full disposal."
           ],
           [
-            "Retention plan",
-            "clock",
-            "Set retention periods for prompts, responses, logs and backups. Include the vendor's copies in the agreement. Otherwise a deletion request could stop at the utility's own systems."
+            "Segregate and Tag",
+            "filter",
+            "Stop regulatory contamination before training by tagging dataset jurisdiction at collection time, partitioning vector collections by sensitivity tier, and verifying metadata boundaries automatically."
           ]
         ]
       },
       {
-        "title": "Design for the day someone withdraws",
-        "type": "compare",
+        "title": "End-to-End Deletion and FTC Disgorgement",
+        "type": "flow",
         "book": 43,
         "slide": 107,
+        "slides": [
+          107
+        ],
         "beats": [
           [
-            "Trained weights",
-            "brain",
-            "Deleting the original transcript won't remove its influence from a trained model. Removing that influence could require training again from clean data or using machine unlearning."
-          ],
-          [
-            "Retrieval",
+            "Purge Every Copy",
             "search",
-            "A knowledge base allows the AI assistant to retrieve a passage at question time. Removing a document from retrieval is much simpler, although related indexes and logs still need attention."
+            "Erasing a source customer file fails privacy requests because copies linger inside vector embeddings, conversation caches, agent memories, backup archives, and third-party vendor logs."
           ],
           [
-            "Safer examples",
-            "message",
-            "Separate the need for service knowledge from the need for practice conversations. The security architect can consider synthetic examples and newly authorized chats while keeping sensitive health details outside the exercise."
+            "Retrain or Unlearn",
+            "refresh",
+            "Because trained neural weights retain statistical traces of withdrawn records, genuine erasure requires scheduled retraining without excluded data or validated machine unlearning pipelines."
+          ],
+          [
+            "FTC Disgorgement",
+            "alert",
+            "The Federal Trade Commission has ordered firms to destroy entire models built on unlawfully collected data, proving unlawful datasets threaten whole AI product lines."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "match",
+        "afterScene": 1,
+        "title": "Match Regulated Data & Public-Scraping Rules",
+        "prompt": "Drag each regulated data category or source onto its key legal constraint.",
+        "pairs": [
+          {
+            "item": "Illinois BIPA biometric data",
+            "target": "Requires written consent and allows private lawsuits"
+          },
+          {
+            "item": "PCI DSS authentication codes",
+            "target": "Must never enter prompts, logs, or training sets"
+          },
+          {
+            "item": "Export-controlled training files",
+            "target": "Fine-tuned model weights can become export-controlled too"
+          },
+          {
+            "item": "Publicly scraped social profiles",
+            "target": "Still governed by privacy law, copyright, and site terms"
+          }
+        ],
+        "why": "Sensitivity rules and public-data restrictions apply strictly at AI ingestion: public visibility never waives GDPR, copyright, or anti-scraping terms."
+      },
+      {
+        "kind": "match",
+        "afterScene": 3,
+        "title": "Solve AI Copyright & Contamination Questions",
+        "prompt": "Match each intellectual-property or derived-data concept to its legal consequence.",
+        "pairs": [
+          {
+            "item": "US AI authorship rule",
+            "target": "Purely AI-generated works cannot receive copyright or patents"
+          },
+          {
+            "item": "Pirated training corpora",
+            "target": "Severe legal exposure regardless of transformative use claims"
+          },
+          {
+            "item": "Regulatory contamination",
+            "target": "Restricted files taint a shared model or vector database"
+          },
+          {
+            "item": "Derived embeddings and summaries",
+            "target": "Inherit original residency, export, and privacy obligations"
+          }
+        ],
+        "why": "Lawful source provenance prevents multibillion-dollar pirated-data exposure, while tagging and segregation keep derived embeddings and models free of regulatory contamination."
+      }
+    ],
     "check": {
-      "prompt": "A dataset is free to download but carries a research-only license. What does the price establish about commercial use?",
+      "prompt": "An engineering team deletes a European user's raw support tickets upon request, yet the company keeps the shared RAG vector embeddings and vendor prompt logs containing those tickets. Is erasure complete?",
       "options": [
-        "Nothing about permission for commercial use",
-        "Permission for all uses without further review"
+        "No—deletion must extend across vector indexes, caches, agent memory, vendor copies, and retraining cycles",
+        "Yes—converting tickets into numerical embeddings strips out GDPR personal data duties automatically"
       ],
       "answer": 0,
-      "why": "The price and permitted uses are separate. The license still controls whether the proposed use is allowed."
+      "why": "Embeddings, summaries, caches, and vendor backups retain regulated data obligations; leaving copies behind violates erasure rights."
     }
   },
   "2.5": {
     "scenes": [
       {
-        "title": "Two weeks before a signature",
-        "type": "timeline",
+        "title": "Due Diligence Questions for AI Vendors",
+        "type": "flow",
         "book": 44,
         "slide": 111,
+        "slides": [
+          111
+        ],
         "beats": [
           [
-            "Standard contract",
-            "file",
-            "Procurement is ready to sign the assistant’s model contract. The security architect asks for two weeks. A standard agreement could let a supplier keep the utility's customer messages for purposes nobody considered."
+            "Tier Critical Vendors",
+            "search",
+            "Scale vendor review rigor to model criticality and data sensitivity, because SOC two or ISO certificates confirm baseline controls without checking AI-specific safety risks."
           ],
           [
-            "Data route",
-            "network",
-            "Trace a prompt from the utility to the provider. Which region receives it? Who else handles it? Ask how long it remains available and whether it enters future training."
+            "Key Vendor Questions",
+            "message",
+            "Ask every model supplier whether customer prompts train future versions, how long logs persist, how version changes are announced, and which downstream subprocessors touch traffic."
           ],
           [
-            "Changing service",
-            "refresh",
-            "Now imagine the supplier updates the model overnight. The AI assistant could respond differently tomorrow even though the utility changed nothing. Establish whether the team can hold a specific version."
-          ]
-        ]
-      },
-      {
-        "title": "Ask for evidence at each layer",
-        "type": "layers",
-        "book": 44,
-        "slide": 111,
-        "beats": [
-          [
-            "Independent assurance",
+            "Verify Security Tests",
             "shield",
-            "Begin with independent assurance reports and certifications. Check the services they actually cover. A broad security certificate may leave important questions about model behavior unanswered."
-          ],
-          [
-            "Model evidence",
-            "brain",
-            "Request model documentation, known limitations and evaluation results. Look for evidence of testing against misleading instructions and private data disclosure. A supplier's own assurances alone offer limited confidence."
-          ],
-          [
-            "Other suppliers",
-            "building",
-            "Request the list of companies that also process utility data. Undisclosed subcontractors make it difficult to establish where customer information goes. Investigate more deeply when consequences are serious."
+            "Verify concrete vendor adversarial testing and red-team results covering prompt injection resistance, tenant memory isolation, and cross-customer leakage before routing regulated workflows externally."
           ]
         ]
       },
       {
-        "title": "Translate promises into contract terms",
+        "title": "Six Contract Must-Haves for AI Procurement",
         "type": "gate",
         "book": 44,
         "slide": 112,
+        "slides": [
+          112
+        ],
         "beats": [
           [
-            "Data restrictions",
+            "Protect Data Rights",
             "lock",
-            "Specify whether the supplier may train on prompts. Define the permitted purpose, storage region and retention period, then require confirmation when data is returned or deleted at exit."
+            "Demand ironclad zero-training clauses barring model training on your prompts alongside explicit retention caps and verifiable deletion timelines upon customer offboarding or erasure requests."
           ],
           [
-            "Notice periods",
+            "Pin Model Versions",
             "clock",
-            "Advance notice of a model change gives the security architect time to repeat safety tests. Incident notification serves a different purpose, giving responders time to act when something has already happened."
+            "Require advance change notifications and temporary version pinning so silent overnight vendor updates never break safety guardrails or regulated scoring thresholds without regression testing."
           ],
           [
-            "Verification rights",
-            "check",
-            "Include rights to assess controls and obtain independent reports. Agree on service commitments and examine intellectual property indemnity conditions. A contract can share financial exposure while operational accountability remains."
+            "Audit Indemnity Exit",
+            "file",
+            "Lock in rapid security incident reporting timelines, third-party audit access, intellectual-property indemnification against infringement claims, and practical data-export assistance to avoid lock-in."
           ]
         ]
       },
       {
-        "title": "A flaw is reported. Are we affected?",
-        "type": "flow",
+        "title": "Dependency Transparency: SBOM vs. AIBOM",
+        "type": "compare",
         "book": 45,
         "slide": 113,
+        "slides": [
+          113
+        ],
         "beats": [
           [
-            "Software inventory",
-            "code",
-            "Suppose a library used by the AI assistant needs review. A software bill of materials lists components and versions, helping the security team identify applications that depend on that library."
+            "Traditional SBOMs",
+            "list",
+            "A Software Bill of Materials inventories open-source packages and pinned versions so security teams rapidly locate services impacted by a newly disclosed CVE."
           ],
           [
-            "Model dependencies",
+            "AI Bill of Materials",
+            "box",
+            "An AI Bill of Materials expands traditional software manifests by tracking pretrained base weights, training datasets, licenses, cryptographic file hashes, and connected agent plugins."
+          ],
+          [
+            "Trace Inherited Flaws",
             "link",
-            "A model problem calls for a wider inventory. Include the base model, customization files, embedding model, training sources, licenses and relevant services. Trace adapted versions back to their origin."
-          ],
-          [
-            "Find the owner",
-            "search",
-            "The AI assistant also depends on company manuals and a knowledge base. Record their owners and dates alongside classifier versions. Now a reviewer can identify who must investigate a suspect source."
+            "Recording exact base model lineage inside your AIBOM pinpoints every internal fine-tuned adapter or downstream application immediately whenever an upstream checkpoint discloses a backdoor or vulnerability."
           ]
         ]
       },
       {
-        "title": "Where does responsibility land?",
-        "type": "compare",
-        "book": 46,
-        "slide": 115,
+        "title": "Shared Responsibility Across Hosting Models",
+        "type": "layers",
+        "book": 45,
+        "slide": 114,
+        "slides": [
+          114
+        ],
         "beats": [
           [
-            "Hosted services",
+            "SaaS Model Duties",
             "cloud",
-            "With a managed model service, the provider may handle weights and infrastructure while the security architect’s team controls its application, supplied data and integrations. The utility remains responsible for how it uses answers."
+            "With managed model APIs, providers secure physical racks and base model weights, whereas you own system prompts, RAG indexes, agent permissions, and user inputs."
           ],
           [
-            "Physical controls",
+            "Open-Weight Ownership",
             "server",
-            "Consider facility access, power and cooling, hardware integrity and the disposal of old drives. Independent reports help the utility examine protections it cannot observe from its own control room."
+            "Deploying open-weight checkpoints on internal cloud or bare-metal servers shifts base-model patching, runtime hardening, and jailbreak defenses completely onto internal engineering and security teams."
           ],
           [
-            "Active processing",
+            "Always Your Duty",
+            "shield",
+            "Regardless of cloud contract architecture, you always remain accountable for the data you transmit, caller identity enforcement, how outputs act, and regulatory compliance."
+          ]
+        ]
+      },
+      {
+        "title": "AI Data Center and Hardware Baselines",
+        "type": "layers",
+        "book": 46,
+        "slide": 115,
+        "slides": [
+          115
+        ],
+        "beats": [
+          [
+            "Physical and Power",
+            "building",
+            "Verify physical guards, badge controls, cameras, and locked racks alongside heavy-duty electrical power and liquid cooling systems engineered for dense AI accelerator clusters."
+          ],
+          [
+            "Firmware and Drives",
             "chip",
-            "Stored and transmitted data can be encrypted, yet processing deserves separate protection. Hardware isolation protects active workloads. Remote attestation verifies that environment before the customer releases sensitive data or keys."
+            "Confirm genuine signed GPU firmware to block hardware tampering and mandate strict cryptographic wipe or physical drive destruction policies before retired storage leaves facilities."
+          ],
+          [
+            "Confidential Compute",
+            "shield",
+            "Demand hardware Trusted Execution Environments safeguarding prompts and weights in memory alongside Tier Three concurrently maintainable or Tier Four fault-tolerant facility uptime."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "match",
+        "afterScene": 1,
+        "title": "Match AI Vendor Questions to Contract Controls",
+        "prompt": "Drag each AI contract clause onto the vendor risk it directly mitigates.",
+        "pairs": [
+          {
+            "item": "No-training clause",
+            "target": "Stops proprietary prompts entering future shared models"
+          },
+          {
+            "item": "Model change notice and version pinning",
+            "target": "Lets you test upgrades before production behavior shifts"
+          },
+          {
+            "item": "IP indemnity and exit support",
+            "target": "Protects against copyright claims and avoids lock-in"
+          },
+          {
+            "item": "Subprocessor and residency disclosure",
+            "target": "Reveals every external party and region handling your traffic"
+          }
+        ],
+        "why": "SOC 2 reports alone skip AI risks; enforce explicit contract guarantees for zero training, version pinning, breach notification, audit rights, IP indemnity, and clean exit."
+      },
+      {
+        "kind": "match",
+        "afterScene": 3,
+        "title": "Assign Dependency & Shared Responsibility Duties",
+        "prompt": "Match each supply-chain artifact or responsibility owner to its exact scope.",
+        "pairs": [
+          {
+            "item": "SBOM",
+            "target": "Lists software libraries and versions to track code CVEs"
+          },
+          {
+            "item": "AIBOM",
+            "target": "Adds base models, datasets, hashes, licenses, and tools"
+          },
+          {
+            "item": "Managed AI provider duty",
+            "target": "Secures cloud data centers, GPUs, and base model weights"
+          },
+          {
+            "item": "Customer-owned duty in every model",
+            "target": "Owns transmitted data, RAG access, tool permissions, and compliance"
+          }
+        ],
+        "why": "AIBOMs extend SBOMs with model lineage and datasets, while customers always keep ownership of inputs, RAG/tool permissions, and output compliance even on SaaS APIs."
+      }
+    ],
     "check": {
-      "prompt": "A supplier offers rapid breach notification but can still change model versions silently. What gap remains?",
+      "prompt": "A SaaS AI vendor releases a silent model snapshot upgrade overnight without notice, causing your customer-facing guardrail filter to pass restricted refund offers. Which contract control prevents unvetted shifts?",
       "options": [
-        "Confirmation that old backups were deleted",
-        "Advance warning for regression testing"
+        "Model change advance notice paired with version pinning until internal regression testing passes",
+        "An annual SOC 2 Type I report covering the vendor's corporate office network"
       ],
-      "answer": 1,
-      "why": "An incident notice covers a problem already detected. A change notice lets the utility test a new version before it affects customers."
+      "answer": 0,
+      "why": "Version pinning and mandatory change notice keep production pinned on vetted snapshots until security and safety evaluations clear the new model."
     }
   },
   "2.6": {
     "scenes": [
       {
-        "title": "Dangerous advice at two in the morning",
+        "title": "Meaningful Oversight Under Article 14",
         "type": "gate",
         "book": 47,
         "slide": 119,
+        "slides": [
+          119
+        ],
         "beats": [
           [
-            "Night shift",
-            "clock",
-            "It's two in the morning and the AI assistant starts giving dangerous advice. The security architect asks the control room who can stop it. A name on an approval chart answers only part of that question."
-          ],
-          [
-            "Interpret the signal",
+            "Five Article 14 Duties",
             "eye",
-            "Can the person on duty understand the system's limits and examine the evidence behind the answer? They need relevant sources, confidence information and enough time to challenge what they see."
+            "European Union AI Act Article fourteen requires high-risk human reviewers to understand system limits, stay alert to automation bias, interpret recommendations, override outputs, and stop operation."
           ],
           [
-            "Act on judgment",
-            "key",
-            "Knowing the answer is unsafe only helps if someone can intervene. Oversight combines skill, information, time and real authority to override an output or stop the system."
+            "Automation Bias Trap",
+            "alert",
+            "When an AI delivers hundreds of accurate suggestions daily, reviewers naturally disengage, clicking approve reflexively without checking supporting evidence when high-risk errors arrive."
+          ],
+          [
+            "Rubber Stamping Fails",
+            "scale",
+            "Perfunctory single-click sign-offs fail meaningful human involvement tests under GDPR Article twenty-two, treating superficially reviewed rejections legally the same as prohibited fully automated decisions."
           ]
         ]
       },
       {
-        "title": "Three decisions, three kinds of authority",
+        "title": "Kill Switches, Overrides, and Sign-Off Gates",
         "type": "compare",
         "book": 47,
         "slide": 120,
+        "slides": [
+          120
+        ],
         "beats": [
           [
-            "Release approval",
-            "check",
-            "Before launch, the model owner and security lead provide technical signoff. A higher risk deployment can require council approval after impact assessment and testing. Those decisions concern release readiness."
+            "On-Call Kill Switch",
+            "bolt",
+            "Assign rapid kill-switch authority directly to twenty-four-seven on-call responders so they halt misbehaving models immediately first and convene formal post-incident governance review later."
           ],
           [
-            "One exception",
-            "message",
-            "A reviewer who spots a bad answer can override that individual output and record why. Repeated overrides may reveal a broader pattern that deserves investigation."
-          ],
-          [
-            "Emergency pause",
-            "alert",
-            "Stopping the whole service is a separate responsibility. Assign that authority to people available on duty, let them intervene immediately and review what happened afterward. Waiting for prior permission costs time."
-          ]
-        ]
-      },
-      {
-        "title": "Catch automatic approval",
-        "type": "cycle",
-        "book": 47,
-        "slide": 119,
-        "beats": [
-          [
-            "Spot the pattern",
+            "Log Every Override",
             "list",
-            "Picture a reviewer approving five hundred work orders every day. Even with an approval button on every order, a person who never reads the evidence provides little protection."
+            "Record human overrides alongside structured reason codes and analyze patterns monthly to identify noisy prompts, missing user guidance, or emerging production drift."
           ],
           [
-            "Challenge the habit",
-            "search",
-            "Automation bias means giving the system more credit than your own judgment. Sample completed reviews and ask for reasons on consequential approvals. Look for evidence of actual reasoning."
-          ],
-          [
-            "Test and learn",
-            "target",
-            "Occasionally include a case with a known error in a review exercise. If reviewers consistently miss it, examine workload, available information and training before trusting the approval process."
+            "Named Release Gates",
+            "check",
+            "Require explicit sign-off from named technical and business approvers at initial design, pre-release testing, and whenever major prompt or model updates ship."
           ]
         ]
       },
       {
-        "title": "Bring unapproved tools into view",
+        "title": "Finding and Governing Shadow AI",
         "type": "flow",
-        "book": 47,
+        "book": 48,
         "slide": 121,
+        "slides": [
+          121
+        ],
         "beats": [
           [
-            "Find hidden use",
-            "network",
-            "The security architect’s team finds more than forty staff using public chatbots, sometimes with outage reports. Network records, expense claims and browser extensions can reveal activity missing from the approved inventory."
+            "Find Unapproved Tools",
+            "search",
+            "Uncover hidden public chatbots, embedded SaaS extensions, and unauthorized OAuth agents by inspecting corporate DNS queries, proxy logs, expense claims, and third-party application grants."
           ],
           [
-            "Check permissions",
-            "key",
-            "Look inside software the company already owns. Newly enabled assistants or personal agents connected to email and calendars may appear in application permission grants, even without a new purchase."
+            "Why Bans Backfire",
+            "alert",
+            "Blanket bans without safe corporate alternatives push productive employees toward private phones and accounts, eliminating visibility and worsening confidential source-code or customer-record leakage."
           ],
           [
-            "Offer a safer route",
+            "Enable Safe Channels",
             "shield",
-            "Ask what task employees were trying to complete. Provide an approved alternative with clear rules and a period for reporting prior use. Blocking every tool immediately can drive activity underground."
+            "Curb shadow AI effectively by deploying vetted enterprise AI assistants quickly, streamlining approval workflows, and pairing Risk-Based DLP rules with automated SaaS token reviews."
           ]
         ]
       },
       {
-        "title": "Show how accountability worked",
+        "title": "Governance Records and Article 50 Labeling",
         "type": "layers",
         "book": 48,
-        "slide": 124,
+        "slide": 122,
+        "slides": [
+          122,
+          123
+        ],
         "beats": [
           [
-            "Decision evidence",
-            "file",
-            "Keep decisions about the AI assistant separate from events produced by the assistant. Approvals need a decision maker, reasons and supporting tests. Exceptions need an owner, an expiry date and additional safeguards."
+            "Models and Decisions",
+            "book",
+            "Maintain living model cards detailing testing bounds, decision logs tracking governance approvals about AI, and policy exception records carrying strict expiry dates and compensating controls."
           ],
           [
-            "Visible disclosure",
-            "message",
-            "Customers should understand when they're talking to an automated assistant. Visible notices and machine readable markings serve different audiences. Content credentials can also provide verifiable information about origin."
+            "Separate AI Event Logs",
+            "data",
+            "Record runtime AI event logs capturing inputs and actions performed by the system separately, retaining EU high-risk operational logs for at least six months."
           ],
           [
-            "Independent audit",
-            "scale",
-            "An independent reviewer can compare policy with real behavior. Check fairness, performance drift and business outcomes alongside compliance. Internal audit serves the board, while external review can support certification."
+            "Article 50 Disclosures",
+            "flag",
+            "Starting August second, twenty twenty-six, EU AI Act Article fifty mandates clear user notifications for chatbots, emotion recognition, deepfakes, and machine-readable synthetic content watermarks."
+          ]
+        ]
+      },
+      {
+        "title": "Independent Internal and External AI Audits",
+        "type": "compare",
+        "book": 49,
+        "slide": 124,
+        "slides": [
+          124
+        ],
+        "beats": [
+          [
+            "Third-Line Audits",
+            "shield",
+            "As the third line of defense, internal audit reports independently of AI builders to verify governance artifacts, exception expirations, override telemetry, and control effectiveness."
+          ],
+          [
+            "External Assessments",
+            "building",
+            "External assessors validate ISO IEC forty-two thousand and one certification or statutory audits like New York City Local Law one-forty-four annual hiring bias reviews."
+          ],
+          [
+            "Probabilistic Audits",
+            "chart",
+            "Auditing AI proves harder than static software because weights shift across releases, evidence demands technical telemetry, and non-deterministic testing requires statistical confidence ranges."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "match",
+        "afterScene": 1,
+        "title": "Match Oversight Mechanisms to Governance Rules",
+        "prompt": "Drag each human oversight mechanism onto its regulatory or operational standard.",
+        "pairs": [
+          {
+            "item": "Kill switch authority",
+            "target": "Pre-assigned to on-call staff: halt first, review later"
+          },
+          {
+            "item": "Rubber-stamp approval",
+            "target": "Lacks real authority and fails GDPR Article 22 review"
+          },
+          {
+            "item": "Logged override reason codes",
+            "target": "Captures human reversals to diagnose drift or bad thresholds"
+          },
+          {
+            "item": "Sign-off gates",
+            "target": "Named approvers required at design, release, and major changes"
+          }
+        ],
+        "why": "Meaningful Article 14 oversight demands genuine power to interpret, override, and halt systems without organizational delay or rubber-stamping."
+      },
+      {
+        "kind": "match",
+        "afterScene": 3,
+        "title": "Classify Audit Logs and Article 50 Disclosures",
+        "prompt": "Match each governance record or EU transparency rule to what it proves or requires.",
+        "pairs": [
+          {
+            "item": "Decision log",
+            "target": "Records approvals, risk acceptance, and actions made ABOUT the AI"
+          },
+          {
+            "item": "AI event log",
+            "target": "Records runtime inputs and decisions BY high-risk AI for 6+ months"
+          },
+          {
+            "item": "Policy exception record",
+            "target": "Documents temporary rule departures with end dates and controls"
+          },
+          {
+            "item": "EU AI Act Article 50 marking",
+            "target": "Requires chatbot, deepfake, and machine-readable synthetic disclosure"
+          }
+        ],
+        "why": "Distinguish decisions ABOUT the system (decision logs) from runtime outputs BY the system (event logs), time-bound exceptions, and Article 50 transparency labels."
+      }
+    ],
     "check": {
-      "prompt": "Everyone clicks approve, even on a practice order with a known error. What does the exercise reveal?",
+      "prompt": "A high-risk automated benefits reviewer displays pre-selected 'Approve' buttons for 400 claims per hour without showing model uncertainty or source rules. Does this satisfy GDPR Article 22 and EU AI Act Article 14?",
       "options": [
-        "The review process may be ineffective",
-        "The approval count proves effective oversight"
+        "No—rubber-stamping without time, evidence, or meaningful authority fails legal human oversight standards",
+        "Yes—any human click after model generation legally establishes Article 22 meaningful involvement"
       ],
       "answer": 0,
-      "why": "An approval record shows an action occurred. Detecting a known mistake provides stronger evidence that people independently assessed the recommendation."
+      "why": "Both GDPR Article 22 and EU AI Act Article 14 require active human competence, anti-automation-bias safeguards, supporting evidence, and genuine authority to override."
     }
   },
   "2.7": {
     "scenes": [
       {
-        "title": "Would you challenge a familiar voice?",
-        "type": "compare",
+        "title": "Human Competence as a Control",
+        "type": "gate",
         "book": 50,
         "slide": 128,
+        "slides": [
+          128
+        ],
         "beats": [
           [
-            "The control room",
-            "eye",
-            "The AI assistant is usually right. That's exactly what worries the security architect’s control room engineers. After weeks of good recommendations, will the next operator still notice a dangerous mistake?"
+            "Training As Control",
+            "shield",
+            "Technical safeguards and human-in-the-loop reviews fail whenever operators lack skill to spot subtle fabrications, making role competence an active control rather than optional enrichment."
           ],
           [
-            "Customer service",
-            "message",
-            "A service representative faces a different choice. When the AI assistant gives an answer outside its abilities, the representative must recognize the limit and know where to escalate the problem."
+            "AI Literacy Laws",
+            "book",
+            "EU AI Act Article four requires organizations to cultivate staff AI literacy, while Articles fourteen and twenty-six require trained and authorized high-risk system operators."
           ],
           [
-            "Finance",
-            "user",
-            "Now imagine a familiar executive voice requesting an urgent change to a supplier's bank details. The finance team needs a reliable verification routine even when the caller sounds completely convincing."
+            "ISO Clause Alignment",
+            "check",
+            "ISO IEC forty-two thousand and one Clauses seven point two and seven point three require documenting employee competence, role awareness, and ongoing training evidence."
           ]
         ]
       },
       {
-        "title": "Build training from observed gaps",
+        "title": "Conducting Practical Skill-Gap Analyses",
         "type": "flow",
         "book": 50,
         "slide": 129,
+        "slides": [
+          129
+        ],
         "beats": [
           [
-            "Define the task",
-            "target",
-            "Start with what a person must actually do. An operator might need to question a recommendation, override it and report unusual behavior. Write down what successful performance would look like."
-          ],
-          [
-            "Observe the skill",
-            "search",
-            "Ask the operator to demonstrate that response in a practical exercise. Include an example with a known error. Compare the response with the required steps and record where it breaks down."
-          ],
-          [
-            "Prioritize practice",
+            "Map Role Skills",
             "list",
-            "A self assessment can reveal uncertainty, but observed performance exposes gaps people may miss themselves. Address higher risk responsibilities first and repeat the assessment as tools change."
+            "Begin skill-gap analysis by writing concrete observable competencies each role needs, rather than handing out generic one-size-fits-all slide decks to the entire company."
+          ],
+          [
+            "Seeded Practical Tests",
+            "target",
+            "Assess real readiness using practical exercises—such as planting deliberately flawed AI recommendations during drills—because hands-on tests beat optimistic employee self-ratings every time."
+          ],
+          [
+            "Prioritize High Risk",
+            "alert",
+            "Compare target versus observed skills across corporate departments, prioritizing immediate training remediation for high-risk operators, incident responders, and privileged model engineers first."
           ]
         ]
       },
       {
-        "title": "Fit the exercise to the job",
+        "title": "Tailoring Training Across Five Enterprise Roles",
         "type": "layers",
-        "book": 50,
+        "book": 51,
         "slide": 130,
+        "slides": [
+          130
+        ],
         "beats": [
           [
-            "Shared foundation",
-            "users",
-            "Every employee needs to recognize approved tools, know which information must stay out of prompts and understand that a convincing message or voice may have been generated."
-          ],
-          [
-            "Specialist practice",
+            "Staff and Developers",
             "code",
-            "Developers need practice handling untrusted inputs and outputs securely. Security teams rehearse how to recognize and respond to incidents. Operators practice overrides and safe shutdown decisions in realistic scenarios."
+            "All employees learn approved tools, confidential data boundaries, and deepfake recognition, while software developers practice secure prompt design, output encoding, and package verification."
           ],
           [
-            "Leadership decisions",
-            "scale",
-            "Approvers need workshops on risk tiers and assessment evidence. Executive briefings cover accountability, appetite for risk and regulatory duties. Each group needs enough understanding to exercise its own authority."
+            "Operators and Security",
+            "eye",
+            "Reviewers train specifically to resist automation bias and trigger escalation overrides, while security teams rehearse adversarial evasion analysis, red teaming, and AI incident containment."
+          ],
+          [
+            "Executives and Board",
+            "building",
+            "Executive and board briefings focus on fiduciary accountability, formal residual-risk acceptance criteria, regulatory timelines, and setting clear enterprise risk appetite for AI adoption."
           ]
         ]
       },
       {
-        "title": "Run the supplier payment drill",
-        "type": "gate",
-        "book": 51,
-        "slide": 132,
-        "beats": [
-          [
-            "Hear the request",
-            "message",
-            "The security architect’s simulated caller sounds like the chief financial officer. The urgency and familiar voice encourage quick action. The employee must decide whether the request has actually been verified."
-          ],
-          [
-            "Change the channel",
-            "link",
-            "A second conversation through a contact route the company already knows gives an independent check. Relying on details supplied during the suspicious request would leave verification inside that same interaction."
-          ],
-          [
-            "Observe the response",
-            "check",
-            "Watch what the employee actually does before any payment change. Someone might suspect a fake voice but still skip verification. Someone else might trust the voice and follow the process perfectly."
-          ]
-        ]
-      },
-      {
-        "title": "Read the results over six quarters",
+        "title": "Measuring Training Impact with Kirkpatrick",
         "type": "timeline",
-        "book": 51,
+        "book": 52,
         "slide": 131,
+        "slides": [
+          131
+        ],
         "beats": [
           [
-            "Before training",
+            "Levels One and Two",
             "chart",
-            "Course attendance tells the security architect who participated. A knowledge test helps show what they learned. Before training, the guide's example records forty one unapproved uses and only two staff reports."
+            "Kirkpatrick Level One measures learner satisfaction surveys and Level Two checks quiz retention scores, yet high quiz averages never guarantee changed habits during busy shifts."
           ],
           [
-            "After the drills",
-            "flag",
-            "Training begins after the second quarter. By quarter six, detected unapproved uses fall to nine while reports of suspicious behavior rise to twenty four. Those trends can fit together."
+            "Levels Three and Four",
+            "target",
+            "Meaningful evaluation climbs to Level Three observed workplace behavior during seeded drills and Level Four organizational results like fewer leaks and faster threat containment."
           ],
           [
-            "Check real outcomes",
-            "clock",
-            "More reports can mean people recognize problems and feel safe speaking up. Bring these measures to the council alongside incident counts and reporting delays, then choose what to rehearse next."
+            "Completion Is Vanity",
+            "alert",
+            "Reporting ninety-nine percent module completion is a weak vanity metric when employees still paste secrets into public chatbots or ignore voice deepfake verification steps."
+          ]
+        ]
+      },
+      {
+        "title": "Risk-Aware Culture and Domain 2 Review",
+        "type": "cycle",
+        "book": 53,
+        "slide": 132,
+        "slides": [
+          132
+        ],
+        "beats": [
+          [
+            "Encourage Near-Misses",
+            "message",
+            "Rising voluntary near-miss reports often signal a healthier psychological safety culture where workers flag questionable AI behavior early rather than concealing honest mistakes."
+          ],
+          [
+            "Run Realistic Drills",
+            "bolt",
+            "Reinforce classroom awareness with simulated voice-clone wire requests and seeded model error drills that build durable muscle memory for escalation procedures under pressure."
+          ],
+          [
+            "Domain Two Synthesis",
+            "check",
+            "Tie governance together for the exam: laws and policies anchor tiered risk, third-party contracts, Article fourteen oversight, auditable event logs, and verified human competence."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "order",
+        "afterScene": 1,
+        "title": "Order the AI Skill-Gap Analysis Workflow",
+        "prompt": "Arrange the four steps of an AI operator competence gap analysis in order.",
+        "steps": [
+          "1. Define concrete skills and behaviors required for each AI role",
+          "2. Assess actual ability using practical exercises and seeded errors",
+          "3. Compare observed performance against required competency baselines",
+          "4. Prioritize remediation for high-risk oversight and security roles first"
+        ],
+        "why": "Effective gap analysis defines role competencies first, measures real performance with practical seeded tests instead of self-ratings, compares gaps, and targets high-risk roles first."
+      },
+      {
+        "kind": "match",
+        "afterScene": 3,
+        "title": "Match Training Audiences & Kirkpatrick Levels",
+        "prompt": "Drag each training role or metric onto its matching curriculum or measurement level.",
+        "pairs": [
+          {
+            "item": "Reviewers and operators",
+            "target": "Resisting automation bias, override triggers, and escalation"
+          },
+          {
+            "item": "Developers",
+            "target": "Prompt injection defense, output handling, and secure AI coding"
+          },
+          {
+            "item": "Kirkpatrick Level 3 (Behavior)",
+            "target": "Do staff follow verification and override habits on the job?"
+          },
+          {
+            "item": "Kirkpatrick Level 4 (Results)",
+            "target": "Did shadow AI leaks and oversight incidents decline?"
+          }
+        ],
+        "why": "Role-based curricula match daily threat exposure, while Kirkpatrick Levels 3 and 4 track real behavioral transfer and reduced incidents rather than vanity completion rates."
+      }
+    ],
     "check": {
-      "prompt": "An operator reports high confidence but misses a known error during practice. Which result should guide the next exercise?",
+      "prompt": "A CISO reports that 99% of employees completed an annual AI awareness video, yet phishing-assisted deepfake payment incidents doubled that quarter. Which metric did leadership rely on excessively?",
       "options": [
-        "The operator's confidence rating",
-        "The missed error in the observed exercise"
+        "Completion rate vanity metrics instead of Kirkpatrick Level 3 behavioral drills and Level 4 loss metrics",
+        "EU AI Act Article 14 runtime event logs retained for six months"
       ],
-      "answer": 1,
-      "why": "The missed error identifies a concrete skill gap. The next drill can target and retest that action."
+      "answer": 0,
+      "why": "Completion rate only tracks clicking through a course; practical drills measuring on-the-job behavior (Level 3) and incident reduction (Level 4) prove real effectiveness."
     }
   }
 }

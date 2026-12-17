@@ -470,7 +470,7 @@ def map_slides_to_scenes(
             if ep in explicit_map and not any(sl["page"] == ep for sl in slide_list):
                 slide_list.append({
                     "page": ep,
-                    "title": "Enterprise AI intake & exam essentials",
+                    "title": scenes[explicit_map[ep]]["title"],
                     "layout": "bullets",
                     "bullets": exam_by_ref[ref],
                 })
