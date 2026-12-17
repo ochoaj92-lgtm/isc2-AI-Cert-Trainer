@@ -20,7 +20,7 @@
           }
         ],
         "keyPoint": "On-call for high-risk AI needs ML skills as well as security and operations staff.",
-        "scene": 3
+        "scene": 0
       },
       {
         "page": 260,
@@ -69,7 +69,7 @@
             ]
           }
         ],
-        "scene": 0
+        "scene": 2
       },
       {
         "page": 262,
@@ -92,6 +92,20 @@
             "title": "Detect it",
             "body": "GitOps and hash comparison against the approved baseline."
           }
+        ],
+        "scene": 3
+      },
+      {
+        "page": 263,
+        "title": "AI SecOps Readiness Essentials",
+        "layout": "bullets",
+        "bullets": [
+          "SOC runs containment runbooks but cannot change models; break-glass is logged and reviewed.",
+          "The model owner is accountable for operational model decisions, including rollbacks.",
+          "Override rate far above baseline: model problem; far below: rubber-stamping.",
+          "Reject rate spike: attack or over-blocking; sudden drop: guardrail failure.",
+          "Playbook = what and who; runbook = how. Tabletops use injects.",
+          "Configuration drift (settings) is not model drift (performance)."
         ],
         "scene": 4
       }
@@ -489,7 +503,11 @@
             "body": "Shell symbols, path tricks, new destinations; MCP tool changes."
           }
         ],
-        "scene": 2
+        "scene": 1,
+        "scenes": [
+          1,
+          2
+        ]
       },
       {
         "page": 276,
@@ -511,6 +529,20 @@
         ],
         "keyPoint": "Every successful threat hunt should become a new automatic detection.",
         "scene": 3
+      },
+      {
+        "page": 277,
+        "title": "Runtime Detection Exam Essentials",
+        "layout": "bullets",
+        "bullets": [
+          "Score at conversation and identity level; scan retrieved content and tool results.",
+          "Poisoned documents appear for unusually many unrelated queries.",
+          "Canary strings catch prompt leaks; honeytokens catch credential theft.",
+          "Confused deputy: compare requester permissions with the agent's action.",
+          "Rotate exposed secrets; monitor MCP tool definitions after approval.",
+          "SOC AI is an attack surface; every hunt should produce a detection."
+        ],
+        "scene": 4
       }
     ],
     "examPoints": [
@@ -697,7 +729,7 @@
             "body": "A 5% attack still works at scale"
           }
         ],
-        "scene": 2
+        "scene": 1
       },
       {
         "page": 282,
@@ -717,7 +749,7 @@
             "body": "Fixes may mean guardrails, fine-tuning, retraining or replacement."
           }
         ],
-        "scene": 3
+        "scene": 2
       },
       {
         "page": 283,
@@ -740,6 +772,20 @@
             "title": "Restrict and sunset",
             "body": "Named use case and users, signed risk acceptance, retirement date."
           }
+        ],
+        "scene": 3
+      },
+      {
+        "page": 284,
+        "title": "Measuring Posture and Exposure Outcomes",
+        "layout": "bullets",
+        "bullets": [
+          "Registers cover AI weaknesses and exposures, not just CVEs; link to the AIBOM.",
+          "Prioritize with KEV, EPSS, exposure, agency, data and consequence, not CVSS alone.",
+          "A low-success attack is still exploitable when retries are automatic.",
+          "Pinned and regularly updated; patches need model evaluation.",
+          "Legacy models: isolate, filter, remove agency, human review, restrict, sunset.",
+          "Measure outcomes: attack success rate trends, MTTR within SLA, exposure counts."
         ],
         "scene": 4
       }
@@ -1181,7 +1227,7 @@
             "body": "Use UTC; record the source and confidence of each entry."
           }
         ],
-        "scene": 2
+        "scene": 1
       },
       {
         "page": 297,
@@ -1205,7 +1251,7 @@
             "body": "Rebuild from trusted images; rotate every credential touched."
           }
         ],
-        "scene": 3
+        "scene": 2
       },
       {
         "page": 298,
@@ -1239,6 +1285,20 @@
           }
         ],
         "keyPoint": "Set acceptance criteria before testing, and have owners sign off.",
+        "scene": 3
+      },
+      {
+        "page": 299,
+        "title": "Forensics and Eradication Exam Essentials",
+        "layout": "bullets",
+        "bullets": [
+          "Reconstruct the full chain with ATLAS tactics, including persistence.",
+          "Poisoning chains are long; injection chains are short and linked by trace IDs.",
+          "Root cause is usually process or design; keep it blameless.",
+          "Replay with exact configuration, many runs; normalize timelines to UTC.",
+          "Attribution has confidence levels and comes after containment.",
+          "Eradication follows lineage; rebuild from trusted images; re-test before reintroduction."
+        ],
         "scene": 4
       }
     ],
@@ -1406,7 +1466,7 @@
           }
         ],
         "keyPoint": "EU AI Act Article 14 expects people to be able to stop high-risk systems safely.",
-        "scene": 2
+        "scene": 1
       },
       {
         "page": 304,
@@ -1430,7 +1490,7 @@
             "body": "Decide per use case. High-risk agents fail closed."
           }
         ],
-        "scene": 1
+        "scene": 2
       },
       {
         "page": 305,

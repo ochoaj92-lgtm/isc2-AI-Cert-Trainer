@@ -170,3 +170,55 @@ test('Domain 2 briefing renders aligned governance slides and orderable drag-and
   await expect(orderBtn.locator('svg')).toHaveCount(2)
   expect(errors).toEqual([])
 })
+
+test('Domains 3 through 6 align multi-scene slides and interactive drag-and-drop labs', async ({
+  page,
+}) => {
+  const errors: string[] = []
+  page.on('pageerror', (err) => errors.push(err.message))
+  page.on('console', (msg) => {
+    if (msg.type() === 'error') errors.push(msg.text())
+  })
+
+  // Quest 3.7 shares p.190 across Scenes 3 and 4 cleanly
+  await page.goto('./#quest/3.7')
+  const player = page.getByRole('region', { name: 'Animated lesson player' })
+  await expect(player.getByRole('heading', { name: 'Outside datasets can be risky' })).toBeVisible()
+  await expect(player.locator('.film-art')).toHaveCount(0)
+  await page.getByRole('button', { name: /Inherited Data and IP Risks in Base Models/ }).click()
+  await expect(player.getByRole('heading', { name: 'What you inherit from a foundation model' })).toBeVisible()
+  await page.getByRole('button', { name: /Inherited Backdoors, Safety Gaps, and Pinning/ }).click()
+  await expect(player.getByRole('heading', { name: 'What you inherit from a foundation model' })).toBeVisible()
+
+  // Quest 4.2 orderable GPU isolation lab
+  await page.goto('./#quest/4.2')
+  const gpuBtn = page.getByRole('button', { name: /Order Accelerator Isolation From Strongest to Weakest/ })
+  await gpuBtn.click()
+  await player
+    .getByRole('button', { name: '1. Dedicated single-tenant physical host (strongest isolation)', exact: true })
+    .dragTo(player.locator('.lab-slot', { hasText: 'Step 1' }))
+  for (const [step, target] of [
+    ['2. Dedicated whole GPU assigned to one tenant at a time', 'Step 2'],
+    ['3. Hardware Multi-Instance GPU (MIG) isolated memory and compute slices', 'Step 3'],
+    ['4. Software time-slicing sharing turns on the same GPU (weakest)', 'Step 4'],
+  ]) {
+    await player.getByRole('button', { name: step, exact: true }).click()
+    await player.locator('.lab-slot', { hasText: target }).click()
+  }
+  await player.getByRole('button', { name: 'Check answers' }).click()
+  await expect(player.getByRole('status')).toContainText('Verified.')
+  await expect(gpuBtn.locator('svg')).toHaveCount(2)
+
+  // Quest 5.3 multi-scene slide check and Quest 6.6 final section check + match lab
+  await page.goto('./#quest/5.3')
+  await page.getByRole('button', { name: /Detecting Confused Deputies and Tool Abuse/ }).click()
+  await expect(player.getByRole('heading', { name: 'Agents, secrets and tools' })).toBeVisible()
+  await page.getByRole('button', { name: /Exposed Secrets, Honeytokens, and MCP Changes/ }).click()
+  await expect(player.getByRole('heading', { name: 'Agents, secrets and tools' })).toBeVisible()
+
+  await page.goto('./#quest/6.6')
+  await expect(player.getByRole('heading', { name: 'Targeted fixes' })).toBeVisible()
+  await page.getByRole('button', { name: /Order the AI Vulnerability Mitigation Sequence/ }).click()
+  await expect(player.getByRole('heading', { name: 'Order the AI Vulnerability Mitigation Sequence' })).toBeVisible()
+  expect(errors).toEqual([])
+})

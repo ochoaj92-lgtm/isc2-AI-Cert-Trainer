@@ -2,897 +2,1318 @@
   "3.1": {
     "scenes": [
       {
-        "title": "A model with a missing history",
-        "type": "timeline",
+        "title": "Data Roles, Controllers, and Processors",
+        "type": "compare",
         "book": 54,
         "slide": 141,
+        "slides": [
+          141
+        ],
         "beats": [
           [
-            "The live forecast",
-            "chart",
-            "The security architect needs to retrain the utility’s transformer health model. The security architect asks which sensor readings taught the current version to recognize a failing transformer."
-          ],
-          [
-            "The missing link",
-            "search",
-            "The team can find several extracts and several collections of labels. Nobody can connect the right pair to the model making decisions today."
-          ],
-          [
-            "Three managers",
+            "Data Ownership Roles",
             "users",
-            "Then three managers each point to someone else when the security architect asks who owns the maintenance records. Rebuilding this history starts with assigning clear responsibilities."
+            "The data owner holds accountability and decides classification, the data steward maintains quality and metadata daily, and the custodian operates storage encryption and backup controls."
+          ],
+          [
+            "Controller Processor",
+            "scale",
+            "Under privacy law, the data controller determines why and how personal records are processed, whereas a processor executes strictly documented operations on the controller's behalf."
+          ],
+          [
+            "Vendor Retraining Trap",
+            "alert",
+            "Whenever a hosted AI vendor feeds your company prompts into its shared base models for internal product improvement, that vendor legally acts as a controller."
           ]
         ]
       },
       {
-        "title": "Who makes each decision?",
-        "type": "compare",
-        "book": 54,
-        "slide": 141,
-        "beats": [
-          [
-            "The owner",
-            "user",
-            "At the utility, the head of operations owns the sensor data. That person decides its classification, which uses are appropriate and who gets access."
-          ],
-          [
-            "The steward",
-            "list",
-            "A reliability engineer looks after the maintenance records day by day. When two crews use different definitions of failure, the steward sorts out the discrepancy."
-          ],
-          [
-            "The custodian",
-            "server",
-            "The platform team implements those decisions. Its custodians configure storage, encryption, backups and technical permissions so the approved rules hold where the records actually live."
-          ]
-        ]
-      },
-      {
-        "title": "One extract crosses borders",
-        "type": "compare",
+        "title": "Residency, Sovereignty, and Localization",
+        "type": "layers",
         "book": 54,
         "slide": 142,
+        "slides": [
+          142
+        ],
         "beats": [
           [
-            "Residency",
+            "Three Border Rules",
             "globe",
-            "Follow an extract into the cloud. Where the provider stores and processes it determines residency. Check the locations of training jobs, prediction services, logs and backups."
+            "Data residency defines where bits physically live, sovereignty defines which foreign governments can compel disclosure, and localization legally forbids records from leaving national borders."
           ],
           [
-            "Sovereignty",
-            "scale",
-            "Now ask whose laws can reach those records. The guide explains that the provider’s home jurisdiction can matter even when storage remains elsewhere."
+            "Cover Full AI Path",
+            "network",
+            "Storing source files domestically fails residency commitments whenever prompts cross regional endpoints during inference, telemetry logging, remote support debugging, or cloud vendor fine-tuning runs."
           ],
           [
-            "Localization",
-            "building",
-            "Finally, check whether a rule requires the records to stay within a country. A local training server alone tells you little about an overseas backup."
+            "Enforce Region Pinning",
+            "lock",
+            "Pin GPU inference clusters, vector database replicas, safety moderation endpoints, and incident support queues exclusively inside approved jurisdictions before transmitting any regulated customer payloads."
           ]
         ]
       },
       {
-        "title": "From sensor readings to version seven",
+        "title": "Data Labels, Tags, and High-Water Marks",
+        "type": "gate",
+        "book": 55,
+        "slide": 143,
+        "slides": [
+          143
+        ],
+        "beats": [
+          [
+            "Human vs Machine Tags",
+            "list",
+            "Classification labels inform human workers how files must be treated, while machine-readable metadata tags let pipelines enforce retention, consent, and access policies automatically at scale."
+          ],
+          [
+            "Track AI Attributes",
+            "data",
+            "Essential AI metadata tags capture personal data status, training license scope, recorded user consent, jurisdiction origin, and whether rows came from real or synthetic generation."
+          ],
+          [
+            "The High-Water Mark",
+            "shield",
+            "Embeddings, RAG indexes, and trained models inherit the strictest classification tag among all ingested inputs, so adding one restricted record elevates the entire index sensitivity."
+          ]
+        ]
+      },
+      {
+        "title": "Lineage and Verifiable Chain of Custody",
         "type": "flow",
         "book": 55,
         "slide": 144,
+        "slides": [
+          144
+        ],
         "beats": [
           [
-            "Record the sources",
-            "file",
-            "Trace the guide’s example. Equipment readings and maintenance records enter one cleaning job. Licensed and synthetic examples enter a separate labeling and quality review job."
-          ],
-          [
-            "Follow the jobs",
+            "Log Every Handoff",
             "link",
-            "Each job produces a versioned dataset with a cryptographic hash. Recording which two versions trained model seven gives the security architect a path back through the transformations."
+            "Verifiable chain of custody records origin, license rights, sending owner, receiving system, purpose, and exact timestamp at every boundary across the AI data pipeline."
           ],
           [
-            "Verify the handoffs",
-            "fingerprint",
-            "Along that path, custody records identify who handled each artifact, when and how. Checking the hash and signature at each transfer supplies evidence of integrity."
+            "Verify File Hashes",
+            "key",
+            "Check SHA-256 file digests and digital signatures at every handoff step, then record script commits inside lineage metadata before datasets feed indexing or model training."
+          ],
+          [
+            "Tag Synthetic Outputs",
+            "flag",
+            "Always tag AI-generated training sets explicitly as synthetic provenance so downstream engineering pipelines never feed synthetic tokens unknowingly back into flagship models and trigger collapse."
           ]
         ]
       },
       {
-        "title": "Make the next run traceable",
-        "type": "cycle",
-        "book": 55,
+        "title": "Validation Gates in the Data Lifecycle",
+        "type": "flow",
+        "book": 56,
         "slide": 145,
+        "slides": [
+          145
+        ],
         "beats": [
           [
-            "Check the intake",
+            "Screen and Approve",
             "filter",
-            "Before accepting the next extract, check the approved source, the expected fields and the allowed ranges. Reject unexpected values before they reach training."
+            "Accept only approved sources at collection, run automated schema, quality, PII, and poison screens at validation gates, and require explicit owner approval before training starts."
           ],
           [
-            "Pass the rules on",
-            "data",
-            "Carry the owner, purpose and retention tags through processing. When an index combines several sources, protect it according to the highest classification among them."
+            "Govern Active Use",
+            "check",
+            "Passing gated checkpoints before fine-tuning or vector indexing stops regulatory contamination and dataset tampering far more cheaply than attempting downstream model unlearning later."
           ],
           [
-            "Keep the evidence",
-            "box",
-            "Record each run automatically and archive read-only snapshots for the approved period. If a bad extract surfaces, the security architect can identify exactly which models need attention."
+            "Archive and Full Purge",
+            "clock",
+            "Encrypt archived snapshots with integrity manifests until retention limits expire, then purge raw tables, derived embeddings, caches, and backups cleanly together upon deletion."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "match",
+        "afterScene": 1,
+        "title": "Distinguish AI Data Roles and Jurisdiction Rules",
+        "prompt": "Drag each data governance role or jurisdiction term onto its exact definition.",
+        "pairs": [
+          {
+            "item": "Data custodian",
+            "target": "Operates technical controls including storage, encryption, and backups"
+          },
+          {
+            "item": "Vendor retraining on prompts",
+            "target": "Acts as a data controller rather than a mere processor"
+          },
+          {
+            "item": "Data sovereignty",
+            "target": "Determines whose national laws can compel record disclosure"
+          },
+          {
+            "item": "Data localization",
+            "target": "Legally mandates that covered data never leave the country"
+          }
+        ],
+        "why": "Ownership sets policy, stewards maintain quality, custodians run technical controls, and regional residency must cover inference, logs, and support access too."
+      },
+      {
+        "kind": "order",
+        "afterScene": 3,
+        "title": "Order the Verifiable Chain-of-Custody Handoff",
+        "prompt": "Arrange the chain-of-custody workflow from original dataset acquisition through downstream model use.",
+        "steps": [
+          "1. Source: record origin, usage license, consent, and sensitivity tag",
+          "2. Hand-off & Verify: check SHA-256 hash or signature at transfer",
+          "3. Transform: log cleaning scripts, synthetic tags, and high-water mark",
+          "4. Use: bind verified dataset version hash into downstream models and RAG"
+        ],
+        "why": "Cryptographic verification at every handoff and automated high-water-mark tagging keep provenance intact before datasets feed shared indexes or models."
+      }
+    ],
     "check": {
-      "prompt": "A training job runs locally but its logs go overseas. Which part of the review needs another look?",
+      "prompt": "A team adds 50 restricted European HR contracts to a corporate vector database containing 10,000 public manuals. Under high-water-mark rules, how must the shared vector index be classified?",
       "options": [
-        "The location of every processing and storage step",
-        "The definition of a sensor failure"
+        "At the strictest classification level matching the 50 restricted European HR contracts",
+        "As public internal data because 99.5% of chunks originated from public manuals"
       ],
       "answer": 0,
-      "why": "Logs are part of the data’s path. Reviewing only the training server would miss a location where records actually live."
+      "why": "Under the high-water-mark principle, derived embeddings, RAG indexes, and trained weights inherit the highest sensitivity and legal restrictions of any constituent input."
     }
   },
   "3.2": {
     "scenes": [
       {
-        "title": "What a meter reveals",
-        "type": "timeline",
-        "book": 57,
-        "slide": 149,
-        "beats": [
-          [
-            "A useful request",
-            "building",
-            "A university asks the security architect for two years of smart meter readings. Better demand forecasts could help the utility plan its water and electricity services."
-          ],
-          [
-            "A private routine",
-            "clock",
-            "Imagine watching one household’s readings rise every morning, drop when everyone leaves and climb when they return. A simple time series can describe a private routine."
-          ],
-          [
-            "A sharper question",
-            "target",
-            "The researchers want to forecast demand across neighborhoods. The security architect asks how much of that question they can answer without ever seeing an individual household’s history."
-          ]
-        ]
-      },
-      {
-        "title": "Start with privacy",
+        "title": "Privacy by Design Applied to AI",
         "type": "layers",
         "book": 57,
         "slide": 149,
+        "slides": [
+          149
+        ],
         "beats": [
           [
-            "Purpose",
-            "flag",
-            "Start by writing down the approved purpose. A later request to train a different model needs its own review of whether that purpose still fits."
-          ],
-          [
-            "Minimum data",
-            "filter",
-            "Choose the smallest set of fields and shortest history the forecast actually needs. Every extra record creates another place where household activity might surface."
-          ],
-          [
-            "Protective defaults",
+            "Default Off Setting",
             "shield",
-            "Now imagine a customer who never opens a settings page. Short retention and training switched off until opt-in protect that customer from the start."
+            "Under GDPR Article twenty-five, enforce data protection by design and by default, keeping automated model training on user prompts disabled unless individuals opt in."
+          ],
+          [
+            "Embedded Not Bolted",
+            "lock",
+            "Build retention limits, consent checks, and regional routing directly into model gateway architecture from project inception rather than retrofitting compliance patches after public launch."
+          ],
+          [
+            "Minimize Purpose Creep",
+            "filter",
+            "Verify purpose limitation before repurposing support tickets for model training, applying strict data minimization so unnecessary personal identifiers never enter corpora or long-lived caches."
           ]
         ]
       },
       {
-        "title": "Follow an identifier through a gateway",
+        "title": "How the PII Redaction Gateway Works",
         "type": "flow",
         "book": 57,
         "slide": 150,
+        "slides": [
+          150
+        ],
         "beats": [
           [
-            "Spot the detail",
-            "message",
-            "Consider the same customer asking about a bill. A gateway can detect a name or account number before the message reaches a language model."
-          ],
-          [
-            "Swap the value",
-            "key",
-            "The gateway substitutes a token, lets the model work on the cleaned request, and restores the original value only where the recipient has permission."
-          ],
-          [
-            "Test the link",
+            "Detect Sensitive Text",
             "search",
-            "A recoverable mapping leaves the information pseudonymized. To claim anonymity, test whether combining the remaining clues could still single out a household or reconnect its records."
+            "When user prompts carry names, emails, or tax numbers, an upstream privacy gateway scans incoming strings with regular expressions and Named Entity Recognition models."
+          ],
+          [
+            "Tokenize Raw PII Text",
+            "key",
+            "The gateway substitutes reversible placeholder tokens like Name One before forwarding text to external language models, keeping raw personal values outside vendor inference logs."
+          ],
+          [
+            "Pseudonymized State",
+            "alert",
+            "Authorized apps can restore placeholders on verified responses, yet remember token-mapping tables mean redacted prompts remain regulated pseudonymized personal data rather than true anonymization."
           ]
         ]
       },
       {
-        "title": "How much noise is enough?",
+        "title": "Global Privacy Laws and Noise Controls",
         "type": "compare",
         "book": 58,
         "slide": 151,
+        "slides": [
+          151
+        ],
         "beats": [
           [
-            "Two possible results",
-            "chart",
-            "Imagine comparing a neighborhood total with and without one family. Differential privacy adds carefully calibrated randomness so those two results become difficult to distinguish."
+            "Notice Clocks Differ",
+            "clock",
+            "GDPR mandates notifying data protection authorities within seventy-two hours where feasible, whereas HIPAA requires notifying affected patients within sixty days alongside administrative and technical safeguards."
           ],
           [
-            "Smaller epsilon",
-            "shield",
-            "The privacy budget uses a parameter called epsilon. Lowering it increases protection but generally adds error. In the guide’s illustration, epsilon one yields roughly five percent error."
+            "Keep Card Data Out",
+            "lock",
+            "PCI DSS version four point zero point one requires blocking payment cardholder numbers and sensitive authentication codes at the door or tokenizing before prompting."
           ],
           [
-            "Larger epsilon",
-            "scale",
-            "At epsilon two, the illustrated error falls to about two and a half percent. That extra precision costs privacy, and repeated queries spend more of the budget."
+            "Three Noise Points",
+            "gear",
+            "Teams inject calibrated privacy noise across three pipeline layers: sanitizing raw inputs before storage, bounding gradients with DP-SGD during training, or perturbing exported outputs."
           ]
         ]
       },
       {
-        "title": "Protect the release and its aftermath",
-        "type": "gate",
-        "book": 59,
+        "title": "Privacy Tensions Unique to AI",
+        "type": "compare",
+        "book": 58,
         "slide": 152,
+        "slides": [
+          152
+        ],
         "beats": [
           [
-            "Approved release",
+            "Erasure and Accuracy",
+            "alert",
+            "Right to erasure demands purging vector stores and retraining affected weights, while hallucinated defamation about real people triggers strict GDPR personal-data accuracy violations too."
+          ],
+          [
+            "Fairness vs Privacy",
+            "scale",
+            "Bias audits require sensitive demographic traits to measure disparate impact cleanly, forcing architects to isolate evaluation attributes inside tightly restricted auditing enclaves with minimal access."
+          ],
+          [
+            "Anonymity Challenges",
+            "eye",
+            "Individuals hold rights to object to profiling or training use, and claimed anonymization only passes legal muster against singling-out, linkability, and motivated-intruder inference tests."
+          ]
+        ]
+      },
+      {
+        "title": "Privacy Compliance Exam Essentials",
+        "type": "gate",
+        "book": 59,
+        "slide": 153,
+        "slides": [
+          153
+        ],
+        "beats": [
+          [
+            "Default Zero Training",
+            "shield",
+            "For Domain Three privacy scenarios, confirm training on user interactions stays turned off by default under Article twenty-five and never treat redaction gateways as anonymization."
+          ],
+          [
+            "Verify True Anonymity",
             "check",
-            "The security architect arranges neighborhood statistics with a privacy budget approved by the data owner. The university agrees to avoid attempts to identify individual households."
+            "Test any purportedly anonymized release against whether an attacker could single out one person, link external records, or infer hidden attributes with reasonable auxiliary data."
           ],
           [
-            "Protect training",
-            "brain",
-            "If a later project trains on sensitive records, privacy protection during training can reduce memorization. Still check whether predictions reveal private facts people never supplied."
-          ],
-          [
-            "Follow every copy",
-            "refresh",
-            "When someone requests deletion, trace the source into indexes, logs, backups and trained artifacts. Removing a row may leave information in several downstream systems."
+            "Block Card Records",
+            "lock",
+            "Keep raw payment card authentication values completely excluded from AI logging, training corpora, and external inference calls by validating and tokenizing inputs upfront."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "order",
+        "afterScene": 1,
+        "title": "Order the PII Redaction Gateway Request Flow",
+        "prompt": "Arrange the execution steps of a privacy-preserving PII redaction gateway.",
+        "steps": [
+          "1. User prompt enters gateway containing names, emails, or account IDs",
+          "2. Detect personal data via regex patterns and NER classifiers",
+          "3. Replace identifiers with temporary vault tokens like [NAME_1]",
+          "4. Send sanitized prompt to LLM and restore values only for authorized views"
+        ],
+        "why": "A redaction gateway prevents raw PII from reaching external inference providers while leaving data pseudonymized inside your mapping vault."
+      },
+      {
+        "kind": "match",
+        "afterScene": 3,
+        "title": "Match Global Privacy Rules & AI Challenges",
+        "prompt": "Drag each privacy framework or AI tension onto its exact rule or consequence.",
+        "pairs": [
+          {
+            "item": "GDPR Article 25 & 33",
+            "target": "Default opt-off for AI training and 72-hour breach reporting"
+          },
+          {
+            "item": "HIPAA breach notice",
+            "target": "Notify affected individuals within 60 days alongside PHI safeguards"
+          },
+          {
+            "item": "PCI DSS v4.0.1",
+            "target": "Block or tokenize cardholder data before it reaches AI logs or prompts"
+          },
+          {
+            "item": "Motivated-intruder test",
+            "target": "Checks singling out, linkability, and inference to prove anonymization"
+          }
+        ],
+        "why": "Remember the distinct statutory clocks (72h GDPR vs 60d HIPAA) and why pseudonymized redaction gateways still carry legal personal-data obligations."
+      }
+    ],
     "check": {
-      "prompt": "A gateway can restore a customer’s name for an authorized employee. How should the transformed request be described?",
+      "prompt": "An architecture deploys an upstream PII redaction gateway substituting `[PERSON_42]` before calling an external LLM API, holding the lookup table inside an internal Redis cache. How is the masked dataset legally classified?",
       "options": [
-        "Anonymous because the model never saw a name",
-        "Pseudonymized because the link can be restored"
+        "Pseudonymized personal data, because the lookup table allows re-identification",
+        "Fully anonymized non-personal data exempt from GDPR erasure duties"
       ],
-      "answer": 1,
-      "why": "A reversible substitution leaves a path back to the person. The cleaned request still deserves protection."
+      "answer": 0,
+      "why": "As long as a token vault or lookup table can restore identities, redaction produces pseudonymized personal data still protected under privacy law."
     }
   },
   "3.3": {
     "scenes": [
       {
-        "title": "Cracks hidden in plain sight",
-        "type": "timeline",
-        "book": 60,
-        "slide": 159,
-        "beats": [
-          [
-            "Inspection photos",
-            "eye",
-            "The security architect examines a drone photo of a cracked insulator. Beside it sits a reassuring label saying there is no damage. The photo and its label disagree."
-          ],
-          [
-            "One batch stands out",
-            "chart",
-            "Roughly two percent of the photos show this problem. Most of those errors trace back to a single batch from the outside labeling company."
-          ],
-          [
-            "Missing attribution",
-            "user",
-            "The batch records cannot tell the security architect who labeled each image. The security architect needs a process that catches mistakes early and preserves enough evidence to investigate their cause."
-          ]
-        ]
-      },
-      {
-        "title": "Give every label a history",
+        "title": "Keep Training and Evaluation Splits Honest",
         "type": "layers",
         "book": 60,
-        "slide": 159,
-        "beats": [
-          [
-            "Individual records",
-            "fingerprint",
-            "Attach the labeler’s identity to every decision. Let people submit new labels while keeping approved labels and training sets beyond their editing permissions."
-          ],
-          [
-            "Independent judgment",
-            "users",
-            "Have two reviewers classify the same damage independently. If one sees a crack and the other sees an intact insulator, resolve the disagreement before acceptance."
-          ],
-          [
-            "Known examples",
-            "check",
-            "Mix verified examples into each batch to measure individual accuracy. Ask experts to check a random sample too, especially when someone works unusually fast."
-          ]
-        ]
-      },
-      {
-        "title": "Keep approved data intact",
-        "type": "gate",
-        "book": 60,
         "slide": 156,
+        "slides": [
+          156
+        ],
         "beats": [
           [
-            "Pin the version",
-            "file",
-            "Once a batch passes review, assign a version and record its cryptographic hash. Keep accepted versions in storage that prevents someone silently replacing yesterday’s images."
+            "Hash Dataset Versions",
+            "key",
+            "Compute SHA-256 digests over every training file and dataset snapshot so quiet single-byte substitutions or unauthorized pipeline mutations trigger immediate build verification failures."
           ],
           [
-            "One signed root",
+            "Signed Merkle Trees",
             "network",
-            "For a collection containing millions of files, a Merkle tree combines file hashes into one root. Signing that root gives reviewers a compact reference for verification."
+            "For massive multi-terabyte corpora, Merkle trees hash shards hierarchically beneath one cryptographically signed root, proving individual batch integrity efficiently without re-reading every shard."
           ],
           [
-            "Check before use",
-            "shield",
-            "At training time, compare the selected batch against its approved identity. A mismatch stops the run even if every filename and the total size look familiar."
-          ]
-        ]
-      },
-      {
-        "title": "Look beyond average accuracy",
-        "type": "flow",
-        "book": 61,
-        "slide": 157,
-        "beats": [
-          [
-            "Screen the inputs",
-            "filter",
-            "Start with an approved source, then check structure, ranges and unusual patterns in the images and labels. A failed check goes back to the data owner."
-          ],
-          [
-            "Look for exceptions",
-            "search",
-            "A model could perform well on ordinary photos and still miss damage whenever an unusual feature appears. Deliberately include uncommon cases in independent evaluation."
-          ],
-          [
-            "Protect the test",
+            "Lock Evaluation Data",
             "lock",
-            "Protect evaluation data especially carefully. If the same errors enter both training and testing, an apparently reassuring score can conceal exactly the weakness the security architect needs to see."
+            "Protect golden evaluation datasets even more strictly than raw training storage because an attacker altering test benchmarks hides poisoned failures right through production sign-off."
           ]
         ]
       },
       {
-        "title": "Break the feedback loop",
-        "type": "cycle",
-        "book": 61,
-        "slide": 160,
+        "title": "Defense in Depth Against Data Poisoning",
+        "type": "flow",
+        "book": 60,
+        "slide": 157,
+        "slides": [
+          157
+        ],
         "beats": [
           [
-            "Label generated data",
-            "bot",
-            "Next season, someone proposes filling gaps with generated images. Record the generator and label those examples separately so the team knows how much synthetic material it uses."
+            "Screen Sources Early",
+            "filter",
+            "Limit ingestion strictly to verified publishers, screen incoming rows for anomalous statistical clusters or hidden instructions, and detect label outliers before optimization updates weights."
           ],
           [
-            "Test on reality",
-            "eye",
-            "Limit the generated share and evaluate on independent real photographs. Check for copied training examples too. Repeatedly learning from earlier outputs can reinforce mistakes and erase rare cases."
+            "Clip Gradient Impact",
+            "shield",
+            "Differentially private stochastic gradient descent clips extreme per-sample updates and adds noise, mathematically limiting how strongly any handful of poisoned rows can warp model behavior."
           ],
           [
-            "Return to trust",
+            "STRIP and Cleanse",
+            "search",
+            "Detect stealth triggers at runtime with STRIP by checking prediction stability under heavy input perturbations, or reverse-engineer embedded triggers after training using Neural Cleanse."
+          ]
+        ]
+      },
+      {
+        "title": "Stop Models From Leaking Training Data",
+        "type": "compare",
+        "book": 61,
+        "slide": 158,
+        "slides": [
+          158
+        ],
+        "beats": [
+          [
+            "Dedupe and Canaries",
+            "data",
+            "Repeated strings are memorized exponentially faster, so deduplicate corpora before training, apply DP-SGD clipping, and seed unique harmless canary tokens to detect extraction early."
+          ],
+          [
+            "Block Verbatim Copies",
+            "shield",
+            "At inference time, inspect generated outputs against n-gram overlap filters to suppress word-for-word memorized passages alongside strict rate limits slowing automated extraction probing."
+          ],
+          [
+            "Secure Raw Storage",
+            "lock",
+            "Pair algorithmic memorization defenses with rigid network and IAM controls around raw training buckets so attackers cannot simply steal original tables instead of inverting models."
+          ]
+        ]
+      },
+      {
+        "title": "Label Integrity and Safe Dataset Loaders",
+        "type": "gate",
+        "book": 61,
+        "slide": 159,
+        "slides": [
+          159
+        ],
+        "beats": [
+          [
+            "Audit Human Annotators",
+            "users",
+            "Protect supervised labels using redundant annotators per item, hidden known-answer gold checks, and anomaly alerts catching labelers approving suspiciously fast or disagreeing persistently."
+          ],
+          [
+            "No Remote Loader Code",
+            "alert",
+            "Never enable remote code execution flags when fetching third-party dataset repositories because malicious loader scripts compromise training workers before training even inspects one row."
+          ],
+          [
+            "Version Every Change",
+            "list",
+            "Assign every label correction, sample removal, or merge an immutable version ID, content digest, and reviewer approval so investigations can pinpoint corrupted checkpoints reliably."
+          ]
+        ]
+      },
+      {
+        "title": "Governing Synthetic Training Data Safely",
+        "type": "compare",
+        "book": 62,
+        "slide": 160,
+        "slides": [
+          160
+        ],
+        "beats": [
+          [
+            "Model Collapse Leaks",
+            "alert",
+            "Training predominantly on synthetic model outputs erodes rare tail diversity toward collapse while overfitted generators can accidentally copy real training records into synthetic rows."
+          ],
+          [
+            "Mix Real and Synthetic",
             "refresh",
-            "For the original batch, the security architect arranges fresh internal labels and retraining from the last trusted version. The investigation finds careless work, and the next contract requires traceable reviews."
+            "Audit generator quality rigorously, anchor every training cycle with fresh verified human corpora, and preserve purely real-world evaluation splits to spot subtle drift early."
+          ],
+          [
+            "Judge TSTR and Privacy",
+            "chart",
+            "Measure utility via Train on Synthetic, Test on Real benchmarks, and verify privacy with nearest-neighbor distance and membership-inference attacks before releasing synthetic datasets."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "match",
+        "afterScene": 1,
+        "title": "Match Dataset Integrity & Poisoning Controls",
+        "prompt": "Drag each integrity or anti-poisoning defense onto its exact mechanism.",
+        "pairs": [
+          {
+            "item": "Evaluation dataset lock",
+            "target": "Protected even stricter than training data so poison isn't hidden"
+          },
+          {
+            "item": "Merkle tree signed root",
+            "target": "Verifies shards across huge datasets via a single root signature"
+          },
+          {
+            "item": "STRIP",
+            "target": "Detects backdoor triggers at inference time using input perturbation"
+          },
+          {
+            "item": "Neural Cleanse",
+            "target": "Audits trained weights post-hoc to uncover implanted triggers"
+          }
+        ],
+        "why": "Signed Merkle trees verify petabyte-scale datasets cleanly, evaluation splits demand highest protection, and STRIP + Neural Cleanse catch runtime and post-training backdoors."
+      },
+      {
+        "kind": "match",
+        "afterScene": 3,
+        "title": "Match Anti-Extraction & Labeling Safeguards",
+        "prompt": "Match each training security safeguard to the failure or attack it prevents.",
+        "pairs": [
+          {
+            "item": "Dataset deduplication",
+            "target": "Prevents verbatim memorization caused by repeated strings"
+          },
+          {
+            "item": "Canary token injection",
+            "target": "Measures whether private strings leak inside model completions"
+          },
+          {
+            "item": "Hidden gold label checks",
+            "target": "Spots compromised or sloppy human annotators early"
+          },
+          {
+            "item": "Disable remote loader code",
+            "target": "Blocks malicious scripts inside untrusted dataset loaders"
+          }
+        ],
+        "why": "Securing datasets spans deduplication and DP-SGD against memorization, gold-test label QA, and disabling remote code execution when loading external corpora."
+      }
+    ],
     "check": {
-      "prompt": "Two reviewers disagree about damage before a batch has been approved. Which step addresses the disagreement itself?",
+      "prompt": "An ML security engineer runs an inference-time detector that adds strong random perturbations to each incoming image and watches whether predictions stay anomalously confident on one class. Which backdoor defense is this?",
       "options": [
-        "Resolve the two judgments through consensus review",
-        "Calculate the hash of the disputed batch"
+        "STRIP, which exposes runtime backdoor triggers whose confidence resists input perturbation",
+        "Train on Synthetic, Test on Real (TSTR), which measures synthetic dataset utility"
       ],
       "answer": 0,
-      "why": "The hash can preserve a label exactly as written, including an incorrect label. Consensus review addresses whether the label is right."
+      "why": "STRIP detects Trojan triggers at inference time via entropy of perturbed copies, whereas Neural Cleanse searches weights post-training and TSTR evaluates synthetic data quality."
     }
   },
   "3.4": {
     "scenes": [
       {
-        "title": "A forgotten copy of customer tickets",
-        "type": "timeline",
-        "book": 63,
-        "slide": 164,
-        "beats": [
-          [
-            "An old experiment",
-            "search",
-            "A cloud scan turns up a test database built months ago from support tickets. The security architect finds customer account numbers still sitting inside its searchable collection."
-          ],
-          [
-            "A second exposure",
-            "server",
-            "Three retired servers that held training data are about to leave for recycling. The security architect now has to account for forgotten copies and for the storage devices themselves."
-          ],
-          [
-            "Map the exposure",
-            "eye",
-            "Data security posture management tools locate sensitive records, classify them and show who can reach them. A configuration review alone might miss what those old tickets contain."
-          ]
-        ]
-      },
-      {
-        "title": "Watch data as it moves",
-        "type": "gate",
-        "book": 63,
-        "slide": 164,
-        "beats": [
-          [
-            "Visible patterns",
-            "message",
-            "A customer pastes a payment card number into a chat. A data loss prevention filter can recognize the familiar pattern before the message leaves the organization."
-          ],
-          [
-            "Hidden meaning",
-            "filter",
-            "Now the customer describes medical equipment that must keep running during a power cut. A filter searching only for number patterns could miss this sensitive detail."
-          ],
-          [
-            "Both directions",
-            "refresh",
-            "Add a semantic check that considers meaning. Apply it to outgoing prompts and returning answers because a generated summary can reveal sensitive facts in entirely different words."
-          ]
-        ]
-      },
-      {
-        "title": "Three moments of exposure",
+        "title": "Find Data First: DSPM and AI DLP",
         "type": "compare",
         "book": 63,
-        "slide": 165,
+        "slide": 164,
+        "slides": [
+          164
+        ],
         "beats": [
           [
-            "At rest",
-            "data",
-            "While the model waits in storage, managed encryption keys protect the weight files. Apply the same discipline to datasets, search indexes, logs and backups."
+            "DSPM vs CSPM Scope",
+            "search",
+            "Cloud Security Posture Management checks server settings, whereas Data Security Posture Management discovers where sensitive records live, exposes orphaned test buckets, and maps access paths."
           ],
           [
-            "In transit",
-            "network",
-            "During transfer between services, transport layer security protects the connection. Its mutual form also lets each service verify the identity of the other endpoint."
+            "Inspect All AI Traffic",
+            "filter",
+            "AI Data Loss Prevention inspects user prompts, uploaded files, RAG retrievals, generated responses, and debug logs rather than watching traditional perimeter email gateways alone."
           ],
           [
-            "In use",
-            "chip",
-            "During inference the weights sit in memory. Confidential computing isolates this work in hardware. Verify the environment through remote attestation before releasing the keys it needs."
+            "Add Semantic Filtering",
+            "brain",
+            "Simple regex patterns catch raw credit card formats yet miss paraphrased secrets, translated code, or confidential executive summaries unless semantic classifiers evaluate meaning continuously."
           ]
         ]
       },
       {
-        "title": "Rotate the keys efficiently",
+        "title": "Encrypting All Three States and Post-Quantum",
+        "type": "layers",
+        "book": 63,
+        "slide": 165,
+        "slides": [
+          165
+        ],
+        "beats": [
+          [
+            "Rest and Transit Locks",
+            "lock",
+            "Protect datasets, checkpoints, and vector databases at rest using envelope encryption, and enforce TLS across all links with mutual TLS authenticating internal microservice identities."
+          ],
+          [
+            "Enclaves Protect Use",
+            "chip",
+            "Hardware confidential computing protects prompts and weights actively inside accelerator memory, withholding cryptographic decryption keys until hardware attestation proves an untampered enclave."
+          ],
+          [
+            "Post-Quantum Prep",
+            "key",
+            "Because adversaries harvest encrypted datasets now for future quantum decryption, begin migrating key exchange and signatures to NIST FIPS two-oh-three, two-oh-four, and two-oh-five."
+          ]
+        ]
+      },
+      {
+        "title": "Envelope Encryption, BYOK, and HYOK",
         "type": "flow",
         "book": 64,
         "slide": 166,
+        "slides": [
+          166
+        ],
         "beats": [
           [
-            "Encrypt the dataset",
+            "DEK Wraps Data",
             "key",
-            "Picture separate data keys for the training archive, the model, the search index and the logs. Each key protects the contents of its own collection."
+            "Envelope encryption generates a fast symmetric Data Encryption Key to encrypt multi-gigabyte model files and datasets locally without shipping terabytes over network key servers."
           ],
           [
-            "Wrap the key",
-            "lock",
-            "A higher-level key encrypts those data keys. The wrapped keys can then sit beside the encrypted files while the higher-level key stays in a managed service."
-          ],
-          [
-            "Change the wrapper",
+            "KEK Rotates Cleanly",
             "refresh",
-            "When the higher-level key rotates, rewrap the small keys instead of encrypting the full archive again. Decide whether the provider holds your key or you retain control."
+            "A Key Encryption Key inside a KMS or hardware HSM wraps the DEK alongside data, allowing rapid rotation simply by re-wrapping DEKs rather than re-encrypting petabytes."
+          ],
+          [
+            "Compare BYOK and HYOK",
+            "lock",
+            "Under Bring Your Own Key you mint keys held in provider cloud vaults, whereas Hold Your Own Key keeps decryption keys completely outside cloud infrastructure."
           ]
         ]
       },
       {
-        "title": "Close every remaining path",
-        "type": "timeline",
-        "book": 65,
-        "slide": 168,
+        "title": "Purpose-Based Access and Clean Rooms",
+        "type": "gate",
+        "book": 64,
+        "slide": 167,
+        "slides": [
+          167
+        ],
         "beats": [
           [
-            "Trace the tickets",
-            "link",
-            "The security architect removes the forgotten store and follows the tickets through recorded lineage to look for other copies. Weekly scans now cover every environment used for artificial intelligence."
+            "Purpose Access Rules",
+            "shield",
+            "Even when engineers hold storage permissions, purpose-based access controls ensure sensitive customer records only open for authorized fraud detection rather than general chatbot experimentation."
           ],
           [
-            "Check the drives",
-            "search",
-            "Overwriting solid-state drives can leave information behind. The security architect confirms the retired drives were encrypted from the beginning, so destroying the encryption keys can render existing data unreadable."
+            "Clean Rooms and Views",
+            "eye",
+            "Expose restricted database views, dynamic column masks, and clean rooms so analysts or fine-tuning jobs compute aggregate outputs without ever copying underlying raw files."
           ],
           [
-            "Document disposal",
-            "file",
-            "The team also uses fine shredding because tiny flash chips can survive ordinary shredding. It keeps destruction certificates so the utility can demonstrate how the drives were retired."
+            "Govern Agent Queries",
+            "bot",
+            "Agents must query sensitive tables exclusively through governed data catalogs and policy-enforced API tools rather than receiving raw cloud storage bucket credentials directly."
+          ]
+        ]
+      },
+      {
+        "title": "Wiping High-Density AI Storage Safely",
+        "type": "compare",
+        "book": 65,
+        "slide": 168,
+        "slides": [
+          168
+        ],
+        "beats": [
+          [
+            "Why SSD Wipe Fails",
+            "alert",
+            "Wear-leveling controllers inside enterprise solid-state drives scatter remapped blocks across hidden spare sectors, preventing simple single-pass file overwrites from erasing sensitive cached weights reliably."
+          ],
+          [
+            "Clear Purge Destroy",
+            "list",
+            "NIST SP eight-hundred-eighty-eight defines Clear for internal reuse overwrites, Purge using hardware cryptographic erase against lab recovery, and physical Destroy before drives leave secure custody."
+          ],
+          [
+            "Crypto-Erase SSDs",
+            "shield",
+            "Execute hardware-verified cryptographic erase by destroying the solid-state encryption keys during decommissioning, followed by physical shredding whenever drives held restricted weights or personal data."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "match",
+        "afterScene": 1,
+        "title": "Match Discovery, Encryption States & Post-Quantum Controls",
+        "prompt": "Drag each data-protection capability onto its exact security role.",
+        "pairs": [
+          {
+            "item": "DSPM",
+            "target": "Discovers sensitive data locations and shadow test-bucket exposures"
+          },
+          {
+            "item": "Semantic AI DLP",
+            "target": "Catches paraphrased or translated secrets regex misses"
+          },
+          {
+            "item": "Confidential computing",
+            "target": "Releases keys only after attesting enclave protecting data in use"
+          },
+          {
+            "item": "FIPS 203, 204, 205",
+            "target": "NIST post-quantum standards blocking harvest-now-decrypt-later theft"
+          }
+        ],
+        "why": "CSPM checks infrastructure configs, whereas DSPM locates exposed data; semantic DLP catches meaning-level leaks, and attested enclaves + FIPS PQC safeguard weights."
+      },
+      {
+        "kind": "order",
+        "afterScene": 3,
+        "title": "Order the Envelope Encryption Lifecycle",
+        "prompt": "Arrange the four steps of envelope encryption used to safeguard large AI datasets.",
+        "steps": [
+          "1. Generate a Data Encryption Key (DEK) to encrypt the dataset",
+          "2. Wrap that DEK using a Key Encryption Key (KEK) in KMS or HSM",
+          "3. Store the encrypted data together with its wrapped DEK",
+          "4. Rotate keys by re-wrapping DEKs with a new KEK without re-encrypting petabytes"
+        ],
+        "why": "Envelope encryption keeps heavy data encryption local via fast DEKs while managing central KMS/HSM lifecycle and BYOK/HYOK control through wrapped KEKs."
+      }
+    ],
     "check": {
-      "prompt": "A support summary omits every account number but still reveals medical details. What control addresses that gap?",
+      "prompt": "A developer pastes summarized confidential merger terms in Spanish into an approved coding copilot, bypassing standard regex SSN and credit-card rules. Which DLP upgrade closes this gap?",
       "options": [
-        "A more detailed list of numeric patterns",
-        "A filter that evaluates the meaning of the text"
+        "Adding meaning-based semantic DLP filtering across AI prompts, uploads, and outputs",
+        "Replacing TLS 1.3 transport encryption with CSPM storage bucket checks"
       ],
-      "answer": 1,
-      "why": "Sensitive information can survive a change of wording. A meaning-based check can detect details that do not follow a predictable number format."
+      "answer": 0,
+      "why": "Regex patterns fail on paraphrased or translated sensitive text; semantic AI DLP detects confidential concepts across languages and summaries."
     }
   },
   "3.5": {
     "scenes": [
       {
-        "title": "The Friday release request",
-        "type": "timeline",
+        "title": "Model Governance and Independent Challenge",
+        "type": "gate",
         "book": 66,
         "slide": 172,
+        "slides": [
+          172
+        ],
         "beats": [
           [
-            "Ready to copy",
-            "clock",
-            "It is Friday afternoon. The data science team has a new transformer health model and wants to copy it straight into the service that watches the grid."
+            "Independent Review",
+            "eye",
+            "Engineering teams building or tuning a model must never serve as its sole approvers because confirmation bias overlooks fragile edge failures and hidden bias."
           ],
           [
-            "Three questions",
-            "message",
-            "The security architect asks who approved the update, what changed and how quickly the team could return to the old version. Nobody can answer all three questions."
-          ],
-          [
-            "An independent view",
-            "users",
-            "Start with the people reviewing the evidence. Someone independent of development should challenge the model’s assumptions and results before the appropriate authority considers release."
-          ]
-        ]
-      },
-      {
-        "title": "Build a release record",
-        "type": "flow",
-        "book": 66,
-        "slide": 173,
-        "beats": [
-          [
-            "Identify the use",
-            "target",
-            "Register what the model is allowed to do, its owner and its risk tier. Build from pinned data so reviewers can connect results to a specific training history."
-          ],
-          [
-            "Document the limits",
+            "SR 11-7 Challenge",
             "book",
-            "Capture intended uses, excluded uses, known limitations and evaluation results in a model card. Break results down by group so one strong average cannot hide uneven performance."
+            "United States banking guidance SR eleven-seven anchors governance in five pillars: complete model inventory, conceptual soundness, ongoing monitoring, outcomes analysis, and independent effective challenge."
           ],
           [
-            "Authorize the version",
-            "check",
-            "After safety, security, accuracy and fairness checks, obtain approval at the required tier. Register the signed artifact alongside the evidence so production has a trusted source."
+            "Risk-Tiered Sign-Off",
+            "scale",
+            "Route low-risk internal prototypes through lightweight validation checklists while escalating customer-facing, automated-credit, or safety-critical models to senior governance committees prior to deployment."
           ]
         ]
       },
       {
-        "title": "Which record does what?",
+        "title": "Internal Registry vs. Approved Catalog",
         "type": "compare",
         "book": 66,
         "slide": 173,
+        "slides": [
+          173
+        ],
         "beats": [
           [
-            "Registry",
-            "box",
-            "The registry holds specific versions the utility builds or adapts. A reviewer can trace an approved artifact back to tests, lineage, signatures and release decisions."
+            "Build Registry Roles",
+            "data",
+            "Track models your organization builds or fine-tunes inside an internal registry storing artifact hashes, data lineage, evaluation scores, signatures, and strict register-approve-promote role separation."
           ],
           [
-            "Catalog",
+            "Approved Model Catalog",
             "list",
-            "For an external service, a catalog can record which uses the utility accepts. A tool approved for public documents might still be unsuitable for customer records."
+            "Govern third-party hosted or open-weight models inside a separate approved catalog specifying permitted use cases, allowed data classifications, and hard conditions like zero-PII boundaries."
           ],
           [
-            "Admission control",
-            "shield",
-            "The deployment gate checks that a candidate actually has the required signature and approval. Keeping registration, approval and promotion separate prevents one permission from granting all three."
+            "Admission Enforcement",
+            "lock",
+            "Connect production clusters directly to signed registries via automated admission controllers so unapproved, unsigned, or tampered weights fail immediately whenever deployment scripts attempt execution."
           ]
         ]
       },
       {
-        "title": "Take a small first step",
-        "type": "gate",
+        "title": "Securing the Model Deployment Pipeline",
+        "type": "flow",
         "book": 66,
         "slide": 174,
+        "slides": [
+          174
+        ],
         "beats": [
           [
-            "Verify the package",
-            "fingerprint",
-            "The pipeline checks the signature and places the model in a scanned container. A signed file copied manually would still bypass the rest of these checks."
+            "Hide Admin Dashboards",
+            "alert",
+            "Never expose training orchestrators or Ray dashboards directly on the public internet, as ShadowRay compromises proved attackers rapidly hijack unauthenticated AI clusters to steal weights."
           ],
           [
-            "Restrict the service",
+            "Drop Static Secrets",
             "key",
-            "Give each stage only the access it needs. Keep secrets in a vault, restrict administrative dashboards and require authentication on the service that handles requests."
+            "Strip API keys and database passwords out of container images and CI notebooks, issuing short-lived least-privilege workload identities strictly scoped per pipeline build stage."
           ],
           [
-            "Watch a small share",
-            "chart",
-            "A canary deployment sends a small share of live work to the candidate. The security architect’s team starts with ten percent of the transformers before expanding coverage."
+            "Harden Serving Ports",
+            "shield",
+            "Enforce signed release gates before deployment, lock inference servers behind TLS, caller authentication, strict payload size limits, and disable diagnostic debug routes completely."
           ]
         ]
       },
       {
-        "title": "Make rollback a real option",
+        "title": "Updates and Coordinated Set Rollbacks",
         "type": "cycle",
         "book": 67,
         "slide": 175,
+        "slides": [
+          175
+        ],
         "beats": [
           [
-            "Observe changes",
-            "eye",
-            "After launch, follow accuracy, drift, group differences and unusual inputs. Preserve evidence with restricted, tamper-evident audit records using protected identifiers in place of customer names."
+            "Version Prompts Too",
+            "code",
+            "Treat system prompts, guardrail policies, tool definitions, and retrieval templates strictly like production software code stored under immutable version control alongside model weights."
           ],
           [
-            "Restore a tested set",
+            "Roll Back Whole Sets",
             "refresh",
-            "If quality falls, retrieve the earlier approved package with its matching data, prompts, filters and index. Restoring only the weights can recreate a combination nobody tested."
+            "Because guardrails and prompts tune specifically to one snapshot, never revert model weights alone: roll back model, prompts, filters, and index snapshot together."
           ],
           [
-            "Recheck the risk",
+            "Watch Rollback Traps",
             "alert",
-            "Check whether the older release brings back a known weakness. Apply compensating measures or correct the new version, then put the resulting change through validation again."
+            "Before restoring an older version during an outage, verify the target snapshot does not reintroduce a patched vulnerability—add compensating filters or fix forward safely."
+          ]
+        ]
+      },
+      {
+        "title": "Production Integrity and Lifecycle Monitoring",
+        "type": "layers",
+        "book": 67,
+        "slide": 176,
+        "slides": [
+          176
+        ],
+        "beats": [
+          [
+            "Verify Running Hashes",
+            "fingerprint",
+            "Compare hashes of live serving weights continuously against approved registry manifests to detect unauthorized hotfixes, poisoned adapters, or silent container tampering early."
+          ],
+          [
+            "Track Drift and Bias",
+            "chart",
+            "Since live demographic populations and attacker tactics shift post-launch, monitor accuracy, confidence calibration, embedding drift, and subgroup fairness continuously across production telemetry."
+          ],
+          [
+            "Keep Logs Privacy-Safe",
+            "lock",
+            "Mask identifiers, pseudonymize user IDs, retain hashed content references, and keep prompt inspection logs on short retention schedules to balance forensics with privacy."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "match",
+        "afterScene": 1,
+        "title": "Separate Registry, Catalog & SR 11-7 Controls",
+        "prompt": "Drag each model-governance artifact or rule onto its exact purpose.",
+        "pairs": [
+          {
+            "item": "Model registry",
+            "target": "Tracks internally built models with lineage, hashes, and promotion roles"
+          },
+          {
+            "item": "Approved model catalog",
+            "target": "Lists vetted third-party models and allowed data classifications"
+          },
+          {
+            "item": "Admission control",
+            "target": "Blocks unsigned or unapproved models from starting in production"
+          },
+          {
+            "item": "SR 11-7 effective challenge",
+            "target": "Requires independent reviewers separate from model builders"
+          }
+        ],
+        "why": "Keep build registries distinct from third-party approved catalogs, separate register/approve/promote permissions, and block unverified artifacts via admission control."
+      },
+      {
+        "kind": "match",
+        "afterScene": 3,
+        "title": "Apply Pipeline Hardening & Rollback Safeguards",
+        "prompt": "Match each operational risk in model deployment to its direct mitigation.",
+        "pairs": [
+          {
+            "item": "ShadowRay exposed dashboards",
+            "target": "Never expose training or Ray control dashboards publicly"
+          },
+          {
+            "item": "Secrets inside container images",
+            "target": "Use short-lived workload identity per stage instead"
+          },
+          {
+            "item": "Mismatched prompt after weight revert",
+            "target": "Roll back model, prompt, guardrails, and index snapshot together"
+          },
+          {
+            "item": "Older version reopens patched flaw",
+            "target": "Add compensating runtime filters or fix forward safely"
+          }
+        ],
+        "why": "Securing serving pipelines eliminates exposed orchestrators and static image secrets while coordinated set rollbacks prevent guardrail mismatches or regressed flaws."
+      }
+    ],
     "check": {
-      "prompt": "A service is approved for public materials but a team wants to upload billing histories. Which record should they check first?",
+      "prompt": "After a problematic LLM snapshot rollout, an operations engineer rolls back the base model weights to last week's version while leaving yesterday's updated RAG chunking and prompt guards unchanged. What is the key risk?",
       "options": [
-        "The catalog entry specifying approved uses and data",
-        "The latest internal training job’s file hash"
+        "Component mismatch can break guardrails and silently reintroduce flaws unless the full set rolls back cleanly",
+        "Admission control automatically switches every caller into BYOK envelope encryption mode"
       ],
       "answer": 0,
-      "why": "The catalog records use restrictions for external services. A training hash identifies a file but says little about permitted customer data."
+      "why": "Models, prompts, guardrails, and vector index snapshots work as one coupled configuration and should be versioned and rolled back together—while checking for reintroduced flaws."
     }
   },
   "3.6": {
     "scenes": [
       {
-        "title": "Six hundred questions an hour",
-        "type": "timeline",
-        "book": 68,
-        "slide": 181,
-        "beats": [
-          [
-            "An unusual night",
-            "clock",
-            "One Saturday night, a single customer account sends the AI assistant more than six hundred questions an hour. The busiest ordinary customers usually ask fewer than seventy."
-          ],
-          [
-            "A repeated pattern",
-            "chart",
-            "Look at the rhythm. Each question differs slightly from the last, and the stream continues overnight. The security architect sees a pattern that deserves closer investigation."
-          ],
-          [
-            "An unexpected copy",
-            "brain",
-            "Someone could collect the responses and train another model to imitate the AI assistant. The original weight files could remain encrypted in their registry throughout the entire incident."
-          ]
-        ]
-      },
-      {
-        "title": "Protect both routes to model knowledge",
-        "type": "layers",
+        "title": "Confidentiality: Weights Cannot Be Recalled",
+        "type": "gate",
         "book": 68,
         "slide": 180,
+        "slides": [
+          180
+        ],
         "beats": [
           [
-            "Guard the files",
+            "Weights Never Return",
+            "alert",
+            "Unlike a stolen API key or password you can immediately revoke, once proprietary model weights leak publicly they copy globally and cannot be recalled."
+          ],
+          [
+            "Protect All Secrets",
             "lock",
-            "The utility’s model weights represent years of engineering knowledge. Encrypt them, restrict who can retrieve them and log every download, including copies of specialized adapters."
+            "Confidential AI intellectual property extends beyond base weights to proprietary architecture details, curated training sets, finely crafted system prompts, and agent threshold configurations."
           ],
           [
-            "Know the caller",
-            "user",
-            "Authenticate each request and connect it to an account. Limits per account and source make sustained collection slower and give the team a way to suspend suspect activity."
-          ],
-          [
-            "Reveal less",
-            "filter",
-            "Ask what an ordinary customer needs. A useful answer can stand on its own. Detailed confidence scores supply extra information to someone trying to imitate the service."
+            "Stop Leaks Upfront",
+            "shield",
+            "Enforce airtight storage IAM, internal artifact mirrors, egress restrictions, and signed admission verification because post-leak legal takedowns rarely remove copied weights from distribution."
           ]
         ]
       },
       {
-        "title": "Three kinds of identifying evidence",
+        "title": "Make Model Extraction Slow and Costly",
+        "type": "layers",
+        "book": 68,
+        "slide": 181,
+        "slides": [
+          181
+        ],
+        "beats": [
+          [
+            "Auth and Rate Quotas",
+            "key",
+            "Authenticate every caller cleanly, enforce strict per-account query quotas, and throttle sustained API burst volume so systematic dataset harvesting becomes slow and costly."
+          ],
+          [
+            "Hide Log-Probabilities",
+            "eye",
+            "Return minimal label outputs rather than exposing rich token log-probabilities, full softmax confidence vectors, or intermediate reasoning traces attackers exploit to train surrogate clones."
+          ],
+          [
+            "Detect Clone Probes",
+            "search",
+            "Flag uniform boundary-probing query patterns, add subtle bounded response noise disrupting surrogate optimization, and back technical defenses with enforceable terms prohibiting model distillation."
+          ]
+        ]
+      },
+      {
+        "title": "Watermarking vs. Passive Fingerprinting",
         "type": "compare",
         "book": 69,
         "slide": 182,
+        "slides": [
+          182
+        ],
         "beats": [
           [
-            "Model watermark",
+            "Model Watermarks",
             "fingerprint",
-            "A model owner can embed a distinctive response to a private set of inputs. Finding the same unusual responses in a suspected copy provides evidence of shared origin."
+            "Model watermarking embeds proprietary trigger-response associations directly inside weights so legal owners can statistically prove stolen weights derived straight from their original checkpoint."
           ],
           [
-            "Output watermark",
+            "Output Watermarks",
             "file",
-            "An output watermark marks generated text, images or audio. It helps identify the content as machine generated, a different question from who owns the model behind it."
+            "Output watermarking inserts subtle statistical signals across generated prose, audio, or pixels to attribute synthetic outputs even after ordinary copying across apps."
           ],
           [
-            "Fingerprint",
-            "eye",
-            "Fingerprinting observes characteristic behavior already present in a model. These identification methods can support an investigation after copying, while preventive controls still need to protect access."
+            "Passive Fingerprints",
+            "search",
+            "Passive fingerprinting identifies models strictly through inherent decision boundaries without altering weights, yet remember heavy fine-tuning or distillation can weaken watermark detectability later."
           ]
         ]
       },
       {
-        "title": "Check what is about to run",
+        "title": "Verify Model Integrity and Watch Fakes",
         "type": "gate",
         "book": 69,
         "slide": 183,
+        "slides": [
+          183
+        ],
         "beats": [
           [
-            "Familiar names",
-            "box",
-            "Imagine an update with exactly the name the operators expect. A familiar name alone says little about who supplied the file or whether its contents changed."
+            "Hashes vs Signatures",
+            "check",
+            "Cryptographic hashes confirm downloaded checkpoint bytes remained unchanged during transit, whereas digital signatures prove an allow-listed trusted publisher actually signed and vouched for the file."
           ],
           [
-            "Verify identity",
-            "key",
-            "Compare the file with a trusted hash to detect changes. Verify the digital signature against an approved key to establish that the expected signer endorsed those contents."
+            "Spot Fake PoisonGPT",
+            "alert",
+            "Supply-chain attacks like PoisonGPT mimic trusted repository names with single-letter swaps on public hubs to sneak backdoored open-weight artifacts past rushed developers."
           ],
           [
-            "Enforce the result",
+            "Sign Prompts and Tools",
             "shield",
-            "Refuse to load a package that fails verification. Keep the version linked to its code, data and configuration so investigators can identify what actually changed."
+            "Extend hash and signature validation identically to system prompts, LoRA adapters, guardrail rulesets, and tool definitions because modifying any configuration component subverts model safety."
           ]
         ]
       },
       {
-        "title": "Keep service available",
-        "type": "cycle",
-        "book": 69,
+        "title": "Defend Model Availability and Fail Closed",
+        "type": "flow",
+        "book": 70,
         "slide": 184,
+        "slides": [
+          184
+        ],
         "beats": [
           [
-            "Set bounds",
-            "clock",
-            "A few expensive requests can consume the capacity other customers need. Enforce limits on input size, generated output, processing time and cost at the service itself."
+            "Sponge and Bill Abuse",
+            "bolt",
+            "Adversaries craft dense sponge inputs maximizing internal compute latency per token or flood unthrottled endpoints to trigger Denial of Wallet cloud billing exhaustion."
           ],
           [
-            "Watch the pattern",
-            "alert",
-            "After the suspicious night, the security architect’s team combines an hourly account quota with alerts for systematic variations and less detail in responses. Each measure covers a different weakness."
+            "Server Caps and Quotas",
+            "gear",
+            "Cap input prompt lengths, maximum generated tokens, batch sizes, and concurrent calls strictly on backend servers rather than trusting client-side browser validation checks."
           ],
           [
-            "Offer a fallback",
-            "users",
-            "Plan what happens when the AI assistant must be paused. Customers can still reach the outage status page or a person, keeping essential support available while the team investigates."
+            "Fail Closed on Faults",
+            "shield",
+            "Bound autonomous loops by hard step, runtime, and dollar budgets backed by circuit breakers, and ensure high-risk AI gateways always fail closed when controls falter."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "match",
+        "afterScene": 1,
+        "title": "Match Model Confidentiality & Extraction Controls",
+        "prompt": "Drag each confidentiality threat or extraction defense onto its exact effect.",
+        "pairs": [
+          {
+            "item": "Exfiltrated model weights",
+            "target": "Cannot be revoked or recalled once copied externally"
+          },
+          {
+            "item": "Suppress token log-probabilities",
+            "target": "Deprives extraction attacks of fine confidence signals"
+          },
+          {
+            "item": "Per-caller quotas and rate limits",
+            "target": "Makes mass query harvesting slow, costly, and detectable"
+          },
+          {
+            "item": "Systematic boundary-probe alerts",
+            "target": "Spots automated scraping patterns across unusual queries"
+          }
+        ],
+        "why": "Once weights leak they are gone permanently; layered API defenses withhold confidence scores, throttle queries, monitor scraping patterns, and bind callers legally."
+      },
+      {
+        "kind": "match",
+        "afterScene": 3,
+        "title": "Distinguish Watermarks, Signatures & Integrity Traps",
+        "prompt": "Match each ownership or integrity mechanism to how it protects models.",
+        "pairs": [
+          {
+            "item": "Model watermark",
+            "target": "Trigger-response pair embedded in weights to prove theft"
+          },
+          {
+            "item": "Fingerprinting",
+            "target": "Identifies models from natural behavior without modifying weights"
+          },
+          {
+            "item": "Publisher digital signature",
+            "target": "Proves both integrity AND authentic allow-listed origin"
+          },
+          {
+            "item": "PoisonGPT look-alike hub repo",
+            "target": "Exploits typosquatting names when teams skip signature verification"
+          }
+        ],
+        "why": "Watermarks aid after-the-fact ownership proof, fingerprints add nothing to weights, and allow-listed digital signatures stop PoisonGPT-style repository impersonation."
+      }
+    ],
     "check": {
-      "prompt": "Investigators need to recognize an existing model without altering its behavior. Which method fits?",
+      "prompt": "An attacker plans to clone your proprietary classifier via public API calls and notices the API returns raw top-20 log-probabilities on every request. Which defense immediately slows surrogate extraction?",
       "options": [
-        "Add a signal to every new answer",
-        "Observe an existing behavioral fingerprint"
+        "Return only minimal label predictions while removing confidence scores and log-probabilities",
+        "Publish model SHA-256 hashes inside client-side JavaScript documentation"
       ],
-      "answer": 1,
-      "why": "Fingerprinting uses behavior the model already exhibits. Adding a signal would change the system or its output."
+      "answer": 0,
+      "why": "Exposing raw probabilities hands surrogate trainers dense training signal per query; restricting outputs to hard labels plus quotas and pattern monitoring slows extraction."
     }
   },
   "3.7": {
     "scenes": [
       {
-        "title": "A popular download arrives",
-        "type": "timeline",
-        "book": 71,
-        "slide": 188,
-        "beats": [
-          [
-            "A weather project",
-            "cloud",
-            "A data scientist wants to predict outages from weather. The security architect discovers that a popular model and a public dataset have already arrived on the scientist’s workstation."
-          ],
-          [
-            "An early warning",
-            "alert",
-            "The model file uses a format capable of running code during loading. The workstation could face a problem before the team ever asks for a forecast."
-          ],
-          [
-            "Two unknowns",
-            "search",
-            "Neither item appears in the utility’s inventory of artificial intelligence components. The team still needs to establish who published each one and whether it belongs in this project."
-          ]
-        ]
-      },
-      {
-        "title": "Verify the supplier’s evidence",
+        "title": "Hazards in External and Public Datasets",
         "type": "compare",
         "book": 71,
-        "slide": 189,
+        "slide": 188,
+        "slides": [
+          188
+        ],
         "beats": [
           [
-            "Authenticity",
-            "fingerprint",
-            "First check publisher identity and compare the download with a trusted published hash. Verify available signatures so a convincing name cannot stand in for a genuine release."
+            "Popular Is Not Safe",
+            "alert",
+            "Massive public datasets like LAION-five-B proved popularity never guarantees hygiene when researchers discovered illegal abuse material, scraped private data, and toxic content inside."
           ],
           [
-            "Provenance",
-            "link",
-            "Then follow the dataset upstream. Ask how it was gathered, who labeled it, which permissions apply and whether its advertised license overlooks restrictions on earlier sources."
+            "Mirror and Hash Pin",
+            "lock",
+            "Never stream live remote training URLs that attackers can quietly swap later: mirror vetted copies locally, store actual bytes, and pin immutable cryptographic file hashes."
           ],
           [
-            "Fitness",
-            "target",
-            "Finally examine samples and run tests for the intended task. Even a genuine collection with clear rights could contain biased labels or data poorly suited to outage prediction."
-          ]
-        ]
-      },
-      {
-        "title": "Turn promises into evidence",
-        "type": "layers",
-        "book": 71,
-        "slide": 189,
-        "beats": [
-          [
-            "Written commitments",
-            "file",
-            "For purchased data, ask the supplier to warrant lawful collection. A written commitment makes the provider’s claim specific enough to evaluate against its collection records."
-          ],
-          [
-            "Right to verify",
-            "eye",
-            "Include audit rights so the utility can examine supporting evidence. Ask for a dataset description, a model card and a signed inventory of supplied components where appropriate."
-          ],
-          [
-            "Allocation of loss",
+            "Check Upstream Rights",
             "scale",
-            "Indemnity terms can allocate responsibility for covered losses if a supplier’s assurances fail. Read those terms alongside the verification rights and the results of your own tests."
+            "Audit license provenance recursively upstream before adopting open datasets because downstream packagers routinely relabel restrictive non-commercial sources under permissive enterprise licenses illegally."
           ]
         ]
       },
       {
-        "title": "A safer first load",
-        "type": "gate",
+        "title": "Four Steps to Verify Vendor Data and Models",
+        "type": "flow",
         "book": 72,
-        "slide": 191,
+        "slide": 189,
+        "slides": [
+          189
+        ],
         "beats": [
           [
-            "Isolate the download",
-            "shield",
-            "The security architect quarantines the original download and has the workstation checked. A file that might execute code belongs in an isolated inspection environment while the team establishes trust."
+            "Prove Authentic Origin",
+            "key",
+            "Begin vendor verification by checking signed artifact manifests to confirm datasets and checkpoints came unaltered from the genuine publisher rather than poisoned third-party mirrors."
           ],
           [
-            "Choose a safer format",
-            "box",
-            "The team obtains a replacement from the verified publisher in a format called safetensors. It stores numerical weights without executable code, reducing risk during loading."
+            "Verify Data Provenance",
+            "book",
+            "Require documentary collection evidence proving lawful data acquisition, verified user consents, domain boundaries, and clean exclusion of pirated or restricted copyright repositories."
           ],
           [
-            "Keep the exact copy",
-            "data",
-            "Pin the verified hash and record both the model and the weather dataset with their licenses. Preserve the actual approved content because a public link can change."
+            "Test Fit and Contracts",
+            "check",
+            "Audit random data samples for poison or quality fitness, lock source warranties and audit rights inside contracts, and monitor hosted APIs with golden fingerprint prompts."
           ]
         ]
       },
       {
-        "title": "Revisit what the model inherited",
-        "type": "cycle",
-        "book": 71,
+        "title": "Inherited Data and IP Risks in Base Models",
+        "type": "layers",
+        "book": 73,
         "slide": 190,
+        "slides": [
+          190
+        ],
         "beats": [
           [
-            "Know the base",
-            "brain",
-            "The forecasting team adapts an existing model. Earlier training can leave behind biases, memorized material or hidden behavior that remains after the team adjusts the weights."
+            "Inherited Data Risks",
+            "users",
+            "Adapting a third-party foundation checkpoint inherits every demographic bias present in its massive web pretraining data alongside verbatim memorized phone numbers, emails, or personal secrets."
           ],
           [
-            "Recheck behavior",
+            "Inherited IP Liability",
+            "scale",
+            "Foundation weights trained on undisclosed copyrighted articles pass intellectual-property infringement risk straight into customer applications unless vendor provenance warranties and output protections intervene."
+          ],
+          [
+            "Track Inherited Risk",
+            "search",
+            "Include inherited pretraining exposure directly inside your product AIBOM and risk assessment rather than assuming internal fine-tuning erases pre-existing upstream compliance gaps."
+          ]
+        ]
+      },
+      {
+        "title": "Inherited Backdoors, Safety Gaps, and Pinning",
+        "type": "gate",
+        "book": 74,
+        "slide": 190,
+        "slides": [
+          190
+        ],
+        "beats": [
+          [
+            "Backdoors Survive",
+            "alert",
+            "Stealth backdoor triggers and residual alignment safety gaps embedded inside open-weight base models routinely survive downstream LoRA or supervised fine-tuning pipelines completely intact."
+          ],
+          [
+            "Pin Publisher and Hash",
+            "fingerprint",
+            "Never pull floating model tags like latest by repository string alone: pin exact verified publisher identities and cryptographic weight hashes inside automated build manifests."
+          ],
+          [
+            "Re-Test Safety Always",
             "check",
-            "Repeat safety evaluations after adaptation. Include unusual inputs alongside typical weather conditions, since an average score can conceal a weakness that appears only under particular circumstances."
+            "Execute full safety, trigger, and jailbreak regression suites after every downstream fine-tune and continuously monitor vendor vulnerability advisories linked across your AIBOM inventory."
+          ]
+        ]
+      },
+      {
+        "title": "Supply Chain Defense and Domain 3 Review",
+        "type": "cycle",
+        "book": 75,
+        "slide": 191,
+        "slides": [
+          191
+        ],
+        "beats": [
+          [
+            "Mirror Store Bytes",
+            "box",
+            "Remember Domain Three supply-chain hygiene: mirror datasets internally by exact content hash rather than volatile URLs and validate upstream copyright licenses before training begins."
           ],
           [
-            "Connect new findings",
-            "refresh",
-            "Track the exact base version in the component inventory. When a new finding appears, use those links to identify which forecasting services need another review."
+            "Guard Every Layer",
+            "lock",
+            "Combine data high-water-mark tags, envelope encryption, solid-state crypto-erase, SR eleven-seven challenge, and unrecallable weight protection beneath signed registry admission gates for production safety."
+          ],
+          [
+            "Monitor Full Lifecycle",
+            "shield",
+            "Whenever third-party weights or datasets change, verify publisher authenticity, re-run golden backdoor and fairness checks, and trace every impacted downstream service via your AIBOM."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "order",
+        "afterScene": 1,
+        "title": "Order the External Dataset & Vendor Verification Steps",
+        "prompt": "Arrange the four steps used to verify external AI datasets and third-party model suppliers.",
+        "steps": [
+          "1. Authentic: confirm signed manifests from the verified publisher",
+          "2. Provenance: review lawful collection, consent, and upstream licenses",
+          "3. Fit: run sample audits, golden tests, and mirror bytes by hash",
+          "4. Contract: bind warranties, version pinning, indemnity, and audit rights"
+        ],
+        "why": "Popular datasets like LAION-5B still contain unsafe or mislicensed content; mirror content by hash instead of live URLs and back provenance checks with contracts."
+      },
+      {
+        "kind": "match",
+        "afterScene": 3,
+        "title": "Manage Risks Inherited From Foundation Models",
+        "prompt": "Match each inherited foundation-model hazard to its proper engineering control.",
+        "pairs": [
+          {
+            "item": "Base-model stealth backdoor",
+            "target": "Can survive fine-tuning; run safety and trigger suites after tuning"
+          },
+          {
+            "item": "Floating 'latest' model tag",
+            "target": "Replace with pinned verified publisher and immutable SHA-256 hash"
+          },
+          {
+            "item": "License laundering in datasets",
+            "target": "Audit original upstream dataset licenses before mirroring"
+          },
+          {
+            "item": "Silent hosted API model updates",
+            "target": "Detect drift via golden prompt tests and contractual pinning"
+          }
+        ],
+        "why": "Pinning by verified publisher and hash (never floating names), auditing upstream licenses, and re-running safety tests after fine-tuning close core supply-chain gaps."
+      }
+    ],
     "check": {
-      "prompt": "A supplier proves a download is genuine. What remains necessary before relying on it for outage forecasting?",
+      "prompt": "An ML team fetches a popular dataset whose metadata lists a permissive commercial license, but the pipeline pulls images dynamically from third-party URLs and skips upstream source audits. Which two hazards apply?",
       "options": [
-        "Check how it was collected and test its fitness for the task",
-        "Treat authenticity as sufficient evidence of forecasting quality"
+        "Live URLs can change silently after review, and permissive tags may hide upstream license laundering",
+        "Dynamic URLs trigger confidential computing TEE attestation errors inside BYOK vaults"
       ],
       "answer": 0,
-      "why": "Authenticity identifies the release. Collection history and tests on the intended use address separate questions about rights, bias and practical suitability."
+      "why": "Always store mirrored bytes pinned by hash rather than mutable URLs, and inspect upstream collection sources so repackaged restrictive licenses do not pass unnoticed."
     }
   }
 }

@@ -55,6 +55,7 @@ export type SlideDeckItem = SlideContent & {
  lead?: string
  keyPoint?: string
  scene: number
+ scenes?: number[]
 }
 
 export type BookBlock =

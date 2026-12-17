@@ -135,13 +135,12 @@ describe('Animated briefing library',()=>{
   expect(totalTopics).toBeGreaterThanOrEqual(250)
   expect(JSON.stringify({guides,cards})).not.toMatch(/victor|velu|mannar/i)
  })
- it('aligns every Domain 1 and Domain 2 scene with slides, includes interactive drag-and-drop labs, and omits story artifacts',()=>{
-  const overhauled=topics.filter(t=>/^[12]\./.test(t.ref))
-  expect(overhauled).toHaveLength(14)
-  for(const topic of overhauled){
+ it('aligns every scene across all 41 quests with slides, includes interactive drag-and-drop labs, and omits story artifacts',()=>{
+  expect(topics).toHaveLength(41)
+  for(const topic of topics){
    const film=scripts[topic.ref]
    const mat=materials[topic.ref]
-   expect(film.labs).toHaveLength(2)
+   expect(film.labs,topic.ref).toHaveLength(2)
    for(const lab of film.labs??[]){
     expect(lab.afterScene).toBeGreaterThanOrEqual(0)
     expect(lab.afterScene).toBeLessThanOrEqual(3)
@@ -155,7 +154,7 @@ describe('Animated briefing library',()=>{
     }
    }
    for(let sc=0;sc<5;sc++){
-    expect(mat.slides.some(sl=>sl.scene===sc)).toBe(true)
+    expect(mat.slides.some(sl=>(sl.scenes??[sl.scene]).includes(sc)),`${topic.ref} sc${sc}`).toBe(true)
    }
    const raw=JSON.stringify({film,brief:topic.brief})
    expect(raw).not.toMatch(/oil\s+temp|water\s+monitor|transformer\s+health|outage\s+update|insulator|supplier\s+payment\s+drill|work\s+orders\s+every\s+day|three\s+years\s+of\s+customer\s+chats/i)

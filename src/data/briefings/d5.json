@@ -2,897 +2,1342 @@
   "5.1": {
     "scenes": [
       {
-        "title": "A rollback with nobody in charge",
-        "type": "timeline",
+        "title": "Security Principles in AI Operations",
+        "type": "gate",
         "book": 98,
-        "slide": 261,
+        "slide": 259,
+        "slides": [
+          259
+        ],
         "beats": [
           [
-            "Last night’s update",
-            "clock",
-            "Imagine the transformer health model starts predicting nonsense after an overnight update. The security architect asks the room who can put yesterday’s model back into service."
-          ],
-          [
-            "Ten minutes later",
-            "users",
-            "Ten minutes into the exercise, nobody knows who can make that call. Even worse, nobody knows where to find the configuration that worked yesterday."
-          ],
-          [
-            "Rehearse surprises",
-            "flag",
-            "This is a tabletop exercise. The team walks through a realistic incident, adds surprises and records the gaps while the real service keeps running."
-          ]
-        ]
-      },
-      {
-        "title": "Who decides and who acts?",
-        "type": "compare",
-        "book": 98,
-        "slide": 263,
-        "beats": [
-          [
-            "Model owner",
-            "user",
-            "The model owner weighs whether to roll back or retire the model. That person also accepts the remaining risk when the organization decides to continue."
-          ],
-          [
-            "Operations engineer",
-            "gear",
-            "The machine learning operations engineer carries out the rollback. Separating that technical work from the approval keeps one person from controlling the entire change."
-          ],
-          [
-            "Security lead",
+            "Contain Never Rewrite",
             "shield",
-            "The on-duty security operations lead can pause the AI assistant without waiting for approval. Permission to contain an incident gives that responder no authority to rewrite guardrail rules."
+            "Security Operations teams execute containment runbooks like disabling tools or throttling keys yet never alter model weights or system prompts unilaterally without the accountable model owner."
+          ],
+          [
+            "Protect Log Duties",
+            "lock",
+            "Enforce strict separation of duties barring responders from modifying security logs while requiring independent incident lead approvals before executing high-impact operational model changes or emergency rollbacks."
+          ],
+          [
+            "ML Skills On Call",
+            "users",
+            "Ensure emergency break-glass access remains logged, alerted, time-bounded, and audited afterwards, and staff twenty-four-seven high-risk AI on-call rotations with ML specialists alongside SecOps responders."
           ]
         ]
       },
       {
-        "title": "Prepare the team for the next call",
-        "type": "layers",
-        "book": 98,
-        "slide": 261,
-        "beats": [
-          [
-            "Playbook",
-            "book",
-            "Picture the next alert. A playbook tells the responders who joins the call, what decisions they face and when they need to escalate."
-          ],
-          [
-            "Runbook",
-            "list",
-            "Once the owner approves a rollback, the engineer needs exact steps. A runbook describes one technical task, like restoring a previous version of the assistant’s adapter."
-          ],
-          [
-            "Tabletop",
-            "message",
-            "Bring the teams together and rehearse both documents. Imagine the model provider goes offline halfway through. Record any missing instructions in the report after the exercise."
-          ]
-        ]
-      },
-      {
-        "title": "Read the signals before reacting",
+        "title": "Launch Readiness and Warning Baselines",
         "type": "compare",
         "book": 98,
         "slide": 260,
+        "slides": [
+          260
+        ],
         "beats": [
           [
-            "Usual behavior",
-            "chart",
-            "Before release, establish a baseline. Engineers normally reject about eight percent of the assistant’s draft work orders. That gives the security architect a reference point for interpreting changes."
-          ],
-          [
-            "Human review",
+            "Override Rate Shifts",
             "eye",
-            "If rejections surge, investigate model drift or manipulation. If they almost disappear, check whether reviewers still examine drafts and whether the review screen still works."
+            "Track human override baselines before go-live: surging overrides warn that the model is misfiring, whereas abnormally falling overrides reveal reviewer rubber-stamping or broken review screens."
           ],
           [
-            "Automated screening",
-            "filter",
-            "The assistant’s output guardrail usually blocks less than half a percent of replies. A spike could mean excessive blocking or an attack. A sharp drop deserves investigation too."
+            "Guardrail Reject Drops",
+            "alert",
+            "Spiking guardrail reject counters point to active injection probing or over-strict filters blocking valid callers, yet a sudden drop to zero often signals silent filter failure."
+          ],
+          [
+            "Pass Readiness Gates",
+            "check",
+            "Never promote AI assistants to live traffic until readiness checklists confirm active telemetry streams, tested runbooks, coupled rollback kits, working kill switches, and trained on-call responders."
           ]
         ]
       },
       {
-        "title": "Can you restore yesterday’s behavior?",
+        "title": "Playbooks, Runbooks, and Tabletop Drills",
+        "type": "flow",
+        "book": 99,
+        "slide": 261,
+        "slides": [
+          261
+        ],
+        "beats": [
+          [
+            "Playbook vs Runbook",
+            "book",
+            "An AI incident playbook defines escalation owners and policy decisions during prompt injection, poisoning, or model theft, while a runbook documents exact copy-paste technical containment steps."
+          ],
+          [
+            "Run Inject Tabletops",
+            "bolt",
+            "Rehearse AI response readiness regularly using structured tabletop simulations injecting unexpected twists like poisoned RAG indexes, hijacked agent webhooks, or compromised vendor accounts mid-exercise."
+          ],
+          [
+            "Turn Gaps Into Fixes",
+            "check",
+            "Close every tabletop walkthrough with a written after-action report assigning concrete owners and deadlines to patch missing runbooks, broken tool disable switches, or telemetry gaps."
+          ]
+        ]
+      },
+      {
+        "title": "Controlling AI Configuration and Drift",
         "type": "cycle",
         "book": 99,
         "slide": 262,
+        "slides": [
+          262
+        ],
         "beats": [
           [
-            "Record a baseline",
-            "file",
-            "Save the approved prompts, tool permissions, guardrail rules and retrieval sources alongside model versions. Restoring yesterday’s model alone could leave today’s faulty instructions in place."
+            "Scope Full Config",
+            "list",
+            "Treat system prompts, decoding temperatures, safety guardrail thresholds, MCP tool permissions, and RAG chunking settings as production configuration alongside model versions under tight GitOps review."
           ],
           [
-            "Compare live settings",
-            "search",
-            "The security architect’s team checks live settings against approved versions every hour. An unauthorized difference is configuration drift. A decline in prediction quality is a different signal."
+            "Config vs Model Drift",
+            "alert",
+            "Pin vendor model snapshots cleanly and gate automatic retraining updates, remembering configuration drift means unapproved settings edits rather than model drift caused by statistical data degradation."
           ],
           [
-            "Control the change",
-            "refresh",
-            "Send provider updates and automatic refreshes through release checks. If emergency access is needed, log its use, limit its duration and review what happened afterward."
+            "Verify Via GitOps",
+            "key",
+            "Compare live cryptographic configuration hashes automatically against signed GitOps baseline manifests on every deployment check so silent manual edits in admin consoles alert SecOps within seconds."
+          ]
+        ]
+      },
+      {
+        "title": "AI SecOps Readiness Essentials",
+        "type": "layers",
+        "book": 99,
+        "slide": 263,
+        "slides": [
+          263
+        ],
+        "beats": [
+          [
+            "Owner Model Decisions",
+            "user",
+            "For Domain Five readiness scenarios, remember SOC responders contain fast while the accountable model owner retains authority over rollbacks, retraining decisions, and operational model behavior."
+          ],
+          [
+            "Watch Both Anomalies",
+            "chart",
+            "Suspiciously low guardrail rejections or near-zero human overrides demand urgent triage just as loudly as noisy spikes because silent drops frequently indicate broken security instrumentation."
+          ],
+          [
+            "Drill Coupled Restores",
+            "shield",
+            "Keep ML skills on call, guard emergency break-glass access with mandatory retrospective audit reviews, and drill GitOps hash checks before untrusted configuration drift reaches users."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "match",
+        "afterScene": 1,
+        "title": "Interpret Operational Readiness Warning Signs",
+        "prompt": "Drag each operational shift or role rule onto what it indicates or requires.",
+        "pairs": [
+          {
+            "item": "Human override rate plunges",
+            "target": "Reviewers may be rubber-stamping or review UI failed"
+          },
+          {
+            "item": "Guardrail reject rate drops sharply",
+            "target": "Filter may have crashed or been bypassed silently"
+          },
+          {
+            "item": "SOC containment vs model edit",
+            "target": "SOC runs containment steps; model owner decides model changes"
+          },
+          {
+            "item": "Emergency break-glass access",
+            "target": "Strictly logged, alerted, time-bounded, and audited afterward"
+          }
+        ],
+        "why": "Sudden drops in rejections or overrides signal failed telemetry or rubber-stamping; SecOps contains quickly while model owners hold accountability for model changes."
+      },
+      {
+        "kind": "match",
+        "afterScene": 3,
+        "title": "Separate Playbooks, Runbooks & Config Drift",
+        "prompt": "Match each operational governance term to its accurate AI SecOps meaning.",
+        "pairs": [
+          {
+            "item": "AI incident playbook",
+            "target": "Defines decision authority and roles for injection or theft"
+          },
+          {
+            "item": "Containment runbook",
+            "target": "Exact step-by-step technical commands for one task"
+          },
+          {
+            "item": "Configuration drift",
+            "target": "Unapproved changes to prompts, thresholds, or tool scopes"
+          },
+          {
+            "item": "Model drift",
+            "target": "Gradual performance loss as live data diverges over time"
+          }
+        ],
+        "why": "Playbooks align who decides what, runbooks give step-by-step execution instructions, and configuration drift tracks unauthorized settings edits distinct from data/concept model drift."
+      }
+    ],
     "check": {
-      "prompt": "The rollback is approved, but the engineer cannot find the adapter restoration steps. Which document needs work?",
+      "prompt": "Shortly after an infrastructure update, guardrail block rates drop cleanly from 6% to 0% while user traffic remains steady. What should on-call responders suspect first?",
       "options": [
-        "The rollback runbook",
-        "The escalation playbook"
+        "Silent guardrail bypass or crashed filter pipeline, requiring immediate fail-closed verification",
+        "Natural improvement in user behavior confirming break-glass logs can be disabled"
       ],
       "answer": 0,
-      "why": "The decision is settled. The engineer needs the technical procedure for restoring that particular component."
+      "why": "A sudden drop in guardrail rejections against unchanged traffic is a classic indicator of filter outage or config misrouting; high-risk workflows should fail closed."
     }
   },
   "5.2": {
     "scenes": [
       {
-        "title": "One answer, many traces",
+        "title": "What Telemetry to Collect Across AI Paths",
         "type": "flow",
         "book": 100,
         "slide": 266,
+        "slides": [
+          266
+        ],
         "beats": [
           [
-            "A customer calls",
-            "message",
-            "A customer questions a reply from the AI assistant. The security architect could ask the same question again, but the model might answer differently. What would show what actually happened?"
+            "Capture Full Context",
+            "list",
+            "Log masked prompts and completions, RAG document IDs and index versions, agent tool invocations, multi-step planning traces, and approval events across every production AI workflow."
           ],
           [
-            "Trace the request",
+            "Version and Trace IDs",
             "link",
-            "Give the request a trace identifier. Follow it from the gateway through retrieval and model processing to the final answer, even when different components keep separate logs."
+            "Attach exact model snapshot version, configuration hash, and one shared end-to-end trace identifier to every event so analysts link user login straight through downstream tool APIs."
           ],
           [
-            "Capture context",
-            "file",
-            "Record the model and adapter versions, the configuration fingerprint and the document passages retrieved. Capture guardrail decisions and which tools acted for which customer."
-          ]
-        ]
-      },
-      {
-        "title": "Keep conversations private",
-        "type": "gate",
-        "book": 101,
-        "slide": 269,
-        "beats": [
-          [
-            "Minimize text",
-            "filter",
-            "A record of every raw conversation would expose customers to a second risk. Keep restricted content out of logs and use identifiers or fingerprints instead."
-          ],
-          [
-            "Mask at collection",
-            "fingerprint",
-            "Replace names and account numbers before storage. A consistent token lets an analyst follow the same customer across events without displaying that customer’s real identity."
-          ],
-          [
-            "Limit reidentification",
+            "Hash Secrets Always",
             "lock",
-            "Keep the mapping separately in a tightly controlled vault. An approved investigator can resolve an identity when necessary. Ordinary readers see only the masked record."
+            "Never dump passwords, bearer tokens, or restricted medical payloads verbatim into logging streams; store deterministic record identifiers and cryptographic content hashes supporting forensic correlation cleanly."
           ]
         ]
       },
       {
-        "title": "What connects these events?",
+        "title": "Privacy-Preserving AI Telemetry Pipelines",
         "type": "layers",
         "book": 100,
-        "slide": 267,
+        "slide": 269,
+        "slides": [
+          269
+        ],
         "beats": [
           [
-            "Join the evidence",
-            "network",
-            "A guardrail block alone may tell you very little. Now imagine the same identity just failed two authentication checks. That combination deserves a closer look."
+            "Mask At the Source",
+            "filter",
+            "Redact names, card numbers, and sensitive personal attributes straight at application collectors before logs ever serialize across network pipelines into centralized security storage."
           ],
           [
-            "Find the pattern",
-            "search",
-            "Security information and event management brings records together. Analysts can compare suspicious answers with identity events, network activity and threat intelligence to identify shared patterns."
+            "Pseudonyms and Keys",
+            "key",
+            "Replace user identifiers with keyed HMAC pseudonyms supporting sequence correlation, encrypting sensitive payload columns separately so only break-glass investigators hold decryption access during active incidents."
           ],
           [
-            "Coordinate a response",
+            "Be Transparent Locally",
             "users",
-            "Security orchestration, automation and response can add context and send agreed notifications. A human analyst still decides whether the situation warrants disabling a service."
+            "Keep employee monitoring notices clear and documented—and consult European works councils beforehand wherever workplace AI prompt auditing operates across covered employee jurisdictions."
           ]
         ]
       },
       {
-        "title": "Make the timeline trustworthy",
-        "type": "flow",
+        "title": "Correlating SIEM, SOAR, and Threat Intel",
+        "type": "compare",
+        "book": 101,
+        "slide": 267,
+        "slides": [
+          267
+        ],
+        "beats": [
+          [
+            "Correlate Cross Domain",
+            "network",
+            "Isolated signals look benign until SIEM correlation joins a low-grade prompt injection alert with an outbound external email tool call and unusual identity login seconds later."
+          ],
+          [
+            "Metadata First In SIEM",
+            "data",
+            "When raw prompt transcripts overwhelm log ingestion quotas, forward lightweight structured metadata, guardrail risk scores, and hashes continuously while sampling or offloading full transcripts to vault storage."
+          ],
+          [
+            "SOAR With Approval",
+            "bot",
+            "Pair SOAR automation with curated threat intel including jailbreak signatures, malicious checkpoint hashes, and LLMjacking IPs while requiring human approval before disabling critical services."
+          ]
+        ]
+      },
+      {
+        "title": "Keep AI Security Logs Forensic-Grade",
+        "type": "gate",
         "book": 101,
         "slide": 268,
+        "slides": [
+          268
+        ],
         "beats": [
           [
-            "Move logs promptly",
-            "server",
-            "Send records off the original server quickly. Someone who gains control of that server then has less opportunity to erase the only copy of its history."
+            "Ship Logs Off Host",
+            "bolt",
+            "Stream security audit events off inference servers immediately because attackers exploiting RCE in a model loader or notebook quickly wipe local disk logs to erase tracks."
           ],
           [
-            "Protect the record",
-            "shield",
-            "Sign or hash the entries and keep them in write-once storage. Limit who can read them and investigate when an expected source of logs suddenly goes quiet."
+            "Write-Once Hash Chains",
+            "lock",
+            "Store telemetry in immutable WORM or append-only buckets secured with cryptographic hash chaining so responders prove logs remained unaltered cleanly during regulatory or legal inquiries."
           ],
           [
-            "Establish time",
+            "Sync Clocks Alert Gaps",
             "clock",
-            "Synchronized clocks help place events in order. A trusted timestamp provides evidence that a particular record existed at a given time and has remained unchanged since."
+            "Synchronize system clocks rigorously using trusted timestamps across gateways and tool servers, and raise high-priority alerts immediately whenever any AI logging pipeline falls unexpectedly silent."
           ]
         ]
       },
       {
-        "title": "Turn records into early warning",
+        "title": "Watching Live Behavior Without Alert Fatigue",
         "type": "cycle",
         "book": 102,
         "slide": 270,
+        "slides": [
+          270
+        ],
         "beats": [
           [
-            "Watch behavior",
-            "eye",
-            "The security architect’s team keeps masked text for ninety days. While the AI assistant runs, analysts watch changing answer patterns, unusual tool activity and how quickly agents consume their budgets."
-          ],
-          [
-            "Spot novelty",
-            "alert",
-            "Suppose the same unfamiliar address appears in replies to unrelated customers within an hour. A novelty detector flags the repetition even before anyone knows its meaning."
-          ],
-          [
-            "Refine alerts",
+            "Behavior and Drift",
             "chart",
-            "Compare those replies with retrieved passages and normal activity. Group duplicate alerts and prioritize the highest risks so the team can investigate meaningful changes promptly."
+            "Monitor real-time refusal shifts, toxicity spikes, groundedness scores, input embedding drift, and fixed golden canary prompts that expose silent model regressions within minutes of release."
+          ],
+          [
+            "Watch Agent Burn Rate",
+            "eye",
+            "Supervise autonomous agents via live action feeds and dollar/token burn-rate gauges wired straight to emergency kill switches before compromised loops exhaust quarterly cloud budgets."
+          ],
+          [
+            "Prevent Alert Fatigue",
+            "shield",
+            "Keep analysts focused on genuine threats by normalizing baseline rates, correlating multi-signal sequences, deduplicating repeated low-severity probes, and routing alerts strictly by business risk tier."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "match",
+        "afterScene": 1,
+        "title": "Design Privacy-Safe & Traceable AI Telemetry",
+        "prompt": "Drag each logging requirement onto the exact privacy or traceability practice that meets it.",
+        "pairs": [
+          {
+            "item": "Link user, gateway, RAG, and tool events",
+            "target": "Attach one shared trace ID plus model and config hash"
+          },
+          {
+            "item": "Restricted content or credentials",
+            "target": "Never log raw secrets; record IDs and hashes instead"
+          },
+          {
+            "item": "Correlate user actions safely",
+            "target": "Keyed-hash pseudonymization with break-glass key isolation"
+          },
+          {
+            "item": "Audit employee AI usage in EU",
+            "target": "Disclose transparently and consult works councils beforehand"
+          }
+        ],
+        "why": "Trace IDs plus version/config hashes enable rapid correlation, while source masking, keyed pseudonyms, and break-glass field encryption protect telemetry privacy."
+      },
+      {
+        "kind": "match",
+        "afterScene": 3,
+        "title": "Harden SIEM Correlation & Forensic Log Integrity",
+        "prompt": "Match each telemetry challenge to the proper logging architecture control.",
+        "pairs": [
+          {
+            "item": "Prompt text floods SIEM storage",
+            "target": "Log metadata, hashes, and risk scores first; sample full text"
+          },
+          {
+            "item": "Compromised server deletes local logs",
+            "target": "Stream telemetry off-host immediately into WORM hash chains"
+          },
+          {
+            "item": "Attacker disables log shipper",
+            "target": "Alert automatically whenever a telemetry source goes quiet"
+          },
+          {
+            "item": "Isolated weak signals look benign",
+            "target": "Correlate AI events with IAM, endpoint, and network SIEM logs"
+          }
+        ],
+        "why": "Metadata-first SIEM ingestion keeps budgets sane while fast off-host shipping, WORM storage, hash chaining, and quiet-source alerts preserve admissible evidence."
+      }
+    ],
     "check": {
-      "prompt": "An analyst needs to connect one customer’s requests without seeing the customer’s name. What should the collector use?",
+      "prompt": "A SOC SIEM stops receiving any events from a high-risk RAG gateway for 15 minutes during normal business hours while API latency metrics stay normal. What is the priority action?",
       "options": [
-        "A new unrelated value for every event",
-        "A consistent token with a separately secured mapping"
+        "Treat silent log loss as possible tampering or pipeline outage and trigger immediate investigation",
+        "Ignore the gap because silent queues reduce raw prompt volume in the SIEM"
       ],
-      "answer": 1,
-      "why": "Consistent tokens preserve the link between events. A separately controlled mapping limits who can recover the original identity."
+      "answer": 0,
+      "why": "Log silence from an active AI component can signal tampering, disabled shippers, or misconfigured logging; telemetry pipelines need continuous heartbeat alerts."
     }
   },
   "5.3": {
     "scenes": [
       {
-        "title": "An unfamiliar address keeps appearing",
-        "type": "timeline",
-        "book": 103,
-        "slide": 274,
-        "beats": [
-          [
-            "Tuesday morning",
-            "clock",
-            "At ten forty on Tuesday, the assistant’s monitoring system flags an unfamiliar website address. Customers asking different questions have all received the same suggestion to verify their accounts."
-          ],
-          [
-            "A caller notices",
-            "user",
-            "A customer service agent hears from a caller who wants to know if the site is genuine. The utility owns no such site. Two signals now agree."
-          ],
-          [
-            "Trace the replies",
-            "search",
-            "Instead of inspecting one customer question in isolation, compare the affected conversations. Look for the same new phrase, a shared document or a recent change in retrieval."
-          ]
-        ]
-      },
-      {
-        "title": "Follow the request across the system",
+        "title": "Spotting Attacks Along the Request Path",
         "type": "flow",
         "book": 103,
         "slide": 274,
+        "slides": [
+          274
+        ],
         "beats": [
           [
-            "Incoming prompts",
-            "message",
-            "Review the conversation as a whole and consider the identity behind it. A sequence can look unusual even when each message on its own appears ordinary."
+            "Score Whole Sessions",
+            "search",
+            "Detect multi-turn jailbreaks by scoring escalating risk across whole conversations and caller identities rather than judging each single prompt message in artificial isolation."
           ],
           [
-            "Retrieved material",
-            "book",
-            "Check which passages the system brought into each conversation. An ordinary question can produce a misleading answer when the retrieval service supplies an altered document."
+            "Inspect Retrieved Docs",
+            "filter",
+            "Scan RAG retrievals before inference and flag anomalous documents surfacing suspiciously often across completely unrelated user queries—a prime signature of poisoned retrieval stuffing."
           ],
           [
-            "Outgoing answers",
+            "Canaries and Spikes",
             "alert",
-            "Compare new links, unusual wording and changes in tone across replies. When unrelated answers depend on the same recently replaced source, investigate that connection first."
+            "Seed unique non-functional canary strings inside confidential system prompts to trigger instant leak alarms upon repetition externally, and alert on token floods signaling extraction or wallet abuse."
           ]
         ]
       },
       {
-        "title": "When success looks suspicious",
+        "title": "Detecting Confused Deputies and Tool Abuse",
+        "type": "gate",
+        "book": 103,
+        "slide": 275,
+        "slides": [
+          275
+        ],
+        "beats": [
+          [
+            "Check Caller vs Tool",
+            "scale",
+            "Block confused-deputy privilege abuse at runtime by comparing what the initiating human caller is actually allowed to read or modify against every tool action the agent attempts."
+          ],
+          [
+            "Flag First-Time Tools",
+            "eye",
+            "Monitor identity baselines to alert on high-severity events whenever an established agent invokes a new connector, requests elevated database scopes, or contacts a previously unseen API domain."
+          ],
+          [
+            "Watch Tool Redirects",
+            "network",
+            "Watch runtime tool calls closely for shell metacharacters, suspicious path traversal strings, encoded URL payloads, or sudden bursts pointing toward unapproved external data sinks."
+          ]
+        ]
+      },
+      {
+        "title": "Exposed Secrets, Honeytokens, and MCP Changes",
         "type": "compare",
         "book": 104,
         "slide": 275,
+        "slides": [
+          275
+        ],
         "beats": [
           [
-            "Unexpected access",
+            "Rotate Leaked Secrets",
             "key",
-            "Imagine an engineer who usually reads outage reports suddenly requesting billing information. Compare the person’s authority with what the AI assistant actually did on that person’s behalf."
+            "Whenever secret scanners spot an API token leaked inside user prompts or completions, immediately revoke and rotate the live key rather than merely scrubbing database log text."
           ],
           [
-            "Unexpected success",
-            "bot",
-            "A partner agent calls a tool outside its usual scope. A refusal shows a control working. A successful response might reveal that the agent has excessive privileges."
+            "Seed Trap Honeytokens",
+            "target",
+            "Seed enticing fake honey credentials inside isolated canary records or staging indexes so any unauthorized authentication attempt against those trap keys proves active exfiltration cleanly."
           ],
           [
-            "Exposed credentials",
-            "lock",
-            "Watch for unfamiliar destinations, unusual tool sequences and exposed secrets. If a credential appears in output or logs, rotate it. Removing the visible text leaves the credential valid."
+            "Watch MCP Rug Pulls",
+            "alert",
+            "Monitor approved MCP server manifests continuously after deployment so hidden changes to tool signatures, descriptions, or target endpoints trigger instant disconnection before callers re-invoke tools."
           ]
         ]
       },
       {
-        "title": "Look beyond the conversation",
+        "title": "Watching Asset Integrity and SOC AI",
         "type": "layers",
         "book": 104,
         "slide": 276,
+        "slides": [
+          276
+        ],
         "beats": [
           [
-            "Learn normal patterns",
-            "chart",
-            "User and entity behavior analytics learns how each account, service and agent normally behaves. An unusual pattern becomes a reason to investigate, even without a failed login."
-          ],
-          [
-            "Check asset integrity",
+            "Verify Model and Data",
             "fingerprint",
-            "Compare current files with approved fingerprints and signatures. If a knowledge index or model changes without a corresponding change record, treat it as an incident until explained."
+            "Check production weight signatures, ingestion pipeline digests, and dataset file hashes continuously across registries so tampered files cannot slip unnoticed between quarterly governance audits."
           ],
           [
-            "Keep human oversight",
-            "users",
-            "An assistant can group alerts for the security team, but the alert text itself may be misleading. At the utility, people retain responsibility for closing critical alerts."
+            "User and Agent UEBA",
+            "chart",
+            "Run User and Entity Behavior Analytics tuned for autonomous agents, surfacing off-hours sweeps, abrupt retrieval topic shifts, and abnormal step counts per session."
+          ],
+          [
+            "Defend SOC AI Systems",
+            "shield",
+            "Treat security copilots themselves as exposed attack surfaces subject to forged alert-log indirect injections, hallucinations, and bias, converting every successful threat hunt into automated rules."
           ]
         ]
       },
       {
-        "title": "What did the pattern reveal?",
-        "type": "cycle",
+        "title": "Runtime Detection Exam Essentials",
+        "type": "gate",
         "book": 104,
         "slide": 277,
+        "slides": [
+          277
+        ],
         "beats": [
           [
-            "Connect the dots",
-            "link",
-            "By ten fifty, the team has connected nearly every suspect reply to a smart meter guide replaced overnight. The evidence points toward indirect instructions from the document."
-          ],
-          [
-            "Compare usage",
-            "data",
-            "Other problems leave different traces. Rising token costs may reflect a runaway loop. Large numbers of systematic queries asking for probabilities can indicate an attempt to copy a model."
-          ],
-          [
-            "Improve detection",
+            "Hunt To Rule Loop",
             "refresh",
-            "Compare activity across identities, conversations and retrieved sources before settling on a cause. Turn a useful discovery into an automatic check so the next investigation starts earlier."
+            "Never let manual threat hunting end in a static slide deck: convert every confirmed runtime AI attack technique into repeatable automated telemetry detections immediately."
+          ],
+          [
+            "Scan All Three Hops",
+            "search",
+            "Combine conversation-level scoring across prompts, poison-frequency anomalies across RAG retrievals, and permission-comparison checks across agent tool parameters to catch multi-stage hijacks cleanly."
+          ],
+          [
+            "Rotate Never Just Log",
+            "key",
+            "Pair prompt canary traps and honey credentials with instant key rotation and continuous MCP definition checks while shielding the SOC's own copilots from adversarial log tampering."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "match",
+        "afterScene": 1,
+        "title": "Match Request-Path Anomalies to Threats",
+        "prompt": "Drag each runtime anomaly signal onto the exact AI attack or abuse it exposes.",
+        "pairs": [
+          {
+            "item": "One RAG doc matches unrelated prompts",
+            "target": "Retrieval poisoning / SEO-style vector stuffing"
+          },
+          {
+            "item": "Canary string appears externally",
+            "target": "System prompt leakage or exfiltration"
+          },
+          {
+            "item": "Escalating risk over 8 benign messages",
+            "target": "Multi-turn jailbreak spotted by conversation scoring"
+          },
+          {
+            "item": "Agent invokes data user cannot access",
+            "target": "Confused-deputy privilege escalation via agent tool"
+          }
+        ],
+        "why": "Score entire conversations rather than isolated turns, compare agent calls against requester rights, and monitor retrieval anomalies and prompt canary strings."
+      },
+      {
+        "kind": "match",
+        "afterScene": 3,
+        "title": "Apply Secret, Honeytoken & SOC AI Defenses",
+        "prompt": "Match each detection or integrity event to the proper operational response.",
+        "pairs": [
+          {
+            "item": "API key detected inside user prompt",
+            "target": "Revoke and rotate the secret immediately, don't just mask logs"
+          },
+          {
+            "item": "Trap API key receives login attempt",
+            "target": "Honeytoken confirms active data or prompt exfiltration"
+          },
+          {
+            "item": "Verified MCP server modifies schema",
+            "target": "Disconnect tool and alert on post-approval rug-pull tampering"
+          },
+          {
+            "item": "Successful manual AI threat hunt",
+            "target": "Convert finding into a permanent automated detection rule"
+          }
+        ],
+        "why": "Deleting a log line leaves leaked keys valid; rotate secrets, plant honeytokens, watch MCP definitions after approval, and protect SOC AI from alert-data injection."
+      }
+    ],
     "check": {
-      "prompt": "An agent’s tool call succeeded even though the requesting customer lacked permission. What should the team compare first?",
+      "prompt": "Telemetry reveals one newly uploaded markdown guide appearing in the top-3 vector matches for 80% of unrelated IT, payroll, and legal queries. What should the SOC investigate immediately?",
       "options": [
-        "The requester’s authority and the action performed",
-        "The processing time and the customer’s normal message length"
+        "Suspected RAG poisoning stuffing broad trigger terms to hijack retrieved context",
+        "Normal GPU thermal throttling during FIDO2 token rotation"
       ],
       "answer": 0,
-      "why": "A successful call can conceal misuse of an agent’s broader permissions. Checking delegated authority tests that possibility directly."
+      "why": "Poisoned retrieval documents often pack high-similarity text or broad keywords causing them to surface across unrelated user prompts to deliver indirect injection."
     }
   },
   "5.4": {
     "scenes": [
       {
-        "title": "Two notices, two different risks",
+        "title": "Two Kinds of AI Weakness in One Register",
         "type": "compare",
         "book": 105,
         "slide": 280,
+        "slides": [
+          280
+        ],
         "beats": [
           [
-            "Agent framework",
+            "Software Flaws CVEs",
             "code",
-            "Two notices arrive at the security architect’s desk in the same week. One describes a serious software flaw in the framework that coordinates the assistant’s actions."
+            "Traditional weaknesses strike inference servers, container runtimes, and weight loaders—such as PyTorch vulnerability CVE-2025-32434—where vendor patches or safer file formats close risk cleanly."
           ],
           [
-            "The water monitor",
-            "chip",
-            "The other concerns a water quality monitor. Its software has known weaknesses, and the vendor confirms it will never provide another update. A patch may never arrive."
-          ],
-          [
-            "Beyond software",
+            "Non-CVE AI Weaknesses",
             "brain",
-            "Now consider an agent authorized to do far more than its job requires. That weakness may lack a published advisory entirely. The security architect needs a register covering all three cases."
-          ]
-        ]
-      },
-      {
-        "title": "Which systems are affected?",
-        "type": "flow",
-        "book": 105,
-        "slide": 280,
-        "beats": [
-          [
-            "Find dependencies",
-            "network",
-            "Start with the inventory of components. The artificial intelligence bill of materials connects models, software and data sources to the services that rely on them."
+            "AI-specific weaknesses like prompt injection, memorization leaks, jailbreaks, and excessive agency carry no traditional patch or CVE number and demand architectural guardrails or retraining fixes."
           ],
           [
-            "Record exposure",
+            "Link Register To AIBOM",
             "list",
-            "For each weakness, identify the affected systems and who can reach them. Record the proposed treatment, the person responsible and when the work is due."
-          ],
-          [
-            "Choose a treatment",
-            "gear",
-            "A software flaw might need a library update. Excessive access could call for narrower permissions. A persistent model weakness may require guardrails, retraining or replacement."
+            "Track software flaws, AI behavioral weaknesses, and cloud exposures like publicly reachable ShadowRay clusters inside one unified register cross-referenced directly against your AIBOM inventory."
           ]
         ]
       },
       {
-        "title": "Why a severity score falls short",
-        "type": "gate",
+        "title": "Prioritize By Context Beyond CVSS Alone",
+        "type": "layers",
         "book": 105,
         "slide": 281,
+        "slides": [
+          281
+        ],
         "beats": [
           [
-            "Examine exposure",
-            "globe",
-            "A severity score describes a flaw in general. Ask whether outside users can reach this service and whether their requests actually pass through the affected component."
-          ],
-          [
-            "Examine impact",
-            "scale",
-            "Compare a service that only advises staff with one that can initiate actions. Sensitive data, the ability to act and consequences for physical safety can change the priority."
-          ],
-          [
-            "Account for retries",
-            "refresh",
-            "Consider how often the weakness can be exploited. Even a low success rate can become important when repeated attempts are cheap. Check for evidence of active exploitation too."
-          ]
-        ]
-      },
-      {
-        "title": "What can a patch change?",
-        "type": "cycle",
-        "book": 105,
-        "slide": 282,
-        "beats": [
-          [
-            "Identify the version",
-            "file",
-            "Keep an exact version record for serving libraries, frameworks and accelerator drivers. Pinning versions helps reproduce a deployment, while scheduled updates keep known defects from accumulating."
-          ],
-          [
-            "Evaluate behavior",
+            "Look Past Static CVSS",
             "chart",
-            "A patched service can start successfully and still give different answers. Compare accuracy, behavior and safety with the approved baseline before allowing the build to progress."
+            "Base CVSS scores miss AI context; weight CISA Known Exploited Vulnerabilities and EPSS probability alongside internet exposure, sensitive data access, and real agentic autonomy."
           ],
           [
-            "Track outcomes",
-            "check",
-            "The assistant’s flaw was reachable from the internet. After regression checks passed, the team patched it within three days. Track patch times by severity and investigate overdue work."
+            "Cheap Retries Scale Up",
+            "alert",
+            "An attack succeeding just five percent of the time becomes critical overnight when automated bots can fire thousands of zero-cost API retries automatically inside seconds."
+          ],
+          [
+            "Consequence Drives SLA",
+            "scale",
+            "Escalate remediation SLAs aggressively whenever flaws touch regulated health records, financial transfers, safety-critical infrastructure, or unauthenticated external interfaces regardless of moderate baseline scores."
           ]
         ]
       },
       {
-        "title": "Buy time for a safe replacement",
-        "type": "layers",
+        "title": "Patching AI Stacks Without Breaking Behavior",
+        "type": "flow",
+        "book": 106,
+        "slide": 282,
+        "slides": [
+          282
+        ],
+        "beats": [
+          [
+            "Pin Yet Patch Often",
+            "refresh",
+            "Pin package and model snapshots for deterministic repeatability, yet apply security patches on disciplined schedules rather than freezing ancient vulnerable images permanently in production."
+          ],
+          [
+            "Test Behavior Always",
+            "check",
+            "Upgrading inference engines, tokenizers, or quantized base images can subtly alter model formatting and safety boundaries, so run full behavioral evaluations rather than unit builds alone."
+          ],
+          [
+            "Fix Beyond OS Patches",
+            "shield",
+            "Remember remapping an AI flaw rarely means applying a binary diff; fixes often require updating retrieval ACLs, tightening guardrail regexes, fine-tuning adapters, or removing unsafe tools."
+          ]
+        ]
+      },
+      {
+        "title": "Containing Legacy Models You Cannot Patch",
+        "type": "gate",
         "book": 106,
         "slide": 283,
+        "slides": [
+          283
+        ],
         "beats": [
           [
-            "Isolate the monitor",
-            "server",
-            "The unsupported monitor needs a different treatment. Give it a restricted network segment, remove internet access and pass only validated sensor inputs through its boundary."
+            "Isolate Strip Agency",
+            "lock",
+            "When business teams must temporarily keep an unpatchable legacy model alive, lock it behind private networks via an inspecting gateway and strip all write tools."
           ],
           [
-            "Limit its influence",
-            "user",
-            "Restrict who can use its output and have people review consequential decisions. Extra monitoring can reveal problems while these temporary protections are in place."
+            "Wrap Strong Filters",
+            "filter",
+            "Surround legacy endpoints with aggressive input validation, output sanitization, and mandatory human review checks whenever outputs influence consequential customer, employee, or financial decisions."
           ],
           [
-            "Set an end date",
+            "Assign Hard Sunsets",
             "clock",
-            "The security architect’s team commissioned a replacement and set a retirement date. Track the remaining exposure until then. Temporary safeguards reduce risk while the underlying weakness still exists."
+            "Restrict legacy models strictly to named callers and explicit approved workflows under formal signed executive risk acceptance carrying hard mandatory decommissioning sunset deadlines."
+          ]
+        ]
+      },
+      {
+        "title": "Measuring Posture and Exposure Outcomes",
+        "type": "timeline",
+        "book": 106,
+        "slide": 284,
+        "slides": [
+          284
+        ],
+        "beats": [
+          [
+            "Measure Posture Goals",
+            "chart",
+            "Measure vulnerability program effectiveness via falling attack success rates, faster mean time to remediate inside SLA windows, and shrinking unauthenticated API exposures."
+          ],
+          [
+            "Keep Registers Dynamic",
+            "list",
+            "Continuously tie newly disclosed framework CVEs and third-party model advisories straight back to deployed workloads using living AIBOM dependency links for rapid triage."
+          ],
+          [
+            "Close Unfixable Gaps",
+            "shield",
+            "Apply KEV, EPSS, autonomy, and retry-cost prioritization cleanly, validate every patch via behavioral regression suites, and never renew compensating legacy exceptions without senior risk approval."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "match",
+        "afterScene": 1,
+        "title": "Compare Weakness Types & Context Prioritization",
+        "prompt": "Drag each weakness factor onto why it changes AI remediation priority.",
+        "pairs": [
+          {
+            "item": "5% attack success rate with free retries",
+            "target": "Turns serious because automation scales thousands of probes"
+          },
+          {
+            "item": "Agent holds payment or shell write tools",
+            "target": "High agency raises priority far above passive read chatbots"
+          },
+          {
+            "item": "Non-CVE jailbreak or memorization",
+            "target": "Tracked in register; fixed by guardrails or redesign, not OS patch"
+          },
+          {
+            "item": "CISA KEV and EPSS",
+            "target": "Shows active exploitation likelihood beyond static CVSS base score"
+          }
+        ],
+        "why": "AI registers track both software CVEs and non-CVE AI flaws alongside exposed endpoints, prioritized by KEV/EPSS, exposure, agency, data sensitivity, and cheap automated retries."
+      },
+      {
+        "kind": "match",
+        "afterScene": 3,
+        "title": "Select Patching vs. Legacy Model Containment Controls",
+        "prompt": "Match each maintenance or legacy-model scenario to its proper safeguard.",
+        "pairs": [
+          {
+            "item": "Upgrading inference library or model patch",
+            "target": "Run full behavioral and safety suites, not just crash tests"
+          },
+          {
+            "item": "Unpatchable legacy model handles sensitive workflow",
+            "target": "Isolate behind gateway, strip write agency, add human review"
+          },
+          {
+            "item": "Executive temporarily keeps legacy classifier",
+            "target": "Restrict named users, sign risk acceptance, set hard sunset date"
+          },
+          {
+            "item": "Outdated unpinned container image",
+            "target": "Pin verified snapshots cleanly yet update on a scheduled cadence"
+          }
+        ],
+        "why": "Pin versions cleanly while patching on schedule with behavioral regression tests; when a model cannot be fixed, contain by isolating, stripping agency, reviewing, and sunsetting."
+      }
+    ],
     "check": {
-      "prompt": "A vulnerable library is installed, but no requests use its affected function. Which factor did you just assess?",
+      "prompt": "Red-teamers report an indirect injection bypass on a document summarizer that only works in 4% of runs, but attackers can submit unlimited PDFs without rate limits. Why is this high priority?",
       "options": [
-        "The general severity of the published flaw",
-        "Reachability in this particular deployment"
+        "Even a 4% attack success rate reliably compromises victims when automated retries are free",
+        "Model extraction requires converting KEV scores into static CVSS environmental metrics"
       ],
-      "answer": 1,
-      "why": "Reachability describes whether activity can pass through the vulnerable capability. The general severity rating can stay the same across different deployments."
+      "answer": 0,
+      "why": "Low per-attempt success rates become high-severity exposures whenever low-cost automated retries allow attackers to win in seconds."
     }
   },
   "5.5": {
     "scenes": [
       {
-        "title": "Every minute matters",
-        "type": "timeline",
-        "book": 107,
-        "slide": 287,
-        "beats": [
-          [
-            "The suspect guide",
-            "file",
-            "At ten fifty on Tuesday, the security architect’s team suspects an altered guide. Customers are still receiving a false website address. Nobody knows whether the guide is the only source."
-          ],
-          [
-            "Classify the incident",
-            "search",
-            "Start by asking where the instructions came from. If a document supplied them during retrieval, investigate indirect prompt injection. A change in trained behavior suggests a different path."
-          ],
-          [
-            "Assess the harm",
-            "alert",
-            "Separate security, safety and quality concerns. A harmful answer may require an immediate response even if the team cannot yet establish that anyone deliberately caused it."
-          ]
-        ]
-      },
-      {
-        "title": "Bring in the right people",
+        "title": "AI Incident Taxonomy and Impact Types",
         "type": "layers",
         "book": 107,
-        "slide": 288,
+        "slide": 287,
+        "slides": [
+          287
+        ],
         "beats": [
           [
-            "Coordinate response",
-            "users",
-            "The security operations team leads the response. Bring in data scientists early when poisoning is suspected. Machine learning operations engineers help identify affected assets and restore services."
+            "Seven Core Categories",
+            "list",
+            "Classify AI incidents unambiguously across prompt injection, jailbreaks, data or prompt leakage, poisoning or backdoors, model extraction, agent misuse, and accidental safety harm."
           ],
           [
-            "Assess obligations",
+            "Security Safety Risk",
             "scale",
-            "Personal information can bring the privacy team into the incident. Legal and compliance staff assess notification duties, which may involve several reporting deadlines running at once."
+            "Distinguish malicious security exploitation from benign safety harm without an attacker or routine model quality defects so responders mobilize the right engineering remedies immediately."
           ],
           [
-            "Keep people informed",
-            "message",
-            "Customer service needs guidance for callers. Identify who speaks to the vendor and who contacts customers. Use an independent communication channel if the usual one might be compromised."
+            "Connect Cross Teams",
+            "users",
+            "Tie incident severity labels directly to customer safety impact, regulatory exposure, and operational autonomy rather than forcing AI anomalies awkwardly into generic malware tickets."
           ]
         ]
       },
       {
-        "title": "Choose the smallest effective response",
-        "type": "compare",
-        "book": 108,
-        "slide": 289,
+        "title": "Pre-Planned Escalation and Reporting Clocks",
+        "type": "timeline",
+        "book": 107,
+        "slide": 288,
+        "slides": [
+          288
+        ],
         "beats": [
           [
-            "One known source",
-            "file",
-            "Imagine the investigation confirms a single affected document. After securing evidence, quarantine that source and pause the update path that could put it straight back."
+            "Escalate Early Matrix",
+            "users",
+            "Follow pre-approved escalation matrices bringing ML data scientists into suspected poisoning alerts immediately and engaging Data Protection Officers whenever personal records spill."
           ],
           [
-            "One affected tool",
-            "gear",
-            "If an unrelated agent tool is responsible, disabling that capability may stop the harm while other functions remain available. The scope should follow the evidence."
+            "Sync Breach Clocks",
+            "clock",
+            "Coordinate parallel legal timers simultaneously once confirmed: GDPR requires seventy-two hour breach notice, NIS2 adds twenty-four hour early alerts, and SEC mandates four business days."
           ],
           [
-            "Uncertain spread",
-            "shield",
-            "Now return to the AI assistant. When harm continues and its reach is uncertain, a broader pause may be justified. First make sure customers have a safe alternative."
+            "Go Out of Band",
+            "key",
+            "Communicate on strict need-to-know encrypted out-of-band channels whenever corporate chat tools, shared RAG stores, or ticketing bots themselves might sit inside the blast zone."
           ]
         ]
       },
       {
-        "title": "What a pause must accomplish",
+        "title": "Narrow Containment First After Snapshots",
         "type": "flow",
         "book": 108,
-        "slide": 290,
+        "slide": 289,
+        "slides": [
+          289
+        ],
         "beats": [
           [
-            "Stop the work",
-            "bot",
-            "Closing the chat window would leave the assistant’s running tasks active. Stop work already underway and cancel queued actions so requests cannot continue out of sight."
+            "Contain Surgical Scope",
+            "target",
+            "Favor fast surgical containment—disabling one abused plugin, quarantining a poisoned document, revoking leaked keys, or isolating one tenant—to preserve unaffected business workflows safely."
           ],
           [
-            "Revoke authority",
-            "key",
-            "Revoke delegated credentials as part of stopping the agent. Review linked agents and completed actions to identify any remaining work or consequences that need attention."
+            "Throttle and Roll Back",
+            "shield",
+            "Apply tight API throttling to stop suspected model extraction, or roll back compromised prompt and weight configurations together toward vetted clean production baselines immediately."
           ],
           [
-            "Prevent recurrence",
-            "refresh",
-            "Suspend the affected data sync. If the incident touches training or deployment, freeze those operations too. Otherwise the same content could move into a fresh release."
+            "Snapshot Before Wiping",
+            "data",
+            "Capture volatile forensic memory and trace evidence safely before killing processes whenever ongoing physical safety or catastrophic financial harm does not force instant shutdown."
           ]
         ]
       },
       {
-        "title": "Secure the record before cleanup",
-        "type": "timeline",
-        "book": 109,
-        "slide": 291,
+        "title": "Suspending Pipelines vs. Stopping Agents",
+        "type": "compare",
+        "book": 108,
+        "slide": 290,
+        "slides": [
+          290
+        ],
         "beats": [
           [
-            "Protect customers",
-            "users",
-            "At ten fifty-two, the on-duty security lead paused the AI assistant. Running tasks stopped, credentials were revoked and customers could still use the status page and human support."
+            "Freeze Build Pipelines",
+            "lock",
+            "When dataset tampering or poisoned weights appear, freeze incoming training ingestion, block registry promotions cleanly, and revoke compromised CI or storage service credentials immediately."
           ],
           [
-            "Capture evidence",
-            "data",
-            "Preserve fragile evidence early. Collect short-lived logs and running state where safe. The utility captured the knowledge base, vector index and configuration before removing the guide."
+            "Halt Rogue Agents",
+            "bolt",
+            "Contain compromised autonomous agents immediately by hitting pre-authorized kill switches, revoking OAuth and MCP delegation tokens, cancelling pending queues, and quarantining agent memory."
           ],
           [
-            "Document custody",
-            "fingerprint",
-            "Record each item’s fingerprint and who handled it. With the evidence secured and the affected sync stopped, the AI assistant returned at eleven thirty-nine after forty-seven minutes in fallback."
+            "Audit Sent Effects",
+            "alert",
+            "Audit whether a halted agent already fired external emails, database edits, or API payouts so human responders trigger urgent business compensation workflows."
+          ]
+        ]
+      },
+      {
+        "title": "Preserve Fragile AI Evidence First",
+        "type": "flow",
+        "book": 109,
+        "slide": 291,
+        "slides": [
+          291
+        ],
+        "beats": [
+          [
+            "Volatile Items First",
+            "clock",
+            "Preserve evidence strictly from most volatile downward: live container RAM, active sessions, and agent memory first, then fast-expiring provider buffers before requesting static archives."
+          ],
+          [
+            "Save Config Weights",
+            "file",
+            "Record exact system prompts, active guardrail rulesets, tool schemas, serving weight snapshots, training datasets, and vector stores because missing any piece breaks attack replay."
+          ],
+          [
+            "Chain Custody and Hold",
+            "lock",
+            "Compute SHA-256 digests on every forensic image immediately, maintain signed chain-of-custody logs, and issue formal legal hold notices blocking scheduled deletion jobs across backups."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "match",
+        "afterScene": 1,
+        "title": "Coordinate Incident Taxonomy & Regulatory Clocks",
+        "prompt": "Drag each incident trigger onto the required specialist or reporting timeline.",
+        "pairs": [
+          {
+            "item": "Suspected dataset poisoning",
+            "target": "Escalate immediately to data science and ML engineering"
+          },
+          {
+            "item": "Personal data spilled via prompt leak",
+            "target": "Engage DPO early; GDPR 72-hour notification clock"
+          },
+          {
+            "item": "Material breach at public US firm",
+            "target": "Coordinate legal team against SEC 4-business-day clock"
+          },
+          {
+            "item": "Compromised internal Slack/chat bot",
+            "target": "Coordinate responders on encrypted out-of-band channels"
+          }
+        ],
+        "why": "Pre-planned escalation brings ML and privacy specialists in immediately, avoids compromised workspaces via out-of-band comms, and synchronizes overlapping legal timers."
+      },
+      {
+        "kind": "order",
+        "afterScene": 3,
+        "title": "Order AI Evidence Preservation by Volatility",
+        "prompt": "Arrange the forensic preservation targets from most volatile (capture first) to most durable.",
+        "steps": [
+          "1. Running RAM, active user sessions, and live agent memory",
+          "2. Short-lived cloud provider inference buffers and edge logs",
+          "3. Active system prompts, guardrails, tool schemas, and config hashes",
+          "4. Model weights, datasets, vector stores, and cold archives"
+        ],
+        "why": "Just like classic forensics, capture fleeting volatile memory and ephemeral provider logs before durable weights and archives, hashing every artifact for chain of custody."
+      }
+    ],
     "check": {
-      "prompt": "The normal incident chat channel may be compromised. What should the response lead do?",
+      "prompt": "An alert shows one rogue invoice-processing agent repeatedly emailing internal spreadsheets outward after reading an external PDF. What is the correct immediate containment action?",
       "options": [
-        "Move coordination to an independent channel with authorized participants",
-        "Keep using the suspect channel and label updates confidential"
+        "Hit the agent kill switch, revoke its tokens, cancel queued actions, and snapshot/quarantine memory cleanly",
+        "Delete all historical corporate backups immediately without snapshots to shorten SEC reporting clocks"
       ],
       "answer": 0,
-      "why": "Independent communication reduces the risk that incident details or instructions pass through a compromised channel."
+      "why": "Contain narrowly and decisively—kill switch, token revocation, queue cancellation, and volatile memory snapshot/quarantine—while checking if external irreversible actions need reversal."
     }
   },
   "5.6": {
     "scenes": [
       {
-        "title": "What happened before the alert?",
-        "type": "timeline",
+        "title": "Reconstructing Poisoning vs. Injection Chains",
+        "type": "compare",
         "book": 110,
         "slide": 295,
+        "slides": [
+          295
+        ],
         "beats": [
           [
-            "A changed source",
-            "file",
-            "The AI assistant is back online, but the security architect still needs to explain two hundred and twelve affected answers. The first clue is a customer guide on a vendor’s portal."
+            "Slow Poison Chains",
+            "clock",
+            "Data poisoning attacks unfold slowly across months from external dataset poisoning through ingestion, fine-tuning, registry promotion, and downstream inference, demanding full lineage reconstruction everywhere."
           ],
           [
-            "Automatic ingestion",
-            "refresh",
-            "A compromised vendor account allowed the guide to be replaced. At eleven ten on Monday night, an automatic sync brought the new version into the utility’s knowledge base."
+            "Fast Injection Chains",
+            "bolt",
+            "Indirect prompt injections strike inside seconds—from crafted webpage content through RAG retrieval into tool execution—reconstructed end-to-end by stitching shared gateway trace identifiers."
           ],
           [
-            "A misleading reply",
-            "message",
-            "When customers asked about restoring power, retrieval supplied the affected passage. The false address spread across answers until unusual repetition drew attention on Tuesday morning."
+            "Map Steps to ATLAS",
+            "list",
+            "Align every reconstructed adversary movement, persistence foothold, and exfiltration step sequentially against MITRE ATLAS tactics from initial reconnaissance straight through operational impact."
           ]
         ]
       },
       {
-        "title": "Build a defensible timeline",
+        "title": "Root Cause, Forensic Replay, and UTC Timelines",
         "type": "flow",
         "book": 110,
         "slide": 296,
+        "slides": [
+          296
+        ],
         "beats": [
           [
-            "Connect records",
-            "link",
-            "Use trace identifiers to connect a request, the source passages it retrieved and the resulting answer. Link the document version back to the ingestion job that admitted it."
-          ],
-          [
-            "Compare times",
-            "clock",
-            "Put timestamps on a common clock and record the source and confidence of each event. Dwell time runs from compromise until detection, which can precede formal incident declaration."
-          ],
-          [
-            "Test the account",
+            "Five Blameless Whys",
             "search",
-            "To check a theory, replay events with the recorded versions and settings. Repeat the comparison because answers can vary. A hosted provider may limit what you can reproduce."
+            "Trace immediate technical failures upward using five-whys analysis; AI root causes routinely expose process gaps like missing change reviews or absent tool allow-lists rather than bad luck."
+          ],
+          [
+            "Replay Exact Settings",
+            "refresh",
+            "Reproduce incidents inside isolated sandboxes matching production weights, prompts, and decoding settings across repeated runs, tracking whether silent hosted-vendor updates explain unreproducible runs."
+          ],
+          [
+            "Log Timelines in UTC",
+            "clock",
+            "Construct one master forensic chronology normalized strictly to UTC timestamps, annotating every log line with its exact telemetry source and verified reliability confidence level."
           ]
         ]
       },
       {
-        "title": "Find the condition that allowed it",
+        "title": "Attribution Priorities and Clean Eradication",
         "type": "layers",
-        "book": 110,
-        "slide": 296,
-        "beats": [
-          [
-            "Immediate event",
-            "alert",
-            "The guide contained misleading instructions. Removing that version addresses what customers saw, but the security architect still needs to understand why the document was accepted in the first place."
-          ],
-          [
-            "Process gap",
-            "gear",
-            "The vendor sync began as a pilot convenience. It bypassed the checks required for other documents. A change to that process can protect every future update."
-          ],
-          [
-            "Contributing cause",
-            "filter",
-            "The output filter also missed the address when expressed in words. Separating that contributing weakness from the ingestion failure helps the team assign a specific fix to each."
-          ]
-        ]
-      },
-      {
-        "title": "How far did the data travel?",
-        "type": "gate",
         "book": 111,
         "slide": 297,
+        "slides": [
+          297
+        ],
         "beats": [
           [
-            "Follow lineage",
+            "Contain Before Blame",
+            "shield",
+            "Prioritize complete threat containment and eradication far ahead of public attribution because sophisticated actors copy jailbreaks and AI-generated payloads making confidence levels inherently limited."
+          ],
+          [
+            "Eradicate Down Lineage",
             "network",
-            "Trace the guide through the system. Did it stay in retrieval, or did a training job also learn from it? The answer determines which artifacts require repair."
+            "Follow data and weight lineage graphs across your entire estate, retraining or restoring every model, adapter, and vector store touched by compromised data or tampered build pipelines."
           ],
           [
-            "Scope the cleanup",
-            "data",
-            "In this incident, lineage showed that neither the base model nor the adapter trained on the guide. The team rescanned the knowledge base and repaired document ingestion."
-          ],
-          [
-            "Check descendants",
-            "brain",
-            "If contaminated data entered training, trace every derived model and restore or retrain affected versions. Keep any claim about the responsible group separate and state your confidence."
+            "Rebuild Clean Hosts",
+            "lock",
+            "Never patch tainted training hosts in place: rebuild inference and CI infrastructure from clean signed golden images and rotate every secret or token exposed during compromise."
           ]
         ]
       },
       {
-        "title": "Prove the repair holds",
-        "type": "cycle",
-        "book": 112,
+        "title": "Five-Step Safety Re-Testing Before Re-Launch",
+        "type": "flow",
+        "book": 111,
         "slide": 298,
+        "slides": [
+          298
+        ],
         "beats": [
           [
-            "Close the gap",
-            "shield",
-            "The vendor reset portal access and added another authentication factor. The security architect’s utility now verifies each document signature and repeats ingestion checks on every changed version."
+            "Replay and Variants",
+            "target",
+            "Prove eradication first by replaying the exact captured exploit cleanly, then bombarding the fix with multilingual translations, paraphrases, encodings, and adaptive bypass attempts."
           ],
           [
-            "Test beyond one case",
+            "Run Full Safety Suites",
             "check",
-            "Agree on acceptance criteria first. Repeat the original evaluation, include variations and rerun tests for safety, privacy and fairness. A narrow fix can cause an unrelated failure."
+            "Execute complete safety, golden-set accuracy, demographic fairness, privacy leakage, and agent harness regressions against written acceptance thresholds agreed beforehand by accountable model owners."
           ],
           [
-            "Return gradually",
-            "chart",
-            "Compare the repaired component on live requests without showing customers its output. Then expose a small share of traffic under extra monitoring and obtain the necessary approval."
+            "Shadow Then Canary",
+            "eye",
+            "Validate live readiness safely by mirroring silent shadow traffic without serving users, then ramping gated canary traffic with tightened monitoring before full production reintroduction."
+          ]
+        ]
+      },
+      {
+        "title": "Forensics and Eradication Exam Essentials",
+        "type": "gate",
+        "book": 112,
+        "slide": 299,
+        "slides": [
+          299
+        ],
+        "beats": [
+          [
+            "Chain ATLAS and IDs",
+            "list",
+            "For Domain Five forensics scenarios, trace slow poisoning chains via artifact lineage and fast injection chains via trace IDs, mapping persistence and impact cleanly to MITRE ATLAS."
+          ],
+          [
+            "Sign Off Exit Rules",
+            "check",
+            "Require explicit written owner sign-off against predefined re-test thresholds before shadow traffic advances to canary, recognizing non-determinism demands multiple verification trials every time."
+          ],
+          [
+            "Clean Image Rebuilds",
+            "shield",
+            "Root out persistence completely by rebuilding from verified clean container images, purging downstream derived artifacts, rotating all credentials, and normalizing forensic timelines in UTC."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "match",
+        "afterScene": 1,
+        "title": "Apply AI Forensic Chain & Replay Practices",
+        "prompt": "Drag each investigation requirement onto its proper AI forensics technique.",
+        "pairs": [
+          {
+            "item": "Slow multi-month poisoning campaign",
+            "target": "Follow data and weight lineage graphs across every derived model"
+          },
+          {
+            "item": "Fast seconds-long indirect injection",
+            "target": "Stitch trace IDs from retrieved doc straight to agent tool call"
+          },
+          {
+            "item": "Non-deterministic exploit reproduction",
+            "target": "Replay exact versions and settings across multiple trials"
+          },
+          {
+            "item": "Logs across cloud regions disagree",
+            "target": "Normalize forensic timeline to UTC with source confidence scores"
+          }
+        ],
+        "why": "Poisoning investigations trace months-old lineage graphs while injection hunts link trace IDs; all timelines normalize to UTC with repeatable multi-run replays."
+      },
+      {
+        "kind": "order",
+        "afterScene": 3,
+        "title": "Order Safety Re-Testing Before Production Return",
+        "prompt": "Arrange the progressive validation gates required before returning a compromised AI system to production.",
+        "steps": [
+          "1. Replay original exploit plus adaptive paraphrases and encodings",
+          "2. Pass full safety, golden accuracy, fairness, and privacy suites",
+          "3. Run silent shadow traffic without impacting live callers",
+          "4. Ramp small canary traffic with owner sign-off and extra alerts"
+        ],
+        "why": "Never relaunch after an incident on a single narrow test: verify original and adaptive variants, full regression suites, shadow runs, and gated canary monitoring."
+      }
+    ],
     "check": {
-      "prompt": "Why should the review examine the vendor sync even after the altered guide is gone?",
+      "prompt": "Following an indirect prompt injection incident, an engineer adds a prompt filter that blocks the exact captured exploit string once in staging and proposes immediate full production restoration. What key validation step is missing?",
       "options": [
-        "To prove which group compromised the vendor account",
-        "To identify a process gap that could admit another altered document"
+        "Testing adaptive variants across full safety/golden suites, then staged shadow and canary rollout with owner sign-off",
+        "Delaying eradication indefinitely until forensic investigators achieve 100% nation-state attribution"
       ],
-      "answer": 1,
-      "why": "The sync skipped the usual checks. Repairing that route addresses future changes regardless of who was responsible for the first incident."
+      "answer": 0,
+      "why": "A one-line regression check misses adaptive paraphrases, side-effect regressions, and staged shadow/canary validation against pre-agreed acceptance criteria."
     }
   },
   "5.7": {
     "scenes": [
       {
-        "title": "Which backup can the team trust?",
-        "type": "gate",
+        "title": "Recovering Systems to Trusted Baselines",
+        "type": "flow",
         "book": 113,
         "slide": 302,
+        "slides": [
+          302
+        ],
         "beats": [
           [
-            "The latest backup",
-            "clock",
-            "The AI assistant has returned to service. Now imagine the security architect discovers that the newest backup was made after the altered guide arrived. Restoring it could bring the incident back."
-          ],
-          [
-            "Verify the source",
-            "fingerprint",
-            "Check the recovery point against the incident timeline and data lineage. A signed model may still be affected if it was trained on the same contaminated data."
-          ],
-          [
-            "Restore the set",
+            "Roll Back Clean Sets",
             "refresh",
-            "Select a verified version from before the compromise. Restore the matching parts together so yesterday’s approved model does not unexpectedly run with today’s changed settings."
-          ]
-        ]
-      },
-      {
-        "title": "Match recovery to the damage",
-        "type": "compare",
-        "book": 113,
-        "slide": 302,
-        "beats": [
-          [
-            "Training checkpoint",
-            "brain",
-            "If contamination reached training, find a clean checkpoint saved before the bad data entered. Those saved states need the same protection as a production model."
+            "Never blindly revert to yesterday's snapshot without checking compromise dates: roll back coupled models, prompts, guardrails, and indexes strictly to a proven pre-poison checkpoint."
           ],
           [
-            "Retrieval index",
-            "data",
-            "If retrieval was affected, restore a clean snapshot or rebuild from verified documents. Use the same embedding model so the rebuilt index and incoming search queries remain compatible."
-          ],
-          [
-            "Access and settings",
+            "Guard Clean Snapshots",
             "lock",
-            "Restore the access labels too. A search can return relevant documents and still expose another customer’s information. For a settings error, restore the approved configuration from version control."
+            "Keep verified pre-incident training checkpoints inside immutable air-gapped or strictly separate recovery vaults so compromised build jobs cannot overwrite trusted backup weights."
+          ],
+          [
+            "Match Vector Embedding",
+            "data",
+            "When restoring vector indexes cleanly from pre-incident backups, match the exact embedding model version used at ingestion and re-apply current caller access permissions everywhere."
           ]
         ]
       },
       {
-        "title": "Two ways to reach safety",
+        "title": "Circuit Breakers vs. Human Kill Switches",
         "type": "compare",
-        "book": 113,
-        "slide": 303,
-        "beats": [
-          [
-            "Human intervention",
-            "user",
-            "A kill switch lets an authorized person pause the service immediately. It needs a dependable path to that safe state even when the agent itself is malfunctioning."
-          ],
-          [
-            "Automatic response",
-            "bolt",
-            "A circuit breaker watches a measured signal. A sharp rise in guardrail blocks or unusual answers can trigger a pause before a person has time to react."
-          ],
-          [
-            "Shared fallback",
-            "users",
-            "Both controls should lead customers to the same safe alternative. Log and rehearse the transitions so people know how to keep serving customers while the AI assistant is unavailable."
-          ]
-        ]
-      },
-      {
-        "title": "What must keep running?",
-        "type": "layers",
         "book": 114,
-        "slide": 304,
+        "slide": 303,
+        "slides": [
+          303
+        ],
         "beats": [
           [
-            "Continuity",
-            "building",
-            "Business continuity asks how customers get help during an outage. At the utility, a status page and human agents provide service while the team restores the AI assistant."
+            "Auto Circuit Breakers",
+            "bolt",
+            "Circuit breakers trip automatically within milliseconds whenever telemetry crosses hard safety bounds like token burn spikes, guardrail rejections, or repeated tool failures, testing cautious half-open recovery."
           ],
           [
-            "Recovery targets",
-            "clock",
-            "Disaster recovery asks how to restore the service. Set a time objective for how fast it must return and a point objective for how much data loss is acceptable."
+            "Human Kill Switches",
+            "shield",
+            "Kill switches give authorized operators direct override power to halt high-risk models instantly per EU AI Act Article fourteen, even while AI controllers misbehave."
           ],
           [
-            "Shared dependencies",
-            "network",
-            "Map identity services, the model provider, retrieval and the tool gateway. Several services may all depend on one provider. Test fallback systems with the same care as production."
+            "Fail Safe and Rehearse",
+            "check",
+            "Design both circuit breakers and kill switches to enter safe fallback defaults upon failure, log every activation cleanly, and drill real trigger buttons regularly on staging."
           ]
         ]
       },
       {
-        "title": "Close the loop after recovery",
-        "type": "cycle",
-        "book": 115,
-        "slide": 307,
+        "title": "Business Continuity and Concentration Risk",
+        "type": "layers",
+        "book": 116,
+        "slide": 304,
+        "slides": [
+          304
+        ],
         "beats": [
           [
-            "Record lessons",
-            "book",
-            "A blameless review asks which conditions allowed the incident and what worked. Record the observed techniques so future exercises and monitoring can check for them."
+            "Map AI Dependencies",
+            "network",
+            "Continuity plans must map every critical runtime dependency including foundation APIs, embedding providers, vector stores, GPU quotas, and external authentication gateways together cleanly."
           ],
           [
-            "Assign improvements",
-            "list",
-            "The review produced nine actions with owners and dates. The security architect added automatic pauses for guardrail spikes and unusual output, both leading to the same fallback as the manual stop."
+            "Spot Single Failures",
+            "alert",
+            "Routing twenty internal apps through one external model gateway or hosted provider creates hidden concentration risk capable of halting enterprise operations simultaneously during outages."
           ],
           [
-            "Retire completely",
-            "box",
-            "When the old water monitor retired, its identities were removed and sensitive material erased. Check provider copies and derived data under retention rules, then update inventories and archive required records."
+            "Guard Fallback Models",
+            "shield",
+            "Never point continuity failover toward an unvetted backup model missing identical safety guardrails and permissions, and configure critical high-risk agent workflows to fail closed rather than open."
+          ]
+        ]
+      },
+      {
+        "title": "Post-Incident Reviews and Shared TTPs",
+        "type": "cycle",
+        "book": 118,
+        "slide": 305,
+        "slides": [
+          305
+        ],
+        "beats": [
+          [
+            "Blameless AI Reviews",
+            "users",
+            "Conduct post-incident reviews focusing constructively on brittle processes, missing policy gates, and tooling gaps rather than blaming well-intentioned responders acting under crisis pressure."
+          ],
+          [
+            "Assign Owned Fixes",
+            "check",
+            "Convert review insights immediately into concrete owned tasks updating enterprise risk registers, threat models, SIEM detections, escalation playbooks, and red-team test scenarios."
+          ],
+          [
+            "Track Living TTPs",
+            "globe",
+            "Record novel adversary techniques inside an internal TTP register mapped to detections and controls, sharing sanitized lessons externally with ISACs and MITRE ATLAS databases."
+          ]
+        ]
+      },
+      {
+        "title": "Complete Decommissioning and Remediation",
+        "type": "gate",
+        "book": 120,
+        "slide": 306,
+        "slides": [
+          306
+        ],
+        "beats": [
+          [
+            "Retire Routes and Keys",
+            "lock",
+            "Decommission retired AI systems thoroughly by removing API routes and aliases, revoking agent identities, and purging weights, caches, vendor logs, backups, and derived adapters everywhere."
+          ],
+          [
+            "Filters Do Not Unlearn",
+            "alert",
+            "Because trained weights and vector embeddings remain regulated sensitive data, masking bad answers with output filters never counts as permanent data deletion—clean retraining stays essential."
+          ],
+          [
+            "Fix Past Bad Choices",
+            "scale",
+            "Audit past business decisions rendered while an erroneous or poisoned model operated live, notifying affected customers and re-evaluating wrongful rejections cleanly as required."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "match",
+        "afterScene": 1,
+        "title": "Contrast Trusted Rollbacks, Breakers & Kill Switches",
+        "prompt": "Drag each recovery or failsafe control onto its critical operational rule.",
+        "pairs": [
+          {
+            "item": "Trusted rollback target",
+            "target": "Verify version predates compromise and roll back coupled set together"
+          },
+          {
+            "item": "Vector index rebuild",
+            "target": "Must use identical embedding model and enforce current ACLs"
+          },
+          {
+            "item": "AI circuit breaker",
+            "target": "Automatic threshold trip on cost/toxicity spike; uses half-open test"
+          },
+          {
+            "item": "Human kill switch",
+            "target": "Explicit operator stop button drilled regularly and failing safe"
+          }
+        ],
+        "why": "Checkpoints must predate the compromise, vector rebuilds must preserve embedding versions and ACLs, and automatic circuit breakers complement drilled human kill switches."
+      },
+      {
+        "kind": "match",
+        "afterScene": 3,
+        "title": "Strengthen AI BC/DR & Post-Incident Learning",
+        "prompt": "Match each continuity or post-incident requirement to its correct design standard.",
+        "pairs": [
+          {
+            "item": "Fallback backup AI model",
+            "target": "Must carry equivalent safety guardrails, permissions, and testing"
+          },
+          {
+            "item": "Many apps share one API gateway",
+            "target": "Concentration risk creating hidden single point of failure"
+          },
+          {
+            "item": "TTP register",
+            "target": "Maps adversary techniques to detections, controls, and test suites"
+          },
+          {
+            "item": "High-risk agent outage default",
+            "target": "Fail closed cleanly rather than executing unguarded actions"
+          }
+        ],
+        "why": "Guardrails and tests must cover fallback continuity models equally, while blameless reviews feed living TTP registers and risk updates."
+      }
+    ],
     "check": {
-      "prompt": "An authorized operator notices a dangerous outcome before any alert threshold is crossed. Which control allows immediate intervention?",
+      "prompt": "During a primary LLM vendor outage, traffic fails over smoothly to a secondary open-weight model, which starts obeying hidden prompt injections because its safety guardrail adapter was never deployed there. What continuity mistake occurred?",
       "options": [
-        "The manual kill switch",
-        "The threshold-triggered circuit breaker"
+        "Fallback continuity models served live users without matching security controls and evaluation testing",
+        "Circuit breakers entered closed state before consulting an out-of-band legal hold"
       ],
       "answer": 0,
-      "why": "A person can activate the kill switch directly. A circuit breaker responds automatically when the measured conditions meet its trigger."
+      "why": "Secondary BC/DR fallback models handle real customer traffic and sensitive data during crises, so they must enforce identical guardrails, IAM policies, and safety checks."
     }
   }
 }

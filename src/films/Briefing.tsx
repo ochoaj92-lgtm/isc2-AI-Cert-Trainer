@@ -56,7 +56,7 @@ export default function Briefing({ topic, review, onNext }: Props) {
   const persist = useRef(update)
   persist.current = update
 
-  const sceneSlides = material.slides.filter((sl) => sl.scene === scene)
+  const sceneSlides = material.slides.filter((sl) => (sl.scenes ? sl.scenes.includes(scene) : sl.scene === scene))
   const defaultMode: StageMode = sceneSlides.length > 0 ? 'material' : (scene === 0 && !labs.length ? 'story' : 'diagram')
   const stageMode: StageMode =
     stageOverride === 'story' && (scene !== 0 || labs.length > 0)

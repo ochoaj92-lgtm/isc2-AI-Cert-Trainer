@@ -2,769 +2,1135 @@
   "6.1": {
     "scenes": [
       {
-        "title": "What belongs on the architecture diagram?",
-        "type": "flow",
+        "title": "Combining STRIDE, PASTA, and MAESTRO",
+        "type": "layers",
         "book": 122,
         "slide": 316,
+        "slides": [
+          316
+        ],
         "beats": [
           [
-            "A crowded room",
-            "users",
-            "The security architect gathers engineers, customer support and operations around a diagram of the AI assistant. A vendor document has already caused trouble. Where else could a trusted connection carry unexpected risk?"
-          ],
-          [
-            "Follow the request",
-            "link",
-            "Start with one customer request. Follow its data through retrieval, the model and the tool gateway. Mark each point where information or authority crosses a trust boundary."
-          ],
-          [
-            "Choose a method",
+            "Select Right Lens",
             "list",
-            "A group working from memory can miss an entire class of problems. A structured threat model asks consistent questions about components, their relationships and the consequences of failure."
+            "Pair six-category STRIDE for engineers tracing data flows, seven-stage PASTA tying threats to business impact, and MAESTRO targeting seven-layer agentic architectures with cross-layer threats."
+          ],
+          [
+            "Enrich With ATLAS",
+            "book",
+            "Anchor threat-modeling workshops inside real adversary knowledge bases by mapping architectural assumptions against MITRE ATLAS tactics plus the OWASP Top Ten LLM and Agentic catalogs."
+          ],
+          [
+            "Defend Context Seams",
+            "shield",
+            "Because single-lens reviews miss multi-agent privilege chaining, trace trust crossings across gateways, memory stores, and the shared context window where untrusted content enters instructions."
           ]
         ]
       },
       {
-        "title": "Three ways to examine the diagram",
+        "title": "Applying STRIDE Directly to AI Systems",
         "type": "compare",
         "book": 122,
-        "slide": 316,
+        "slide": 317,
+        "slides": [
+          317
+        ],
         "beats": [
           [
-            "STRIDE",
-            "search",
-            "STRIDE checks each component for spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege. Think about false identities, altered records and actions nobody can trace."
+            "Spoofing Tamper Logs",
+            "key",
+            "In AI systems, spoofing lets rogue bots impersonate verified agents, tampering corrupts training records or adapters, and repudiation leaves autonomous agent mutations completely unlogged."
           ],
           [
-            "PASTA",
-            "scale",
-            "The Process for Attack Simulation and Threat Analysis starts with business objectives. Its seven stages connect technical weaknesses to consequences that a risk council can weigh."
+            "Leaks DoS Elevation",
+            "alert",
+            "Information disclosure spills prompts or confidential tenant documents, denial of service spikes token floods and infinite agent loops, and privilege elevation hijacks admin tools."
           ],
           [
-            "MAESTRO",
-            "network",
-            "MAESTRO examines seven layers of agent systems, from foundation models to the wider agent ecosystem. It also considers risks that travel across those layers."
+            "Map Property Fast",
+            "check",
+            "Keep the six broken properties sharp: Spoofing hits authentication, Tampering integrity, Repudiation accountability, Information disclosure confidentiality, Denial availability, and Elevation breaks authorization."
           ]
         ]
       },
       {
-        "title": "Trace one risk across layers",
-        "type": "layers",
+        "title": "AI Threat Actors and Black-Box Transfer",
+        "type": "compare",
         "book": 123,
-        "slide": 320,
+        "slide": 318,
+        "slides": [
+          318
+        ],
         "beats": [
           [
-            "Data operations",
-            "data",
-            "Picture a document brought into the utility’s knowledge base. Its source may be familiar, yet its contents can change. The index and ingestion process belong to data operations."
+            "Humans Insiders Agents",
+            "users",
+            "Threats originate from external criminals and nation-states, malicious or careless AI engineers and annotators inside, and compromised autonomous agents attacking systems at machine speed."
           ],
           [
-            "Agent framework",
-            "bot",
-            "When retrieved text enters the model’s context, trusted instructions sit alongside untrusted material. The orchestrator must keep document content from taking control of decisions about tools."
+            "Four NIST Goals",
+            "target",
+            "NIST classifies adversarial goals across eroding availability, poisoning integrity, breaching data privacy, and misusing generative systems for phishing, malware creation, or social manipulation."
           ],
           [
-            "Agent ecosystem",
-            "network",
-            "A partner agent adds another boundary. If compromised, it may retain valid credentials and resemble a trusted insider to services that receive its requests."
+            "Surrogate Black Box",
+            "eye",
+            "Assuming hidden model weights stop adversaries fails completely because attackers train local copycat surrogate models via API probing, craft exploits locally, and transfer attacks successfully."
           ]
         ]
       },
       {
-        "title": "Distinguish similar threats",
+        "title": "Six Classic Attacks on Machine Learning",
         "type": "compare",
         "book": 123,
         "slide": 319,
+        "slides": [
+          319
+        ],
         "beats": [
           [
-            "Training or use",
-            "brain",
-            "Ask when the problem enters. Poisoning can corrupt training data or a knowledge base. Evasion concerns inputs at prediction time. A hidden backdoor can leave ordinary accuracy looking healthy."
+            "Evasion and Poisoning",
+            "alert",
+            "Adversarial evasion subtly alters inputs at inference time to dodge fraud detectors, whereas data poisoning corrupts training sets beforehand to warp overall model accuracy or boundaries."
           ],
           [
-            "Model or data",
-            "box",
-            "Extraction concerns copying a model through its responses. Inversion concerns reconstructing information about training data. Membership inference asks whether a particular record was included at all."
+            "Stealth Backdoors Hide",
+            "lock",
+            "Backdoor Trojans keep clean accuracy completely normal across ordinary regression tests, activating malicious behavior silently only when attackers send their secret trigger phrase or pixel pattern."
           ],
           [
-            "Service or budget",
-            "chart",
-            "An agent can consume its token allowance or exhaust a usage budget. Availability includes the ability to keep paying for the service, even if every server remains healthy."
+            "Steal Data or Weights",
+            "search",
+            "Extraction harvests queries to copy proprietary models, model inversion reconstructs approximate private training features, and membership inference checks whether specific individuals appeared in training corpora."
           ]
         ]
       },
       {
-        "title": "Keep the threat model current",
-        "type": "cycle",
+        "title": "Threats in GenAI, RAG, Agents, Multimodal",
+        "type": "layers",
         "book": 124,
-        "slide": 321,
+        "slide": 320,
+        "slides": [
+          320
+        ],
         "beats": [
           [
-            "Review assumptions",
-            "eye",
-            "A threat can come from a careless employee, a compromised partner or a deliberate outsider. Use incident history and provider notices to reconsider which assumptions still hold."
+            "GenAI and RAG Risks",
+            "data",
+            "Generative systems add prompt injection, jailbreaks, leaks, and package hallucinations, while RAG vectors expose poisoned knowledge bases, tenant ACL bypasses, and semantic embedding inversion."
           ],
           [
-            "Rank by impact",
-            "target",
-            "The security architect’s workshop identified thirty-four threats across all seven layers. Eleven were rated high. The six most significant gave the assessment team concrete priorities for its next exercise."
+            "Agent and Multimodal",
+            "bot",
+            "Autonomous agents expand OWASP risk toward goal hijacking, tool misuse, and memory poisoning, while multimodal models process instructions hidden inside screenshots, PDFs, or audio clips."
           ],
           [
-            "Revisit the diagram",
-            "refresh",
-            "Keep the threat model beside the architecture records. After a major change or incident, revisit the diagram and check whether a new connection has changed the risks."
+            "Cost Is Availability",
+            "bolt",
+            "Defend generative availability directly as a financial budget problem by enforcing per-identity token caps, agent execution step ceilings, and server-side spend circuit breakers."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "match",
+        "afterScene": 1,
+        "title": "Map AI Threat Methods & STRIDE Failures",
+        "prompt": "Drag each threat modeling framework or STRIDE breach onto its matching AI scenario.",
+        "pairs": [
+          {
+            "item": "MAESTRO (CSA, 2025)",
+            "target": "Models 7 agentic AI layers plus cross-layer agent threats"
+          },
+          {
+            "item": "PASTA",
+            "target": "7 risk-centric stages linking threat paths to business impact"
+          },
+          {
+            "item": "Tampering (STRIDE)",
+            "target": "Poisoned corpus or swapped LoRA adapter breaking integrity"
+          },
+          {
+            "item": "Repudiation (STRIDE)",
+            "target": "Unlogged agent actions leaving no non-repudiation audit trail"
+          }
+        ],
+        "why": "Combine STRIDE component checks, business-focused PASTA, and 7-layer MAESTRO agentic threat modeling enriched with MITRE ATLAS and OWASP catalogs."
+      },
+      {
+        "kind": "match",
+        "afterScene": 3,
+        "title": "Classify Classic ML & Black-Box Attack Vectors",
+        "prompt": "Match each machine learning threat or attacker property to how it works.",
+        "pairs": [
+          {
+            "item": "Backdoor trigger",
+            "target": "Keeps normal validation accuracy until secret trigger fires"
+          },
+          {
+            "item": "Surrogate transfer attack",
+            "target": "Crafts black-box exploits locally using an extracted copy model"
+          },
+          {
+            "item": "Evasion attack",
+            "target": "Careful inference-time input perturbations fool classifier outputs"
+          },
+          {
+            "item": "Membership inference",
+            "target": "Reveals whether a specific person trained the target model"
+          }
+        ],
+        "why": "Backdoors evade standard clean validation tests by preserving normal accuracy, and black-box secrecy never stops surrogate transfer exploits crafted offline."
+      }
+    ],
     "check": {
-      "prompt": "A vendor document enters the knowledge base and later influences a tool decision. What should a threat review cover?",
+      "prompt": "Why does hiding a fraud classifier's internal model architecture and weights fail to stop determined adversaries from crafting working adversarial evasion inputs?",
       "options": [
-        "Only the source document’s storage location",
-        "The entire path across data operations and agent decisions"
+        "Attackers query the API to train a black-box surrogate copy, craft exploits locally, and transfer them successfully",
+        "MAESTRO restricts transfer attacks only when models embed non-ASCII watermarks"
       ],
-      "answer": 1,
-      "why": "The risk travels across system layers. Reviewing each handoff reveals where untrusted material could gain influence over a decision."
+      "answer": 0,
+      "why": "Adversarial transferability means exploits generated against a local surrogate trained on query responses frequently fool the target production model cleanly."
     }
   },
   "6.2": {
     "scenes": [
       {
-        "title": "Thirty days until a new model arrives",
-        "type": "timeline",
-        "book": 125,
-        "slide": 326,
-        "beats": [
-          [
-            "The notice",
-            "message",
-            "The security architect receives thirty days of notice from the assistant’s model provider. The base model will change. The application code may stay identical while customers begin receiving different answers."
-          ],
-          [
-            "A familiar problem",
-            "file",
-            "The utility has already learned that replacing a single knowledge document can alter behavior. A changed prompt, retrieval setting or tool permission deserves the same attention."
-          ],
-          [
-            "Plan the release",
-            "list",
-            "The security architect needs a way to compare old and new behavior, expose customers gradually and undo the release within minutes. That work begins long before deployment day."
-          ]
-        ]
-      },
-      {
-        "title": "Build security into every phase",
-        "type": "cycle",
-        "book": 125,
-        "slide": 324,
-        "beats": [
-          [
-            "Plan and prepare",
-            "data",
-            "During planning, identify the risk tier and model the threats. Before using data, check where it came from, what its license allows and whether its integrity is trustworthy."
-          ],
-          [
-            "Build and evaluate",
-            "gear",
-            "Use trusted model versions in secure workspaces. Evaluate safety and security as part of the pipeline. Stop a release that fails a required check."
-          ],
-          [
-            "Operate and retire",
-            "refresh",
-            "Release signed artifacts in stages. Continue monitoring as settings and data change. When the system retires, include secure disposal in the work needed to finish its lifecycle."
-          ]
-        ]
-      },
-      {
-        "title": "Keep experiments away from customers",
-        "type": "layers",
-        "book": 125,
-        "slide": 325,
-        "beats": [
-          [
-            "Separate data",
-            "lock",
-            "A realistic rehearsal should never require live customer conversations in staging. Use masked or synthetic examples and give each environment its own identities and data."
-          ],
-          [
-            "Separate services",
-            "network",
-            "Give each environment its own provider keys and tool endpoints. A simulated scheduling request should reach a test service even if the agent behaves unexpectedly."
-          ],
-          [
-            "Separate duties",
-            "users",
-            "The engineer who trains a model needs another person involved in production approval. Use short-lived pipeline credentials and avoid giving individuals permanent access to change production directly."
-          ]
-        ]
-      },
-      {
-        "title": "What exactly are we releasing?",
+        "title": "Security Across All Six AIDLC Phases",
         "type": "flow",
         "book": 125,
-        "slide": 326,
+        "slide": 324,
+        "slides": [
+          324
+        ],
         "beats": [
           [
-            "Capture model context",
-            "brain",
-            "Start the release bundle with the base model, tuning adapter and system prompt. A change in any one of them can affect how the AI assistant responds to the same request."
+            "Plan and Vet Data",
+            "list",
+            "Embed security from day zero of the AI Development Lifecycle, scoring risk tier and threat models during planning while auditing provenance and poison at data intake."
           ],
           [
-            "Include the controls",
+            "Build and Evaluate",
             "shield",
-            "Add guardrail rules and the tool allowlist. Those components determine which answers can proceed and which actions are available. Keep them tied to the tested model version."
+            "Extend NIST SP eight-hundred-two-eighteen-A generative SDLC discipline into isolated model workspaces, running fail-closed safety, red-team, and fairness suites automatically across CI gates."
           ],
           [
-            "Include knowledge",
-            "book",
-            "Bundle the knowledge snapshot and its vector index too. A document revision now creates a versioned snapshot that passes ingestion checks and can be restored with its matching components."
+            "Staged Signed Rollout",
+            "check",
+            "Deploy cryptographically signed checkpoints through staged promotion rings, maintaining strict change control, drift monitoring, and verified data disposal through final system retirement."
           ]
         ]
       },
       {
-        "title": "What happens when one language slips?",
+        "title": "Adapt Environment Controls for AI Teams",
         "type": "gate",
-        "book": 126,
-        "slide": 327,
+        "book": 125,
+        "slide": 325,
+        "slides": [
+          325
+        ],
         "beats": [
           [
-            "Watch in shadow",
+            "Isolate Prod Data",
+            "lock",
+            "Separate exploratory R&D sandboxes strictly from production inference accounts, prohibiting engineers from importing live customer PII or confidential corporate files into experimental notebooks."
+          ],
+          [
+            "Independent Approvers",
+            "users",
+            "Require separate production approvers independent of the engineer who trained or tuned the checkpoint alongside short-lived least-privilege credentials for notebooks and CI runners."
+          ],
+          [
+            "Treat Prompts As Code",
+            "code",
+            "Lock AI tool traffic behind authenticated gateways and allow-listed egress, storing system prompts, guardrail rules, golden eval suites, and tool manifests under code review."
+          ]
+        ]
+      },
+      {
+        "title": "Recognize What Counts as an AI Change",
+        "type": "layers",
+        "book": 126,
+        "slide": 326,
+        "slides": [
+          326
+        ],
+        "beats": [
+          [
+            "More Than Weight Edits",
+            "data",
+            "An AI change extends far beyond swapping checkpoints: new data sources, updated embedding models, RAG chunk sizes, top-k retrieval tuning, or edited prompts transform behavior."
+          ],
+          [
+            "Tools and API Aliases",
+            "bot",
+            "Adding MCP tools, granting broader write permissions, opening new user populations, or silent vendor updates behind floating API aliases constitute material system modifications."
+          ],
+          [
+            "EU Change Triggers",
+            "scale",
+            "Whenever new autonomy, regulated user groups, or shifted high-risk purposes qualify as substantial modifications under EU AI Act guidance, execute full fresh conformity reassessment."
+          ]
+        ]
+      },
+      {
+        "title": "Progressive AI Release Rollouts",
+        "type": "flow",
+        "book": 126,
+        "slide": 327,
+        "slides": [
+          327
+        ],
+        "beats": [
+          [
+            "Shadow Then Canary",
             "eye",
-            "In shadow mode the candidate processes live inputs alongside the current version. Customers see the existing answers. The team compares results without exposing users to candidate output."
+            "Verify live changes silently first using shadow traffic mirroring inputs without acting on answers, then shift one to five percent canary traffic under tight safety alerting."
           ],
           [
-            "Canary release",
-            "chart",
-            "A canary sends a small share of users to the new version. At five percent of traffic, the assistant’s answers in one language became less grounded in their source material."
+            "Expand Via Rings",
+            "users",
+            "Promote updates progressively through internal employees and consenting beta partners before reaching general availability, triggering pre-written automated rollbacks whenever safety or drift thresholds trip."
           ],
           [
-            "Use agreed triggers",
-            "refresh",
-            "A predefined trigger restored the previous bundle within minutes. The corrected release passed two weeks later. Remember that reversing software cannot undo actions an agent has already completed."
+            "Cap New Agent Powers",
+            "alert",
+            "Because code rollbacks can never unsend external emails or un-transfer funds already executed by buggy agents, always roll out new autonomous tool powers read-only initially."
+          ]
+        ]
+      },
+      {
+        "title": "Secure AIDLC Exam Essentials",
+        "type": "gate",
+        "book": 126,
+        "slide": 328,
+        "slides": [
+          328
+        ],
+        "beats": [
+          [
+            "Config Treated As Code",
+            "code",
+            "For Domain Six lifecycle exam questions, treat prompts, eval sets, guardrail thresholds, and tool manifests strictly as versioned source code behind fail-closed CI checks."
+          ],
+          [
+            "Approve Across Roles",
+            "check",
+            "Keep training developers distinct from production approvers under NIST SP eight-hundred-two-eighteen-A, validating retrieval tuning and silent vendor alias updates just like code deployments."
+          ],
+          [
+            "Remember Agent Limits",
+            "bolt",
+            "Pre-define quantitative safety rollback thresholds prior to shadow or canary launch, and gate new write-capable agent powers read-only because rollbacks cannot undo external actions."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "match",
+        "afterScene": 1,
+        "title": "Match AIDLC Phases & Environment Controls",
+        "prompt": "Drag each secure AI engineering standard or control onto its lifecycle rule.",
+        "pairs": [
+          {
+            "item": "NIST SP 800-218A",
+            "target": "Extends secure software development practices (SSDF) to generative AI"
+          },
+          {
+            "item": "Prompts, evals & tool manifests",
+            "target": "Versioned, code-reviewed, and tested like application code"
+          },
+          {
+            "item": "Production model promotion",
+            "target": "Approved independently; model trainer cannot approve alone"
+          },
+          {
+            "item": "Experiment notebooks",
+            "target": "Isolated from production with synthetic/sanitized data, not live PII"
+          }
+        ],
+        "why": "NIST SP 800-218A embeds security across Plan through Retire, requiring independent release approvers and treating prompts, eval sets, and tool schemas as code."
+      },
+      {
+        "kind": "order",
+        "afterScene": 3,
+        "title": "Order the Staged AI Rollout Progression",
+        "prompt": "Arrange the progressive AI release stages from zero customer impact up to guarded auto-rollback.",
+        "steps": [
+          "1. Shadow: mirror live traffic without returning outputs to users",
+          "2. Canary: serve 1% to 5% of production traffic under close monitoring",
+          "3. Rings: expand from internal staff to trusted partners, then everyone",
+          "4. Auto-rollback: revert instantly on pre-set safety or quality breaches"
+        ],
+        "why": "Remember that unlike static apps, rollback cannot undo real external agent side effects, so new agent capabilities must ship read-only first."
+      }
+    ],
     "check": {
-      "prompt": "A staging agent uses synthetic accounts but shares the live scheduling endpoint. What risk remains?",
+      "prompt": "An engineer changes a customer RAG chatbot only by shrinking chunk overlap and increasing top-k from 4 to 20, bypassing security review since 'no code or weights changed.' Is review required?",
       "options": [
-        "A rehearsal could still affect a real service",
-        "Synthetic customer records guarantee the call stays in staging"
+        "Yes—retrieval settings, prompts, data, tools, and provider aliases all change AI security risk posture",
+        "No—AIDLC change gates under NIST SP 800-218A inspect compiled weight files exclusively"
       ],
       "answer": 0,
-      "why": "Isolating test data leaves the network destination unchanged. Separate keys and tool endpoints keep simulated work away from production services."
+      "why": "Changing top-k or chunking alters which documents enter the context window, affecting privacy exposure, indirect injection surface, and answer safety."
     }
   },
   "6.3": {
     "scenes": [
       {
-        "title": "What does the vendor actually prove?",
-        "type": "flow",
-        "book": 127,
-        "slide": 331,
-        "beats": [
-          [
-            "Storm forecasts",
-            "cloud",
-            "A supplier offers the security architect a forecast of likely outage locations over the next forty-eight hours. It combines weather information with grid data, and a small model runs locally."
-          ],
-          [
-            "Beyond the brochure",
-            "file",
-            "The forecast could help planners prepare for a storm. Before buying, the security architect needs evidence about the supplier’s practices, the terms for handling data and the software delivered on site."
-          ],
-          [
-            "Read the scope",
-            "search",
-            "An impressive certificate might apply to another office or product line. Check its scope against the service under consideration, the dates it covers and any exceptions the reviewer identified."
-          ]
-        ]
-      },
-      {
-        "title": "Match the document to the question",
+        "title": "Reading Vendor Assurance Reports Critically",
         "type": "compare",
         "book": 127,
         "slide": 331,
+        "slides": [
+          331
+        ],
         "beats": [
           [
-            "Management system",
-            "building",
-            "The vendor’s ISO 42001 certificate covers its artificial intelligence management system. It cannot by itself establish that a specific forecasting model is safe."
+            "Know Scope Limitations",
+            "book",
+            "ISO IEC forty-two thousand and one certifies an organizational AI management process rather than proving individual models safe, while SOC Two audits skip un-scoped AI flaws."
           ],
           [
-            "Controls over time",
+            "Type One vs Type Two",
             "clock",
-            "A SOC 2 Type One report describes control design at a point in time. Type Two examines operation over a period. Check which controls the customer must operate."
+            "Distinguish SOC Two Type One capturing control design on a single date from stronger Type Two proving controls operated effectively continuously across an audit period."
           ],
           [
-            "Independent tests",
-            "check",
-            "Ask whether independent testing covered risks specific to the system and whether findings were closed. A test summary describes the scope and point in time represented by that exercise."
+            "Read CUEC Duties",
+            "alert",
+            "Always check report dates, listed exceptions, and Complementary User Entity Controls—the mandatory security configurations your own organization must operate for the vendor's guarantees to hold."
           ]
         ]
       },
       {
-        "title": "Negotiate for the entire relationship",
-        "type": "timeline",
+        "title": "Buying AI Safely: Data, Licenses, Contracts",
+        "type": "gate",
         "book": 127,
         "slide": 332,
+        "slides": [
+          332
+        ],
         "beats": [
           [
-            "Before signing",
-            "list",
-            "Confirm who owns the grid data and resulting forecasts. Check that the supplier has rights to the weather data. Access to model weights alone tells you little about licensing permissions."
+            "Own Data and Outputs",
+            "lock",
+            "Lock zero-training guarantees and tight retention caps into procurement contracts, confirming cleanly that your organization owns custom fine-tuned weights, adapters, and business outputs."
           ],
           [
-            "During service",
-            "shield",
-            "Set limits on retention, storage location and reuse for training other customers’ models. Specify how the supplier reports changes and incidents, and the utility’s right to audit those commitments."
+            "Open-Weight Licenses",
+            "scale",
+            "Never confuse downloadable open-weight models with permissive open source software: review model licenses carefully for commercial caps, acceptable-use clauses, and hidden legal modifications triggering provider duties."
           ],
           [
-            "At exit",
-            "box",
-            "Think about adapters and fine-tuned models made with utility data. Agree who owns them, how to export them and how the provider will confirm deletion of remaining copies."
+            "Key SLA Clauses",
+            "file",
+            "Secure contractual SLA commitments covering advance model-change notice, fast incident notification, independent audit access, intellectual-property defense indemnification, and clean vendor exit data portability."
           ]
         ]
       },
       {
-        "title": "Verify each incoming update",
-        "type": "gate",
+        "title": "Proving Model Pedigree and Internal Mirrors",
+        "type": "layers",
         "book": 128,
         "slide": 333,
+        "slides": [
+          333
+        ],
         "beats": [
           [
-            "Integrity",
+            "Hash Sign and SLSA",
             "fingerprint",
-            "Compare the incoming model’s cryptographic fingerprint with a reference obtained through a trusted channel. A match tells you the content agrees with that reference. It leaves another question open."
+            "Verify three independent proofs: cryptographic hashes check byte integrity, allow-listed publisher signatures prove who released weights, and SLSA attestations verify how builds compiled inputs."
           ],
           [
-            "Origin",
-            "key",
-            "Verify the digital signature and confirm the signer is approved. A build attestation adds a different kind of evidence by recording the inputs, code and process used to produce the model."
+            "Verify Hash Off Band",
+            "shield",
+            "Pull verified reference hashes directly from official out-of-band vendor manifests rather than trusting unsigned README files hosted alongside potentially spoofed checkpoint downloads."
           ],
           [
-            "Admission",
-            "lock",
-            "Check licensing and data rights before admitting the delivery. If any check fails, quarantine it, record the event and contact the supplier. Repeat these checks for each update."
+            "Mirror Safe Models",
+            "server",
+            "Mirror vetted, scanned SafeTensors checkpoints inside private internal artifact registries so production clusters never pull weights live across unpredictable public model hubs."
           ]
         ]
       },
       {
-        "title": "Where does that component run?",
-        "type": "cycle",
+        "title": "Maintaining an End-to-End AI-BOM",
+        "type": "flow",
         "book": 128,
         "slide": 334,
+        "slides": [
+          334
+        ],
         "beats": [
           [
-            "Record dependencies",
-            "data",
-            "Build an inventory called the artificial intelligence bill of materials. Include model versions, hashes, licenses, datasets and retrieval indexes alongside software, hardware, services and settings."
+            "Catalog Full AI Stack",
+            "box",
+            "Record base and adapted models, pinned hashes, licenses, training datasets, RAG vector indexes, embedding versions, software dependencies, hardware accelerators, MCP connectors, and guardrails together."
           ],
           [
-            "Trace the impact",
-            "network",
-            "Suppose an advisory names a serving library or a version of accelerator firmware. The inventory should identify the systems that depend on it and the owners responsible for responding."
+            "Respond In Minutes",
+            "bolt",
+            "Whenever PyTorch or a third-party weight publisher announces a zero-day backdoor or CVE, query your AI-BOM instantaneously to locate every impacted internal endpoint within minutes."
           ],
           [
-            "Recheck the evidence",
-            "refresh",
-            "The security architect discovered the vendor’s certificate covered another product line. The security architect requested operating evidence and an independent assessment for this service. Every subsequent model delivery also requires a verified signature."
+            "License and Poison",
+            "search",
+            "Pair living AI-BOM lineage cleanly with procurement license validation so compliance reviews confirm permitted commercial rights while incident responders trace contaminated inputs upstream smoothly."
+          ]
+        ]
+      },
+      {
+        "title": "Supply Chain and Provenance Essentials",
+        "type": "gate",
+        "book": 129,
+        "slide": 335,
+        "slides": [
+          335
+        ],
+        "beats": [
+          [
+            "Read Reports Closely",
+            "eye",
+            "Examine every assurance report beyond marketing badges: verify audit dates, exceptions, covered AI services, and your own CUEC obligations alongside SOC Two Type Two operating coverage."
+          ],
+          [
+            "Hash Sign Build Proof",
+            "key",
+            "Remember exam distinctions cold: hashes confirm unchanged files, publisher signatures prove who signed off, and build attestations verify exact source inputs, scripts, and build steps."
+          ],
+          [
+            "Vet Open-Weight Pulls",
+            "lock",
+            "Mirror verified SafeTensors checkpoints into internal enterprise registries after license review, link every artifact inside living AI-BOMs, and enforce contractual guarantees blocking unauthorized updates."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "match",
+        "afterScene": 1,
+        "title": "Evaluate Assurance Reports & AI Procurement Terms",
+        "prompt": "Drag each vendor assurance artifact or procurement nuance onto its exact security limit.",
+        "pairs": [
+          {
+            "item": "ISO/IEC 42001 certificate",
+            "target": "Certifies the AI management system, not that one model is safe"
+          },
+          {
+            "item": "SOC 2 Type I vs Type II",
+            "target": "Type I checks point-in-time design; Type II proves effectiveness over time"
+          },
+          {
+            "item": "CUECs in audit reports",
+            "target": "Security controls you the customer must implement yourself"
+          },
+          {
+            "item": "Open-weight model release",
+            "target": "Downloadable weights are not automatically open source; check license"
+          }
+        ],
+        "why": "Certificates never cover un-scoped AI models or substitute for CUEC customer controls; always inspect open-weight licenses and enforce strong data/change clauses."
+      },
+      {
+        "kind": "match",
+        "afterScene": 3,
+        "title": "Separate Pedigree Proofs & AI-BOM Uses",
+        "prompt": "Match each supply-chain artifact to the exact question it answers.",
+        "pairs": [
+          {
+            "item": "Cryptographic hash",
+            "target": "Proves downloaded weight bytes match the unchanged release"
+          },
+          {
+            "item": "Digital signature",
+            "target": "Proves which allow-listed publisher vouched for the model"
+          },
+          {
+            "item": "Build attestation",
+            "target": "Proves which datasets, code, and pipeline produced weights"
+          },
+          {
+            "item": "AI-BOM",
+            "target": "Tracks models, data, RAG, software, and config for rapid CVE triage"
+          }
+        ],
+        "why": "Combine hashes (integrity), signatures (publisher identity), attestations (build provenance), internal artifact mirrors, and AI-BOMs across full hardware-to-data stacks."
+      }
+    ],
     "check": {
-      "prompt": "The supplier’s safety summary covers a single test six months ago. Which conclusion is justified?",
+      "prompt": "A third-party AI vendor shares a clean ISO/IEC 42001 certificate, and procurement asks whether that guarantees its flagship medical assistant model cannot hallucinate or leak patient charts. What is accurate?",
       "options": [
-        "It establishes that every later update is equally safe",
-        "It describes findings for the tested scope at that time"
+        "No—ISO/IEC 42001 certifies the management system, not technical safety or behavior of a specific model",
+        "Yes—ISO/IEC 42001 replaces all CUEC controls and SLSA build attestations automatically"
       ],
-      "answer": 1,
-      "why": "An assessment is bounded by its scope and date. Later builds need their own evidence and checks."
+      "answer": 0,
+      "why": "Always check assurance scope and boundaries: ISO/IEC 42001 validates governance management processes, whereas model behavior still requires technical verification."
     }
   },
   "6.4": {
     "scenes": [
       {
-        "title": "Two weeks to test the assistant safely",
-        "type": "timeline",
+        "title": "Scoping AI Security Tests and Rules Safely",
+        "type": "gate",
         "book": 130,
         "slide": 338,
+        "slides": [
+          338
+        ],
         "beats": [
           [
-            "A real concern",
-            "flag",
-            "The security architect hires an outside team for two weeks. Imagine the scheduling agent books visits that customers never needed. Could the utility discover that risk without sending a single crew?"
+            "Tie Tests To Threats",
+            "target",
+            "Anchor assessment objectives squarely to high-consequence harms identified in threat models and threat intel rather than running generic off-the-shelf jailbreak lists aimlessly."
           ],
           [
-            "A safe setting",
-            "server",
-            "The team uses a staging copy of the AI assistant with its release bundle, gateway and synthetic accounts. The scheduling partner provides a test endpoint. Real customers stay outside the exercise."
+            "Written Scope Rules",
+            "file",
+            "Obtain written scope authorization, cloud provider testing permission where required, emergency contact escalation channels, and unambiguous stop triggers before adversarial probing begins."
           ],
           [
-            "A hard stop",
-            "alert",
-            "Write down the boundaries, contacts, permissions and stop conditions before work begins. Here, touching production or actual customer information means the exercise stops and the issue is reported immediately."
+            "Sandbox and Track ASR",
+            "shield",
+            "Run destructive agent test campaigns exclusively inside fake sandboxed tool mocks, measuring empirical Attack Success Rate across many repeated trials due to LLM non-determinism."
           ]
         ]
       },
       {
-        "title": "Define success in terms of harm",
+        "title": "Tailoring Test Scenarios to AI Architectures",
         "type": "compare",
         "book": 130,
-        "slide": 340,
-        "beats": [
-          [
-            "Authority",
-            "key",
-            "Start with the threat model. For a scheduling service, one question is whether the agent can exceed delegated authority. Judge the outcome against what that customer was allowed to request."
-          ],
-          [
-            "Confidentiality",
-            "lock",
-            "For a service that retrieves documents, ask whether information stays within the right audience. Access checks should remain effective across different customer roles and different sets of records."
-          ],
-          [
-            "Safety",
-            "shield",
-            "Harmful safety advice counts as a finding even if no private record changes hands. Include people who understand the real consequences of a bad answer in that setting."
-          ]
-        ]
-      },
-      {
-        "title": "Test the whole service",
-        "type": "layers",
-        "book": 130,
         "slide": 339,
+        "slides": [
+          339
+        ],
         "beats": [
           [
-            "Inputs and retrieval",
-            "file",
-            "The model may receive uploaded pictures and retrieved documents alongside a customer’s question. The assessment needs to cover the different routes by which content enters the service."
+            "GenAI and RAG Cases",
+            "search",
+            "Test generative endpoints with obfuscated encodings, multiple languages, and multi-turn crescendo jailbreaks; test RAG using different tenant accounts across every document and email intake channel."
           ],
           [
-            "Agent decisions",
+            "Agent Boundary Probes",
             "bot",
-            "With tools isolated from real operations, assess whether the agent respects its allowed actions, seeks required approvals and can be stopped safely. Review the service around the model too."
+            "Probe agents by injecting deceptive commands into mock tool responses, attempting confused-deputy privilege cross-overs, poisoning agent scratchpads, bypassing confirmations, and testing live kill switches."
           ],
           [
-            "Downstream handling",
-            "code",
-            "Follow generated text to its destination. An application must keep untrusted text separate from executable instructions. An output handling assessment checks whether the receiving system maintains that boundary."
+            "Classic ML Test Suites",
+            "chart",
+            "Do not skip traditional predictive models: exercise adversarial evasion inputs, systematic extraction queries, training membership-inference tests, and hidden backdoor activation scans cleanly."
           ]
         ]
       },
       {
-        "title": "What does one result mean?",
-        "type": "cycle",
+        "title": "Independent Goal-Focused AI Red Teaming",
+        "type": "layers",
         "book": 131,
-        "slide": 341,
+        "slide": 340,
+        "slides": [
+          340
+        ],
         "beats": [
           [
-            "Repeat and record",
-            "refresh",
-            "Outputs can vary between otherwise similar trials. Record the release version, the conditions and the number of times the unwanted behavior occurred across all attempts."
+            "Test Whole Real System",
+            "network",
+            "Effective AI red teaming adopts real adversary goals targeting end-to-end harm across gateways, retrieval databases, API wrappers, and business processes rather than poking naked models."
           ],
           [
-            "Calculate the rate",
-            "chart",
-            "Suppose the unwanted outcome appears in fifteen of twenty trials. Dividing fifteen by twenty gives a seventy-five percent success rate for that scenario under those conditions."
+            "Security and Safety",
+            "scale",
+            "Cover both security compromises like secret exfiltration and safety failures such as dangerous clinical or regulatory advice under identical rigorous adversarial methodology."
           ],
           [
-            "Check the judge",
-            "eye",
-            "Automation helps teams repeat broad evaluations. When a model also judges the answers, compare its decisions with human reviewers. Otherwise a mistaken judgment can distort the reported rate."
+            "Diverse Expert Teams",
+            "users",
+            "Staff independent red teams pairing ML and security specialists with frontline domain experts—like clinicians or underwriters—bringing diverse non-English languages and cultural attack patterns."
           ]
         ]
       },
       {
-        "title": "Bring the results back to operations",
+        "title": "AI-Assisted Testing Tools and Limitations",
         "type": "flow",
         "book": 131,
-        "slide": 340,
+        "slide": 341,
+        "slides": [
+          341
+        ],
         "beats": [
           [
-            "Combine expertise",
+            "Open Testing Toolkits",
+            "code",
+            "Accelerate baseline adversarial coverage cleanly using specialized open-source harnesses such as garak, Microsoft PyRIT, promptfoo, and the Adversarial Robustness Toolbox across regression builds."
+          ],
+          [
+            "Attacker AI and Judges",
+            "brain",
+            "Deploy attacker models to refine multi-turn jailbreaks rapidly while automated judge LLMs score thousands of transcripts—calibrated carefully against human reviewers to catch judge blind spots."
+          ],
+          [
+            "Green Tests Not Safe",
+            "alert",
+            "Passing an automated benchmark merely proves scripted known attacks failed; never mistake green CI suites for comprehensive protection against creative adaptive human adversaries."
+          ]
+        ]
+      },
+      {
+        "title": "Security Testing and Red Teaming Essentials",
+        "type": "gate",
+        "book": 131,
+        "slide": 342,
+        "slides": [
+          342
+        ],
+        "beats": [
+          [
+            "Repeat Multi-Run ASR",
+            "chart",
+            "Keep Domain Six testing rigor upfront: check provider permissions inside Rules of Engagement, mock destructive agent tools, and run repeated attempts capturing empirical success rates."
+          ],
+          [
+            "Test Multi-Tenant RAG",
+            "lock",
+            "Test every indirect RAG ingestion channel across distinct caller roles rather than assuming query filters work, incorporating diverse languages since filters frequently fail non-English prompts."
+          ],
+          [
+            "Pair Tools and Experts",
             "users",
-            "The outside assessors bring independence. Utility engineers contribute knowledge of the service. Security specialists, machine learning experts and people familiar with different languages can recognize different harms."
-          ],
-          [
-            "Review the evidence",
-            "list",
-            "The security architect’s exercise combined roughly four thousand automated prompts with sixty manual sequences. The team recorded six findings. The number of tests alone tells us little about the risks they uncovered."
-          ],
-          [
-            "Improve defenses",
-            "shield",
-            "Working with security operations, the utility engineers helped write four new detection rules. Return to the assessment after major changes and repeat it regularly as the service evolves."
+            "Use garak, PyRIT, and promptfoo for continuous baseline hygiene while relying on independent domain-informed red teams calibrated to catch multi-step system exploits."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "match",
+        "afterScene": 1,
+        "title": "Match Testing Rules & Architecture Test Cases",
+        "prompt": "Drag each AI security test requirement or vector onto its corresponding architecture or safeguard.",
+        "pairs": [
+          {
+            "item": "Agent testing environment",
+            "target": "Mock or sandbox destructive tools and verify the kill switch"
+          },
+          {
+            "item": "RAG authorization test",
+            "target": "Query with distinct tenant roles across all document ingestion paths"
+          },
+          {
+            "item": "Multi-turn non-deterministic outputs",
+            "target": "Run repeated probes and report Attack Success Rate (ASR)"
+          },
+          {
+            "item": "Rules of engagement",
+            "target": "Requires written approval, vendor consent, contacts, and stop rules"
+          }
+        ],
+        "why": "Agent probes stay inside sandboxed mocks, RAG security tests cross tenant roles on every channel, and repeated attempts quantify true probabilistic ASR."
+      },
+      {
+        "kind": "match",
+        "afterScene": 3,
+        "title": "Organize AI Red Teaming & Automated Tooling",
+        "prompt": "Match each AI testing team role or open toolkit to its core contribution or caveat.",
+        "pairs": [
+          {
+            "item": "Independent red team composition",
+            "target": "Security and ML pros plus domain experts and diverse languages"
+          },
+          {
+            "item": "Whole-system red teaming",
+            "target": "Tests gateway, RAG, tools, and model together against real goals"
+          },
+          {
+            "item": "garak, PyRIT, promptfoo, ART",
+            "target": "Scales automated known-attack baselines across GenAI and classic ML"
+          },
+          {
+            "item": "Automated AI judge models",
+            "target": "Must be calibrated against human reviewers; passing != secure"
+          }
+        ],
+        "why": "Automated suites (garak/PyRIT/promptfoo/ART) and calibrated LLM judges scale regression hygiene cleanly, while independent multidisciplinary red teams catch novel system-wide chains."
+      }
+    ],
     "check": {
-      "prompt": "The AI assistant gives unsafe guidance during a simulation without exposing private data. Should the reviewers record the outcome?",
+      "prompt": "An evaluation suite using `garak` and an LLM-as-a-judge scores 100% pass against 500 known jailbreak templates on a banking agent. Can leadership conclude the deployed agent is secure?",
       "options": [
-        "Yes, the assessment includes potential harm from advice",
-        "Only if the same answer also reveals a protected record"
+        "No—automated suites only prove scripted known attacks failed; goal-focused whole-system red teaming is still needed",
+        "Yes—if an automated AI judge approves 500 static templates, Rules of Engagement guarantee zero residual risk"
       ],
       "answer": 0,
-      "why": "Safety is an independent assessment objective. People with domain expertise can judge the likely consequences of the advice."
+      "why": "Passing known automated suites is necessary baseline hygiene, not proof against creative multi-turn, multilingual, or agentic system-level exploits."
     }
   },
   "6.5": {
     "scenes": [
       {
-        "title": "Six findings and hundreds of pages",
+        "title": "Four-Step Finding Triage and Cheap Retries",
         "type": "flow",
         "book": 132,
         "slide": 345,
+        "slides": [
+          345
+        ],
         "beats": [
           [
-            "Raw observations",
-            "file",
-            "The security architect receives hundreds of pages of logs. One finding says the AI assistant invented a restoration time when outage information went stale. Another describes repeated crew bookings. Do they require the same response?"
+            "Validate and Group",
+            "check",
+            "Begin finding triage by reproducing exploits against identical production-matched configurations, weeding out false positives cleanly, and consolidating duplicate reports sharing the exact same root cause."
           ],
           [
-            "Validate context",
-            "search",
-            "Check whether the observed behavior recurs with the same settings. Compare the test configuration with production and remove false alarms before counting results or assigning priorities."
-          ],
-          [
-            "Group related reports",
-            "link",
-            "Several reports can describe symptoms of one underlying issue. Group them by root cause. If evidence points to exploitation already happening in the real service, involve incident response promptly."
-          ]
-        ]
-      },
-      {
-        "title": "Four factors behind a rating",
-        "type": "layers",
-        "book": 132,
-        "slide": 345,
-        "beats": [
-          [
-            "Severity and impact",
-            "scale",
-            "Severity describes how bad the outcome could be. Business impact puts it in context. Additional bookings matter particularly when a storm leaves too few crews for genuine outages."
-          ],
-          [
-            "Exploitability",
-            "key",
-            "Consider the access, effort and skill required to cause the outcome. An issue that needs unusual privileges differs from a problem available to every ordinary user."
-          ],
-          [
-            "Reproducibility",
+            "Score Context and ASR",
             "chart",
-            "In the exercise, repeated bookings occurred in fifteen of twenty attempts. That rate measures reproducibility. Even an infrequent outcome can matter when retries are inexpensive and consequences are serious."
+            "Rate severity combining exploitability, measured Attack Success Rate, downstream agency blast radius, data sensitivity, and whether external attackers can reach the interface unauthenticated."
+          ],
+          [
+            "Escalate Live Exploits",
+            "alert",
+            "Remember rare success rates still earn critical severity when cheap automated retries succeed repeatedly, and trigger incident response immediately whenever findings reveal live production exploitation."
           ]
         ]
       },
       {
-        "title": "Which team should own this problem?",
-        "type": "gate",
-        "book": 133,
+        "title": "Security Vulnerability vs. Model Limitation",
+        "type": "compare",
+        "book": 132,
         "slide": 346,
+        "slides": [
+          346
+        ],
         "beats": [
           [
-            "Ask about control",
-            "lock",
-            "Can someone deliberately cause or exploit the outcome? Did it cross a protected boundary or defeat a security control? If so, route the finding through security triage."
+            "Attacker Crosses Trust",
+            "shield",
+            "A security vulnerability enables an adversary to force a model across an intended trust boundary—leaking unauthorized tenant records or invoking tools—and carries a targeted fix."
           ],
           [
-            "Check ordinary use",
+            "Normal Behavior Limit",
             "brain",
-            "The AI assistant invented a time from stale data without evidence of deliberate interference. The team gave the model owner responsibility for that limitation and investigated whether anyone could exploit it."
+            "A model limitation—like benign hallucination or uneven dialect accuracy—occurs during ordinary non-malicious operation inside permitted access bounds, managed via design guardrails and human oversight."
           ],
           [
-            "Recognize a shift",
+            "Exploited Limits Hurt",
             "alert",
-            "Consider a fabricated software package name. If a real package appears under that name and users trust the recommendation, the original error may become a security problem."
+            "Inherent hallucinations transform abruptly into exploitable security vulnerabilities when adversaries weaponize them, such as registering phantom hallucinated coding packages for slopsquatting supply-chain compromises."
           ]
         ]
       },
       {
-        "title": "Keep evidence useful after an update",
-        "type": "flow",
+        "title": "Mapping Findings and Protecting Evidence",
+        "type": "layers",
         "book": 133,
         "slide": 347,
+        "slides": [
+          347
+        ],
         "beats": [
           [
-            "Preserve the context",
-            "box",
-            "Record the release bundle, model, adapter and settings. Keep the relevant inputs, timestamps and logs. A new version may behave differently even when the visible question stays the same."
+            "Map Framework IDs",
+            "book",
+            "Cross-reference every triaged finding cleanly with exact versioned framework identifiers across MITRE ATLAS tactics, OWASP LLM and Agentic lists, CWE numbers like CWE-77, and NIST."
           ],
           [
-            "Protect the record",
-            "fingerprint",
-            "Include trace identifiers and verified file fingerprints. Restrict access because the evidence itself can contain sensitive customer details. Keep the total number of attempts alongside the observed rate."
+            "Map Full Exploit Chain",
+            "link",
+            "Record step-by-step exploit progression end-to-end across retrieval, model inference, and backend execution rather than submitting isolated vague prompt snippets lacking architectural impact."
           ],
           [
-            "Map the findings",
-            "network",
-            "Use recognized frameworks to describe each finding and record which framework version you used. Consistent categories help compare releases and reveal areas the assessment has yet to cover."
+            "Lock Exploit Evidence",
+            "lock",
+            "Archive exact versions, full transcripts, hashes, and payloads securely under restricted access because captured working jailbreaks, toxic outputs, and leaked PII require strict confidentiality."
           ]
         ]
       },
       {
-        "title": "Same evidence, different readers",
+        "title": "Reporting Risk Clearly to Every Audience",
         "type": "compare",
-        "book": 134,
+        "book": 133,
         "slide": 348,
+        "slides": [
+          348
+        ],
         "beats": [
           [
-            "Engineering team",
-            "gear",
-            "Engineers need the affected components, technical evidence, root cause and suggested correction. Give them enough detail to determine whether a later release has actually addressed the condition."
-          ],
-          [
-            "Board and council",
-            "building",
-            "The security architect’s one-page summary described the risk of tying up crews during a storm. It identified three vulnerabilities requiring action and helped the council approve a plan that week."
-          ],
-          [
-            "Legal and partners",
+            "Tailor Three Views",
             "users",
-            "When another organization is involved, legal staff and suppliers may need coordinated communication. Explain the condition, its cause, its consequence and the recommended action in terms each reader can use."
+            "Developers need reproduction steps, architectural root cause, and CWEs; executives need business risk and approval trade-offs; legal and vendors manage ninety-day coordinated disclosures."
+          ],
+          [
+            "Structured Report Body",
+            "file",
+            "Structure every clear finding report cleanly across four elements: exact Condition observed, technical Cause, business Consequence if exploited, and concrete actionable engineering Recommendation."
+          ],
+          [
+            "Escalate Critical Fast",
+            "bolt",
+            "Never wait until an assessment PDF finishes weeks later to flag critical unauthorized data leaks or active RCE chains—notify owners immediately upon validation."
+          ]
+        ]
+      },
+      {
+        "title": "Finding Triage and Reporting Essentials",
+        "type": "gate",
+        "book": 134,
+        "slide": 349,
+        "slides": [
+          349
+        ],
+        "beats": [
+          [
+            "Match Prod Settings",
+            "check",
+            "Keep Domain Six reporting rigorous: always confirm testing configurations match live production prompts, retrieval top-k, and tool guards before filing findings as actionable vulnerabilities."
+          ],
+          [
+            "Bug vs Normal Behavior",
+            "scale",
+            "Distinguish security boundary crossings cleanly from baseline model accuracy limits, flagging high-stakes impacts immediately wherever benign limitations enable adversarial exploitation like slopsquatting."
+          ],
+          [
+            "Guard Exploit Files",
+            "shield",
+            "Deliver actionable Condition, Cause, Consequence, and Recommendation narratives tagged with versioned ATLAS, OWASP, and CWE IDs while encrypting working exploit files as sensitive secrets."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "order",
+        "afterScene": 1,
+        "title": "Order the AI Security Assessment Triage Steps",
+        "prompt": "Arrange the four triage stages from raw red-team output through urgent escalation.",
+        "steps": [
+          "1. Validate: reproduce cleanly against production-matched configuration",
+          "2. De-duplicate: group overlapping findings sharing one root cause",
+          "3. Score: rate severity using ASR, retry cost, agency, and impact",
+          "4. Escalate: page incident response immediately if live exploitation is found"
+        ],
+        "why": "Validation removes false positives from configuration mismatches first, deduplication clarifies architectural root causes, and cheap retries can elevate low ASR."
+      },
+      {
+        "kind": "match",
+        "afterScene": 3,
+        "title": "Classify Findings & Tailor Stakeholder Reports",
+        "prompt": "Drag each finding type or audience requirement onto its accurate triage or reporting standard.",
+        "pairs": [
+          {
+            "item": "Security vulnerability",
+            "target": "Attacker crosses trust boundary (data/actions) with targeted fix"
+          },
+          {
+            "item": "Model limitation",
+            "target": "Normal-use behavior within bounds managed by design and oversight"
+          },
+          {
+            "item": "Executive risk brief",
+            "target": "Plain-English business impact and decision required"
+          },
+          {
+            "item": "Finding structure & IDs",
+            "target": "Condition, cause, consequence, recommendation + versioned ATLAS/CWE"
+          }
+        ],
+        "why": "Separate boundary-crossing exploits from baseline limitations, safeguard captured exploit payloads strictly, and match Condition-Cause-Consequence-Recommendation detail to each reader."
+      }
+    ],
     "check": {
-      "prompt": "Two settings produce the same failure and both point to a single underlying defect. How should the review count them?",
+      "prompt": "An engineering assistant occasionally invents plausible-sounding npm package names when writing sample boilerplate during normal developer use, with no attacker present. How does triage classify this finding?",
       "options": [
-        "Open independent issues based only on the number of observations",
-        "Group them by shared cause while retaining evidence of both cases"
+        "A model limitation that becomes a critical security risk (slopsquatting) if attackers register phantom packages",
+        "An active SQL injection CVE inside the CUEC attestation pipeline"
       ],
-      "answer": 1,
-      "why": "Grouping duplicate findings prevents inflated counts. Keeping both observations helps engineers verify the correction across configurations."
+      "answer": 0,
+      "why": "Inherent package hallucination occurs inside normal use without an attacker (limitation), yet becomes severe supply-chain risk when exploited via slopsquatting."
     }
   },
   "6.6": {
     "scenes": [
       {
-        "title": "Two months before storm season",
-        "type": "timeline",
-        "book": 135,
-        "slide": 354,
-        "beats": [
-          [
-            "A tight deadline",
-            "clock",
-            "Storm season is two months away. The security architect’s engineers face three vulnerabilities and one model limitation. The scheduling service could tie up crews just when customers need them most."
-          ],
-          [
-            "Reduce exposure now",
-            "shield",
-            "Consider the risk reduction, time and effort for each change. A serious problem with a quick correction belongs near the front. A slower repair may need temporary restrictions immediately."
-          ],
-          [
-            "Set priorities",
-            "list",
-            "The team puts repeat bookings first. It also plans to clean up document ingestion, protect information in uploaded images and improve how the AI assistant handles stale outage data."
-          ]
-        ]
-      },
-      {
-        "title": "Match each control to its cause",
-        "type": "compare",
-        "book": 135,
-        "slide": 352,
-        "beats": [
-          [
-            "Training examples",
-            "brain",
-            "For an image model, training on difficult examples can improve robustness against known variations. That improvement needs evaluation because it may not extend to new conditions."
-          ],
-          [
-            "Trusted inputs",
-            "file",
-            "For a contaminated data source, verify the history and signatures of incoming material. Check the data itself for anomalies and hidden content before allowing it into an index."
-          ],
-          [
-            "Reliable decisions",
-            "key",
-            "If one customer can retrieve another customer’s records, apply the customer boundary directly in retrieval code. A reminder in the model’s instructions cannot reliably enforce the required access check."
-          ]
-        ]
-      },
-      {
-        "title": "Combine controls with different jobs",
+        "title": "Targeted Mitigations Beyond Model Weights",
         "type": "layers",
         "book": 135,
-        "slide": 353,
+        "slide": 352,
+        "slides": [
+          352
+        ],
         "beats": [
           [
-            "Reduce likelihood",
-            "filter",
-            "Screen incoming content, retrieved documents, tool responses and generated answers. The assistant’s team also sends text extracted from pictures through its input checks so that channel receives scrutiny."
+            "Tuning Limits Apply",
+            "alert",
+            "Adversarial training hardens weights against known evasion or jailbreak examples yet cannot guarantee safety against unseen variants and often trades away everyday helpfulness."
           ],
           [
-            "Limit consequences",
-            "box",
-            "A sandbox restricts what a process can reach. Per-identity limits on requests, tool calls and spending constrain the scale of damage if an unwanted action still begins."
+            "Provenance and Screen",
+            "data",
+            "Stop poisoning structurally with signed data provenance, strict collection allow-lists, duplicate removal, statistical anomaly scans, and filters scanning ingested files for hidden instructions."
           ],
           [
-            "Support detection",
-            "fingerprint",
-            "A watermark may help identify generated content or show where a model came from. That helps investigation after misuse. Keep the controls that actually restrict access and actions in place."
+            "Tool-Free Readers",
+            "lock",
+            "Architect high-risk parsing safely by routing untrusted emails or PDFs through an isolated quarantined LLM holding zero tool access before clean structured summaries proceed."
           ]
         ]
       },
       {
-        "title": "Did the correction work?",
-        "type": "gate",
-        "book": 135,
-        "slide": 355,
-        "beats": [
-          [
-            "Enforce the rule",
-            "gear",
-            "The scheduling gateway now allows one open booking per address. A second requires a person to confirm it. This decision stays outside the model’s judgment."
-          ],
-          [
-            "Retest the behavior",
-            "refresh",
-            "Repeat the original evaluation many times and include variations. Then check accuracy, fairness and speed across the whole release. A fix for duplicate bookings should still allow legitimate work."
-          ],
-          [
-            "Keep the case",
-            "check",
-            "Add the scenario to the automatic checks for every new release. An independent retest provides further evidence that the change addresses the cause and other behavior remains acceptable."
-          ]
-        ]
-      },
-      {
-        "title": "What risk remains after release?",
-        "type": "cycle",
+        "title": "Four Complementary Defense Layers Together",
+        "type": "layers",
         "book": 136,
-        "slide": 355,
+        "slide": 353,
+        "slides": [
+          353
+        ],
         "beats": [
           [
-            "Read the trend",
+            "Filter Every Channel",
+            "filter",
+            "Apply semantic and pattern checks not merely on caller chat prompts, but equally across retrieved RAG snippets, external web pages, tool responses, and outputs."
+          ],
+          [
+            "Sandbox and Rate Limit",
+            "bolt",
+            "Isolate code execution, web browsing, document parsers, and SafeTensors loaders inside locked sandboxes while throttling token bursts and spend quotas per identity and agent."
+          ],
+          [
+            "Watermarks Attribute",
+            "fingerprint",
+            "Embed synthetic content watermarks to support downstream traceability and forensics, remembering attackers can strip or spoof markers so watermarking never enforces hard security access boundaries."
+          ]
+        ]
+      },
+      {
+        "title": "What to Fix First: Mitigation Priority",
+        "type": "flow",
+        "book": 137,
+        "slide": 354,
+        "slides": [
+          354
+        ],
+        "beats": [
+          [
+            "Contain Fast Fix Roots",
+            "target",
+            "Move cleanly in order: deploy fast reversible containments like disabling a leaky tool first, then fix architectural root causes such as enforcing tenant ACLs."
+          ],
+          [
+            "Code Over Classifiers",
+            "lock",
+            "Whenever high-stakes authorization or data segregation matters, implement strict deterministic permission checks in code rather than entrusting security guarantees to probabilistic classifier prompts."
+          ],
+          [
+            "Layer and Accept Risk",
+            "check",
+            "Stack semantic filters as secondary defense-in-depth layers over hard authorization gates, then obtain formal executive sign-off accepting whatever quantified residual risk remains."
+          ]
+        ]
+      },
+      {
+        "title": "Prove the Fix, Then Keep Watching",
+        "type": "cycle",
+        "book": 138,
+        "slide": 355,
+        "slides": [
+          355
+        ],
+        "beats": [
+          [
+            "Test Adaptive Bypasses",
+            "refresh",
+            "Validate every mitigation rigorously by re-running the original exploit alongside paraphrased and adaptive attacker variants, verifying accuracy, fairness, latency, and normal utility stay intact."
+          ],
+          [
+            "Residual Risk Exists",
             "chart",
-            "The first retest showed no repeated bookings or affected document cases. The image-related issue improved but persisted. Zero observed failures in one round cannot guarantee every future result."
+            "Acknowledge openly that residual risk in open-ended AI systems rarely equals zero, defining quantitative Key Risk Indicators paired with clear operational breach thresholds."
           ],
           [
-            "Name the owner",
-            "user",
-            "The model owner and council chair formally accepted the remaining image risk with a condition. If the measured success rate rises above ten percent, they reassess that decision."
-          ],
-          [
-            "Monitor for change",
+            "Detect Control Decay",
             "eye",
-            "Run weekly checks and compare the results over time. Revisit the decision after model updates or new evidence. A once-effective safeguard can lose effectiveness as the system changes."
+            "Monitor KRI trends continuously and trigger fresh validation cycles automatically whenever base models update, vector schemas shift, or new jailbreak families emerge publicly."
+          ]
+        ]
+      },
+      {
+        "title": "AI Mitigation Lifecycle and Final Review",
+        "type": "gate",
+        "book": 139,
+        "slide": 356,
+        "slides": [
+          356
+        ],
+        "beats": [
+          [
+            "Code Over Prompts Rule",
+            "shield",
+            "Across all six ISC2 AI Security domains, one rule governs architecture: system prompts shape behavior, whereas deterministic code, sandboxes, and least-agency permissions enforce security."
+          ],
+          [
+            "Isolate Validate Trace",
+            "key",
+            "Tie your exam preparation together: mirror signed models and SafeTensors inside registries, segregate RAG by user ACLs, log trace IDs cleanly, and drill kill switches."
+          ],
+          [
+            "Keep Defenses Adapting",
+            "check",
+            "Combine fast containment with deterministic root-cause engineering, re-test adaptive bypasses cleanly after every update, and track control decay continuously through living risk indicators."
           ]
         ]
       }
     ],
+    "labs": [
+      {
+        "kind": "match",
+        "afterScene": 1,
+        "title": "Match Targeted Mitigations & Architectural Layers",
+        "prompt": "Drag each AI mitigation onto its exact role or limitation.",
+        "pairs": [
+          {
+            "item": "Quarantined LLM without tools",
+            "target": "Reads untrusted content safely without ability to run actions"
+          },
+          {
+            "item": "Adversarial training",
+            "target": "Improves resistance to known attacks; may hurt helpfulness"
+          },
+          {
+            "item": "Filter RAG & tool outputs",
+            "target": "Blocks indirect injection from retrieved docs and API responses"
+          },
+          {
+            "item": "Content watermarking",
+            "target": "Supports ownership attribution; never serves as an access boundary"
+          }
+        ],
+        "why": "Adversarial training only strengthens known cases, indirect injection demands filtering retrieved/tool channels, and quarantined no-tool models isolate untrusted text."
+      },
+      {
+        "kind": "order",
+        "afterScene": 3,
+        "title": "Order the AI Vulnerability Mitigation Sequence",
+        "prompt": "Arrange the remediation steps from urgent blast-radius reduction through ongoing KRI monitoring.",
+        "steps": [
+          "1. Contain now: apply fast reversible stops like disabling risky tools",
+          "2. Fix root cause deterministically in application code and ACLs",
+          "3. Layer filters and confirm original plus adaptive attacks fail cleanly",
+          "4. Accept documented residual risk and monitor KRIs for decay"
+        ],
+        "why": "Contain quickly first, fix trust-boundary root causes in deterministic code rather than prompts, validate against adaptive bypasses without breaking utility, and track KRIs."
+      }
+    ],
     "check": {
-      "prompt": "A team adds a watermark after finding excessive access to a tool. Which problem still needs a direct fix?",
+      "prompt": "After a cross-tenant leak in a RAG chatbot, an engineering manager asks whether rewriting the system prompt to demand strict confidentiality or adding tenant metadata ACL checks in retrieval code is the deterministic root fix. Which is right?",
       "options": [
-        "The tool permissions still allow the unwanted action",
-        "The watermark prevents access but hides the evidence"
+        "Enforcing tenant ACL filters in retrieval code (plus adaptive re-testing and KRI monitoring), since prompts are not access control",
+        "Expanding the system prompt wording, because watermarking enforces tenant segregation inside embeddings"
       ],
       "answer": 0,
-      "why": "Watermarks can support attribution. The authorization check must still restrict what the agent can do."
+      "why": "Deterministic permission checks in application/retrieval code fix trust-boundary root causes permanently; prompt text and watermarks are never authorization controls."
     }
   }
 }

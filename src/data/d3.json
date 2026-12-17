@@ -4,7 +4,7 @@
     "title": "Data governance, lineage, and accountability",
     "book": 54,
     "slide": 140,
-    "brief": "The team wants to retrain the transformer health model. Nobody can identify which sensor extract and labels produced the live version, and three managers disagree over who owns the maintenance records.",
+    "brief": "Assign data owners, stewards, custodians, controllers, and processors, enforce residency and localization across AI inference and logs, propagate high-water-mark tags, and verify lineage.",
     "lesson": [
       {
         "title": "Assign responsibility",
@@ -94,7 +94,7 @@
     "title": "Privacy and compliance controls",
     "book": 57,
     "slide": 148,
-    "brief": "A university wants two years of smart meter data to forecast demand. The readings can reveal when households wake up, leave and return. The security architect wants useful statistics without exposing daily routines.",
+    "brief": "Operationalize GDPR Article 25 Privacy by Design and default opt-ins, architect PII redaction gateways, meet GDPR, HIPAA, and PCI DSS rules, and enforce AI erasure.",
     "lesson": [
       {
         "title": "Set protective defaults",
@@ -184,7 +184,7 @@
     "title": "Securing training data and datasets",
     "book": 60,
     "slide": 155,
-    "brief": "Around 2% of drone photos show cracked insulators labeled as undamaged. Most errors came from one external batch. The security architect has no record of who labeled each photo, so the cause is uncertain.",
+    "brief": "Protect training and evaluation datasets using hashes and signed Merkle roots, detect poisoning with STRIP and Neural Cleanse, prevent memorization leakage, and validate synthetic data.",
     "lesson": [
       {
         "title": "Review the labels",
@@ -274,7 +274,7 @@
     "title": "Cryptography and data protection",
     "book": 63,
     "slide": 163,
-    "brief": "A scan finds old support tickets with account numbers in a forgotten test vector store. Three retired GPU servers that held training data are also due for recycling. The security architect needs to account for both.",
+    "brief": "Combine DSPM and semantic AI DLP filters, encrypt data at rest, in transit, and in confidential compute enclaves, rotate keys with envelope encryption, and sanitize AI SSDs.",
     "lesson": [
       {
         "title": "Find sensitive copies",
@@ -364,7 +364,7 @@
     "title": "Model lifecycle and security governance",
     "book": 66,
     "slide": 171,
-    "brief": "It is Friday afternoon and the team wants to copy a new transformer health model into production. The security architect asks who approved the update, what changed and how the team would reverse it.",
+    "brief": "Establish independent SR 11-7 model validation, separate internal registries from approved third-party catalogs with admission control, harden serving pipelines, and run coordinated rollbacks.",
     "lesson": [
       {
         "title": "Control promotion",
@@ -454,7 +454,7 @@
     "title": "Model confidentiality, integrity, and availability",
     "book": 68,
     "slide": 179,
-    "brief": "On Saturday night one customer account sends more than 600 questions per hour. The requests vary slightly and arrive at a steady rate. The security architect suspects someone is mapping the assistant’s behavior.",
+    "brief": "Protect proprietary weights from irreversible leakage, throttle model extraction, apply model and output watermarks alongside fingerprinting, verify signatures, and block sponge or Denial-of-Wallet attacks.",
     "lesson": [
       {
         "title": "Protect model knowledge",
@@ -544,7 +544,7 @@
     "title": "Data and model supply chain risk",
     "book": 71,
     "slide": 187,
-    "brief": "A data scientist downloads a popular weather dataset and open-weight model for outage prediction. The model format can execute code during loading. Neither item has a verified publisher or an entry in the AI inventory.",
+    "brief": "Assess third-party datasets against license laundering and poisoning, pin verified models by publisher and hash rather than name, and re-test fine-tuned checkpoints for inherited backdoors.",
     "lesson": [
       {
         "title": "Check the source",

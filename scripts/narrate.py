@@ -4,6 +4,7 @@ Run outside the website build. See README for model filenames and dependencies.
 """
 
 from argparse import ArgumentParser
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -50,8 +51,28 @@ def spoken(text):
         "AIBOM": "A I bom", "AIBOMs": "A I boms", "BOM": "bom", "SLA": "S L A", "SLAs": "S L As",
         "TEEs": "T E Es", "DNS": "D N S", "OAuth": "oh auth", "SaaS": "sass",
         "NYC": "New York City", "IEC": "I E C", "US": "U S", "UK": "U K", "ROI": "R O I",
+        "NER": "N E R", "SGD": "S G D", "DP": "D P", "STRIP": "strip", "TSTR": "T S T R",
+        "DSPM": "D S P M", "CSPM": "C S P M", "TLS": "T L S", "mTLS": "mutual T L S",
+        "DEK": "deck", "DEKs": "decks", "KEK": "keck", "KEKs": "kecks",
+        "KMS": "K M S", "HSM": "H S M", "HSMs": "H S Ms", "BYOK": "B Y O K", "HYOK": "H Y O K",
+        "FIPS": "fips", "SSD": "S S D", "SSDs": "S S Ds", "SR": "S R", "LAION": "lion",
+        "ADR": "A D R", "ADRs": "A D Rs", "MIG": "mig", "VESDA": "vesda", "TPM": "T P M",
+        "CI": "C I", "CD": "C D", "OIDC": "O I D C", "LLMOps": "L L M ops",
+        "DataOps": "data ops", "SLSA": "salsa", "JSON": "jason", "HTML": "H T M L",
+        "M2M": "M two M", "SSO": "S S O", "SCIM": "skim", "FIDO2": "fido two",
+        "SPIFFE": "spiffy", "SPIRE": "spire", "DPoP": "D pop", "PoLP": "P O L P",
+        "SoD": "S O D", "JIT": "jit", "RBAC": "R back", "ABAC": "A back",
+        "ReBAC": "ree back", "PBAC": "P back", "IdP": "I D P", "ISPM": "I S P M",
+        "ITDR": "I T D R", "CM": "C M", "SOAR": "soar", "WORM": "worm", "UEBA": "U E B A",
+        "CVSS": "C V S S", "CISA": "sissa", "KEV": "kev", "EPSS": "E P S S",
+        "MTTR": "M T T R", "NIS2": "nis two", "SEC": "S E C", "RCA": "R C A",
+        "UTC": "U T C", "BC": "B C", "DR": "D R", "TTP": "T T P", "TTPs": "T T Ps",
+        "ISAC": "eye sack", "ISACs": "eye sacks", "PASTA": "pasta", "CSA": "C S A",
+        "AIDLC": "A I D L C", "CUEC": "C U E C", "CUECs": "C U E Cs",
+        "PyRIT": "pirate", "ART": "art", "ASR": "A S R", "CWE": "C W E",
+        "KRI": "K R I", "KRIs": "K R Is", "PRs": "P Rs", "ID": "I D", "IDs": "I Ds",
     }
-    return re.sub(r"\b[A-Z][A-Za-z0-9]*\b", lambda m: pronunciations.get(m[0], m[0]), text)
+    return re.sub(r"\b(?:[A-Z][A-Za-z0-9]*|mTLS)\b", lambda m: pronunciations.get(m[0], m[0]), text)
 
 
 def render(model, ref, lines):
@@ -79,24 +100,41 @@ def render(model, ref, lines):
     return cues
 
 
+_WORKER_MODEL = None
+
+
+def load_model(models_dir, use_cuda, threads=2):
+    opts = ort.SessionOptions()
+    opts.intra_op_num_threads = threads
+    providers = ["CPUExecutionProvider"]
+    if use_cuda:
+        providers.insert(0, ("CUDAExecutionProvider", {"cudnn_conv_algo_search": "HEURISTIC",
+                                                       "gpu_mem_limit": 3400000000}))
+    session = ort.InferenceSession(str(models_dir / "kokoro-v1.0.onnx"), opts, providers=providers)
+    return Kokoro.from_session(session, str(models_dir / "voices-v1.0.bin")), session.get_providers()
+
+
+def init_worker(models_dir, use_cuda, threads):
+    global _WORKER_MODEL
+    _WORKER_MODEL, _ = load_model(models_dir, use_cuda, threads)
+
+
+def run_job(job):
+    ref, lines, digest = job
+    return ref, digest, render(_WORKER_MODEL, ref, lines)
+
+
 def main():
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("models", type=Path)
     parser.add_argument("--cuda", action="store_true")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--only", nargs="+")
+    parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
-    opts = ort.SessionOptions()
-    opts.intra_op_num_threads = 2
-    providers = ["CPUExecutionProvider"]
-    if args.cuda:
-        providers.insert(0, ("CUDAExecutionProvider", {"cudnn_conv_algo_search": "HEURISTIC",
-                                                       "gpu_mem_limit": 3400000000}))
-    session = ort.InferenceSession(str(args.models / "kokoro-v1.0.onnx"), opts, providers=providers)
-    model = Kokoro.from_session(session, str(args.models / "voices-v1.0.bin"))
-    print("Rendering with", session.get_providers(), flush=True)
     OUT.mkdir(parents=True, exist_ok=True)
     known = json.loads(TIMES.read_text()) if TIMES.exists() else {}
+    jobs = []
     for file in sorted((ROOT / "src/data/briefings").glob("d*.json")):
         for ref, section in json.loads(file.read_text()).items():
             if args.only and ref not in args.only:
@@ -106,6 +144,26 @@ def main():
             if (not args.force and known.get(ref, {}).get("hash") == digest
                     and (OUT / f"{ref}.mp3").is_file()):
                 continue
+            jobs.append((ref, lines, digest))
+    if not jobs:
+        return
+    if args.workers > 1:
+        print(f"Rendering {len(jobs)} files with {args.workers} CPU workers", flush=True)
+        with ProcessPoolExecutor(
+            max_workers=args.workers,
+            initializer=init_worker,
+            initargs=(args.models, args.cuda, 3),
+        ) as pool:
+            futures = [pool.submit(run_job, job) for job in jobs]
+            for fut in as_completed(futures):
+                ref, digest, cues = fut.result()
+                known[ref] = {"hash": digest, "cues": cues}
+                TIMES.write_text(json.dumps(known, sort_keys=True, indent=2) + "\n")
+                print(f"{ref}  {cues[-1]:.1f}s", flush=True)
+    else:
+        model, providers = load_model(args.models, args.cuda, 2)
+        print("Rendering with", providers, flush=True)
+        for ref, lines, digest in jobs:
             cues = render(model, ref, lines)
             known[ref] = {"hash": digest, "cues": cues}
             TIMES.write_text(json.dumps(known, sort_keys=True, indent=2) + "\n")

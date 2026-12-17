@@ -461,16 +461,16 @@ def map_slides_to_scenes(
     for ref, slide_list in slides_by_ref.items():
         scenes = briefings[ref]["scenes"]
         scene_slides = [s["slide"] for s in scenes]
-        explicit_map: dict[int, int] = {}
+        explicit_map: dict[int, list[int]] = defaultdict(list)
         for sc_idx, sc in enumerate(scenes):
             for p in sc.get("slides") or []:
-                explicit_map[p] = sc_idx
+                explicit_map[p].append(sc_idx)
         if exam_pages_by_ref and exam_by_ref and ref in exam_pages_by_ref:
             ep = exam_pages_by_ref[ref]
             if ep in explicit_map and not any(sl["page"] == ep for sl in slide_list):
                 slide_list.append({
                     "page": ep,
-                    "title": scenes[explicit_map[ep]]["title"],
+                    "title": scenes[explicit_map[ep][0]]["title"],
                     "layout": "bullets",
                     "bullets": exam_by_ref[ref],
                 })
@@ -478,7 +478,12 @@ def map_slides_to_scenes(
         for idx, sl in enumerate(slide_list):
             p = sl["page"]
             if p in explicit_map:
-                sl["scene"] = explicit_map[p]
+                scs = explicit_map[p]
+                sl["scene"] = scs[0]
+                if len(scs) > 1:
+                    sl["scenes"] = scs
+                else:
+                    sl.pop("scenes", None)
                 continue
             # Prefer exact match; if multiple scenes share same slide, distribute proportionally.
             exact = [i for i, sp in enumerate(scene_slides) if sp == p]
@@ -497,7 +502,7 @@ def map_slides_to_scenes(
 
         # Ensure scenes 1..4 all have at least one slide if enough slides exist
         if n >= 4:
-            present = {sl["scene"] for sl in slide_list}
+            present = {sc for sl in slide_list for sc in sl.get("scenes", [sl["scene"]])}
             missing = [sc for sc in range(1, 5) if sc not in present]
             if missing:
                 # Re-assign by monotonic spread across scenes 0..4 while keeping page order

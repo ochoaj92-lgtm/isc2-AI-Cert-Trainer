@@ -4,7 +4,7 @@
     "title": "SecOps foundations and operational readiness",
     "book": 98,
     "slide": 258,
-    "brief": "The security architect rehearses a bad model update with customer service, data science and security operations. Nobody knows who can authorize a rollback or where the previous configuration lives.",
+    "brief": "Establish AI SecOps separation of duties and break-glass accountability, monitor human override and guardrail reject launch baselines, drill playbooks and runbooks, and detect configuration drift.",
     "lesson": [
       {
         "title": "Assign responsibility",
@@ -94,7 +94,7 @@
     "title": "Monitoring, logging, and telemetry",
     "book": 100,
     "slide": 265,
-    "brief": "The AI assistant produces prompts, answers, tool requests and document retrievals. The security architect needs evidence for investigations without creating a permanent archive of identifiable customer conversations.",
+    "brief": "Collect trace-ID linked AI telemetry without logging raw secrets, correlate signals across SIEM and SOAR pipelines, preserve tamper-evident WORM logs, mask PII, and watch drift live.",
     "lesson": [
       {
         "title": "Capture context",
@@ -184,7 +184,7 @@
     "title": "Detecting runtime threats and misuse",
     "book": 103,
     "slide": 273,
-    "brief": "At 10:40 on Tuesday, unrelated customers receive the same unfamiliar website address from the AI assistant. A caller asks whether it is genuine. The security architect needs to trace the common source.",
+    "brief": "Detect prompt injection, poisoned RAG retrieval, canary leaks, and confused-deputy tool abuse on the request path, rotate exposed secrets and honeytokens, and harden SOC AI tools.",
     "lesson": [
       {
         "title": "Watch for unusual output",
@@ -274,7 +274,7 @@
     "title": "Vulnerabilities and asset posture",
     "book": 105,
     "slide": 279,
-    "brief": "The assistant’s agent framework has a serious flaw. The vendor of the old water quality monitor has also stopped providing updates. The security architect must handle two different exposures.",
+    "brief": "Maintain AIBOM-linked AI weakness and exposure registers, prioritize risks with KEV, EPSS, exposure, agency, and retry cost beyond CVSS alone, test patched behavior, and isolate legacy models.",
     "lesson": [
       {
         "title": "Maintain a register",
@@ -364,7 +364,7 @@
     "title": "Responding to and containing incidents",
     "book": 107,
     "slide": 286,
-    "brief": "At 10:50, the vendor guide is the leading suspect. Customers are still receiving a false website address and the team cannot rule out other causes. The on-duty SOC lead must act.",
+    "brief": "Classify incidents across an AI taxonomy, trigger pre-planned escalation and overlapping breach clocks, contain narrowly first, execute agent kill switches, and preserve fragile AI evidence.",
     "lesson": [
       {
         "title": "Classify and escalate",
@@ -454,7 +454,7 @@
     "title": "Investigation, eradication, and forensics",
     "book": 110,
     "slide": 294,
-    "brief": "The AI assistant is online again. The security architect now needs to explain how the replaced guide reached customers, which controls failed and whether any training artifacts were affected.",
+    "brief": "Reconstruct poisoning and indirect injection chains using MITRE ATLAS, capture UTC forensic timelines, eradicate downstream lineage cleanly, and run five-step safety testing before recovery.",
     "lesson": [
       {
         "title": "Rebuild the timeline",
@@ -544,7 +544,7 @@
     "title": "Recovery, continuity, and post-incident review",
     "book": 113,
     "slide": 301,
-    "brief": "The security architect has restored the AI assistant. Now the architect needs a trusted recovery path, a service plan for the next outage and a way to track improvements after the incident.",
+    "brief": "Roll back coupled models, prompts, and ACL vector indexes to clean checkpoints, operate circuit breakers and kill switches, ensure BC/DR continuity, and decommission retired models cleanly.",
     "lesson": [
       {
         "title": "Restore trusted state",
