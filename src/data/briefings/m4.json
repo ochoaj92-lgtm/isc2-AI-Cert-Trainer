@@ -31,7 +31,7 @@
             "body": "No tools, egress or memory until needed"
           }
         ],
-        "scene": 1
+        "scene": 0
       },
       {
         "page": 201,
@@ -66,7 +66,7 @@
         ],
         "lead": "Most AI incidents happen where parts connect, not inside the model.",
         "keyPoint": "The context window itself contains a trust boundary between instructions and untrusted data.",
-        "scene": 0
+        "scene": 1
       },
       {
         "page": 202,
@@ -118,6 +118,20 @@
           }
         ],
         "scene": 3
+      },
+      {
+        "page": 204,
+        "title": "Secure AI Architecture Essentials",
+        "layout": "bullets",
+        "bullets": [
+          "Design as if the model is compromised; limit what it can reach.",
+          "AI and MCP gateways are Zero Trust enforcement points.",
+          "Secure defaults: no tools, egress, memory or auto-rendering; guardrails on.",
+          "Authorize every tool call and retrieval; fail closed for high-risk functions.",
+          "Self-hosting gives control but moves all security work to you.",
+          "MCP risks: tool poisoning, rug pulls, token passthrough; use allow-lists, pinning and per-user tokens."
+        ],
+        "scene": 4
       }
     ],
     "examPoints": [
@@ -324,7 +338,7 @@
           }
         ],
         "keyPoint": "Patch GPU drivers and container toolkits. Flaws there have allowed container escapes.",
-        "scene": 1
+        "scene": 0
       },
       {
         "page": 208,
@@ -344,7 +358,7 @@
             "body": "Customers never share caches, memory or indexes."
           }
         ],
-        "scene": 3
+        "scene": 1
       },
       {
         "page": 209,
@@ -368,7 +382,7 @@
             "body": "Keep GPUs for critical AI, including security tools during incidents."
           }
         ],
-        "scene": 0
+        "scene": 2
       },
       {
         "page": 210,
@@ -387,7 +401,7 @@
         "note": "Time-slice",
         "lead": "From strongest to weakest isolation when sharing accelerators:",
         "keyPoint": "Dedicated host > dedicated GPU > MIG > time-slicing. Clear GPU memory between users.",
-        "scene": 2
+        "scene": 3
       },
       {
         "page": 211,
@@ -576,7 +590,7 @@
             ]
           }
         ],
-        "scene": 2
+        "scene": 0
       },
       {
         "page": 216,
@@ -627,7 +641,7 @@
           }
         ],
         "keyPoint": "Big changes to a general-purpose model can make you its provider under EU guidance.",
-        "scene": 0
+        "scene": 2
       },
       {
         "page": 218,
@@ -863,7 +877,7 @@
             "body": "Label sources, authorize retrieved content, limit sizes."
           }
         ],
-        "scene": 1
+        "scene": 0
       },
       {
         "page": 224,
@@ -887,7 +901,7 @@
             ]
           }
         ],
-        "scene": 2
+        "scene": 1
       },
       {
         "page": 225,
@@ -919,7 +933,7 @@
             "body": "A second model reviews; it adds to, not replaces, policy"
           }
         ],
-        "scene": 3
+        "scene": 2
       },
       {
         "page": 226,
@@ -939,7 +953,7 @@
             "body": "Break things on purpose; check that it fails safely and alerts fire."
           }
         ],
-        "scene": 0
+        "scene": 3
       },
       {
         "page": 227,
@@ -1152,7 +1166,7 @@
           }
         ],
         "keyPoint": "SPIFFE/SPIRE give workloads short-lived identities based on attestation.",
-        "scene": 2
+        "scene": 1
       },
       {
         "page": 233,
@@ -1184,7 +1198,7 @@
             "Weak; if needed, vault, scope, one per app, behind a gateway"
           ]
         ],
-        "scene": 3
+        "scene": 2
       },
       {
         "page": 234,
@@ -1208,7 +1222,7 @@
             "body": "Voices can be cloned. Verify big requests out of band."
           }
         ],
-        "scene": 1
+        "scene": 3
       },
       {
         "page": 235,
@@ -1397,7 +1411,7 @@
           ]
         ],
         "keyPoint": "Just-in-time access: give agents short-lived, task-scoped permissions; no standing privileges.",
-        "scene": 2
+        "scene": 1
       },
       {
         "page": 241,
@@ -1423,7 +1437,7 @@
             ]
           }
         ],
-        "scene": 3
+        "scene": 2
       },
       {
         "page": 242,
@@ -1446,6 +1460,20 @@
             "title": "Lateral movement",
             "body": "Per-agent baselines, canary resources and egress monitoring."
           }
+        ],
+        "scene": 3
+      },
+      {
+        "page": 243,
+        "title": "Authorization and Agency Exam Essentials",
+        "layout": "bullets",
+        "bullets": [
+          "Authorization is enforced outside the model.",
+          "Least privilege plus least agency; proposer cannot approve (maker-checker).",
+          "RBAC is coarse; add ABAC or ReBAC; ReBAC fits RAG.",
+          "Just-in-time, task-scoped credentials; zero standing privileges.",
+          "Narrow tools beat broad tools; no wildcard scopes.",
+          "Sub-agents get fewer scopes; authorize on the end user's permissions."
         ],
         "scene": 4
       }
@@ -1617,7 +1645,7 @@
           }
         ],
         "keyPoint": "Movers cause privilege creep. Ephemeral identities expire on their own.",
-        "scene": 2
+        "scene": 1
       },
       {
         "page": 248,
@@ -1642,7 +1670,7 @@
             ]
           }
         ],
-        "scene": 3
+        "scene": 2
       },
       {
         "page": 249,
@@ -1665,6 +1693,20 @@
             "title": "Session limits",
             "body": "Timeouts for people; run time and token lifetime for agents."
           }
+        ],
+        "scene": 3
+      },
+      {
+        "page": 250,
+        "title": "Identity Lifecycle Exam Essentials",
+        "layout": "bullets",
+        "bullets": [
+          "Inventory humans and non-humans: agents, keys, OAuth grants, MCP servers, tokens.",
+          "Every identity needs an owner; orphaned ones are reassigned or disabled.",
+          "Leavers: revoke agent tokens, keys, OAuth and MCP links; reassign agents.",
+          "Agent scope changes are mover events needing re-approval; prevent zombie agents.",
+          "Review by risk tier with usage data; ISPM before attack, ITDR during attack.",
+          "Token accounting finds LLMjacking and runaway agents; reconcile with bills."
         ],
         "scene": 4
       }

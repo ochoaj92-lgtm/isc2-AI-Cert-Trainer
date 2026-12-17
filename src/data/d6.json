@@ -4,7 +4,7 @@
     "title": "AI threat modeling and intelligence",
     "book": 122,
     "slide": 315,
-    "brief": "The security architect gathers architecture, operations, customer service and security teams around the assistant’s diagram. Their task is to identify threats across trust boundaries and decide what deserves testing first.",
+    "brief": "Combine STRIDE, PASTA, and seven-layer MAESTRO threat modeling with MITRE ATLAS and OWASP taxonomies, classify human and rogue-agent attackers, and defend GenAI, RAG, and multimodal boundaries.",
     "lesson": [
       {
         "title": "Choose complementary methods",
@@ -94,7 +94,7 @@
     "title": "Secure AI development lifecycle and change management",
     "book": 125,
     "slide": 323,
-    "brief": "The assistant’s provider announces a new base model in 30 days. The security architect wants to catch regressions before broad exposure and restore the previous setup within minutes if needed.",
+    "brief": "Embed security controls across all six AIDLC phases under NIST SP 800-218A, treat prompts and tool manifests as versioned code, evaluate substantial AI changes, and run staged rollouts.",
     "lesson": [
       {
         "title": "Control every change",
@@ -184,7 +184,7 @@
     "title": "Secure AI supply chain, procurement, and provenance",
     "book": 127,
     "slide": 330,
-    "brief": "A storm forecasting vendor offers a hosted service and a small local model. The security architect must assess the vendor’s evidence, protect grid data and verify each update.",
+    "brief": "Evaluate ISO/IEC 42001 and SOC 2 assurance reports including CUECs, enforce zero-training procurement and licensing terms, verify hashes, signatures, and SLSA attestations, and track AI-BOMs.",
     "lesson": [
       {
         "title": "Read the scope",
@@ -274,7 +274,7 @@
     "title": "AI security testing and red teaming",
     "book": 130,
     "slide": 337,
-    "brief": "The security architect commissions a two-week assessment by an outside firm and two utility engineers. They need to assess the assistant’s behavior safely across the whole service.",
+    "brief": "Scope risk-driven AI security tests and rules of engagement, exercise GenAI, RAG, and sandboxed agent scenarios, run goal-focused red teams, and scale coverage with calibrated tools.",
     "lesson": [
       {
         "title": "Define boundaries",
@@ -364,7 +364,7 @@
     "title": "Evaluating, validating, and reporting findings",
     "book": 132,
     "slide": 344,
-    "brief": "The assessment produces hundreds of pages of evidence. The security architect has to classify an invented restoration estimate and deliver useful findings to both engineers and the board.",
+    "brief": "Validate, deduplicate, and risk-score assessment findings accounting for cheap retry ASR, separate security vulnerabilities from model limitations, and deliver evidence-backed stakeholder reports.",
     "lesson": [
       {
         "title": "Validate findings",
@@ -454,7 +454,7 @@
     "title": "Defining, implementing, and validating mitigations",
     "book": 135,
     "slide": 351,
-    "brief": "Storm season is two months away. The security architect must prioritize three vulnerabilities and one model limitation, verify the changes and assign responsibility for any remaining risk.",
+    "brief": "Deploy targeted provenance and quarantined reader fixes alongside filtering, sandboxing, rate limits, and watermarking, follow mitigation priority order, and validate adaptive fixes with KRIs.",
     "lesson": [
       {
         "title": "Prioritize practical risk reduction",

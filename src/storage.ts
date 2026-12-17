@@ -150,6 +150,7 @@ const backup = z
       time:z.number().nonnegative().max(3600),
       answer:count.max(1).optional(),
       checkpoint:z.boolean().optional(),
+      labs:z.array(count.max(3)).max(4).optional(),
       finished:z.boolean().optional(),
     })).optional(),
     last: topic.optional(),
@@ -229,6 +230,7 @@ async function access(snapshot?: string) {
 }
 
 let pending = Promise.resolve()
+let latestValidSeq = 0
 
 export async function load(): Promise<State> {
   await pending
@@ -243,9 +245,17 @@ export async function load(): Promise<State> {
 export async function save(state: State): Promise<void> {
   // Snapshot now so a later UI update can't mutate a queued write.
   const snapshot = JSON.stringify(state)
-  const write = pending.then(async () => {
+  let seq = 0
+  let invalid: unknown
+  try {
     parseBackup(snapshot) // Never overwrite a readable profile with an invalid one.
-    await access(snapshot)
+    seq = ++latestValidSeq
+  } catch (err) {
+    invalid = err
+  }
+  const write = pending.then(async () => {
+    if (invalid !== undefined) throw invalid
+    if (seq === latestValidSeq) await access(snapshot)
   })
   pending = write.catch(() => {}) // Later saves can recover after a failed transaction.
   try {

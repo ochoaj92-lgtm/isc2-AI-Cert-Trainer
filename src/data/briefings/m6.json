@@ -28,7 +28,7 @@
           ]
         ],
         "keyPoint": "Combine them. Add AI threat libraries such as MITRE ATLAS and the OWASP lists.",
-        "scene": 1
+        "scene": 0
       },
       {
         "page": 317,
@@ -71,7 +71,7 @@
             "Injection makes an agent use admin tools"
           ]
         ],
-        "scene": 0
+        "scene": 1
       },
       {
         "page": 318,
@@ -96,7 +96,7 @@
           }
         ],
         "keyPoint": "Black-box attacks work: attackers train a copy model, craft attacks on it, then use them on yours.",
-        "scene": 4
+        "scene": 2
       },
       {
         "page": 319,
@@ -154,7 +154,7 @@
           }
         ],
         "keyPoint": "Availability is also a cost problem: limit tokens, steps and spend.",
-        "scene": 2
+        "scene": 4
       }
     ],
     "examPoints": [
@@ -388,7 +388,7 @@
           }
         ],
         "keyPoint": "NIST SP 800-218A extends secure development practices to generative AI.",
-        "scene": 1
+        "scene": 0
       },
       {
         "page": 325,
@@ -409,7 +409,7 @@
           }
         ],
         "keyPoint": "The person who trains a model does not alone approve it for production.",
-        "scene": 2
+        "scene": 1
       },
       {
         "page": 326,
@@ -442,7 +442,7 @@
           }
         ],
         "keyPoint": "New agency, data access or users = major change; may need EU reassessment.",
-        "scene": 0
+        "scene": 2
       },
       {
         "page": 327,
@@ -471,6 +471,20 @@
           }
         ],
         "keyPoint": "Rollback cannot undo agent actions; start new agent powers read-only.",
+        "scene": 3
+      },
+      {
+        "page": 328,
+        "title": "Secure AIDLC Exam Essentials",
+        "layout": "bullets",
+        "bullets": [
+          "Security belongs in every AIDLC phase; NIST SP 800-218A covers GenAI.",
+          "CI/CD gates include safety and security evaluations and fail closed.",
+          "Prompts, evaluation sets, guardrails and tool manifests are code.",
+          "AI changes include data, retrieval settings, prompts, tools and provider updates.",
+          "New agency, data access or users = major change; EU substantial modification rules.",
+          "Shadow, canary, rings; rollback criteria set in advance; rollback cannot undo agent actions."
+        ],
         "scene": 4
       }
     ],
@@ -605,7 +619,7 @@
             "body": "Change notice, incident notice, audit rights, IP indemnity, exit and deletion."
           }
         ],
-        "scene": 2
+        "scene": 1
       },
       {
         "page": 333,
@@ -626,7 +640,7 @@
           }
         ],
         "keyPoint": "Mirror approved models internally; production never pulls straight from public hubs.",
-        "scene": 3
+        "scene": 2
       },
       {
         "page": 334,
@@ -651,6 +665,20 @@
               "Generate it automatically in CI/CD"
             ]
           }
+        ],
+        "scene": 3
+      },
+      {
+        "page": 335,
+        "title": "Supply Chain and Provenance Essentials",
+        "layout": "bullets",
+        "bullets": [
+          "Check certificate scope; ISO/IEC 42001 certifies the management system, not a model.",
+          "SOC 2 Type II = over a period; Type I = design at one point; read CUECs.",
+          "Contracts: no training, retention, change and incident notice, audit, indemnity, exit.",
+          "Open weights are not always open source; deployers can become providers.",
+          "Hash = unchanged; signature = who; attestation = how built.",
+          "AI-BOM covers models, data, software, services, hardware and config."
         ],
         "scene": 4
       }
@@ -809,7 +837,7 @@
             "Evasion, extraction, membership inference, backdoor scans"
           ]
         ],
-        "scene": 2
+        "scene": 1
       },
       {
         "page": 340,
@@ -835,7 +863,7 @@
             ]
           }
         ],
-        "scene": 1
+        "scene": 2
       },
       {
         "page": 341,
@@ -857,6 +885,20 @@
         ],
         "keyPoint": "Passing an automated suite means known attacks failed, not that the system is secure.",
         "scene": 3
+      },
+      {
+        "page": 342,
+        "title": "Security Testing and Red Teaming Essentials",
+        "layout": "bullets",
+        "bullets": [
+          "Tie objectives to risks; scenarios come from threat models, intel and harms.",
+          "Rules of engagement: approval, provider permission, contacts, stop conditions.",
+          "Test agents with sandboxed tools; report ASR over many attempts.",
+          "RAG tests use users with different roles and tenants; test every ingestion channel.",
+          "Red teaming is goal-focused and tests the whole system; teams are independent.",
+          "garak, PyRIT, promptfoo, ART scale testing; calibrate AI judges."
+        ],
+        "scene": 4
       }
     ],
     "examPoints": [
@@ -1018,7 +1060,7 @@
           }
         ],
         "keyPoint": "Limitations become risks when exploited (fake package names) or used in high-stakes decisions.",
-        "scene": 2
+        "scene": 1
       },
       {
         "page": 347,
@@ -1042,7 +1084,7 @@
             "body": "Harmful content, personal data and working exploits are sensitive."
           }
         ],
-        "scene": 3
+        "scene": 2
       },
       {
         "page": 348,
@@ -1063,6 +1105,20 @@
           }
         ],
         "keyPoint": "Use condition, cause, consequence, recommendation. Escalate urgent findings fast.",
+        "scene": 3
+      },
+      {
+        "page": 349,
+        "title": "Finding Triage and Reporting Essentials",
+        "layout": "bullets",
+        "bullets": [
+          "Validate first: reproduce, check config, remove false positives, de-duplicate.",
+          "Low ASR can be high severity when retries are cheap.",
+          "Vulnerability = attacker plus boundary crossing; limitation = normal-use behavior.",
+          "Limitations become risks when exploited or used in high-stakes decisions.",
+          "Map to ATLAS, OWASP, CWE and NIST with versions; capture full evidence.",
+          "Tailor reports; use condition, cause, consequence, recommendation."
+        ],
         "scene": 4
       }
     ],
@@ -1232,7 +1288,7 @@
           }
         ],
         "keyPoint": "Separate untrusted content from instructions, for example a quarantined model with no tools.",
-        "scene": 1
+        "scene": 0
       },
       {
         "page": 353,
@@ -1256,7 +1312,7 @@
             "body": "Marks AI content or models. Helps detection; not a security wall."
           }
         ],
-        "scene": 2
+        "scene": 1
       },
       {
         "page": 354,
@@ -1285,7 +1341,7 @@
           }
         ],
         "keyPoint": "Prompt instructions are not access control. Fix authorization in code.",
-        "scene": 0
+        "scene": 2
       },
       {
         "page": 355,
@@ -1310,6 +1366,20 @@
               "Watch for mitigation decay"
             ]
           }
+        ],
+        "scene": 3
+      },
+      {
+        "page": 356,
+        "title": "AI Mitigation Lifecycle and Final Review",
+        "layout": "bullets",
+        "bullets": [
+          "Adversarial training helps with known attacks only and may reduce usefulness.",
+          "Filter every untrusted input, including retrieved content and tool outputs.",
+          "Sandboxing limits blast radius; rate limit tokens and cost.",
+          "Watermarking supports attribution but is not a security boundary.",
+          "Contain now, fix root cause, prefer deterministic controls, then layer.",
+          "Validate against adaptive attacks; monitor residual risk and decay with KRIs."
         ],
         "scene": 4
       }

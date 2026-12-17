@@ -17,10 +17,29 @@ export type Scene = {
  type: 'compare' | 'flow' | 'layers' | 'timeline' | 'cycle' | 'gate'
  book: number
  slide: number
+ slides?: number[]
  beats: [label:string, icon:string, caption:string][]
 }
+export type DragLab =
+ | {
+   kind: 'match'
+   afterScene: number
+   title: string
+   prompt: string
+   pairs: { item: string; target: string }[]
+   why: string
+  }
+ | {
+   kind: 'order'
+   afterScene: number
+   title: string
+   prompt: string
+   steps: string[]
+   why: string
+  }
 export type Film = {
  scenes: Scene[]
+ labs?: DragLab[]
  check: { prompt:string; options:string[]; answer:number; why:string }
 }
 export type SlideContent =
@@ -36,6 +55,7 @@ export type SlideDeckItem = SlideContent & {
  lead?: string
  keyPoint?: string
  scene: number
+ scenes?: number[]
 }
 
 export type BookBlock =

@@ -362,9 +362,10 @@ def parse_cards_blocks(body: list[dict]) -> dict | None:
     return out
 
 
-def extract_slides() -> tuple[dict[str, list[dict]], dict[str, list[str]]]:
+def extract_slides() -> tuple[dict[str, list[dict]], dict[str, list[str]], dict[str, int]]:
     slides_by_ref: dict[str, list[dict]] = defaultdict(list)
     exam_by_ref: dict[str, list[str]] = {}
+    exam_pages_by_ref: dict[str, int] = {}
     cur_ref = None
 
     for page_no, bs in bbox_pages(SLIDES):
@@ -395,6 +396,7 @@ def extract_slides() -> tuple[dict[str, list[dict]], dict[str, list[str]]]:
                 if txt:
                     pts.append(txt)
             exam_by_ref[cur_ref] = pts
+            exam_pages_by_ref[cur_ref] = page_no
             continue
 
         # Content slide
@@ -444,19 +446,45 @@ def extract_slides() -> tuple[dict[str, list[dict]], dict[str, list[str]]]:
             item["keyPoint"] = key_point
         slides_by_ref[cur_ref].append(item)
 
-    return slides_by_ref, exam_by_ref
+    return slides_by_ref, exam_by_ref, exam_pages_by_ref
 
 
-def map_slides_to_scenes(slides_by_ref: dict[str, list[dict]]):
+def map_slides_to_scenes(
+    slides_by_ref: dict[str, list[dict]],
+    exam_by_ref: dict[str, list[str]] | None = None,
+    exam_pages_by_ref: dict[str, int] | None = None,
+):
     briefings: dict[str, dict] = {}
     for d in range(1, 7):
         briefings.update(json.loads((BRIEFINGS / f"d{d}.json").read_text(encoding="utf-8")))
 
     for ref, slide_list in slides_by_ref.items():
-        scene_slides = [s["slide"] for s in briefings[ref]["scenes"]]
+        scenes = briefings[ref]["scenes"]
+        scene_slides = [s["slide"] for s in scenes]
+        explicit_map: dict[int, list[int]] = defaultdict(list)
+        for sc_idx, sc in enumerate(scenes):
+            for p in sc.get("slides") or []:
+                explicit_map[p].append(sc_idx)
+        if exam_pages_by_ref and exam_by_ref and ref in exam_pages_by_ref:
+            ep = exam_pages_by_ref[ref]
+            if ep in explicit_map and not any(sl["page"] == ep for sl in slide_list):
+                slide_list.append({
+                    "page": ep,
+                    "title": scenes[explicit_map[ep][0]]["title"],
+                    "layout": "bullets",
+                    "bullets": exam_by_ref[ref],
+                })
         n = len(slide_list)
         for idx, sl in enumerate(slide_list):
             p = sl["page"]
+            if p in explicit_map:
+                scs = explicit_map[p]
+                sl["scene"] = scs[0]
+                if len(scs) > 1:
+                    sl["scenes"] = scs
+                else:
+                    sl.pop("scenes", None)
+                continue
             # Prefer exact match; if multiple scenes share same slide, distribute proportionally.
             exact = [i for i, sp in enumerate(scene_slides) if sp == p]
             if len(exact) == 1:
@@ -474,7 +502,7 @@ def map_slides_to_scenes(slides_by_ref: dict[str, list[dict]]):
 
         # Ensure scenes 1..4 all have at least one slide if enough slides exist
         if n >= 4:
-            present = {sl["scene"] for sl in slide_list}
+            present = {sc for sl in slide_list for sc in sl.get("scenes", [sl["scene"]])}
             missing = [sc for sc in range(1, 5) if sc not in present]
             if missing:
                 # Re-assign by monotonic spread across scenes 0..4 while keeping page order
@@ -861,7 +889,7 @@ def validate_and_write(slides_by_ref, exam_by_ref, book_by_ref):
 
 
 if __name__ == "__main__":
-    slides_by_ref, exam_by_ref = extract_slides()
-    map_slides_to_scenes(slides_by_ref)
+    slides_by_ref, exam_by_ref, exam_pages_by_ref = extract_slides()
+    map_slides_to_scenes(slides_by_ref, exam_by_ref, exam_pages_by_ref)
     book_by_ref = extract_book()
     validate_and_write(slides_by_ref, exam_by_ref, book_by_ref)

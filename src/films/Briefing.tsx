@@ -7,6 +7,7 @@ import {
 import type { Section } from '../catalog'
 import { code, useStore } from '../ui'
 import { Diagram } from './Diagram'
+import { InteractiveLab } from './InteractiveLab'
 import { MaterialDeck } from './MaterialDeck'
 import { SlideVisual } from './SlideVisual'
 import { scripts, materials, tracks, frameAt, stamp } from './story'
@@ -20,7 +21,7 @@ export default function Briefing({ topic, review, onNext }: Props) {
   const { s, update } = useStore()
   const ref = topic.ref
   const film = scripts[ref]
-  const { scenes, check } = film
+  const { scenes, check, labs = [] } = film
   const material = materials[ref]
   const { cues, hash } = tracks[ref]
   const total = cues[cues.length - 1]
@@ -36,6 +37,8 @@ export default function Briefing({ topic, review, onNext }: Props) {
   const [rate, speed] = useState(1)
   const [answer, choose] = useState(saved?.answer)
   const [checkpoint, ask] = useState(saved?.checkpoint ?? false)
+  const [completedLabs, setCompletedLabs] = useState<number[]>(saved?.labs ?? [])
+  const [activeLab, setActiveLab] = useState<number | null>(null)
   const [time, display] = useState(Math.min(saved?.time ?? 0, total))
   const [stageOverride, setStageOverride] = useState<StageMode | null>(null)
   const [manualSlidePage, setManualSlidePage] = useState<number | null>(null)
@@ -49,17 +52,17 @@ export default function Briefing({ topic, review, onNext }: Props) {
   const { scene, beat, phase } = frameAt(cues, time)
   const current = scenes[scene]
   const [reduce] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const memory = useRef({ time, answer, checkpoint, finished: saved?.finished ?? false })
+  const memory = useRef({ time, answer, checkpoint, labs: completedLabs, finished: saved?.finished ?? false })
   const persist = useRef(update)
   persist.current = update
 
-  const sceneSlides = material.slides.filter((sl) => sl.scene === scene)
-  const defaultMode: StageMode = scene === 0 || sceneSlides.length === 0 ? (scene === 0 ? 'story' : 'diagram') : 'material'
+  const sceneSlides = material.slides.filter((sl) => (sl.scenes ? sl.scenes.includes(scene) : sl.scene === scene))
+  const defaultMode: StageMode = sceneSlides.length > 0 ? 'material' : (scene === 0 && !labs.length ? 'story' : 'diagram')
   const stageMode: StageMode =
-    stageOverride === 'story' && scene !== 0
+    stageOverride === 'story' && (scene !== 0 || labs.length > 0)
       ? (sceneSlides.length ? 'material' : 'diagram')
       : stageOverride === 'material' && sceneSlides.length === 0
-        ? (scene === 0 ? 'story' : 'diagram')
+        ? (scene === 0 && !labs.length ? 'story' : 'diagram')
         : (stageOverride ?? defaultMode)
 
   const autoSlideIdx = sceneSlides.length
@@ -95,7 +98,7 @@ export default function Briefing({ topic, review, onNext }: Props) {
     savePosition()
   }
   function play() {
-    if (checkpoint) return
+    if (checkpoint || activeLab !== null) return
     setShowSummary(false)
     if (position.current >= total) jump(0)
     setPlaying(true)
@@ -109,6 +112,7 @@ export default function Briefing({ topic, review, onNext }: Props) {
   }
   function jump(to: number, focusPlayer = false) {
     setShowSummary(false)
+    setActiveLab(null)
     move(to)
     ask(false)
     memory.current.checkpoint = false
@@ -120,8 +124,31 @@ export default function Briefing({ topic, review, onNext }: Props) {
       player.current?.focus({ preventScroll: true })
     }
   }
+  function showLab(idx: number) {
+    const boundary = cues[Math.min(cues.length - 1, (labs[idx].afterScene + 1) * 3)]
+    setShowSummary(false)
+    setActiveLab(idx)
+    ask(false)
+    memory.current.checkpoint = false
+    move(boundary)
+    if (!fallback && audio.current?.readyState) audio.current.currentTime = boundary
+    stop()
+  }
+  function completeLab(idx: number) {
+    const next = completedLabs.includes(idx) ? completedLabs : [...completedLabs, idx]
+    memory.current.labs = next
+    setCompletedLabs(next)
+    savePosition()
+  }
+  function resumeAfterLab(idx: number) {
+    const boundary = cues[Math.min(cues.length - 1, (labs[idx].afterScene + 1) * 3)]
+    jump(boundary)
+    setPlaying(true)
+    if (!fallback) audio.current!.play().catch((e) => { if (e.name !== 'AbortError') { silent(true); captions(true) } })
+  }
   function showCheck() {
     setShowSummary(false)
+    setActiveLab(null)
     move(cues[9])
     if (!fallback && audio.current?.readyState) audio.current.currentTime = cues[9]
     memory.current.checkpoint = true
@@ -173,6 +200,11 @@ export default function Briefing({ topic, review, onNext }: Props) {
         const next = fallback ? position.current + (now - last) * rate / 1000 : audio.current!.currentTime
         last = now
         if (position.current < cues[9] && next >= cues[9] && answer === undefined) { showCheck(); return }
+        const labIdx = labs.findIndex((lab, idx) => {
+          const boundary = cues[Math.min(cues.length - 1, (lab.afterScene + 1) * 3)]
+          return !completedLabs.includes(idx) && position.current < boundary && next >= boundary
+        })
+        if (labIdx !== -1) { showLab(labIdx); return }
         if (next >= total) { finish(); return }
         move(next)
         if (Math.abs(next - lastSave.current) >= 5) savePosition()
@@ -181,7 +213,7 @@ export default function Briefing({ topic, review, onNext }: Props) {
     }
     frame = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(frame)
-  }, [playing, rate, fallback, answer])
+  }, [playing, rate, fallback, answer, completedLabs])
 
   function fullscreen() {
     if (document.fullscreenElement) { void document.exitFullscreen(); return }
@@ -191,7 +223,7 @@ export default function Briefing({ topic, review, onNext }: Props) {
   }
   function key(e: KeyboardEvent) {
     if (e.key === 'Escape' && expanded) { expand(false); return }
-    if (checkpoint || e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return
+    if (checkpoint || activeLab !== null || e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement) return
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); jump(time + (e.key === 'ArrowRight' ? 10 : -10)) }
     if (e.key.toLowerCase() === 'k' || (e.key === ' ' && e.target === e.currentTarget)) {
       e.preventDefault()
@@ -201,8 +233,8 @@ export default function Briefing({ topic, review, onNext }: Props) {
 
   const playLabel = playing ? 'Pause briefing' : ended ? 'Replay briefing' : time ? 'Resume briefing' : 'Play briefing'
   const PlayIcon = playing ? Pause : ended ? RotateCcw : Play
-  const secondaryLabel = scene === 0 ? 'Story' : 'Diagram'
-  const secondaryMode: StageMode = scene === 0 ? 'story' : 'diagram'
+  const secondaryLabel = scene === 0 && !labs.length ? 'Story' : 'Diagram'
+  const secondaryMode: StageMode = scene === 0 && !labs.length ? 'story' : 'diagram'
 
   return <>
     <div className="cinema">
@@ -211,7 +243,16 @@ export default function Briefing({ topic, review, onNext }: Props) {
           onLoadedMetadata={(e) => { e.currentTarget.currentTime = position.current; e.currentTarget.playbackRate = rate }}
           onEnded={finish} onError={() => { silent(true); captions(true) }} />
 
-        {checkpoint ? <div className="pause-card">
+        {activeLab !== null && labs[activeLab] ? (
+          <InteractiveLab
+            lab={labs[activeLab]}
+            done={completedLabs.includes(activeLab)}
+            expanded={expanded}
+            onComplete={() => completeLab(activeLab)}
+            onContinue={() => resumeAfterLab(activeLab)}
+            onExitFullscreen={fullscreen}
+          />
+        ) : checkpoint ? <div className="pause-card">
           <div className="kicker row"><CircleHelp size={18} /> Pause &amp; predict · Ungraded</div>
           <h2>{check.prompt}</h2>
           {check.options.map((label, i) => <button key={label} disabled={answer !== undefined}
@@ -315,7 +356,7 @@ export default function Briefing({ topic, review, onNext }: Props) {
                   first={scene === 0 && stageMode === 'story'}
                   s={current}
                   t={reduce ? Math.floor(phase) + .45 : phase}
-                  onPick={scene === 0 ? undefined : (k) => jump(cues[3 * scene + k])}
+                  onPick={scene === 0 && stageMode === 'story' ? undefined : (k) => jump(cues[3 * scene + k])}
                 />
               </div>
             )}
@@ -356,10 +397,15 @@ export default function Briefing({ topic, review, onNext }: Props) {
       <aside className="panel scene-list">
         <h3 className="row"><ListVideo />Lesson scenes</h3>
         {scenes.map((c, i) => <div key={c.title}>
-          <button className="chapter-link" aria-current={!checkpoint && !showSummary && scene === i ? 'step' : undefined} onClick={() => jump(cues[3 * i])}>
-            <span>{!checkpoint && !showSummary && scene === i && playing ? <AudioLines size={16} /> : code(i + 1)}</span>
+          <button className="chapter-link" aria-current={!checkpoint && !showSummary && activeLab === null && scene === i ? 'step' : undefined} onClick={() => jump(cues[3 * i])}>
+            <span>{!checkpoint && !showSummary && activeLab === null && scene === i && playing ? <AudioLines size={16} /> : code(i + 1)}</span>
             {c.title}<small>{stamp(cues[3 * i])}</small>
           </button>
+          {labs.map((lab, lIdx) => lab.afterScene === i && (
+            <button key={lab.title} className="interlude" aria-current={activeLab === lIdx ? 'step' : undefined} onClick={() => showLab(lIdx)}>
+              <Layers size={15} />{lab.title}{completedLabs.includes(lIdx) && <Check size={15} />}
+            </button>
+          ))}
           {i === 2 && <button className="interlude" aria-current={checkpoint ? 'step' : undefined} onClick={showCheck}><CircleHelp size={15} />Pause &amp; predict{answer !== undefined && <Check size={15} />}</button>}
         </div>)}
         <div className="next-action"><button className="btn" onClick={onNext}>{review ? 'Return' : 'Make a decision'}<ArrowRight /></button></div>

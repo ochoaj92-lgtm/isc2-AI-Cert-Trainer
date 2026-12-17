@@ -354,7 +354,7 @@
         ],
         "lead": "A common pattern: clean personal data before it reaches the model.",
         "keyPoint": "This is pseudonymization, not anonymization. The data is still personal data.",
-        "scene": 2
+        "scene": 1
       },
       {
         "page": 151,
@@ -383,7 +383,7 @@
           ]
         ],
         "keyPoint": "Where to add noise for privacy: inputs, training (DP-SGD), or outputs.",
-        "scene": 3
+        "scene": 2
       },
       {
         "page": 152,
@@ -406,6 +406,20 @@
             "title": "Right to object",
             "body": "People may object to or opt out of their data being used for training."
           }
+        ],
+        "scene": 3
+      },
+      {
+        "page": 153,
+        "title": "Privacy Compliance Exam Essentials",
+        "layout": "bullets",
+        "bullets": [
+          "GDPR Article 25: data protection by design and by default.",
+          "Default: AI training on user data off unless people opt in.",
+          "Redaction gateways create pseudonymized data, not anonymous data.",
+          "Anonymization tests: singling out, linkability, inference; motivated intruder.",
+          "GDPR breach notice: 72 hours to the authority; HIPAA: people within 60 days.",
+          "Keep card data out of AI systems: block or tokenize at the door."
         ],
         "scene": 4
       }
@@ -582,7 +596,7 @@
           }
         ],
         "keyPoint": "Protect test (evaluation) data even more than training data. Tampering there hides problems.",
-        "scene": 2
+        "scene": 0
       },
       {
         "page": 157,
@@ -616,7 +630,7 @@
           }
         ],
         "keyPoint": "Tools to know: STRIP spots triggers at use time; Neural Cleanse finds them after training.",
-        "scene": 3
+        "scene": 1
       },
       {
         "page": 158,
@@ -640,7 +654,7 @@
             ]
           }
         ],
-        "scene": 3
+        "scene": 2
       },
       {
         "page": 159,
@@ -664,7 +678,7 @@
             "body": "Every dataset change gets a version, a hash and an approval."
           }
         ],
-        "scene": 1
+        "scene": 3
       },
       {
         "page": 160,
@@ -844,7 +858,7 @@
           }
         ],
         "keyPoint": "Plan for post-quantum crypto: attackers may steal data now and decrypt it later.",
-        "scene": 2
+        "scene": 1
       },
       {
         "page": 166,
@@ -873,7 +887,7 @@
           }
         ],
         "keyPoint": "BYOK: you create the key, the provider holds it. HYOK: the key never leaves you.",
-        "scene": 1
+        "scene": 2
       },
       {
         "page": 167,
@@ -1077,7 +1091,7 @@
           }
         ],
         "keyPoint": "Admission control enforces the registry: unsigned or unapproved models cannot run.",
-        "scene": 2
+        "scene": 1
       },
       {
         "page": 174,
@@ -1101,7 +1115,7 @@
             "body": "Authentication, TLS, input limits, no debug endpoints, non-root."
           }
         ],
-        "scene": 3
+        "scene": 2
       },
       {
         "page": 175,
@@ -1122,7 +1136,7 @@
           }
         ],
         "keyPoint": "If rollback reintroduces a known flaw, add compensating controls or fix forward.",
-        "scene": 1
+        "scene": 3
       },
       {
         "page": 176,
@@ -1243,7 +1257,7 @@
           "Insiders, stolen keys, exposed storage, or copying through the API.",
           "Least access, encryption, attestation, monitoring of downloads."
         ],
-        "scene": 1
+        "scene": 0
       },
       {
         "page": 181,
@@ -1276,7 +1290,7 @@
           }
         ],
         "keyPoint": "No single control stops extraction. Make it expensive, slow and easy to detect.",
-        "scene": 0
+        "scene": 1
       },
       {
         "page": 182,
@@ -1509,7 +1523,7 @@
           }
         ],
         "keyPoint": "Hosted models: check versions with golden tests and fingerprints; pin in the contract.",
-        "scene": 2
+        "scene": 1
       },
       {
         "page": 190,
@@ -1542,6 +1556,24 @@
           }
         ],
         "keyPoint": "Pin models by verified publisher and hash, never by name. Re-test safety after fine-tuning.",
+        "scene": 2,
+        "scenes": [
+          2,
+          3
+        ]
+      },
+      {
+        "page": 191,
+        "title": "Supply Chain Defense and Domain 3 Review",
+        "layout": "bullets",
+        "bullets": [
+          "Popular does not mean safe (LAION-5B).",
+          "Mirror and pin datasets by hash; store fetched content, not URLs.",
+          "Check licenses upstream to avoid license laundering.",
+          "Vendor checks = authenticity + provenance + fitness, backed by contract.",
+          "Base model backdoors can survive fine-tuning; re-run safety tests.",
+          "Pin by verified publisher and hash; monitor and match alerts to the AIBOM."
+        ],
         "scene": 4
       }
     ],

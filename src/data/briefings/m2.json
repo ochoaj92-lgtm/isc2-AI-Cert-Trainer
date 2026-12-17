@@ -522,7 +522,7 @@
           }
         ],
         "keyPoint": "Accountability is always implied: a named person answers for each AI system.",
-        "scene": 1
+        "scene": 0
       },
       {
         "page": 85,
@@ -568,7 +568,7 @@
         ],
         "lead": "Compare selection rates. A ratio below 0.8 means: look closer.",
         "keyPoint": "It is a screening rule of thumb, not proof. Above 0.8 does not prove fairness.",
-        "scene": 2
+        "scene": 1
       },
       {
         "page": 87,
@@ -597,7 +597,7 @@
           }
         ],
         "keyPoint": "Test combinations of groups too (intersectional testing). Single-group tests can miss bias.",
-        "scene": 3
+        "scene": 2
       },
       {
         "page": 88,
@@ -617,7 +617,7 @@
             "body": "Simply works worse for some people, like some accents."
           }
         ],
-        "scene": 0
+        "scene": 3
       },
       {
         "page": 89,
@@ -833,7 +833,7 @@
         ],
         "lead": "Example: a prompt injection attack leaks customer data from an assistant.",
         "keyPoint": "A $60K/year control cuts ARO to 0.02: ALE falls to $40K, so the control saves $100K a year.",
-        "scene": 1
+        "scene": 0
       },
       {
         "page": 95,
@@ -855,7 +855,7 @@
         ],
         "lead": "A chatbot has 50,000 conversations a month. Testing shows 0.4% contain a wrong policy answer.",
         "keyPoint": "Volume x error rate x cost per error turns an AI metric into business risk.",
-        "scene": 2
+        "scene": 0
       },
       {
         "page": 96,
@@ -888,7 +888,7 @@
           }
         ],
         "keyPoint": "Do assessments before building or deploying, and update them through the lifecycle.",
-        "scene": 0
+        "scene": 1
       },
       {
         "page": 97,
@@ -932,7 +932,7 @@
           ]
         ],
         "keyPoint": "Tiers combine two things: impact on people and technical complexity.",
-        "scene": 3
+        "scene": 2
       },
       {
         "page": 98,
@@ -1509,7 +1509,7 @@
             "Protects against claims and eases switching vendors"
           ]
         ],
-        "scene": 2
+        "scene": 1
       },
       {
         "page": 113,
@@ -1534,7 +1534,7 @@
             ]
           }
         ],
-        "scene": 1
+        "scene": 2
       },
       {
         "page": 114,
@@ -2262,6 +2262,20 @@
         ],
         "lead": "The Kirkpatrick model measures training at four levels.",
         "keyPoint": "Completion rate alone is a weak, vanity metric. Measure behavior and results.",
+        "scene": 3
+      },
+      {
+        "page": 132,
+        "title": "Risk-Aware Culture and Domain 2 Review",
+        "layout": "bullets",
+        "bullets": [
+          "Article 4: take measures to support AI literacy; oversight staff must be competent and authorized.",
+          "Gap analysis starts by defining the skills each role needs.",
+          "Practical tests beat self-assessment for high-risk roles.",
+          "Role-based, hands-on training (labs, deepfake drills) changes behavior.",
+          "Kirkpatrick: reaction, learning, behavior, results. Completion rate alone is weak.",
+          "More near-miss reports can signal a healthier culture."
+        ],
         "scene": 4
       }
     ],

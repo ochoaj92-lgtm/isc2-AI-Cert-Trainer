@@ -20,7 +20,7 @@ describe('Animated briefing library',()=>{
   expect(Object.keys(tracks)).toEqual(refs)
   const before=fresh()
   expect(parseBackup(JSON.stringify(before))).toEqual(before)
-  const after={...before,briefings:{'1.1':{time:102.3,answer:0,checkpoint:true}}}
+  const after={...before,briefings:{'1.1':{time:102.3,answer:0,checkpoint:true,labs:[0,1]}}}
   expect(parseBackup(JSON.stringify(after))).toEqual(after)
   expect(()=>parseBackup(JSON.stringify({...before,briefings:{'5.9':{time:2}}}))).toThrow()
  })
@@ -134,5 +134,30 @@ describe('Animated briefing library',()=>{
   }
   expect(totalTopics).toBeGreaterThanOrEqual(250)
   expect(JSON.stringify({guides,cards})).not.toMatch(/victor|velu|mannar/i)
+ })
+ it('aligns every scene across all 41 quests with slides, includes interactive drag-and-drop labs, and omits story artifacts',()=>{
+  expect(topics).toHaveLength(41)
+  for(const topic of topics){
+   const film=scripts[topic.ref]
+   const mat=materials[topic.ref]
+   expect(film.labs,topic.ref).toHaveLength(2)
+   for(const lab of film.labs??[]){
+    expect(lab.afterScene).toBeGreaterThanOrEqual(0)
+    expect(lab.afterScene).toBeLessThanOrEqual(3)
+    expect(lab.title.trim()).toBeTruthy()
+    expect(lab.prompt.trim()).toBeTruthy()
+    expect(lab.why.trim()).toBeTruthy()
+    if(lab.kind==='match'){
+     expect(lab.pairs.length).toBeGreaterThanOrEqual(3)
+    }else{
+     expect(lab.steps.length).toBeGreaterThanOrEqual(3)
+    }
+   }
+   for(let sc=0;sc<5;sc++){
+    expect(mat.slides.some(sl=>(sl.scenes??[sl.scene]).includes(sc)),`${topic.ref} sc${sc}`).toBe(true)
+   }
+   const raw=JSON.stringify({film,brief:topic.brief})
+   expect(raw).not.toMatch(/oil\s+temp|water\s+monitor|transformer\s+health|outage\s+update|insulator|supplier\s+payment\s+drill|work\s+orders\s+every\s+day|three\s+years\s+of\s+customer\s+chats/i)
+  }
  })
 })

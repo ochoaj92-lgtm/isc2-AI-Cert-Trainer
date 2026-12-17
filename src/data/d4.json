@@ -4,7 +4,7 @@
     "title": "Architecture and secure design principles",
     "book": 76,
     "slide": 199,
-    "brief": "The vendor’s diagram shows the AI assistant as a single box connected to every service. The security architect needs a design that stays safe even if someone tricks the model.",
+    "brief": "Apply assume-compromise, complete mediation, fail-closed, and secure-default design strategies across AI and MCP gateways, threat model component seams, and record build-versus-buy ADRs.",
     "lesson": [
       {
         "title": "Draw the boundaries",
@@ -94,7 +94,7 @@
     "title": "Secure infrastructure and platforms",
     "book": 79,
     "slide": 206,
-    "brief": "A training job slows live transformer health predictions for an hour. Facilities also needs the security architect’s advice on two new high-density GPU racks.",
+    "brief": "Harden cloud accounts, high-risk notebooks, Kubernetes clusters, and GPU drivers, enforce microVM sandboxing and token-bucket availability quotas against LLMjacking, and isolate accelerators.",
     "lesson": [
       {
         "title": "Separate workloads",
@@ -184,7 +184,7 @@
     "title": "Securing data and model pipelines",
     "book": 81,
     "slide": 214,
-    "brief": "A customer withdraws consent after their chats have already been used to tune the AI assistant. The security architect needs to identify the affected adapter and remove the chats’ influence.",
+    "brief": "Defend AI CI/CD and LLMOps pipelines with OIDC credentials, medallion data zones, fine-tuning lineage, fail-closed policy-as-code gates, and exact or RAG-first unlearning designs.",
     "lesson": [
       {
         "title": "Trace the build",
@@ -274,7 +274,7 @@
     "title": "Guardrails and controls by design",
     "book": 84,
     "slide": 222,
-    "brief": "During a simulated storm, demand surges and the assistant’s guardrail service times out. The security architect discovers that the orchestrator then skips the security check.",
+    "brief": "Enforce architectural input role separation, structured output encoding, deterministic agent harnesses with guardian checks, chaos testing, and fail-closed idempotent retry patterns.",
     "lesson": [
       {
         "title": "Separate data and instructions",
@@ -364,7 +364,7 @@
     "title": "Identification and authentication",
     "book": 87,
     "slide": 230,
-    "brief": "Every outage ticket lists “svc-assistant” as the actor. The security architect cannot tell which customer requested a ticket or prove who actually submitted it.",
+    "brief": "Assign unique non-human identities and accountable owners to every AI agent, preserve delegated OAuth 'act' token chains, enforce FIDO2 MFA and DPoP/mTLS, and keep secrets out of prompts.",
     "lesson": [
       {
         "title": "Identify both parties",
@@ -454,7 +454,7 @@
     "title": "Authorization and access control",
     "book": 90,
     "slide": 238,
-    "brief": "A scheduling partner asks to borrow the assistant’s billing permissions to check a customer before booking. The security architect must decide how much authority the partner actually needs.",
+    "brief": "Combine least privilege with least agency and maker-checker separation of duties, apply ABAC and ReBAC authorization with just-in-time scoped tokens, and block confused-deputy lateral movement.",
     "lesson": [
       {
         "title": "Limit access and autonomy",
@@ -544,7 +544,7 @@
     "title": "Identity lifecycle and auditing",
     "book": 93,
     "slide": 245,
-    "brief": "The security architect finds old provider keys, pilot accounts with write access and three keys created by departed staff. Some active identities have no owner at all.",
+    "brief": "Maintain continuous inventories of human and non-human AI identities, execute joiner-mover-leaver revocations to eliminate zombie agents, pair ISPM with ITDR, and audit token consumption.",
     "lesson": [
       {
         "title": "Inventory every identity",
