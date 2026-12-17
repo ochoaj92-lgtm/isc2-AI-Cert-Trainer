@@ -4,7 +4,7 @@
     "title": "How AI and machine learning work",
     "book": 6,
     "slide": 4,
-    "brief": "An AI security architect takes charge of AI security at a regional utility. Three systems already inspect power lines, predict equipment failures and monitor water quality. The team needs to know how each learned its job.",
+    "brief": "Distinguish symbolic AI, machine learning, deep learning, and generative AI, compare the five learning paradigms and neural architectures, and secure AI accelerator hardware.",
     "lesson": [
       {
         "title": "How machines learn",
@@ -94,7 +94,7 @@
     "title": "Generative AI and modern architectures",
     "book": 9,
     "slide": 13,
-    "brief": "The new company AI assistant will read equipment manuals, inspect customer photos and call tools. The security architect has to work out how information enters each answer.",
+    "brief": "Trace how large language models tokenize and predict text, why system prompts are not security boundaries, when to use RAG versus fine-tuning, and how to bound autonomous agents.",
     "lesson": [
       {
         "title": "Inside the context window",
@@ -184,7 +184,7 @@
     "title": "Limits, drift, and measuring performance",
     "book": 13,
     "slide": 23,
-    "brief": "The transformer health model worked well for eight months. It then missed two failing units. The security architect needs an early warning that will catch a decline before the next failure.",
+    "brief": "Evaluate hallucinations, non-determinism, data and concept drift, model collapse, imbalanced classification metrics, and human-in-the-loop oversight modes.",
     "lesson": [
       {
         "title": "Name the change",
@@ -274,7 +274,7 @@
     "title": "Data and privacy basics for AI",
     "book": 16,
     "slide": 32,
-    "brief": "The assistant’s vendor requests three years of customer chats for tuning. Some messages mention medical equipment that depends on uninterrupted power, alongside addresses and account numbers.",
+    "brief": "Secure structured and unstructured AI datasets across the data lifecycle using provenance, lineage, quality checks, anonymization, and differential privacy.",
     "lesson": [
       {
         "title": "Inspect the source",
@@ -364,7 +364,7 @@
     "title": "Security fundamentals and the threat landscape",
     "book": 19,
     "slide": 41,
-    "brief": "The CISO asks what could go wrong with the AI assistant. The security architect has a list of untrusted inputs and needs a way for the application and security teams to describe the same risks.",
+    "brief": "Apply Zero Trust principles to AI workloads, contrast training-time poisoning and backdoors with inference-time evasion and prompt injection, and map threats with OWASP and MITRE ATLAS.",
     "lesson": [
       {
         "title": "Locate the threat",
@@ -454,7 +454,7 @@
     "title": "Controls, safeguards, and responsible AI principles",
     "book": 22,
     "slide": 51,
-    "brief": "The vendor promises guardrails. The security architect wants to know which steps they cover and whether a missed warning could let the AI assistant reach operational equipment.",
+    "brief": "Layer input, model, output, and action guardrails, operationalize Responsible AI and explainability, verify model integrity, and isolate AI environments.",
     "lesson": [
       {
         "title": "Separate three checks",
@@ -544,7 +544,7 @@
     "title": "AI solutions and use cases",
     "book": 25,
     "slide": 59,
-    "brief": "Twelve AI proposals arrive in a week. Engineering wants coding help, security wants alert triage and finance wants to detect suspicious invoices. The security architect needs a consistent first review.",
+    "brief": "Assess real-world AI deployments across software engineering, healthcare, finance, critical infrastructure, and security operations based on harm and autonomy.",
     "lesson": [
       {
         "title": "Assess the use case",

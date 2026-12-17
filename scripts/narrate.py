@@ -25,8 +25,23 @@ def spoken(text):
     pronunciations = {
         "OWASP": "oh wasp", "MITRE": "myter", "ATLAS": "Atlas",
         "NIST": "nist", "IAM": "I A M", "MFA": "M F A", "SIEM": "sim",
-        "API": "A P I", "EU": "European Union", "GDPR": "G D P R",
-        "ISO": "I S O", "42001": "forty two thousand and one", "Agent2Agent": "agent to agent", "STRIDE": "stride", "MAESTRO": "maestro", "MLOps": "M L ops", "RAG": "rag",
+        "API": "A P I", "APIs": "A P eyes", "EU": "European Union", "GDPR": "G D P R",
+        "ISO": "I S O", "42001": "forty two thousand and one", "Agent2Agent": "agent to agent",
+        "STRIDE": "stride", "MAESTRO": "maestro", "MLOps": "M L ops", "RAG": "rag",
+        "AI": "A I", "ML": "M L",
+        "CNN": "C N N", "CNNs": "C N Ns", "RNN": "R N N", "RNNs": "R N Ns",
+        "LLM": "L L M", "LLMs": "L L Ms", "CPU": "C P U", "CPUs": "C P Us",
+        "GPU": "G P U", "GPUs": "G P Us", "TPU": "T P U", "TPUs": "T P Us",
+        "NPU": "N P U", "NPUs": "N P Us", "AGI": "A G I", "ASI": "A S I",
+        "VRAM": "V ram", "RAM": "ram", "RLHF": "R L H F", "LoRA": "lora",
+        "PEFT": "peft", "MCP": "M C P", "A2A": "A two A", "ACL": "A C L",
+        "ACLs": "A C Ls", "PSI": "P S I", "HITL": "H I T L", "HOTL": "H O T L",
+        "PII": "P I I", "PHI": "P H I", "DLP": "D L P", "TEE": "T E E",
+        "SOC": "sock", "SAST": "sast", "SCA": "S C A", "HR": "H R",
+        "PDF": "P D F", "PDFs": "P D Fs", "SQL": "sequel", "XSS": "X S S",
+        "FP16": "F P sixteen", "INT8": "int eight", "INT4": "int four",
+        "SSNs": "S S Ns", "ROC": "R O C", "AUC": "A U C", "PR": "P R", "RMF": "R M F",
+        "HIPAA": "hippa", "HTTP": "H T T P", "IP": "I P", "PyPI": "pie P I",
     }
     return re.sub(r"\b[A-Z][A-Za-z0-9]*\b", lambda m: pronunciations.get(m[0], m[0]), text)
 

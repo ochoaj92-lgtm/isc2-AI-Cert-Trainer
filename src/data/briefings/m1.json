@@ -65,7 +65,7 @@
             "Can someone game the reward?"
           ]
         ],
-        "scene": 2
+        "scene": 1
       },
       {
         "page": 7,
@@ -86,7 +86,7 @@
           }
         ],
         "keyPoint": "Transformers read instructions and data as one stream, so prompt injection is built into the design.",
-        "scene": 1
+        "scene": 2
       },
       {
         "page": 8,
@@ -135,7 +135,7 @@
             "body": "Attackers send huge requests to run up your bill. Use rate limits and quotas."
           }
         ],
-        "scene": 4
+        "scene": 3
       },
       {
         "page": 10,
@@ -499,7 +499,7 @@
             "body": "Stores embeddings for search. Needs access control, encryption and tenant separation."
           }
         ],
-        "scene": 4
+        "scene": 2
       }
     ],
     "examPoints": [
@@ -701,7 +701,7 @@
             "body": "Models invent package names; attackers register them. This is called slopsquatting."
           }
         ],
-        "scene": 3
+        "scene": 0
       },
       {
         "page": 25,
@@ -721,7 +721,7 @@
             "body": "One failed attack proves little. Measure success across many tries."
           }
         ],
-        "scene": 3
+        "scene": 0
       },
       {
         "page": 26,
@@ -746,7 +746,7 @@
           }
         ],
         "keyPoint": "Overfitting shows up right away in testing. Drift shows up later, in production.",
-        "scene": 0
+        "scene": 1
       },
       {
         "page": 27,
@@ -787,7 +787,7 @@
         ],
         "lead": "A fraud model sees 1,000 transactions. Only 10 are fraud.",
         "keyPoint": "For rare events, use precision, recall and F1, not accuracy. ROC-AUC of 0.5 means random guessing.",
-        "scene": 1
+        "scene": 3
       },
       {
         "page": 29,
@@ -1337,7 +1337,7 @@
           }
         ],
         "keyPoint": "Ask who supplied the instruction: the user (direct) or the content (indirect).",
-        "scene": 1
+        "scene": 2
       },
       {
         "page": 45,
@@ -1381,7 +1381,7 @@
             "body": "Look for strange outputs and triggers, not just accuracy."
           }
         ],
-        "scene": 3
+        "scene": 1
       },
       {
         "page": 47,
@@ -1463,7 +1463,7 @@
             "Unbounded Consumption"
           ]
         ],
-        "scene": 2
+        "scene": 4
       }
     ],
     "examPoints": [
@@ -2013,7 +2013,7 @@
           }
         ],
         "keyPoint": "Each industry adds its own rules on top of general AI rules.",
-        "scene": 3
+        "scene": 2
       },
       {
         "page": 63,
@@ -2038,7 +2038,21 @@
           }
         ],
         "keyPoint": "Attackers use AI too. A cloned CFO voice is beaten by a call-back process, not a better ear.",
-        "scene": 2
+        "scene": 3
+      },
+      {
+        "page": 64,
+        "title": "Enterprise AI intake & exam essentials",
+        "layout": "bullets",
+        "bullets": [
+          "Context sets the risk tier; the same model can be low or high risk.",
+          "EU AI Act high-risk examples: hiring, credit, education, essential services, critical infrastructure.",
+          "AI-generated code is untrusted code; coding agents use pull requests and sandboxes.",
+          "Face recognition matches are leads, not evidence.",
+          "SOC AI reads attacker-controlled data, so expect injection through logs and emails.",
+          "Beat deepfake fraud with process controls such as call-backs and dual approval."
+        ],
+        "scene": 4
       }
     ],
     "examPoints": [

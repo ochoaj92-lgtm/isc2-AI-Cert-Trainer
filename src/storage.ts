@@ -150,6 +150,7 @@ const backup = z
       time:z.number().nonnegative().max(3600),
       answer:count.max(1).optional(),
       checkpoint:z.boolean().optional(),
+      labs:z.array(count.max(3)).max(4).optional(),
       finished:z.boolean().optional(),
     })).optional(),
     last: topic.optional(),

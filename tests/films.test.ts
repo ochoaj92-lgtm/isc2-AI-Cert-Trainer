@@ -20,7 +20,7 @@ describe('Animated briefing library',()=>{
   expect(Object.keys(tracks)).toEqual(refs)
   const before=fresh()
   expect(parseBackup(JSON.stringify(before))).toEqual(before)
-  const after={...before,briefings:{'1.1':{time:102.3,answer:0,checkpoint:true}}}
+  const after={...before,briefings:{'1.1':{time:102.3,answer:0,checkpoint:true,labs:[0,1]}}}
   expect(parseBackup(JSON.stringify(after))).toEqual(after)
   expect(()=>parseBackup(JSON.stringify({...before,briefings:{'5.9':{time:2}}}))).toThrow()
  })
@@ -134,5 +134,31 @@ describe('Animated briefing library',()=>{
   }
   expect(totalTopics).toBeGreaterThanOrEqual(250)
   expect(JSON.stringify({guides,cards})).not.toMatch(/victor|velu|mannar/i)
+ })
+ it('aligns every Domain 1 scene with slides, includes interactive drag-and-drop labs, and omits story artifacts',()=>{
+  const d1Topics=topics.filter(t=>t.ref.startsWith('1.'))
+  expect(d1Topics).toHaveLength(7)
+  for(const topic of d1Topics){
+   const film=scripts[topic.ref]
+   const mat=materials[topic.ref]
+   expect(film.labs).toHaveLength(2)
+   for(const lab of film.labs??[]){
+    expect(lab.afterScene).toBeGreaterThanOrEqual(0)
+    expect(lab.afterScene).toBeLessThanOrEqual(3)
+    expect(lab.title.trim()).toBeTruthy()
+    expect(lab.prompt.trim()).toBeTruthy()
+    expect(lab.why.trim()).toBeTruthy()
+    if(lab.kind==='match'){
+     expect(lab.pairs.length).toBeGreaterThanOrEqual(3)
+    }else{
+     expect(lab.steps.length).toBeGreaterThanOrEqual(3)
+    }
+   }
+   for(let sc=0;sc<5;sc++){
+    expect(mat.slides.some(sl=>sl.scene===sc)).toBe(true)
+   }
+   const raw=JSON.stringify({film,brief:topic.brief})
+   expect(raw).not.toMatch(/oil\s+temp|water\s+monitor|transformer\s+health|outage\s+update|insulator/i)
+  }
  })
 })
